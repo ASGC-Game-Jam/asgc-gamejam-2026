@@ -22,7 +22,6 @@ namespace
 }
 
 
-
 void UAtlantisAudioFactBridgeComponent::BeginPlay()
 {
 	Super::BeginPlay();
@@ -52,7 +51,6 @@ void UAtlantisAudioFactBridgeComponent::EndPlay(const EEndPlayReason::Type EndPl
 	Super::EndPlay(EndPlayReason);
 
 }
-
 
 void UAtlantisAudioFactBridgeComponent::TryBindSources()
 {
@@ -87,6 +85,11 @@ void UAtlantisAudioFactBridgeComponent::TryBindSources()
 	bSourcesBound = true;
 	PlayerStateRetryCount = 0;
 
+	// Tell audio listeners a local player is bound, before any other fact arrives.
+	FAtlantisAudioBoolPayload Payload;
+	Payload.bValue = true;
+	UAtlantisAudioDataBPFL::SetAudioDataPayload(this, TAG_AudioFact_Player_Present, FInstancedStruct::Make(Payload));
+
 	OxygenComponent = PlayerState->GetOxygenComponent();
 	if (OxygenComponent)
 	{
@@ -115,6 +118,17 @@ void UAtlantisAudioFactBridgeComponent::TryBindSources()
 
 void UAtlantisAudioFactBridgeComponent::UnbindSources()
 {
+	// Reset the facts listeners may still be holding, then say the player is gone.
+	// Otherwise an alarm, or the music's Tension, would stay stuck after death or unpossession.
+	if (GetWorld() && bSourcesBound)
+	{
+		FAtlantisAudioBoolPayload Payload;
+		Payload.bValue = false;
+		UAtlantisAudioDataBPFL::SetAudioDataPayload(this, TAG_AudioFact_Oxygen_Critical, FInstancedStruct::Make(Payload));
+		UAtlantisAudioDataBPFL::SetAudioDataPayload(this, TAG_AudioFact_Stealth_Hiding, FInstancedStruct::Make(Payload));
+		UAtlantisAudioDataBPFL::SetAudioDataPayload(this, TAG_AudioFact_Player_Present, FInstancedStruct::Make(Payload));
+	}
+
 	if (OxygenComponent)
 	{
 		OxygenComponent->OnCurrentOxygenChanged.RemoveDynamic(this, &ThisClass::HandleCurrentOxygenChanged);
@@ -136,6 +150,7 @@ void UAtlantisAudioFactBridgeComponent::UnbindSources()
 	{
 		World->GetTimerManager().ClearAllTimersForObject(this);
 	}
+
 	PlayerStateRetryCount = 0;
 
 	bSourcesBound = false;
@@ -189,7 +204,6 @@ void UAtlantisAudioFactBridgeComponent::HandleCriticalOxygenChanged(bool bCritic
 {
 	FAtlantisAudioBoolPayload Payload;
 	Payload.bValue = bCriticalOxygen;
-
 	UAtlantisAudioDataBPFL::SetAudioDataPayload(this, TAG_AudioFact_Oxygen_Critical, FInstancedStruct::Make(Payload));
 }
 
