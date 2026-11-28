@@ -4,6 +4,7 @@
 
 #include "CoreMinimal.h"
 #include "Components/ActorComponent.h"
+#include "Containers/Ticker.h"
 
 #include "AtlantisAudioFactBridgeComponent.generated.h"
 
@@ -64,8 +65,8 @@ private:
 	/** Sends the underwater fact and remembers what listeners were told. */
 	void SendUnderwater(bool bUnderwater);
 
-	/** Called when the player has stayed out of the water for Underwater Exit Delay. */
-	void HandleUnderwaterExitTimer();
+	/** Publishes the delayed exit once and stops the ticker. */
+	bool HandleUnderwaterExit(float DeltaTime);
 
 	UPROPERTY(Transient)
 	TObjectPtr<UAtlantisOxygenComponent> OxygenComponent;
@@ -83,7 +84,7 @@ private:
 	int32 PlayerStateRetryCount = 0;
 
 	/** Counts down Underwater Exit Delay after the player leaves the water. Cancelled if they go back in first. */
-	FTimerHandle UnderwaterExitTimer;
+	FTSTicker::FDelegateHandle UnderwaterExitTicker;
 
 	/** Seconds the player must stay out of the water before listeners hear they've left. Stops surface bobbing from flickering the fact. */
 	UPROPERTY(EditAnywhere, Category = "Audio", meta = (ClampMin = "0.01"))

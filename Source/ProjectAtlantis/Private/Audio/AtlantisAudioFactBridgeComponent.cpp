@@ -162,7 +162,7 @@ void UAtlantisAudioFactBridgeComponent::UnbindSources()
 		MovementComponent = nullptr;
 	}
 
-	// Cancel any pending player state retry or underwater exit, so nothing fires after unbind.
+	// Cancel the pending player state retry and underwater exit.
 	// The world can already be gone if this component is being cleaned up during shutdown.
 	if (UWorld* World = GetWorld())
 	{
@@ -171,8 +171,8 @@ void UAtlantisAudioFactBridgeComponent::UnbindSources()
 
 	PlayerStateRetryCount = 0;
 
-	// The timer was cleared above, so forget its handle too.
-	UnderwaterExitTimer.Invalidate();
+	FTSTicker::RemoveTicker(UnderwaterExitTicker);
+	UnderwaterExitTicker.Reset();
 
 	bSourcesBound = false;
 	bUnderwaterSent = false;
@@ -256,34 +256,22 @@ void UAtlantisAudioFactBridgeComponent::HandleUnderwaterChanged(bool bUnderwater
 {
 	// Use bUnderwater, not MovementComponent->IsInWater(). The event fires before the movement
 	// component updates its volume, so IsInWater() still gives the old answer here.
-	if (UWorld* World = GetWorld())
-	{
-		if (bUnderwater)
-		{
-			// Back in before the delay ran out, so listeners never hear the player left.
-			World->GetTimerManager().ClearTimer(UnderwaterExitTimer);
-			if (!bUnderwaterSent)
-			{
-				SendUnderwater(true);
-			}
-		}
-		else
-		{
-			// Listeners already think the player is on land.
-			if (!bUnderwaterSent)
-			{
-				return;
-			}
+	FTSTicker::RemoveTicker(UnderwaterExitTicker);
+	UnderwaterExitTicker.Reset();
 
-			// Calling SetTimer again on the same handle restarts the countdown.
-			World->GetTimerManager().SetTimer(
-				UnderwaterExitTimer,
-				this,
-				&ThisClass::HandleUnderwaterExitTimer,
-				UnderwaterExitDelay,
-				false
-			);
+	if (bUnderwater)
+	{
+		if (!bUnderwaterSent)
+		{
+			SendUnderwater(true);
 		}
+	}
+	else if (bUnderwaterSent)
+	{
+		// The suit loops play during pause, so the exit delay must advance during pause too.
+		UnderwaterExitTicker = FTSTicker::GetCoreTicker().AddTicker(
+			FTickerDelegate::CreateUObject(this, &ThisClass::HandleUnderwaterExit),
+			UnderwaterExitDelay);
 	}
 }
 
@@ -295,7 +283,9 @@ void UAtlantisAudioFactBridgeComponent::SendUnderwater(bool bUnderwater)
 	UAtlantisAudioDataBPFL::SetAudioDataPayload(this, TAG_AudioFact_Player_Underwater, FInstancedStruct::Make(Payload));
 }
 
-void UAtlantisAudioFactBridgeComponent::HandleUnderwaterExitTimer()
+bool UAtlantisAudioFactBridgeComponent::HandleUnderwaterExit(float /*DeltaTime*/)
 {
+	UnderwaterExitTicker.Reset();
 	SendUnderwater(false);
+	return false;
 }
