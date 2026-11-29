@@ -99,14 +99,15 @@ void UASGC_DataRouterSubsystem::BroadcastFact(FGameplayTag Tag, const FInstanced
 		return;
 	}
 
+	// Remember it before checking for listeners, so one that subscribes later can still ask for it.
+	CachedFacts.FindOrAdd(Tag) = Payload;
+
 	TArray<FGameplayFactSubscriberRecord>* List = Subscriptions.Find(Tag);
 	if (!List || List->Num() == 0)
 	{
-		// A tag with no subscribers does nothing and raises no error.
+		// A tag with no subscribers is only remembered, and raises no error.
 		return;
 	}
-
-	CachedFacts.FindOrAdd(Tag) = Payload;
 
 	// Loop over a copy, because a listener may subscribe or unsubscribe while handling the fact.
 	TArray<FGameplayFactSubscriberRecord> SubscribersSnapshot = *List;
@@ -133,7 +134,7 @@ void UASGC_DataRouterSubsystem::BroadcastFact(FGameplayTag Tag, const FInstanced
 	}
 }
 
-bool UASGC_DataRouterSubsystem::TryGetFact(FGameplayTag Tag, FInstancedStruct& OutPayload)
+bool UASGC_DataRouterSubsystem::TryGetFact(FGameplayTag Tag, FInstancedStruct& OutPayload) const
 {
 	if (const FInstancedStruct* FoundPayload = CachedFacts.Find(Tag))
 	{
