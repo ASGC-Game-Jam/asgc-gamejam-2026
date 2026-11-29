@@ -45,8 +45,15 @@ public:
 	UFUNCTION(BlueprintCallable, Category = "PubSub Router")
 	void BroadcastFact(FGameplayTag Tag, const FInstancedStruct& Payload);
 
+	/** Copies the last payload broadcast for Tag in this world into OutPayload, even if nobody was subscribed. Returns false if Tag was never broadcast. */
+	UFUNCTION(BlueprintCallable, Category = "PubSub Router")
+	bool TryGetFact(FGameplayTag Tag, FInstancedStruct& OutPayload) const;
+
 private:
 	TMap<FGameplayTag, TArray<FGameplayFactSubscriberRecord>> Subscriptions;
+
+	/** The last payload broadcast for each tag in this world. One entry per tag, cleared with the world. */
+	TMap<FGameplayTag, FInstancedStruct> CachedFacts;
 
 	int32 NextHandleID = 0;
 };

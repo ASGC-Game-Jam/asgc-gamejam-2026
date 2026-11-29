@@ -15,6 +15,8 @@ void UASGC_DataRouterSubsystem::Deinitialize()
 {
 	UE_LOG(AtlantisPubSubLogCategory, Log, TEXT("ASGC Audio Data Router Subsystem Deinitializing. Clearing %d subscription lists."), Subscriptions.Num());
 	Subscriptions.Empty();
+	CachedFacts.Reset();
+
 	Super::Deinitialize();
 }
 
@@ -97,10 +99,13 @@ void UASGC_DataRouterSubsystem::BroadcastFact(FGameplayTag Tag, const FInstanced
 		return;
 	}
 
+	// Remember it before checking for listeners, so one that subscribes later can still ask for it.
+	CachedFacts.FindOrAdd(Tag) = Payload;
+
 	TArray<FGameplayFactSubscriberRecord>* List = Subscriptions.Find(Tag);
 	if (!List || List->Num() == 0)
 	{
-		// A tag with no subscribers does nothing and raises no error.
+		// A tag with no subscribers is only remembered, and raises no error.
 		return;
 	}
 
@@ -127,4 +132,15 @@ void UASGC_DataRouterSubsystem::BroadcastFact(FGameplayTag Tag, const FInstanced
 		// Works for both C++ and Blueprint listeners.
 		IASGC_FactListenerInterface::Execute_OnGameplayFactReceived(TargetObject, Tag, Payload);
 	}
+}
+
+bool UASGC_DataRouterSubsystem::TryGetFact(FGameplayTag Tag, FInstancedStruct& OutPayload) const
+{
+	if (const FInstancedStruct* FoundPayload = CachedFacts.Find(Tag))
+	{
+		OutPayload = *FoundPayload;
+		return true;
+	}
+
+	return false;
 }

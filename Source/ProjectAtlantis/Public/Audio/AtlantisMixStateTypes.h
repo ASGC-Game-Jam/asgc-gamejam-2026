@@ -22,4 +22,8 @@ struct FAtlantisMixStateRule
 	/** The control bus mix to turn on. Its attack and release times set the fade. */
 	UPROPERTY(EditAnywhere, BlueprintReadOnly, Category = "Mix")
 	TSoftObjectPtr<USoundControlBusMix> Mix;
+
+	/** Turns the mix on when the level starts if WhileFact hasn't been sent yet. Once the fact is sent, its value wins. */
+	UPROPERTY(EditAnywhere, BlueprintReadOnly, Category = "Mix")
+	bool bStartActive = false;
 };
