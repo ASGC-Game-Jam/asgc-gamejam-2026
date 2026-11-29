@@ -78,29 +78,29 @@ void UAtlantisMixStateSubsystem::OnWorldBeginPlay(UWorld& InWorld)
 
 void UAtlantisMixStateSubsystem::PreDeinitialize()
 {
-    if (UWorld* World = GetWorld())
-    {
-        if (UASGC_DataRouterSubsystem* Router = World->GetSubsystem<UASGC_DataRouterSubsystem>())
-        {
-            for (const auto& Pair : FactSubscriptions)
-            {
-                Router->Unsubscribe(Pair.Key, Pair.Value);
-            }
-        }
+	if (UWorld* World = GetWorld())
+	{
+		if (UASGC_DataRouterSubsystem* Router = World->GetSubsystem<UASGC_DataRouterSubsystem>())
+		{
+			for (const auto& Pair : FactSubscriptions)
+			{
+				Router->Unsubscribe(Pair.Key, Pair.Value);
+			}
+		}
 
-        for (USoundControlBusMix* Mix : ActiveMixes)
-        {
-            if (IsValid(Mix))
-            {
-                UAudioModulationStatics::DeactivateBusMix(World, Mix);
-            }
-        }
-    }
+		for (USoundControlBusMix* Mix : ActiveMixes)
+		{
+			if (IsValid(Mix))
+			{
+				UAudioModulationStatics::DeactivateBusMix(World, Mix);
+			}
+		}
+	}
 
-    FactSubscriptions.Reset();
-    ActiveMixes.Reset();
+	FactSubscriptions.Reset();
+	ActiveMixes.Reset();
 
-    Super::PreDeinitialize();
+	Super::PreDeinitialize();
 }
 
 
