@@ -14,7 +14,7 @@ struct FAtlantisMixStateRule;
 
 /**
  * Turns control bus mixes on and off from audio facts, using the Mix States list in Project Settings.
- * Each rule's mix is on while its bool fact is true, such as CBM_Underwater while the player is underwater.
+ * Each rule's mix is on while its bool fact is true, such as CBM_Underwater_Fx while the listener is underwater.
  */
 UCLASS()
 class PROJECTATLANTIS_API UAtlantisMixStateSubsystem : public UWorldSubsystem, public IASGC_FactListenerInterface

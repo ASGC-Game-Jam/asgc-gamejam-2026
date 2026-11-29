@@ -39,7 +39,8 @@ Gameplay never talks to a listener directly, and listeners never reference gamep
 
 **Data router** (`UASGC_DataRouterSubsystem`)
 : Delivers each fact to every listener subscribed to its tag. There's one per world, so subscriptions end with the level.
-- **It doesn't remember facts.** A fact with no listener is dropped, and a listener only hears facts sent after it subscribes. Subscribe before any actor's `BeginPlay`, for example in a world subsystem's `OnWorldBeginPlay`.
+- **Listeners only hear facts sent after they subscribe.** Subscribe before any actor's `BeginPlay`, for example in a world subsystem's `OnWorldBeginPlay`.
+- **It remembers the last value of each fact** (`TryGetFact`), even one sent with no listener. A listener that starts late can ask for the current value instead of waiting for the next change. The cache belongs to the world, so it starts empty in every level.
 - **Listeners must unsubscribe.** A listener destroyed without unsubscribing triggers an `ensure` the next time its tag is broadcast.
 - **World subsystem listeners unsubscribe in `PreDeinitialize`, not `Deinitialize`.** Unreal deinitializes world subsystems in no fixed order, so the router may already have cleared its list. `PreDeinitialize` runs on all of them first, while the router still exists.
 
@@ -149,6 +150,7 @@ Gameplay never talks to a listener directly, and listeners never reference gamep
 : Turns control bus mixes on and off from bool facts, using **Mix States** in Project Settings > Game > Atlantis Audio Settings. Each rule's mix is on while its **While Fact** is true.
 - **Fades come from the mix.** Each stage's attack time sets how fast it comes in, and its release time sets how fast it goes out.
 - **Mixes are turned off at level end.** Mixes live on the audio device, not in the level, so without this one would carry into the next level.
+- **Starting state:** one tick after the level starts, each rule's mix is turned on, with no fade, if its fact's last value is true. If the fact hasn't been sent yet, the rule's **Start Active** decides. A mix that a fact already turned on during `BeginPlay` is left alone.
 - Only bool facts drive mixes for now. Float facts, such as a value setting a bus directly, could be added as another kind of rule.
 
 **Control bus, mix and destination**
@@ -156,5 +158,13 @@ Gameplay never talks to a listener directly, and listeners never reference gamep
 - **Sound classes don't inherit modulation.** Each class lists its own buses, so wire a bus into every class it should affect.
 - On the LPF parameter, when two mixes set the same bus, the lower cutoff wins.
 
-**Underwater low-pass** (`CB_World_LPF`, `CBM_Underwater`, #606)
-: While `Audio.Fact.Listener.Underwater` is true, `CBM_Underwater` lowers the cutoff on `SC_SFX` and `SC_Ambience`. Music, UI, dialogue and `SC_Player` aren't wired to the bus, so they stay clear.
+**Underwater mix** (`CBM_Underwater_Fx`, #606, #691)
+: The mix that's on while `Audio.Fact.Listener.Underwater` is true. It has two stages, both with a 0.3 s attack and a 0.5 s release:
+- **Low-pass:** `CB_World_LPF` lowers the cutoff on `SC_SFX` and `SC_Ambience`. Music, UI, dialogue, `SC_Player` and `SC_Ambience_Bed` aren't wired to the bus, so they stay clear.
+- **Underwater bed:** `CB_Amb_Underwater_Toggle` goes from 0 to 1, which fades in the underwater bed.
+
+**Underwater bed** (`MSS_Amb_Underwater_Bed`, #691)
+: A 2D stereo ambience that plays only while the listener is underwater: a crossfaded pressure drone, a sub layer and random crackle. Its inputs `Crackle.Density`, `Crackle.Gain`, `Drone.Gain`, `Sub.Gain` and `Overall.Gain` are for tuning.
+- **It plays all the time, silently.** An ambient sound in `L_Atlantis` starts it with the level, and its volume follows `CB_Amb_Underwater_Toggle` through `PP_Amb_Underwater_Toggle`.
+- **The bus rests at 0.** `CB_Amb_Underwater_Toggle` uses `MP_Volume_DefaultMuted`, an additive parameter that defaults to 0, so the bed is silent whenever the underwater mix is off, including at level start.
+- **`SC_Ambience_Bed`** is its sound class. It's a child of `SC_Ambience` with its own User Ambience and User Main volume buses, and it isn't wired to `CB_World_LPF`, because the bed *is* the underwater sound.
