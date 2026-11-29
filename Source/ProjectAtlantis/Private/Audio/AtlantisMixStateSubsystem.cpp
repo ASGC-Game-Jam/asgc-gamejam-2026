@@ -25,69 +25,67 @@ void UAtlantisMixStateSubsystem::OnWorldBeginPlay(UWorld& InWorld)
 	for (const FAtlantisMixStateRule& Rule : UAtlantisAudioDeveloperSettings::GetMixStateRules())
 	{
 		// Two rules can share a fact, but one subscription delivers it to both.
-		if (!Rule.WhileFact.IsValid())
+		if (!Rule.WhileFact.IsValid() || FactSubscriptions.Contains(Rule.WhileFact))
 		{
 			continue;
 		}
 
-		if (!FactSubscriptions.Contains(Rule.WhileFact))
+		const int32 Handle = Router->Subscribe(Rule.WhileFact, this);
+		if (Handle != INDEX_NONE)
 		{
-			const int32 Handle = Router->Subscribe(Rule.WhileFact, this);
-			if (Handle != INDEX_NONE)
-			{
-				FactSubscriptions.Add(Rule.WhileFact, Handle);
-			}
+			FactSubscriptions.Add(Rule.WhileFact, Handle);
+		}
+	}
+
+	// Wait a tick, so the audio device is ready and facts sent during BeginPlay are already in.
+	InWorld.GetTimerManager().SetTimerForNextTick(this, &ThisClass::ApplyInitialMixStates);
+}
+
+bool UAtlantisMixStateSubsystem::ShouldRuleStartActive(const FAtlantisMixStateRule& Rule, const UASGC_DataRouterSubsystem& Router)
+{
+	FInstancedStruct CurrentPayload;
+	if (!Router.TryGetFact(Rule.WhileFact, CurrentPayload))
+	{
+		return Rule.bStartActive;
+	}
+
+	// A fact that was already sent wins over Start Active, in both directions.
+	const FAtlantisAudioBoolPayload* BoolFact = CurrentPayload.GetPtr<FAtlantisAudioBoolPayload>();
+	return BoolFact ? BoolFact->bValue : Rule.bStartActive;
+}
+
+void UAtlantisMixStateSubsystem::ApplyInitialMixStates()
+{
+	UWorld* World = GetWorld();
+	if (!World)
+	{
+		return;
+	}
+
+	const UASGC_DataRouterSubsystem* Router = World->GetSubsystem<UASGC_DataRouterSubsystem>();
+	if (!Router)
+	{
+		return;
+	}
+
+	for (const FAtlantisMixStateRule& Rule : UAtlantisAudioDeveloperSettings::GetMixStateRules())
+	{
+		if (!Rule.WhileFact.IsValid() || !ShouldRuleStartActive(Rule, *Router))
+		{
+			continue;
 		}
 
-		bool bShouldBeActive = Rule.bStartActive;
-
-		FInstancedStruct CurrentPayload;
-		if (Router->TryGetFact(Rule.WhileFact, CurrentPayload))
+		// Already on means its fact arrived during BeginPlay, so leave that fade alone.
+		USoundControlBusMix* Mix = Rule.Mix.LoadSynchronous();
+		if (!IsValid(Mix) || ActiveMixes.Contains(Mix))
 		{
-			if (const FAtlantisAudioBoolPayload* BoolFactPtr = CurrentPayload.GetPtr<FAtlantisAudioBoolPayload>())
-			{
-				bShouldBeActive = BoolFactPtr->bValue;
-			}
+			continue;
 		}
 
-		if (bShouldBeActive)
-		{
-			if (USoundControlBusMix* Mix = Rule.Mix.LoadSynchronous())
-			{
-				TWeakObjectPtr<UAtlantisMixStateSubsystem> WeakThis(this);
-				TWeakObjectPtr<UWorld> WeakWorld(&InWorld);
-				TWeakObjectPtr<USoundControlBusMix> WeakMix(Mix);
-				TWeakObjectPtr<UASGC_DataRouterSubsystem> WeakRouter(Router);
-
-				InWorld.GetTimerManager().SetTimerForNextTick([WeakThis, WeakWorld, WeakMix, WeakRouter, Fact = Rule.WhileFact]()
-				{
-					UAtlantisMixStateSubsystem* StrongThis = WeakThis.Get();
-					UWorld* StrongWorld = WeakWorld.Get();
-					USoundControlBusMix* StrongMix = WeakMix.Get();
-
-					UASGC_DataRouterSubsystem* StrongRouter = WeakRouter.Get();
-
-					if (!StrongThis || !StrongWorld || !StrongMix || !StrongRouter)
-					{
-						return;
-					}
-
-					FInstancedStruct LatestPayload;
-					if (StrongRouter->TryGetFact(Fact, LatestPayload))
-					{
-						const FAtlantisAudioBoolPayload* BoolFact = LatestPayload.GetPtr<FAtlantisAudioBoolPayload>();
-						if (BoolFact && !BoolFact->bValue)
-						{
-							return;
-						}
-					}
-
-					UAudioModulationStatics::ActivateBusMix(StrongWorld, StrongMix);
-					UAudioModulationStatics::UpdateMixFromObject(StrongWorld, StrongMix, 0.0f);
-					StrongThis->ActiveMixes.Add(StrongMix);
-				});
-			}
-		}
+		// Jump straight to the mix's values, since the level starts in this state.
+		UAudioModulationStatics::ActivateBusMix(World, Mix);
+		UAudioModulationStatics::UpdateMixFromObject(World, Mix, 0.0f);
+		ActiveMixes.Add(Mix);
 	}
 }
 
@@ -95,6 +93,8 @@ void UAtlantisMixStateSubsystem::PreDeinitialize()
 {
 	if (UWorld* World = GetWorld())
 	{
+		World->GetTimerManager().ClearAllTimersForObject(this);
+
 		if (UASGC_DataRouterSubsystem* Router = World->GetSubsystem<UASGC_DataRouterSubsystem>())
 		{
 			for (const auto& Pair : FactSubscriptions)
