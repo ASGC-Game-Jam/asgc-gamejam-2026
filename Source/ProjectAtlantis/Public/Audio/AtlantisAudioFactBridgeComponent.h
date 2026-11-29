@@ -118,6 +118,6 @@ private:
 	/** The listener underwater value listeners last heard. */
 	bool bListenerUnderwaterSent = false;
 
-	/** How long the listener has disagreed with what was last sent. Resets once they agree again. */
-	float ListenerChangeHeldTime = 0.f;
+	/** World time of the first sample that disagreed with the last published value. */
+	TOptional<double> ListenerChangeStartTime;
 };

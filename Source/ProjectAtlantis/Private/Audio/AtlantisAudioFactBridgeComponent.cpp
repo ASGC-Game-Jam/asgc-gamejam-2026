@@ -184,7 +184,7 @@ void UAtlantisAudioFactBridgeComponent::UnbindSources()
 	bSourcesBound = false;
 	bUnderwaterSent = false;
 	bListenerUnderwaterSent = false;
-	ListenerChangeHeldTime = 0.f;
+	ListenerChangeStartTime.Reset();
 }
 
 
@@ -348,16 +348,20 @@ void UAtlantisAudioFactBridgeComponent::HandleListenerCheckTimer()
 	// Nothing is changing, or a bob crossed back before the delay ran out.
 	if (bListenerUnderwater == bListenerUnderwaterSent)
 	{
-		ListenerChangeHeldTime = 0.f;
+		ListenerChangeStartTime.Reset();
 		return;
 	}
 
-	ListenerChangeHeldTime += ListenerCheckInterval;
+	const double Now = GetWorld()->GetTimeSeconds();
+	if (!ListenerChangeStartTime.IsSet())
+	{
+		ListenerChangeStartTime = Now;
+	}
 
-	if (ListenerChangeHeldTime >= ListenerChangeDelay)
+	if (Now - ListenerChangeStartTime.GetValue() >= ListenerChangeDelay)
 	{
 		SendListenerUnderwater(bListenerUnderwater);
-		ListenerChangeHeldTime = 0.f;
+		ListenerChangeStartTime.Reset();
 	}
 }
 
