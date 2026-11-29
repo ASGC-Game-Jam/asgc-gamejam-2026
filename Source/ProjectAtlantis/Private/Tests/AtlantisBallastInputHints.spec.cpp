@@ -50,13 +50,13 @@ bool FAtlantisBallastInputHintsTest::RunTest(const FString& Parameters)
 			if (TestNotNull(TEXT("Hint text exists"), Hints))
 			{
 				TestTrue(TEXT("Initial hints use Common Input's existing gamepad state"),
-					Hints->GetText().ToString().Contains(TEXT("Wander: X")));
+					Hints->GetText().ToString().Contains(TEXT("Cycle: LB / RB")));
 				Subsystem->SetCurrentInputType(ECommonInputType::MouseAndKeyboard);
 				TestTrue(TEXT("Common Input event switches to keyboard hints"),
-					Hints->GetText().ToString().Contains(TEXT("Wander: 3")));
+					Hints->GetText().ToString().Contains(TEXT("Cycle: Q / E")));
 				Subsystem->SetCurrentInputType(ECommonInputType::Gamepad);
 				TestTrue(TEXT("Common Input event switches back to Xbox hints"),
-					Hints->GetText().ToString().Contains(TEXT("Descend: B")));
+					Hints->GetText().ToString().Contains(TEXT("Cycle: LB / RB")));
 			}
 			Widget->ReleaseSlateResources(true);
 		}

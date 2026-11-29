@@ -39,8 +39,8 @@ void UAtlantisBallastIndicatorWidget::UpdateInputHints(ECommonInputType InputTyp
 	if (UTextBlock* Hints = Cast<UTextBlock>(GetWidgetFromName(TEXT("BallastStateKeys"))))
 	{
 		Hints->SetText(InputType == ECommonInputType::Gamepad
-			? LOCTEXT("GamepadHints", "Descend: B | Wander: X | Ascend: Y")
-			: LOCTEXT("KeyboardHints", "Descend: 2 | Wander: 3 | Ascend: 4"));
+			? LOCTEXT("GamepadHints", "Cycle: LB / RB")
+			: LOCTEXT("KeyboardHints", "Cycle: Q / E"));
 	}
 }
 

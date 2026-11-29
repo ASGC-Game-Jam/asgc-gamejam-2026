@@ -133,15 +133,6 @@ protected:
 	
 	void RefreshMovementControls();
 
-	UPROPERTY(EditDefaultsOnly, BlueprintReadOnly, Category = "Atlantis|Controls|Ballast")
-	TObjectPtr<UInputAction> DescendBallastAction;
-
-	UPROPERTY(EditDefaultsOnly, BlueprintReadOnly, Category = "Atlantis|Controls|Ballast")
-	TObjectPtr<UInputAction> WanderBallastAction;
-
-	UPROPERTY(EditDefaultsOnly, BlueprintReadOnly, Category = "Atlantis|Controls|Ballast")
-	TObjectPtr<UInputAction> AscendBallastAction;
-
 	/** Input action that cycles to the next ballast state. */
 	UPROPERTY(EditDefaultsOnly, BlueprintReadOnly, Category = "Atlantis|Controls|Ballast")
 	TObjectPtr<UInputAction> CycleBallastAction;
