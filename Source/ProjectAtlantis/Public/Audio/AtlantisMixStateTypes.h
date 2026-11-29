@@ -23,7 +23,7 @@ struct FAtlantisMixStateRule
 	UPROPERTY(EditAnywhere, BlueprintReadOnly, Category = "Mix")
 	TSoftObjectPtr<USoundControlBusMix> Mix;
 
-	UPROPERTY(EditAnywhere, Config, Category = "Mix Rules")
+	/** Turns the mix on when the level starts if WhileFact hasn't been sent yet. Once the fact is sent, its value wins. */
+	UPROPERTY(EditAnywhere, BlueprintReadOnly, Category = "Mix")
 	bool bStartActive = false;
-
 };
