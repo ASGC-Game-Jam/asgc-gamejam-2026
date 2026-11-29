@@ -77,8 +77,6 @@ private:
 	/** Sends the listener underwater fact and remembers what listeners were told. */
 	void SendListenerUnderwater(bool bUnderwater);
 
-private:
-
 	UPROPERTY(Transient)
 	TObjectPtr<UAtlantisOxygenComponent> OxygenComponent;
 
