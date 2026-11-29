@@ -68,7 +68,7 @@ private:
 	/** Publishes the delayed exit once and stops the ticker. */
 	bool HandleUnderwaterExit(float DeltaTime);
 
-	/** True if the audio listener is inside the water volume the player is in. Follows a listener override if one is set. */
+	/** True if the audio listener is inside a water volume. Follows a listener override if one is set. */
 	bool IsListenerUnderwater() const;
 
 	/** Runs every Listener Check Interval. Sends a change only once it has held for Listener Change Delay. */

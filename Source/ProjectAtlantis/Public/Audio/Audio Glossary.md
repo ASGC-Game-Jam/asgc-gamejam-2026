@@ -61,8 +61,8 @@ Gameplay never talks to a listener directly, and listeners never reference gamep
 - **Oxygen.Critical stays true on land.** Oxygen stops draining out of water but doesn't refill, so Critical only clears once something restores oxygen. Suit sounds that should stop on land need **Underwater Only** ticked in `DT_PlayerAudio`.
 
 **Listener underwater fact** (`Audio.Fact.Listener.Underwater`)
-: True while the audio listener (the camera, unless a listener override is set) is inside the water volume the player is in. The bridge checks it every **Listener Check Interval** (0.1 s), and only sends a change once it has held for **Listener Change Delay** (0.2 s), in both directions.
-- It's always false while the player's body is out of the water.
+: True while the audio listener (the camera, unless a listener override is set) is inside a water volume. The bridge checks it every **Listener Check Interval** (0.1 s), and only sends a change once it has held for **Listener Change Delay** (0.2 s), in both directions.
+- The listener can be underwater while the player's body is on land.
 - It drives the underwater low-pass, so floating with the camera above the surface stays clear.
 
 **Presence fact** (`Audio.Fact.Player.Present`)

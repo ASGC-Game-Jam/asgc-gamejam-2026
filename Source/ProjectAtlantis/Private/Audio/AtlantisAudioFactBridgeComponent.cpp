@@ -302,15 +302,8 @@ bool UAtlantisAudioFactBridgeComponent::HandleUnderwaterExit(float /*DeltaTime*/
 
 bool UAtlantisAudioFactBridgeComponent::IsListenerUnderwater() const
 {
-	if (!MovementComponent)
-	{
-		return false;
-	}
-
-	// Out of the water, the ears can't be in it either.
-	APhysicsVolume* Volume = MovementComponent->GetPhysicsVolume();
-
-	if (!Volume || !Volume->bWaterVolume)
+	const UWorld* World = GetWorld();
+	if (!World)
 	{
 		return false;
 	}
@@ -336,7 +329,16 @@ bool UAtlantisAudioFactBridgeComponent::IsListenerUnderwater() const
 
 	Controller->GetAudioListenerPosition(ListenerLocation, ListenerFront, ListenerRight);
 
-	return Volume->EncompassesPoint(ListenerLocation);
+	for (auto VolumeIt = World->GetNonDefaultPhysicsVolumeIterator(); VolumeIt; ++VolumeIt)
+	{
+		const APhysicsVolume* Volume = VolumeIt->Get();
+		if (Volume && Volume->bWaterVolume && Volume->EncompassesPoint(ListenerLocation))
+		{
+			return true;
+		}
+	}
+
+	return false;
 }
 
 void UAtlantisAudioFactBridgeComponent::HandleListenerCheckTimer()
