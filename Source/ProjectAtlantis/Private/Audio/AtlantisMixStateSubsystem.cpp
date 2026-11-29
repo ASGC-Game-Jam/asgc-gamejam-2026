@@ -42,14 +42,14 @@ void UAtlantisMixStateSubsystem::OnWorldBeginPlay(UWorld& InWorld)
 		bool bShouldBeActive = Rule.bStartActive;
 
 		FInstancedStruct CurrentPayload;
-		if(Router->TryGetFact(Rule.WhileFact, CurrentPayload))
+		if (Router->TryGetFact(Rule.WhileFact, CurrentPayload))
 		{
 			if (const FAtlantisAudioBoolPayload* BoolFactPtr = CurrentPayload.GetPtr<FAtlantisAudioBoolPayload>())
 			{
 				bShouldBeActive = BoolFactPtr->bValue;
 			}
 		}
-		
+
 		if (bShouldBeActive)
 		{
 			if (USoundControlBusMix* Mix = Rule.Mix.LoadSynchronous())
@@ -57,19 +57,34 @@ void UAtlantisMixStateSubsystem::OnWorldBeginPlay(UWorld& InWorld)
 				TWeakObjectPtr<UAtlantisMixStateSubsystem> WeakThis(this);
 				TWeakObjectPtr<UWorld> WeakWorld(&InWorld);
 				TWeakObjectPtr<USoundControlBusMix> WeakMix(Mix);
+				TWeakObjectPtr<UASGC_DataRouterSubsystem> WeakRouter(Router);
 
-				InWorld.GetTimerManager().SetTimerForNextTick([WeakThis, WeakWorld, WeakMix]()
+				InWorld.GetTimerManager().SetTimerForNextTick([WeakThis, WeakWorld, WeakMix, WeakRouter, Fact = Rule.WhileFact]()
 				{
 					UAtlantisMixStateSubsystem* StrongThis = WeakThis.Get();
 					UWorld* StrongWorld = WeakWorld.Get();
 					USoundControlBusMix* StrongMix = WeakMix.Get();
 
-					if (StrongThis && StrongWorld && StrongMix)
+					UASGC_DataRouterSubsystem* StrongRouter = WeakRouter.Get();
+
+					if (!StrongThis || !StrongWorld || !StrongMix || !StrongRouter)
 					{
-						UAudioModulationStatics::ActivateBusMix(StrongWorld, StrongMix);
-						UAudioModulationStatics::UpdateMixFromObject(StrongWorld, StrongMix, 0.0f);
-						StrongThis->ActiveMixes.Add(StrongMix);
+						return;
 					}
+
+					FInstancedStruct LatestPayload;
+					if (StrongRouter->TryGetFact(Fact, LatestPayload))
+					{
+						const FAtlantisAudioBoolPayload* BoolFact = LatestPayload.GetPtr<FAtlantisAudioBoolPayload>();
+						if (BoolFact && !BoolFact->bValue)
+						{
+							return;
+						}
+					}
+
+					UAudioModulationStatics::ActivateBusMix(StrongWorld, StrongMix);
+					UAudioModulationStatics::UpdateMixFromObject(StrongWorld, StrongMix, 0.0f);
+					StrongThis->ActiveMixes.Add(StrongMix);
 				});
 			}
 		}
