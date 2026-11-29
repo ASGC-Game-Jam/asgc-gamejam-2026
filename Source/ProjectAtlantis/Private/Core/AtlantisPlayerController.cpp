@@ -30,13 +30,22 @@ void AAtlantisPlayerController::AddCheats(bool bForce)
 	{
 		CheatClass = UAtlantisCheatManager::StaticClass();
 	}
+#if UE_BUILD_SHIPPING
+	// The engine skips creating a cheat manager in Shipping, even when forced.
+	if (bForce && UAtlantisDebugMenuSettings::IsAvailable() && IsLocalController()
+		&& !CheatManager && CheatClass && CheatClass->IsChildOf(UAtlantisCheatManager::StaticClass()))
+	{
+		CheatManager = NewObject<UCheatManager>(this, CheatClass);
+		CheatManager->InitCheatManager();
+	}
+#else
 	Super::AddCheats(bForce);
+#endif
 }
 
 void AAtlantisPlayerController::ToggleDebugMenu()
 {
-#if !UE_BUILD_SHIPPING
-	if (!IsLocalController())
+	if (!UAtlantisDebugMenuSettings::IsAvailable() || !IsLocalController())
 	{
 		return;
 	}
@@ -57,7 +66,11 @@ void AAtlantisPlayerController::ToggleDebugMenu()
 	{
 		return;
 	}
+#if UE_BUILD_SHIPPING
+	AddCheats(true);
+#else
 	EnableCheats();
+#endif
 	if (!Cast<UAtlantisCheatManager>(CheatManager))
 	{
 		return;
@@ -82,20 +95,17 @@ void AAtlantisPlayerController::ToggleDebugMenu()
 	Mode.SetHideCursorDuringCapture(false);
 	SetInputMode(Mode);
 	DebugMenu->FocusFirstAction();
-#endif
 }
 
 void AAtlantisPlayerController::RequestDebugRestart()
 {
-#if !UE_BUILD_SHIPPING
-	if (!IsLocalController() || GetNetMode() != NM_Standalone
+	if (!UAtlantisDebugMenuSettings::IsAvailable() || !IsLocalController() || GetNetMode() != NM_Standalone
 		|| (!DebugMenu && (!bControlsEnabled || bShowMouseCursor)))
 	{
 		return;
 	}
 	CloseDebugMenu();
 	UGameplayStatics::OpenLevel(this, FName(*UGameplayStatics::GetCurrentLevelName(this, true)));
-#endif
 }
 
 void AAtlantisPlayerController::EndPlay(const EEndPlayReason::Type EndPlayReason)
@@ -155,30 +165,16 @@ void AAtlantisPlayerController::SetupInputComponent()
 	Super::SetupInputComponent();
 	if (UEnhancedInputComponent* EnhancedInput = Cast<UEnhancedInputComponent>(InputComponent))
 	{
-#if !UE_BUILD_SHIPPING
 		const FAtlantisDebugInputMappings DebugInput = GetDefault<UAtlantisDebugMenuSettings>()->CreateInputMappings(this);
-		DebugGameplayMappingContext = DebugInput.Gameplay;
-		DebugMenuMappingContext = DebugInput.Menu;
-		EnhancedInput->BindAction(DebugInput.Toggle, ETriggerEvent::Triggered, this, &AAtlantisPlayerController::ToggleDebugMenu);
-		EnhancedInput->BindAction(DebugInput.GamepadToggle, ETriggerEvent::Triggered, this, &AAtlantisPlayerController::ToggleDebugMenu);
-		EnhancedInput->BindAction(DebugInput.Reset, ETriggerEvent::Triggered, this, &AAtlantisPlayerController::RequestDebugRestart);
-		EnhancedInput->BindAction(DebugInput.Close, ETriggerEvent::Triggered, this, &AAtlantisPlayerController::CloseDebugMenu);
-		RefreshDebugInputContext();
-#endif
-		if (DescendBallastAction)
+		if (DebugInput.Gameplay)
 		{
-			EnhancedInput->BindAction(DescendBallastAction, ETriggerEvent::Started, this,
-			                          &AAtlantisPlayerController::RequestBallastState, EAtlantisBallastState::Descend);
-		}
-		if (WanderBallastAction)
-		{
-			EnhancedInput->BindAction(WanderBallastAction, ETriggerEvent::Started, this,
-			                          &AAtlantisPlayerController::RequestBallastState, EAtlantisBallastState::Wander);
-		}
-		if (AscendBallastAction)
-		{
-			EnhancedInput->BindAction(AscendBallastAction, ETriggerEvent::Started, this,
-			                          &AAtlantisPlayerController::RequestBallastState, EAtlantisBallastState::Ascend);
+			DebugGameplayMappingContext = DebugInput.Gameplay;
+			DebugMenuMappingContext = DebugInput.Menu;
+			EnhancedInput->BindAction(DebugInput.Toggle, ETriggerEvent::Triggered, this, &AAtlantisPlayerController::ToggleDebugMenu);
+			EnhancedInput->BindAction(DebugInput.GamepadToggle, ETriggerEvent::Triggered, this, &AAtlantisPlayerController::ToggleDebugMenu);
+			EnhancedInput->BindAction(DebugInput.Reset, ETriggerEvent::Triggered, this, &AAtlantisPlayerController::RequestDebugRestart);
+			EnhancedInput->BindAction(DebugInput.Close, ETriggerEvent::Triggered, this, &AAtlantisPlayerController::CloseDebugMenu);
+			RefreshDebugInputContext();
 		}
 		if (CycleBallastAction)
 		{
@@ -201,7 +197,6 @@ void AAtlantisPlayerController::SetupInputComponent()
 
 void AAtlantisPlayerController::RefreshDebugInputContext()
 {
-#if !UE_BUILD_SHIPPING
 	UEnhancedInputLocalPlayerSubsystem* Subsystem = GetEnhancedInputSubsystem();
 	if (!Subsystem || !DebugGameplayMappingContext || !DebugMenuMappingContext)
 	{
@@ -211,7 +206,6 @@ void AAtlantisPlayerController::RefreshDebugInputContext()
 	Subsystem->RemoveMappingContext(DebugGameplayMappingContext, Options);
 	Subsystem->RemoveMappingContext(DebugMenuMappingContext, Options);
 	Subsystem->AddMappingContext(DebugMenu ? DebugMenuMappingContext : DebugGameplayMappingContext, 1000, Options);
-#endif
 }
 
 void AAtlantisPlayerController::CloseDebugMenu()
@@ -279,21 +273,7 @@ void AAtlantisPlayerController::CycleBallastState(const FInputActionValue& Actio
 
 	const EAtlantisBallastState From =
 		PendingBallastState.IsSet() ? PendingBallastState.GetValue() : State->GetBallastState();
-
-		EAtlantisBallastState Next = EAtlantisBallastState::Descend;
-	switch (From)
-	{
-	case EAtlantisBallastState::Descend:
-		Next = EAtlantisBallastState::Wander;
-		break;
-	case EAtlantisBallastState::Wander:
-		Next = EAtlantisBallastState::Ascend;
-		break;
-	default:
-		Next = EAtlantisBallastState::Descend;
-		break;
-	}
-	PendingBallastState = Next;
+	PendingBallastState = GetNextBallastState(From);
 
 	// Setting the timer again restarts it, so each press extends the window
 	GetWorldTimerManager().SetTimer(BallastCommitTimer, this,
@@ -315,21 +295,7 @@ void AAtlantisPlayerController::CycleBallastBackState(const FInputActionValue& A
 
 	const EAtlantisBallastState From =
 		PendingBallastState.IsSet() ? PendingBallastState.GetValue() : State->GetBallastState();
-
-		EAtlantisBallastState Next = EAtlantisBallastState::Wander;
-	switch (From)
-	{
-	case EAtlantisBallastState::Descend:
-		Next = EAtlantisBallastState::Ascend;
-		break;
-	case EAtlantisBallastState::Wander:
-		Next = EAtlantisBallastState::Descend;
-		break;
-	default:
-		Next = EAtlantisBallastState::Wander;
-		break;
-	}
-	PendingBallastState = Next;
+	PendingBallastState = GetPreviousBallastState(From);
 
 	GetWorldTimerManager().SetTimer(BallastCommitTimer, this,
 		&AAtlantisPlayerController::CommitPendingBallastState, BallastCommitDelay, false);

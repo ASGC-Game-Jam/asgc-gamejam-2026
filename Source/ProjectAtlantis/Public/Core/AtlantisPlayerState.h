@@ -23,6 +23,34 @@ enum class EAtlantisBallastState : uint8
 	Ascend,
 };
 
+/** Next traversal mode when cycling ballast forward. */
+inline EAtlantisBallastState GetNextBallastState(EAtlantisBallastState From)
+{
+	switch (From)
+	{
+	case EAtlantisBallastState::Descend:
+		return EAtlantisBallastState::Wander;
+	case EAtlantisBallastState::Wander:
+		return EAtlantisBallastState::Ascend;
+	default:
+		return EAtlantisBallastState::Descend;
+	}
+}
+
+/** Previous traversal mode when cycling ballast backward. */
+inline EAtlantisBallastState GetPreviousBallastState(EAtlantisBallastState From)
+{
+	switch (From)
+	{
+	case EAtlantisBallastState::Descend:
+		return EAtlantisBallastState::Ascend;
+	case EAtlantisBallastState::Wander:
+		return EAtlantisBallastState::Descend;
+	default:
+		return EAtlantisBallastState::Wander;
+	}
+}
+
 
 /**
  * Ballast mode changed. Includes the allocation status derived from locked oxygen.

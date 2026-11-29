@@ -24,10 +24,9 @@ public class ProjectAtlantis : ModuleRules
 				"StateTreeModule",
 				"GameplayStateTreeModule", 
 				"GameplayDebugger",
-        			"GameplayTags",
-			  "StructUtils",
+				"GameplayTags",
 
-                "Inkpot"
+				"Inkpot"
 			});
 
 		PrivateDependencyModuleNames.AddRange(new string[]
@@ -40,6 +39,7 @@ public class ProjectAtlantis : ModuleRules
 				"AudioExtensions",
 				"HarmonixMetasound",
 				"Harmonix",
+				"AudioModulation",
 				"SmartObjectsModule",
 				"Analytics",
 				"CommonUI",
