@@ -185,9 +185,10 @@ Every context is applied at priority `0`. Supporting per-context priority means
 `CurrentMappingContexts` becomes an array of structs, because `EstablishMappingContexts`
 re-applies the whole set at one priority.
 
-Ballast selection uses three Enhanced Input actions: `IA_BallastDescend`, `IA_BallastWander` and `IA_BallastAscend`.
-Default keyboard bindings are 2 (Descend), 3 (Wander), and 4 (Ascend). Gamepad face buttons use B/right (Descend),
-X/left (Wander), and Y/top (Ascend) in `IMC_Swim`.
+Ballast selection uses two Enhanced Input actions: `IA_BallastCycle` and `IA_BallastCycleBack`.
+Default keyboard bindings are Q (cycle forward through Descend, Wander, then Ascend) and E (cycle backward).
+Gamepad uses LB (forward) and RB (backward) in `IMC_Ballast`. Presses stack, and the pending state is
+committed after a short delay with no further input.
 
 Movement contexts follow the pawn's physics volume. `AAtlantisPlayerController` initializes
 them on possession and client pawn replication; `UAtlantisMovementComponent` updates them
