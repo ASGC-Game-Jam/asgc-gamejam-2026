@@ -34,7 +34,7 @@ public:
 		meta = (ClampMin = "0", ClampMax = "180", Units = "Degrees"))
 	float PartFocusHysteresis = 0.f;
 
-	/** Draws every part while inspecting: green = focused, yellow = focusable, grey = disabled. Not in shipping builds */
+	/** Draws every part while inspecting: green = focused, yellow = focusable, grey = disabled or discovered. Not in shipping builds */
 	UPROPERTY(EditAnywhere, BlueprintReadOnly, Category = "Atlantis|Inspection|Debug")
 	bool bDrawPartDebug = false;
 
@@ -75,7 +75,11 @@ private:
 	UFUNCTION()
 	void HandleInspectRotated() { UpdatePartFocus(); }
 
-	/** Focuses the enabled part most aligned with the camera, if within PartFocusAngle */
+	/** A part was enabled, disabled or discovered: re-check right away instead of waiting for the next turn */
+	UFUNCTION()
+	void HandlePartFocusableChanged(UAtlantisInspectPartComponent* Part) { UpdatePartFocus(); }
+
+	/** Focuses the focusable part most aligned with the camera, if within PartFocusAngle */
 	void UpdatePartFocus();
 
 	/** Changes the focus and broadcasts OnPartFocusChanged, if it actually changed */

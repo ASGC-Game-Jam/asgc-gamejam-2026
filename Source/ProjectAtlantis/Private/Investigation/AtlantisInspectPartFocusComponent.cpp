@@ -70,6 +70,7 @@ void UAtlantisInspectPartFocusComponent::HandleInspectStarted(UAtlantisInspectab
 	Object->GetComponents<UAtlantisInspectPartComponent>(FoundParts);
 	for (UAtlantisInspectPartComponent* Part : FoundParts)
 	{
+		Part->OnFocusableChanged.AddDynamic(this, &UAtlantisInspectPartFocusComponent::HandlePartFocusableChanged);
 		Parts.Add(Part);
 	}
 	if (Parts.IsEmpty())
@@ -96,6 +97,13 @@ void UAtlantisInspectPartFocusComponent::ClearParts()
 {
 	SetComponentTickEnabled(false);
 	SetFocusedPart(nullptr);
+	for (const TWeakObjectPtr<UAtlantisInspectPartComponent>& WeakPart : Parts)
+	{
+		if (UAtlantisInspectPartComponent* Part = WeakPart.Get())
+		{
+			Part->OnFocusableChanged.RemoveDynamic(this, &UAtlantisInspectPartFocusComponent::HandlePartFocusableChanged);
+		}
+	}
 	Parts.Reset();
 }
 
@@ -144,18 +152,18 @@ void UAtlantisInspectPartFocusComponent::UpdatePartFocus()
 
 	// The focused part keeps its focus until it turns past the angle plus the hysteresis, even if another part lines up better
 	UAtlantisInspectPartComponent* Current = FocusedPart.Get();
-	if (Current && Current->IsPartEnabled() && AngleToCamera(*Current) <= PartFocusAngle + PartFocusHysteresis)
+	if (Current && Current->CanBeFocused() && AngleToCamera(*Current) <= PartFocusAngle + PartFocusHysteresis)
 	{
 		return;
 	}
 
-	// Otherwise the most aligned enabled part within the angle wins
+	// Otherwise the most aligned focusable part within the angle wins
 	UAtlantisInspectPartComponent* Best = nullptr;
 	float BestAngle = PartFocusAngle;
 	for (const TWeakObjectPtr<UAtlantisInspectPartComponent>& WeakPart : Parts)
 	{
 		UAtlantisInspectPartComponent* Part = WeakPart.Get();
-		if (!Part || !Part->IsPartEnabled())
+		if (!Part || !Part->CanBeFocused())
 		{
 			continue;
 		}
@@ -190,7 +198,7 @@ void UAtlantisInspectPartFocusComponent::DrawPartDebug() const
 			continue;
 		}
 
-		const FColor Color = Part == Focused ? FColor::Green : (Part->IsPartEnabled() ? FColor::Yellow : FColor::Silver);
+		const FColor Color = Part == Focused ? FColor::Green : (Part->CanBeFocused() ? FColor::Yellow : FColor::Silver);
 		const FVector Location = Part->GetComponentLocation();
 		// Foreground so they show through the object they sit on
 		DrawDebugSphere(GetWorld(), Location, PartDebugRadius, PartDebugSphereSegments, Color, false, -1.f, SDPG_Foreground);

@@ -88,6 +88,7 @@ void UAtlantisInspectorComponent::EndInspect()
 	UE_LOG(LogAtlantisInspector, Log, TEXT("Stopped inspecting %s"), *GetNameSafe(InspectedObject.IsValid() ? InspectedObject->GetOwner() : nullptr));
 	InspectedObject.Reset();
 	bInspecting = false;
+	bHasPoseOverride = false;
 }
 
 void UAtlantisInspectorComponent::EndPlay(const EEndPlayReason::Type EndPlayReason)
@@ -150,7 +151,7 @@ void UAtlantisInspectorComponent::PopInspectInput()
 
 void UAtlantisInspectorComponent::HandleRotate(const FInputActionValue& Value)
 {
-	if (!bRotateHeld)
+	if (!bRotateHeld || bHasPoseOverride)
 	{
 		return;
 	}
@@ -166,8 +167,41 @@ void UAtlantisInspectorComponent::HandleRotate(const FInputActionValue& Value)
 
 void UAtlantisInspectorComponent::HandleZoom(const FInputActionValue& Value)
 {
+	if (bHasPoseOverride)
+	{
+		return;
+	}
+
 	ZoomScale = FMath::Clamp(ZoomScale - Value.Get<float>() * ZoomSpeed, MinZoomScale, MaxZoomScale);
 	ApplyObjectTransform();
+	OnInspectZoomChanged.Broadcast();
+}
+
+void UAtlantisInspectorComponent::SetPoseOverride(const FQuat& Rotation, float Zoom)
+{
+	if (!IsInspecting())
+	{
+		return;
+	}
+
+	bHasPoseOverride = true;
+	OverrideRotation = Rotation;
+	OverrideZoomScale = Zoom;
+	ApplyObjectTransform();
+	OnInspectRotated.Broadcast();
+	OnInspectZoomChanged.Broadcast();
+}
+
+void UAtlantisInspectorComponent::ClearPoseOverride()
+{
+	if (!bHasPoseOverride)
+	{
+		return;
+	}
+
+	bHasPoseOverride = false;
+	ApplyObjectTransform();
+	OnInspectRotated.Broadcast();
 	OnInspectZoomChanged.Broadcast();
 }
 
@@ -217,6 +251,7 @@ void UAtlantisInspectorComponent::MoveObjectIntoView(AActor* Object, const UAtla
 	const FQuat FacingCamera = ViewRotation * FRotator(0.f, 180.f, 0.f).Quaternion();
 	ObjectRotation = FacingCamera * Inspectable.StartRotation.Quaternion();
 	ZoomScale = 1.f;
+	bHasPoseOverride = false;
 
 	ScaledLocalBoundsCenter = OriginalTransform.InverseTransformPosition(BoundsCenter) * OriginalTransform.GetScale3D();
 	ApplyObjectTransform();
@@ -230,14 +265,15 @@ void UAtlantisInspectorComponent::ApplyObjectTransform()
 		return;
 	}
 
-	const FVector Location = GetInspectedObjectCenter() - ObjectRotation.RotateVector(ScaledLocalBoundsCenter);
-	Object->SetActorLocationAndRotation(Location, ObjectRotation, false, nullptr, ETeleportType::TeleportPhysics);
+	const FQuat AppliedRotation = GetAppliedRotation();
+	const FVector Location = GetInspectedObjectCenter() - AppliedRotation.RotateVector(ScaledLocalBoundsCenter);
+	Object->SetActorLocationAndRotation(Location, AppliedRotation, false, nullptr, ETeleportType::TeleportPhysics);
 }
 
 FVector UAtlantisInspectorComponent::GetInspectedObjectCenter() const
 {
 	// The screen offset is recomputed at the zoomed distance, so zooming keeps the object at the same spot on screen
-	const float Distance = FramedDistance * ZoomScale;
+	const float Distance = FramedDistance * GetAppliedZoomScale();
 	return ViewLocation
 		+ ViewRotation.GetForwardVector() * Distance
 		+ ViewRotation.GetRightVector() * (FramedScreenOffset.X * Distance * TanHalfHorizontalFOV)

@@ -42,6 +42,138 @@
 					]
 				},
 				{
+					"guid": "17e3f2e94049f733179930802e09009b",
+					"class": "K2Node_VariableGet",
+					"title": "Get PromptBox",
+					"x": 784,
+					"y": 1728,
+					"comment": null,
+					"pins": [
+						{
+							"id": "17e3f2e94049f733179930802e09009b:o:PromptBox",
+							"name": "PromptBox",
+							"direction": "output",
+							"type": "object:/Script/UMG.HorizontalBox",
+							"defaultValue": null,
+							"links": [
+								"9127001d4baf71a355827d92fbf3d878:i:Widget"
+							]
+						},
+						{
+							"id": "17e3f2e94049f733179930802e09009b:i:self",
+							"name": "self",
+							"direction": "input",
+							"type": "object:/Game/ProjectAtlantis/UI/WBP_Inspect.WBP_Inspect_C",
+							"defaultValue": null,
+							"links": []
+						}
+					]
+				},
+				{
+					"guid": "1e981b5e4551754aecbc8e8d0eac9a4e",
+					"class": "K2Node_CallFunction",
+					"title": "SetScalarParameterValue",
+					"x": 944,
+					"y": 1472,
+					"comment": null,
+					"pins": [
+						{
+							"id": "1e981b5e4551754aecbc8e8d0eac9a4e:i:execute",
+							"name": "execute",
+							"direction": "input",
+							"type": "exec",
+							"defaultValue": null,
+							"links": [
+								"4f3d8bfd46af82cdc3171383b8f69697:o:then"
+							]
+						},
+						{
+							"id": "1e981b5e4551754aecbc8e8d0eac9a4e:o:then",
+							"name": "then",
+							"direction": "output",
+							"type": "exec",
+							"defaultValue": null,
+							"links": [
+								"e9a748744542ecab91320fb3bbdfe342:i:execute"
+							]
+						},
+						{
+							"id": "1e981b5e4551754aecbc8e8d0eac9a4e:i:self",
+							"name": "self",
+							"direction": "input",
+							"type": "object:/Script/Engine.MaterialInstanceDynamic",
+							"defaultValue": null,
+							"links": [
+								"4f3d8bfd46af82cdc3171383b8f69697:o:ReturnValue"
+							]
+						},
+						{
+							"id": "1e981b5e4551754aecbc8e8d0eac9a4e:i:ParameterName",
+							"name": "ParameterName",
+							"direction": "input",
+							"type": "name",
+							"defaultValue": "Progress",
+							"links": []
+						},
+						{
+							"id": "1e981b5e4551754aecbc8e8d0eac9a4e:i:Value",
+							"name": "Value",
+							"direction": "input",
+							"type": "real:float",
+							"defaultValue": null,
+							"links": [
+								"3511fc214c47176ca8002297847b90b5:o:ReturnValue"
+							]
+						}
+					]
+				},
+				{
+					"guid": "2309afce4fd46b3544e1959fb6fc78c9",
+					"class": "K2Node_CallFunction",
+					"title": "MakeVector2D",
+					"x": 560,
+					"y": 2096,
+					"comment": null,
+					"pins": [
+						{
+							"id": "2309afce4fd46b3544e1959fb6fc78c9:i:self",
+							"name": "self",
+							"direction": "input",
+							"type": "object:/Script/Engine.KismetMathLibrary",
+							"defaultValue": "/Script/Engine.Default__KismetMathLibrary",
+							"links": []
+						},
+						{
+							"id": "2309afce4fd46b3544e1959fb6fc78c9:i:X",
+							"name": "X",
+							"direction": "input",
+							"type": "real:double",
+							"defaultValue": null,
+							"links": [
+								"8deff9fa418b18aa34c7ff81f3dc682d:o:PromptGap"
+							]
+						},
+						{
+							"id": "2309afce4fd46b3544e1959fb6fc78c9:i:Y",
+							"name": "Y",
+							"direction": "input",
+							"type": "real:double",
+							"defaultValue": "0.0",
+							"links": []
+						},
+						{
+							"id": "2309afce4fd46b3544e1959fb6fc78c9:o:ReturnValue",
+							"name": "ReturnValue",
+							"direction": "output",
+							"type": "struct:/Script/CoreUObject.Vector2D",
+							"defaultValue": null,
+							"links": [
+								"6546573d4f643621bc3ccea4469971b2:i:C"
+							]
+						}
+					]
+				},
+				{
 					"guid": "28ab8e494bfd1eac5648f6808e81d1d6",
 					"class": "K2Node_Event",
 					"title": "Event Tick",
@@ -86,44 +218,6 @@
 					]
 				},
 				{
-					"guid": "2f2a9c724055cdad6193c5a3a9bd1e66",
-					"class": "K2Node_CallFunction",
-					"title": "SlotAsCanvasSlot",
-					"x": 80,
-					"y": 1552,
-					"comment": null,
-					"pins": [
-						{
-							"id": "2f2a9c724055cdad6193c5a3a9bd1e66:i:self",
-							"name": "self",
-							"direction": "input",
-							"type": "object:/Script/UMG.WidgetLayoutLibrary",
-							"defaultValue": "/Script/UMG.Default__WidgetLayoutLibrary",
-							"links": []
-						},
-						{
-							"id": "2f2a9c724055cdad6193c5a3a9bd1e66:i:Widget",
-							"name": "Widget",
-							"direction": "input",
-							"type": "object:/Script/UMG.Widget",
-							"defaultValue": null,
-							"links": [
-								"3a53fcd340e19185f81c0ca4b1ccdccf:o:PartPrompt"
-							]
-						},
-						{
-							"id": "2f2a9c724055cdad6193c5a3a9bd1e66:o:ReturnValue",
-							"name": "ReturnValue",
-							"direction": "output",
-							"type": "object:/Script/UMG.CanvasPanelSlot",
-							"defaultValue": null,
-							"links": [
-								"6b3b4f2545568ca85030deba8aefe2f0:i:self"
-							]
-						}
-					]
-				},
-				{
 					"guid": "34361deb4c01b589379b56b8ac0ac405",
 					"class": "K2Node_VariableGet",
 					"title": "Get DisplayName",
@@ -154,10 +248,84 @@
 					]
 				},
 				{
+					"guid": "3511fc214c47176ca8002297847b90b5",
+					"class": "K2Node_CallFunction",
+					"title": "GetDiscoveryProgress",
+					"x": 624,
+					"y": 1616,
+					"comment": null,
+					"pins": [
+						{
+							"id": "3511fc214c47176ca8002297847b90b5:i:self",
+							"name": "self",
+							"direction": "input",
+							"type": "object:/Script/ProjectAtlantis.AtlantisInspectWidget",
+							"defaultValue": null,
+							"links": []
+						},
+						{
+							"id": "3511fc214c47176ca8002297847b90b5:o:ReturnValue",
+							"name": "ReturnValue",
+							"direction": "output",
+							"type": "real:float",
+							"defaultValue": null,
+							"links": [
+								"1e981b5e4551754aecbc8e8d0eac9a4e:i:Value"
+							]
+						}
+					]
+				},
+				{
+					"guid": "357aa3b14a262efc8b0acd8fd7d41dfa",
+					"class": "K2Node_CallFunction",
+					"title": "SetVisibility",
+					"x": 1040,
+					"y": 976,
+					"comment": null,
+					"pins": [
+						{
+							"id": "357aa3b14a262efc8b0acd8fd7d41dfa:i:execute",
+							"name": "execute",
+							"direction": "input",
+							"type": "exec",
+							"defaultValue": null,
+							"links": [
+								"e586fecb429a6933e48cfbb24e015155:o:then"
+							]
+						},
+						{
+							"id": "357aa3b14a262efc8b0acd8fd7d41dfa:o:then",
+							"name": "then",
+							"direction": "output",
+							"type": "exec",
+							"defaultValue": null,
+							"links": []
+						},
+						{
+							"id": "357aa3b14a262efc8b0acd8fd7d41dfa:i:self",
+							"name": "self",
+							"direction": "input",
+							"type": "object:/Script/UMG.Widget",
+							"defaultValue": null,
+							"links": [
+								"f34fb173499ebb464a6ec08969697ce6:o:DiscoveryCircle"
+							]
+						},
+						{
+							"id": "357aa3b14a262efc8b0acd8fd7d41dfa:i:InVisibility",
+							"name": "InVisibility",
+							"direction": "input",
+							"type": "byte:/Script/UMG.ESlateVisibility",
+							"defaultValue": "Visible",
+							"links": []
+						}
+					]
+				},
+				{
 					"guid": "3691a3074e61af41a25a3e9a1be5d174",
 					"class": "K2Node_CallFunction",
 					"title": "GetFocusedPartScreenPosition",
-					"x": -208,
+					"x": -352,
 					"y": 1440,
 					"comment": null,
 					"pins": [
@@ -176,7 +344,8 @@
 							"type": "struct:/Script/CoreUObject.Vector2D",
 							"defaultValue": null,
 							"links": [
-								"6b3b4f2545568ca85030deba8aefe2f0:i:InPosition"
+								"6b3b4f2545568ca85030deba8aefe2f0:i:InPosition",
+								"71e27b6743e23101002d7aa0d31d8db3:i:InputPin"
 							]
 						},
 						{
@@ -188,34 +357,6 @@
 							"links": [
 								"936dc9c84ed5414f709ee18643a10d79:i:Condition"
 							]
-						}
-					]
-				},
-				{
-					"guid": "3a53fcd340e19185f81c0ca4b1ccdccf",
-					"class": "K2Node_VariableGet",
-					"title": "Get PartPrompt",
-					"x": -112,
-					"y": 1575,
-					"comment": null,
-					"pins": [
-						{
-							"id": "3a53fcd340e19185f81c0ca4b1ccdccf:o:PartPrompt",
-							"name": "PartPrompt",
-							"direction": "output",
-							"type": "object:/Script/UMG.TextBlock",
-							"defaultValue": null,
-							"links": [
-								"2f2a9c724055cdad6193c5a3a9bd1e66:i:Widget"
-							]
-						},
-						{
-							"id": "3a53fcd340e19185f81c0ca4b1ccdccf:i:self",
-							"name": "self",
-							"direction": "input",
-							"type": "object:/Game/ProjectAtlantis/UI/WBP_Inspect.WBP_Inspect_C",
-							"defaultValue": null,
-							"links": []
 						}
 					]
 				},
@@ -239,6 +380,35 @@
 						},
 						{
 							"id": "3a55efe74e2227fa89ded0b89e867734:i:self",
+							"name": "self",
+							"direction": "input",
+							"type": "object:/Game/ProjectAtlantis/UI/WBP_Inspect.WBP_Inspect_C",
+							"defaultValue": null,
+							"links": []
+						}
+					]
+				},
+				{
+					"guid": "4583f93e4a7187da6e85398dca2d9b35",
+					"class": "K2Node_VariableGet",
+					"title": "Get PromptBox",
+					"x": 288,
+					"y": 1120,
+					"comment": null,
+					"pins": [
+						{
+							"id": "4583f93e4a7187da6e85398dca2d9b35:o:PromptBox",
+							"name": "PromptBox",
+							"direction": "output",
+							"type": "object:/Script/UMG.HorizontalBox",
+							"defaultValue": null,
+							"links": [
+								"5efddba440d45f9310695ca7685c46f0:i:self",
+								"e586fecb429a6933e48cfbb24e015155:i:self"
+							]
+						},
+						{
+							"id": "4583f93e4a7187da6e85398dca2d9b35:i:self",
 							"name": "self",
 							"direction": "input",
 							"type": "object:/Game/ProjectAtlantis/UI/WBP_Inspect.WBP_Inspect_C",
@@ -304,6 +474,56 @@
 					]
 				},
 				{
+					"guid": "4f3d8bfd46af82cdc3171383b8f69697",
+					"class": "K2Node_CallFunction",
+					"title": "GetDynamicMaterial",
+					"x": 640,
+					"y": 1472,
+					"comment": null,
+					"pins": [
+						{
+							"id": "4f3d8bfd46af82cdc3171383b8f69697:i:execute",
+							"name": "execute",
+							"direction": "input",
+							"type": "exec",
+							"defaultValue": null,
+							"links": [
+								"6b3b4f2545568ca85030deba8aefe2f0:o:then"
+							]
+						},
+						{
+							"id": "4f3d8bfd46af82cdc3171383b8f69697:o:then",
+							"name": "then",
+							"direction": "output",
+							"type": "exec",
+							"defaultValue": null,
+							"links": [
+								"1e981b5e4551754aecbc8e8d0eac9a4e:i:execute"
+							]
+						},
+						{
+							"id": "4f3d8bfd46af82cdc3171383b8f69697:i:self",
+							"name": "self",
+							"direction": "input",
+							"type": "object:/Script/UMG.Image",
+							"defaultValue": null,
+							"links": [
+								"ed5e788c4999ca45e6d379ad95dc1877:o:DiscoveryCircle"
+							]
+						},
+						{
+							"id": "4f3d8bfd46af82cdc3171383b8f69697:o:ReturnValue",
+							"name": "ReturnValue",
+							"direction": "output",
+							"type": "object:/Script/Engine.MaterialInstanceDynamic",
+							"defaultValue": null,
+							"links": [
+								"1e981b5e4551754aecbc8e8d0eac9a4e:i:self"
+							]
+						}
+					]
+				},
+				{
 					"guid": "50988eb747a9238c148279a7490b3d8b",
 					"class": "K2Node_VariableGet",
 					"title": "Get Description",
@@ -357,7 +577,9 @@
 							"direction": "output",
 							"type": "exec",
 							"defaultValue": null,
-							"links": []
+							"links": [
+								"870142cd4d297b21a6e798a1bcea2db0:i:execute"
+							]
 						},
 						{
 							"id": "5efddba440d45f9310695ca7685c46f0:i:self",
@@ -366,7 +588,7 @@
 							"type": "object:/Script/UMG.Widget",
 							"defaultValue": null,
 							"links": [
-								"9c26635f45262614ea4188ade981c164:o:PartPrompt"
+								"4583f93e4a7187da6e85398dca2d9b35:o:PromptBox"
 							]
 						},
 						{
@@ -410,6 +632,95 @@
 					]
 				},
 				{
+					"guid": "62a8d9364fdead65bd93f993938d1e46",
+					"class": "K2Node_CallFunction",
+					"title": "SlotAsCanvasSlot",
+					"x": -240,
+					"y": 1680,
+					"comment": null,
+					"pins": [
+						{
+							"id": "62a8d9364fdead65bd93f993938d1e46:i:self",
+							"name": "self",
+							"direction": "input",
+							"type": "object:/Script/UMG.WidgetLayoutLibrary",
+							"defaultValue": "/Script/UMG.Default__WidgetLayoutLibrary",
+							"links": []
+						},
+						{
+							"id": "62a8d9364fdead65bd93f993938d1e46:i:Widget",
+							"name": "Widget",
+							"direction": "input",
+							"type": "object:/Script/UMG.Widget",
+							"defaultValue": null,
+							"links": [
+								"ed5e788c4999ca45e6d379ad95dc1877:o:DiscoveryCircle"
+							]
+						},
+						{
+							"id": "62a8d9364fdead65bd93f993938d1e46:o:ReturnValue",
+							"name": "ReturnValue",
+							"direction": "output",
+							"type": "object:/Script/UMG.CanvasPanelSlot",
+							"defaultValue": null,
+							"links": [
+								"6b3b4f2545568ca85030deba8aefe2f0:i:self",
+								"cadad9c74b2eb5a0c6549683ca2bd403:i:InputPin"
+							]
+						}
+					]
+				},
+				{
+					"guid": "6546573d4f643621bc3ccea4469971b2",
+					"class": "K2Node_PromotableOperator",
+					"title": "vector2d + vector2d",
+					"x": 976,
+					"y": 1872,
+					"comment": null,
+					"pins": [
+						{
+							"id": "6546573d4f643621bc3ccea4469971b2:i:A",
+							"name": "A",
+							"direction": "input",
+							"type": "struct:/Script/CoreUObject.Vector2D",
+							"defaultValue": null,
+							"links": [
+								"71e27b6743e23101002d7aa0d31d8db3:o:OutputPin"
+							]
+						},
+						{
+							"id": "6546573d4f643621bc3ccea4469971b2:i:B",
+							"name": "B",
+							"direction": "input",
+							"type": "struct:/Script/CoreUObject.Vector2D",
+							"defaultValue": null,
+							"links": [
+								"90e5663e4a75c02fd08b80b7ce9ef15e:o:ReturnValue"
+							]
+						},
+						{
+							"id": "6546573d4f643621bc3ccea4469971b2:o:ReturnValue",
+							"name": "ReturnValue",
+							"direction": "output",
+							"type": "struct:/Script/CoreUObject.Vector2D",
+							"defaultValue": null,
+							"links": [
+								"e9a748744542ecab91320fb3bbdfe342:i:InPosition"
+							]
+						},
+						{
+							"id": "6546573d4f643621bc3ccea4469971b2:i:C",
+							"name": "C",
+							"direction": "input",
+							"type": "struct:/Script/CoreUObject.Vector2D",
+							"defaultValue": null,
+							"links": [
+								"2309afce4fd46b3544e1959fb6fc78c9:o:ReturnValue"
+							]
+						}
+					]
+				},
+				{
 					"guid": "6b3b4f2545568ca85030deba8aefe2f0",
 					"class": "K2Node_CallFunction",
 					"title": "SetPosition",
@@ -433,7 +744,9 @@
 							"direction": "output",
 							"type": "exec",
 							"defaultValue": null,
-							"links": []
+							"links": [
+								"4f3d8bfd46af82cdc3171383b8f69697:i:execute"
+							]
 						},
 						{
 							"id": "6b3b4f2545568ca85030deba8aefe2f0:i:self",
@@ -442,7 +755,7 @@
 							"type": "object:/Script/UMG.CanvasPanelSlot",
 							"defaultValue": null,
 							"links": [
-								"2f2a9c724055cdad6193c5a3a9bd1e66:o:ReturnValue"
+								"62a8d9364fdead65bd93f993938d1e46:o:ReturnValue"
 							]
 						},
 						{
@@ -453,6 +766,36 @@
 							"defaultValue": null,
 							"links": [
 								"3691a3074e61af41a25a3e9a1be5d174:o:ScreenPosition"
+							]
+						}
+					]
+				},
+				{
+					"guid": "71e27b6743e23101002d7aa0d31d8db3",
+					"class": "K2Node_Knot",
+					"title": "Reroute Node",
+					"x": 208,
+					"y": 1856,
+					"comment": null,
+					"pins": [
+						{
+							"id": "71e27b6743e23101002d7aa0d31d8db3:i:InputPin",
+							"name": "InputPin",
+							"direction": "input",
+							"type": "struct:/Script/CoreUObject.Vector2D",
+							"defaultValue": null,
+							"links": [
+								"3691a3074e61af41a25a3e9a1be5d174:o:ScreenPosition"
+							]
+						},
+						{
+							"id": "71e27b6743e23101002d7aa0d31d8db3:o:OutputPin",
+							"name": "OutputPin",
+							"direction": "output",
+							"type": "struct:/Script/CoreUObject.Vector2D",
+							"defaultValue": null,
+							"links": [
+								"6546573d4f643621bc3ccea4469971b2:i:A"
 							]
 						}
 					]
@@ -511,6 +854,156 @@
 							"defaultValue": null,
 							"links": [
 								"afb421fc40ee69f3015da8aff75e769f:o:NameText"
+							]
+						}
+					]
+				},
+				{
+					"guid": "870142cd4d297b21a6e798a1bcea2db0",
+					"class": "K2Node_CallFunction",
+					"title": "SetVisibility",
+					"x": 1040,
+					"y": 1152,
+					"comment": null,
+					"pins": [
+						{
+							"id": "870142cd4d297b21a6e798a1bcea2db0:i:execute",
+							"name": "execute",
+							"direction": "input",
+							"type": "exec",
+							"defaultValue": null,
+							"links": [
+								"5efddba440d45f9310695ca7685c46f0:o:then"
+							]
+						},
+						{
+							"id": "870142cd4d297b21a6e798a1bcea2db0:o:then",
+							"name": "then",
+							"direction": "output",
+							"type": "exec",
+							"defaultValue": null,
+							"links": []
+						},
+						{
+							"id": "870142cd4d297b21a6e798a1bcea2db0:i:self",
+							"name": "self",
+							"direction": "input",
+							"type": "object:/Script/UMG.Widget",
+							"defaultValue": null,
+							"links": [
+								"f34fb173499ebb464a6ec08969697ce6:o:DiscoveryCircle"
+							]
+						},
+						{
+							"id": "870142cd4d297b21a6e798a1bcea2db0:i:InVisibility",
+							"name": "InVisibility",
+							"direction": "input",
+							"type": "byte:/Script/UMG.ESlateVisibility",
+							"defaultValue": "Collapsed",
+							"links": []
+						}
+					]
+				},
+				{
+					"guid": "8deff9fa418b18aa34c7ff81f3dc682d",
+					"class": "K2Node_VariableGet",
+					"title": "Get PromptGap",
+					"x": 384,
+					"y": 2112,
+					"comment": null,
+					"pins": [
+						{
+							"id": "8deff9fa418b18aa34c7ff81f3dc682d:o:PromptGap",
+							"name": "PromptGap",
+							"direction": "output",
+							"type": "real:double",
+							"defaultValue": null,
+							"links": [
+								"2309afce4fd46b3544e1959fb6fc78c9:i:X"
+							]
+						},
+						{
+							"id": "8deff9fa418b18aa34c7ff81f3dc682d:i:self",
+							"name": "self",
+							"direction": "input",
+							"type": "object:/Game/ProjectAtlantis/UI/WBP_Inspect.WBP_Inspect_C",
+							"defaultValue": null,
+							"links": []
+						}
+					]
+				},
+				{
+					"guid": "90e5663e4a75c02fd08b80b7ce9ef15e",
+					"class": "K2Node_PromotableOperator",
+					"title": "vector2d * vector2d",
+					"x": 544,
+					"y": 1984,
+					"comment": null,
+					"pins": [
+						{
+							"id": "90e5663e4a75c02fd08b80b7ce9ef15e:i:A",
+							"name": "A",
+							"direction": "input",
+							"type": "struct:/Script/CoreUObject.Vector2D",
+							"defaultValue": null,
+							"links": [
+								"a02e4bd645d65d90da3d3ebfbd4785c3:o:ReturnValue"
+							]
+						},
+						{
+							"id": "90e5663e4a75c02fd08b80b7ce9ef15e:i:B",
+							"name": "B",
+							"direction": "input",
+							"type": "struct:/Script/CoreUObject.Vector2D",
+							"defaultValue": "(X=0.500000,Y=0.000000)",
+							"links": []
+						},
+						{
+							"id": "90e5663e4a75c02fd08b80b7ce9ef15e:o:ReturnValue",
+							"name": "ReturnValue",
+							"direction": "output",
+							"type": "struct:/Script/CoreUObject.Vector2D",
+							"defaultValue": null,
+							"links": [
+								"6546573d4f643621bc3ccea4469971b2:i:B"
+							]
+						}
+					]
+				},
+				{
+					"guid": "9127001d4baf71a355827d92fbf3d878",
+					"class": "K2Node_CallFunction",
+					"title": "SlotAsCanvasSlot",
+					"x": 960,
+					"y": 1760,
+					"comment": null,
+					"pins": [
+						{
+							"id": "9127001d4baf71a355827d92fbf3d878:i:self",
+							"name": "self",
+							"direction": "input",
+							"type": "object:/Script/UMG.WidgetLayoutLibrary",
+							"defaultValue": "/Script/UMG.Default__WidgetLayoutLibrary",
+							"links": []
+						},
+						{
+							"id": "9127001d4baf71a355827d92fbf3d878:i:Widget",
+							"name": "Widget",
+							"direction": "input",
+							"type": "object:/Script/UMG.Widget",
+							"defaultValue": null,
+							"links": [
+								"17e3f2e94049f733179930802e09009b:o:PromptBox"
+							]
+						},
+						{
+							"id": "9127001d4baf71a355827d92fbf3d878:o:ReturnValue",
+							"name": "ReturnValue",
+							"direction": "output",
+							"type": "object:/Script/UMG.CanvasPanelSlot",
+							"defaultValue": null,
+							"links": [
+								"e9a748744542ecab91320fb3bbdfe342:i:self"
 							]
 						}
 					]
@@ -648,31 +1141,32 @@
 					]
 				},
 				{
-					"guid": "9c26635f45262614ea4188ade981c164",
-					"class": "K2Node_VariableGet",
-					"title": "Get PartPrompt",
-					"x": 272,
-					"y": 1136,
+					"guid": "a02e4bd645d65d90da3d3ebfbd4785c3",
+					"class": "K2Node_CallFunction",
+					"title": "GetSize",
+					"x": 288,
+					"y": 1936,
 					"comment": null,
 					"pins": [
 						{
-							"id": "9c26635f45262614ea4188ade981c164:o:PartPrompt",
-							"name": "PartPrompt",
-							"direction": "output",
-							"type": "object:/Script/UMG.TextBlock",
+							"id": "a02e4bd645d65d90da3d3ebfbd4785c3:i:self",
+							"name": "self",
+							"direction": "input",
+							"type": "object:/Script/UMG.CanvasPanelSlot",
 							"defaultValue": null,
 							"links": [
-								"5efddba440d45f9310695ca7685c46f0:i:self",
-								"e586fecb429a6933e48cfbb24e015155:i:self"
+								"cadad9c74b2eb5a0c6549683ca2bd403:o:OutputPin"
 							]
 						},
 						{
-							"id": "9c26635f45262614ea4188ade981c164:i:self",
-							"name": "self",
-							"direction": "input",
-							"type": "object:/Game/ProjectAtlantis/UI/WBP_Inspect.WBP_Inspect_C",
+							"id": "a02e4bd645d65d90da3d3ebfbd4785c3:o:ReturnValue",
+							"name": "ReturnValue",
+							"direction": "output",
+							"type": "struct:/Script/CoreUObject.Vector2D",
 							"defaultValue": null,
-							"links": []
+							"links": [
+								"90e5663e4a75c02fd08b80b7ce9ef15e:i:A"
+							]
 						}
 					]
 				},
@@ -738,6 +1232,36 @@
 							"defaultValue": null,
 							"links": [
 								"9572539845cd76d120e94db2c2c7e6f1:i:InputObject"
+							]
+						}
+					]
+				},
+				{
+					"guid": "cadad9c74b2eb5a0c6549683ca2bd403",
+					"class": "K2Node_Knot",
+					"title": "Reroute Node",
+					"x": 48,
+					"y": 1984,
+					"comment": null,
+					"pins": [
+						{
+							"id": "cadad9c74b2eb5a0c6549683ca2bd403:i:InputPin",
+							"name": "InputPin",
+							"direction": "input",
+							"type": "object:/Script/UMG.CanvasPanelSlot",
+							"defaultValue": null,
+							"links": [
+								"62a8d9364fdead65bd93f993938d1e46:o:ReturnValue"
+							]
+						},
+						{
+							"id": "cadad9c74b2eb5a0c6549683ca2bd403:o:OutputPin",
+							"name": "OutputPin",
+							"direction": "output",
+							"type": "object:/Script/UMG.CanvasPanelSlot",
+							"defaultValue": null,
+							"links": [
+								"a02e4bd645d65d90da3d3ebfbd4785c3:i:self"
 							]
 						}
 					]
@@ -861,7 +1385,9 @@
 							"direction": "output",
 							"type": "exec",
 							"defaultValue": null,
-							"links": []
+							"links": [
+								"357aa3b14a262efc8b0acd8fd7d41dfa:i:execute"
+							]
 						},
 						{
 							"id": "e586fecb429a6933e48cfbb24e015155:i:self",
@@ -870,7 +1396,7 @@
 							"type": "object:/Script/UMG.Widget",
 							"defaultValue": null,
 							"links": [
-								"9c26635f45262614ea4188ade981c164:o:PartPrompt"
+								"4583f93e4a7187da6e85398dca2d9b35:o:PromptBox"
 							]
 						},
 						{
@@ -879,6 +1405,112 @@
 							"direction": "input",
 							"type": "byte:/Script/UMG.ESlateVisibility",
 							"defaultValue": "Visible",
+							"links": []
+						}
+					]
+				},
+				{
+					"guid": "e9a748744542ecab91320fb3bbdfe342",
+					"class": "K2Node_CallFunction",
+					"title": "SetPosition",
+					"x": 1344,
+					"y": 1520,
+					"comment": null,
+					"pins": [
+						{
+							"id": "e9a748744542ecab91320fb3bbdfe342:i:execute",
+							"name": "execute",
+							"direction": "input",
+							"type": "exec",
+							"defaultValue": null,
+							"links": [
+								"1e981b5e4551754aecbc8e8d0eac9a4e:o:then"
+							]
+						},
+						{
+							"id": "e9a748744542ecab91320fb3bbdfe342:o:then",
+							"name": "then",
+							"direction": "output",
+							"type": "exec",
+							"defaultValue": null,
+							"links": []
+						},
+						{
+							"id": "e9a748744542ecab91320fb3bbdfe342:i:self",
+							"name": "self",
+							"direction": "input",
+							"type": "object:/Script/UMG.CanvasPanelSlot",
+							"defaultValue": null,
+							"links": [
+								"9127001d4baf71a355827d92fbf3d878:o:ReturnValue"
+							]
+						},
+						{
+							"id": "e9a748744542ecab91320fb3bbdfe342:i:InPosition",
+							"name": "InPosition",
+							"direction": "input",
+							"type": "struct:/Script/CoreUObject.Vector2D",
+							"defaultValue": null,
+							"links": [
+								"6546573d4f643621bc3ccea4469971b2:o:ReturnValue"
+							]
+						}
+					]
+				},
+				{
+					"guid": "ed5e788c4999ca45e6d379ad95dc1877",
+					"class": "K2Node_VariableGet",
+					"title": "Get DiscoveryCircle",
+					"x": -448,
+					"y": 1584,
+					"comment": null,
+					"pins": [
+						{
+							"id": "ed5e788c4999ca45e6d379ad95dc1877:o:DiscoveryCircle",
+							"name": "DiscoveryCircle",
+							"direction": "output",
+							"type": "object:/Script/UMG.Image",
+							"defaultValue": null,
+							"links": [
+								"4f3d8bfd46af82cdc3171383b8f69697:i:self",
+								"62a8d9364fdead65bd93f993938d1e46:i:Widget"
+							]
+						},
+						{
+							"id": "ed5e788c4999ca45e6d379ad95dc1877:i:self",
+							"name": "self",
+							"direction": "input",
+							"type": "object:/Game/ProjectAtlantis/UI/WBP_Inspect.WBP_Inspect_C",
+							"defaultValue": null,
+							"links": []
+						}
+					]
+				},
+				{
+					"guid": "f34fb173499ebb464a6ec08969697ce6",
+					"class": "K2Node_VariableGet",
+					"title": "Get DiscoveryCircle",
+					"x": 848,
+					"y": 1120,
+					"comment": null,
+					"pins": [
+						{
+							"id": "f34fb173499ebb464a6ec08969697ce6:o:DiscoveryCircle",
+							"name": "DiscoveryCircle",
+							"direction": "output",
+							"type": "object:/Script/UMG.Image",
+							"defaultValue": null,
+							"links": [
+								"357aa3b14a262efc8b0acd8fd7d41dfa:i:self",
+								"870142cd4d297b21a6e798a1bcea2db0:i:self"
+							]
+						},
+						{
+							"id": "f34fb173499ebb464a6ec08969697ce6:i:self",
+							"name": "self",
+							"direction": "input",
+							"type": "object:/Game/ProjectAtlantis/UI/WBP_Inspect.WBP_Inspect_C",
+							"defaultValue": null,
 							"links": []
 						}
 					]
@@ -891,17 +1523,27 @@
 	{
 		"variables":
 		{
+			"PromptGap":
+			{
+				"type": "real:double",
+				"category": "Default",
+				"defaultValue": "",
+				"instanceEditable": false
+			}
 		},
 		"components":
 		{
 		},
 		"defaults":
 		{
+			"PromptBox": null,
 			"PartPrompt": null,
 			"NameText": null,
 			"Divider": null,
+			"DiscoveryCircle": null,
 			"DescriptionText": null,
 			"ControlHintDivider": null,
+			"PromptGap": 8,
 			"ColorAndOpacity":
 			{
 				"R": 1,

@@ -10,6 +10,7 @@ class UAtlantisInspectableComponent;
 class UAtlantisInspectorComponent;
 class UAtlantisInspectPartComponent;
 class UAtlantisInspectPartFocusComponent;
+class UAtlantisInspectDiscoveryComponent;
 
 UCLASS(Abstract, Blueprintable)
 class PROJECTATLANTIS_API UAtlantisInspectWidget : public UUserWidget
@@ -30,6 +31,10 @@ public:
 	/** Where the focused part is on screen, for a Canvas slot's position. False when no part is focused */
 	UFUNCTION(BlueprintPure, Category = "Atlantis|Inspection")
 	bool GetFocusedPartScreenPosition(FVector2D& ScreenPosition) const;
+
+	/** 0 to 1 while discovering a part, in step with the close-up: for the filling circle. 0 when not discovering */
+	UFUNCTION(BlueprintPure, Category = "Atlantis|Inspection")
+	float GetDiscoveryProgress() const;
 
 protected:
 	/** Show the prompt when Part is set, hide it when null. Also called on start if a part already faces the camera */
@@ -52,4 +57,7 @@ private:
 
 	/** The player's part focus (next to the Inspector), if it has one */
 	TWeakObjectPtr<UAtlantisInspectPartFocusComponent> PartFocus;
+
+	/** The player's discovery (next to the Inspector), if it has one */
+	TWeakObjectPtr<UAtlantisInspectDiscoveryComponent> Discovery;
 };

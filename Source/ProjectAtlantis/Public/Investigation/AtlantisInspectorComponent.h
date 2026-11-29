@@ -94,11 +94,26 @@ public:
 
 	/** How far in front of the camera the object's center is right now (cm, along the view direction), zoom included */
 	UFUNCTION(BlueprintPure, Category = "Atlantis|Inspection")
-	float GetInspectedObjectDistance() const { return FramedDistance * ZoomScale; }
+	float GetInspectedObjectDistance() const { return FramedDistance * GetAppliedZoomScale(); }
 
 	/** Where the inspected object's bounds center is right now (world), zoom included. Only valid while inspecting */
 	UFUNCTION(BlueprintPure, Category = "Atlantis|Inspection")
 	FVector GetInspectedObjectCenter() const;
+
+	/** The rotation the player has turned the object to. A pose override doesn't change it */
+	FQuat GetPlayerObjectRotation() const { return ObjectRotation; }
+
+	/** The zoom the player picked. A pose override doesn't change it */
+	float GetPlayerZoomScale() const { return ZoomScale; }
+
+	/**
+	 * Places the object at this rotation and zoom instead of the player's, and ignores rotate and zoom input until
+	 * ClearPoseOverride. For moves the game makes on its own, like easing onto a part
+	 */
+	void SetPoseOverride(const FQuat& Rotation, float Zoom);
+
+	/** Back to the player's own rotation and zoom, and to their control */
+	void ClearPoseOverride();
 
 	/** After the object is in view. Presentation (light, blur, widget) hooks here */
 	UPROPERTY(BlueprintAssignable, Category = "Atlantis|Inspection")
@@ -112,7 +127,7 @@ public:
 	UPROPERTY(BlueprintAssignable, Category = "Atlantis|Inspection")
 	FOnAtlantisInspectZoomChanged OnInspectZoomChanged;
 
-	/** The player turned the object. Part focus hooks here */
+	/** The object turned (by the player or a pose override). Part focus hooks here */
 	UPROPERTY(BlueprintAssignable, Category = "Atlantis|Inspection")
 	FOnAtlantisInspectRotated OnInspectRotated;
 
@@ -144,8 +159,12 @@ private:
 	void MoveObjectIntoView(AActor* Object, const UAtlantisInspectableComponent& Inspectable,
 	                        const APlayerController& PlayerController);
 
-	/** Places the object from the framing below plus the current ObjectRotation and ZoomScale */
+	/** Places the object from the framing below plus the applied rotation and zoom */
 	void ApplyObjectTransform();
+
+	/** The pose override's if there is one, the player's otherwise */
+	FQuat GetAppliedRotation() const { return bHasPoseOverride ? OverrideRotation : ObjectRotation; }
+	float GetAppliedZoomScale() const { return bHasPoseOverride ? OverrideZoomScale : ZoomScale; }
 
 	/** Puts the object back exactly as MoveObjectIntoView found it */
 	void RestoreObject();
@@ -184,6 +203,11 @@ private:
 	FQuat ObjectRotation = FQuat::Identity;
 	float ZoomScale = 1.f;
 	bool bRotateHeld = false;
+
+	/** Set by SetPoseOverride: placed like this instead, and the player's input is ignored */
+	bool bHasPoseOverride = false;
+	FQuat OverrideRotation = FQuat::Identity;
+	float OverrideZoomScale = 1.f;
 
 	TWeakObjectPtr<UAtlantisInspectableComponent> InspectedObject;
 
