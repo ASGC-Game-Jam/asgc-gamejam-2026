@@ -65,15 +65,14 @@ https://dotnet.microsoft.com/en-us/download/dotnet/thank-you/runtime-5.0.17-wind
 ---
 
 ## Setting up auto reimport
-Open editor, preferences.<br> 
-Look Under general, loading and saving, auto reimport.<br>
-Add a new 'Directories to Monitor' entry by clicking the plus.<br>
+Project Atlantis watches the checkout's `StorySource` directory for `*.ink` files
+and maps it to `/Game/InkpotDemo/Stories`.
 
-Include the source folder, map directory to the corresponding folder in the unreal content browser.
-
-![AutoReimportOptions](Documentation/AutoReimport.png)
-
-Once this is setup, the content directory will automatically update when you update, create or delete any ink files in the source folder.
+If your editor still warns about a Windows drive path, open **Editor Preferences
+→ General → Loading & Saving → Auto Reimport** and reset **Directories to Monitor**
+to the project default. If you have other custom entries, update just the Ink
+entry's source directory to `/Game/../StorySource/` and keep its mount point set
+to `/Game/InkpotDemo/Stories`.
 
 ---
 
