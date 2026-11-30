@@ -157,7 +157,7 @@ private:
 
 	/** Saves the object's state, works out the framing, then moves it in front of the camera with collision and physics off */
 	void MoveObjectIntoView(AActor* Object, const UAtlantisInspectableComponent& Inspectable,
-	                        const APlayerController& PlayerController);
+							const APlayerController& PlayerController);
 
 	/** Places the object from the framing below plus the applied rotation and zoom */
 	void ApplyObjectTransform();
