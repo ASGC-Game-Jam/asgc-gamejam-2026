@@ -9,6 +9,7 @@
 #include "GameFramework/Actor.h"
 #include "GameFramework/Controller.h"
 #include "GameFramework/Pawn.h"
+#include "GameFramework/Volume.h"
 #include "InputAction.h"
 
 DEFINE_LOG_CATEGORY_STATIC(LogAtlantisInteractor, Log, All);
@@ -22,6 +23,9 @@ namespace InteractorTraceSettings
 	constexpr float DebugLifeTime = 0.f;
 	constexpr uint8 DebugDepthPriority = 0;
 	constexpr float DebugThickness = 1.f;
+
+	// Volumes skipped per sweep before giving up, so overlapping volumes can't loop forever
+	constexpr int32 MaxSkippedVolumes = 4;
 }
 
 UAtlantisInteractorComponent::UAtlantisInteractorComponent()
@@ -92,8 +96,20 @@ UAtlantisInteractableComponent* UAtlantisInteractorComponent::FindInteractable()
 
 	FCollisionQueryParams Params(SCENE_QUERY_STAT(AtlantisInteractorTrace), InteractorTraceSettings::bTraceComplex, Owner);
 	FHitResult Hit;
-	const bool bHit = World->SweepSingleByChannel(Hit, Start, End, FQuat::Identity, TraceChannel,
-		FCollisionShape::MakeSphere(TraceRadius), Params);
+	bool bHit = false;
+
+	for (int32 Skipped = 0; Skipped <= InteractorTraceSettings::MaxSkippedVolumes; ++Skipped)
+	{
+		bHit = World->SweepSingleByChannel(Hit, Start, End, FQuat::Identity, TraceChannel,
+			FCollisionShape::MakeSphere(TraceRadius), Params);
+		AVolume* HitVolume = bHit ? Cast<AVolume>(Hit.GetActor()) : nullptr;
+		if (!HitVolume)
+		{
+			break;
+		}
+		Params.AddIgnoredActor(HitVolume);
+		bHit = false;
+	}
 
 #if ENABLE_DRAW_DEBUG
 	if (bDrawDebug)
