@@ -8,6 +8,7 @@
 #include "Audio/AtlantisAudioPayloadTypes.h"
 #include "Audio/PubSubSystem/ASGC_DataRouterSubsystem.h"
 #include "Core/AtlantisHidingComponent.h"
+#include "Core/AtlantisMovementComponent.h"
 #include "Core/AtlantisOxygenComponent.h"
 #include "Core/AtlantisPlayerState.h"
 #include "Engine/Engine.h"
@@ -38,6 +39,7 @@ namespace
 		AController* Controller = nullptr;
 		APawn* Pawn = nullptr;
 		UAtlantisHidingComponent* Hiding = nullptr;
+		UAtlantisMovementComponent* Movement = nullptr;
 		TMap<FGameplayTag, FSubscription> Subscriptions;
 
 		FAtlantisFactBridgeFixture()
@@ -59,7 +61,9 @@ namespace
 				const FGameplayTag FactTags[] = {
 					TAG_AudioFact_Oxygen_Level,
 					TAG_AudioFact_Oxygen_Critical,
-					TAG_AudioFact_Stealth_Hiding};
+					TAG_AudioFact_Stealth_Hiding,
+					TAG_AudioFact_Player_Present,
+					TAG_AudioFact_Player_Underwater};
 
 				for (const FGameplayTag& Tag : FactTags)
 				{
@@ -105,7 +109,7 @@ namespace
 		}
 
 		/** Spawns a pawn with a bridge on it. The pawn hasn't begun play or been possessed yet. */
-		void SpawnPawn(bool bWithHidingComponent = true)
+		void SpawnPawn(bool bWithHidingComponent = true, bool bWithMovementComponent = true)
 		{
 			FActorSpawnParameters SpawnParameters;
 			SpawnParameters.ObjectFlags |= RF_Transient;
@@ -119,6 +123,12 @@ namespace
 			{
 				Hiding = NewObject<UAtlantisHidingComponent>(Pawn);
 				Hiding->RegisterComponent();
+			}
+
+			if (bWithMovementComponent)
+			{
+				Movement = NewObject<UAtlantisMovementComponent>(Pawn);
+				Movement->RegisterComponent();
 			}
 
 			NewObject<UAtlantisAudioFactBridgeComponent>(Pawn)->RegisterComponent();
@@ -208,9 +218,13 @@ void FAtlantisAudioFactBridgeSpec::Define()
 			TestEqual(TEXT("One oxygen level fact"), Fixture->Count(TAG_AudioFact_Oxygen_Level), 1);
 			TestEqual(TEXT("One critical oxygen fact"), Fixture->Count(TAG_AudioFact_Oxygen_Critical), 1);
 			TestEqual(TEXT("One hiding fact"), Fixture->Count(TAG_AudioFact_Stealth_Hiding), 1);
+			TestEqual(TEXT("One player present fact"), Fixture->Count(TAG_AudioFact_Player_Present), 1);
+			TestEqual(TEXT("One underwater fact"), Fixture->Count(TAG_AudioFact_Player_Underwater), 1);
 			TestOxygenLevel(TEXT("Oxygen starts full"), 1.f);
 			TestBoolFact(TEXT("Oxygen doesn't start critical"), TAG_AudioFact_Oxygen_Critical, false);
 			TestBoolFact(TEXT("Player doesn't start hiding"), TAG_AudioFact_Stealth_Hiding, false);
+			TestBoolFact(TEXT("Player is present"), TAG_AudioFact_Player_Present, true);
+			TestBoolFact(TEXT("Player doesn't start underwater"), TAG_AudioFact_Player_Underwater, false);
 		});
 	});
 
@@ -304,9 +318,15 @@ void FAtlantisAudioFactBridgeSpec::Define()
 		{
 			Fixture->StartPlayer();
 			UAtlantisHidingComponent* const Hiding = Fixture->Hiding;
-			const int32 CountBefore = Fixture->TotalCount();
 
 			Fixture->Pawn->Destroy();
+
+			// Unbinding resets the facts listeners may still be holding, then says the player is gone.
+			TestBoolFact(TEXT("Oxygen is no longer critical"), TAG_AudioFact_Oxygen_Critical, false);
+			TestBoolFact(TEXT("Player has stopped hiding"), TAG_AudioFact_Stealth_Hiding, false);
+			TestBoolFact(TEXT("Player is no longer underwater"), TAG_AudioFact_Player_Underwater, false);
+			TestBoolFact(TEXT("Player is no longer present"), TAG_AudioFact_Player_Present, false);
+			const int32 CountBefore = Fixture->TotalCount();
 
 			Fixture->Oxygen->RequestOxygen(25.f);
 			Hiding->OnHidingStateChanged.Broadcast(true);
@@ -326,6 +346,19 @@ void FAtlantisAudioFactBridgeSpec::Define()
 
 			TestEqual(TEXT("No hiding fact"), Fixture->Count(TAG_AudioFact_Stealth_Hiding), 0);
 			TestEqual(TEXT("Oxygen fact still sent"), Fixture->Count(TAG_AudioFact_Oxygen_Level), 1);
+		});
+
+		It(TEXT("should log the missing movement component and keep the other facts working"), [this]()
+		{
+			AddExpectedErrorPlain(TEXT("No UAtlantisMovementComponent"), EAutomationExpectedErrorFlags::Contains, 1);
+
+			Fixture->SpawnPawn(true, false);
+			Fixture->Pawn->PossessedBy(Fixture->Controller);
+			Fixture->Pawn->DispatchBeginPlay();
+
+			TestEqual(TEXT("No underwater fact"), Fixture->Count(TAG_AudioFact_Player_Underwater), 0);
+			TestEqual(TEXT("Oxygen fact still sent"), Fixture->Count(TAG_AudioFact_Oxygen_Level), 1);
+			TestEqual(TEXT("Player present fact still sent"), Fixture->Count(TAG_AudioFact_Player_Present), 1);
 		});
 
 		It(TEXT("should log an error when it isn't on a pawn"), [this]()

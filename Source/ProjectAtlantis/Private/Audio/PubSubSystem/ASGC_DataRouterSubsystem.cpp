@@ -15,6 +15,8 @@ void UASGC_DataRouterSubsystem::Deinitialize()
 {
 	UE_LOG(AtlantisPubSubLogCategory, Log, TEXT("ASGC Audio Data Router Subsystem Deinitializing. Clearing %d subscription lists."), Subscriptions.Num());
 	Subscriptions.Empty();
+	CachedFacts.Reset();
+
 	Super::Deinitialize();
 }
 
@@ -34,7 +36,7 @@ int32 UASGC_DataRouterSubsystem::Subscribe(FGameplayTag Tag, UObject* Subscriber
 		return INDEX_NONE;
 	}
 
-	// Verify the subscriber implements our listener interface (supports both C++ and Blueprints)
+	// The subscriber must implement the listener interface, in C++ or Blueprint.
 	if (!Subscriber->GetClass()->ImplementsInterface(UASGC_FactListenerInterface::StaticClass()))
 	{
 		ensureMsgf(false, TEXT("UASGC_DataRouterSubsystem::Subscribe: Subscriber [%s] does not implement IASGC_FactListenerInterface!"), *Subscriber->GetName());
@@ -97,14 +99,17 @@ void UASGC_DataRouterSubsystem::BroadcastFact(FGameplayTag Tag, const FInstanced
 		return;
 	}
 
+	// Remember it before checking for listeners, so one that subscribes later can still ask for it.
+	CachedFacts.FindOrAdd(Tag) = Payload;
+
 	TArray<FGameplayFactSubscriberRecord>* List = Subscriptions.Find(Tag);
 	if (!List || List->Num() == 0)
 	{
-		// A tag with no subscribers does nothing and raises no error.
+		// A tag with no subscribers is only remembered, and raises no error.
 		return;
 	}
 
-	// Take a snapshot copy to safely handle potential subscription modifications during callbacks
+	// Loop over a copy, because a listener may subscribe or unsubscribe while handling the fact.
 	TArray<FGameplayFactSubscriberRecord> SubscribersSnapshot = *List;
 
 	for (const FGameplayFactSubscriberRecord& Record : SubscribersSnapshot)
@@ -115,7 +120,7 @@ void UASGC_DataRouterSubsystem::BroadcastFact(FGameplayTag Tag, const FInstanced
 
 		if (!bIsSubscriberValid)
 		{
-			// Fail loudly per requirements: leaked dead object that didn't unsubscribe
+			// Fail loudly: a listener was destroyed without unsubscribing.
 			ensureMsgf(false, 
 				TEXT("UASGC_DataRouterSubsystem::BroadcastFact: Subscriber for Tag [%s] (Handle: %d) is invalid or garbage collected without explicit unsubscription! Lifecycle bug detected."), 
 				*Tag.ToString(), Record.HandleID);
@@ -124,7 +129,18 @@ void UASGC_DataRouterSubsystem::BroadcastFact(FGameplayTag Tag, const FInstanced
 			continue;
 		}
 
-		// Execute the interface function (works seamlessly for both C++ classes and Blueprints)
+		// Works for both C++ and Blueprint listeners.
 		IASGC_FactListenerInterface::Execute_OnGameplayFactReceived(TargetObject, Tag, Payload);
 	}
+}
+
+bool UASGC_DataRouterSubsystem::TryGetFact(FGameplayTag Tag, FInstancedStruct& OutPayload) const
+{
+	if (const FInstancedStruct* FoundPayload = CachedFacts.Find(Tag))
+	{
+		OutPayload = *FoundPayload;
+		return true;
+	}
+
+	return false;
 }

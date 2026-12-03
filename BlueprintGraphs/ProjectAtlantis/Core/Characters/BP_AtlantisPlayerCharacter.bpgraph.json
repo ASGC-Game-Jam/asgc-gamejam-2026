@@ -3165,6 +3165,144 @@
 					]
 				},
 				{
+					"guid": "7b7eade245460f53cae8f8b485ca4948",
+					"class": "K2Node_CallFunction",
+					"title": "AddToViewport",
+					"x": 400,
+					"y": 1360,
+					"comment": null,
+					"pins": [
+						{
+							"id": "7b7eade245460f53cae8f8b485ca4948:i:execute",
+							"name": "execute",
+							"direction": "input",
+							"type": "exec",
+							"defaultValue": null,
+							"links": [
+								"8ba2b72dde48d3a06826829316642ee1:o:then"
+							]
+						},
+						{
+							"id": "7b7eade245460f53cae8f8b485ca4948:o:then",
+							"name": "then",
+							"direction": "output",
+							"type": "exec",
+							"defaultValue": null,
+							"links": []
+						},
+						{
+							"id": "7b7eade245460f53cae8f8b485ca4948:i:self",
+							"name": "self",
+							"direction": "input",
+							"type": "object:/Script/UMG.UserWidget",
+							"defaultValue": null,
+							"links": [
+								"8ba2b72dde48d3a06826829316642ee1:o:ReturnValue"
+							]
+						},
+						{
+							"id": "7b7eade245460f53cae8f8b485ca4948:i:ZOrder",
+							"name": "ZOrder",
+							"direction": "input",
+							"type": "int",
+							"defaultValue": "0",
+							"links": []
+						}
+					]
+				},
+				{
+					"guid": "8ba2b72dde48d3a06826829316642ee1",
+					"class": "K2Node_CreateWidget",
+					"title": "Create Widget",
+					"x": 32,
+					"y": 1376,
+					"comment": null,
+					"pins": [
+						{
+							"id": "8ba2b72dde48d3a06826829316642ee1:i:execute",
+							"name": "execute",
+							"direction": "input",
+							"type": "exec",
+							"defaultValue": null,
+							"links": [
+								"901755a35444103c735b90a29dc8c050:o:Pressed"
+							]
+						},
+						{
+							"id": "8ba2b72dde48d3a06826829316642ee1:o:then",
+							"name": "then",
+							"direction": "output",
+							"type": "exec",
+							"defaultValue": null,
+							"links": [
+								"7b7eade245460f53cae8f8b485ca4948:i:execute"
+							]
+						},
+						{
+							"id": "8ba2b72dde48d3a06826829316642ee1:i:Class",
+							"name": "Class",
+							"direction": "input",
+							"type": "class:/Script/UMG.UserWidget",
+							"defaultValue": "/Game/ProjectAtlantis/UI/WBP_PauseMenu.WBP_PauseMenu_C",
+							"links": []
+						},
+						{
+							"id": "8ba2b72dde48d3a06826829316642ee1:o:ReturnValue",
+							"name": "ReturnValue",
+							"direction": "output",
+							"type": "object:/Game/ProjectAtlantis/UI/WBP_PauseMenu.WBP_PauseMenu_C",
+							"defaultValue": null,
+							"links": [
+								"7b7eade245460f53cae8f8b485ca4948:i:self"
+							]
+						},
+						{
+							"id": "8ba2b72dde48d3a06826829316642ee1:i:OwningPlayer",
+							"name": "OwningPlayer",
+							"direction": "input",
+							"type": "object:/Script/Engine.PlayerController",
+							"defaultValue": null,
+							"links": []
+						}
+					]
+				},
+				{
+					"guid": "901755a35444103c735b90a29dc8c050",
+					"class": "K2Node_InputKey",
+					"title": "Escape",
+					"x": -128,
+					"y": 1376,
+					"comment": null,
+					"pins": [
+						{
+							"id": "901755a35444103c735b90a29dc8c050:o:Pressed",
+							"name": "Pressed",
+							"direction": "output",
+							"type": "exec",
+							"defaultValue": null,
+							"links": [
+								"8ba2b72dde48d3a06826829316642ee1:i:execute"
+							]
+						},
+						{
+							"id": "901755a35444103c735b90a29dc8c050:o:Released",
+							"name": "Released",
+							"direction": "output",
+							"type": "exec",
+							"defaultValue": null,
+							"links": []
+						},
+						{
+							"id": "901755a35444103c735b90a29dc8c050:o:Key",
+							"name": "Key",
+							"direction": "output",
+							"type": "struct:/Script/InputCore.Key",
+							"defaultValue": null,
+							"links": []
+						}
+					]
+				},
+				{
 					"guid": "a1208a7345c3a224111917a36958a758",
 					"class": "K2Node_CallFunction",
 					"title": "Aim",
@@ -3784,6 +3922,14 @@
 				}
 			],
 			"comments": [
+				{
+					"guid": "302f8c1fcf49b1151cb9b6b34c74c9d9",
+					"text": "Pause Menu Input",
+					"x": -144,
+					"y": 1280,
+					"width": 880,
+					"height": 272
+				},
 				{
 					"guid": "490bd8af49aeb89b27692bb8114d7574",
 					"text": "Orbiting Camera Input. The CameraBoom component adopts the character's Control Rotation",
@@ -5623,10 +5769,190 @@
 					"bNeedsUCSSerializationIndexEvaluted": false,
 					"CreationMethod": "Native"
 				}
+			},
+			"AC_Inspector":
+			{
+				"class": "AC_Inspector_C",
+				"parent": null,
+				"properties":
+				{
+					"InspectMappingContext": "/Game/ProjectAtlantis/Core/Engine/Input/IMC_Inspect.IMC_Inspect",
+					"CloseAction": "/Game/ProjectAtlantis/Core/Engine/Input/Actions/IA_InspectClose.IA_InspectClose",
+					"RotateHoldAction": "/Game/ProjectAtlantis/Core/Engine/Input/Actions/IA_InspectRotateHold.IA_InspectRotateHold",
+					"RotateAction": "/Game/ProjectAtlantis/Core/Engine/Input/Actions/IA_InspectRotate.IA_InspectRotate",
+					"ZoomAction": "/Game/ProjectAtlantis/Core/Engine/Input/Actions/IA_InspectZoom.IA_InspectZoom",
+					"RotationSpeed": 0.5,
+					"ZoomSpeed": 0.10000000000000001,
+					"MinZoomScale": 0.5,
+					"MaxZoomScale": 1.5,
+					"ScreenFillFraction": 0.5,
+					"ScreenOffset":
+					{
+						"X": -0.29999999999999999,
+						"Y": 0
+					},
+					"PrimaryComponentTick":
+					{
+						"TickGroup": "TG_DuringPhysics",
+						"EndTickGroup": "TG_PrePhysics",
+						"bTickEvenWhenPaused": false,
+						"bCanEverTick": false,
+						"bStartWithTickEnabled": true,
+						"bAllowTickOnDedicatedServer": true,
+						"TickInterval": 0
+					},
+					"ComponentTags": [],
+					"AssetUserData": [],
+					"AssetUserDataEditorOnly": [],
+					"UCSSerializationIndex": -1,
+					"bNetAddressable": false,
+					"bReplicateUsingRegisteredSubObjectList": false,
+					"bReplicates": false,
+					"bAutoActivate": false,
+					"bEditableWhenInherited": true,
+					"bCanEverAffectNavigation": false,
+					"bIsEditorOnly": false,
+					"bIsVisualizationComponent": false,
+					"bNeedsUCSSerializationIndexEvaluted": false,
+					"CreationMethod": "Native"
+				}
+			},
+			"AC_InspectPresentation":
+			{
+				"class": "AC_InspectPresentation_C",
+				"parent": null,
+				"properties":
+				{
+					"bEnableInspectLight": true,
+					"LightIntensity": 20,
+					"LightColor":
+					{
+						"R": 1,
+						"G": 1,
+						"B": 1,
+						"A": 1
+					},
+					"LightAttenuationRadius": 400,
+					"LightOffset":
+					{
+						"X": 0,
+						"Y": 60,
+						"Z": 60
+					},
+					"bLightCastsShadows": false,
+					"bEnableBackgroundBlur": true,
+					"BlurFstop": 0.5,
+					"bEnableBackgroundDim": true,
+					"DimMaterial": "/Game/ProjectAtlantis/MaterialLibrary/Post-Process/MPP_InspectDim.MPP_InspectDim",
+					"DimAmount": 0.59999999999999998,
+					"InspectWidgetClass": "/Game/ProjectAtlantis/UI/WBP_Inspect.WBP_Inspect_C",
+					"bHideOtherWidgets": true,
+					"WidgetsKeptVisible": [],
+					"PrimaryComponentTick":
+					{
+						"TickGroup": "TG_DuringPhysics",
+						"EndTickGroup": "TG_PrePhysics",
+						"bTickEvenWhenPaused": false,
+						"bCanEverTick": false,
+						"bStartWithTickEnabled": true,
+						"bAllowTickOnDedicatedServer": true,
+						"TickInterval": 0
+					},
+					"ComponentTags": [],
+					"AssetUserData": [],
+					"AssetUserDataEditorOnly": [],
+					"UCSSerializationIndex": -1,
+					"bNetAddressable": false,
+					"bReplicateUsingRegisteredSubObjectList": false,
+					"bReplicates": false,
+					"bAutoActivate": false,
+					"bEditableWhenInherited": true,
+					"bCanEverAffectNavigation": false,
+					"bIsEditorOnly": false,
+					"bIsVisualizationComponent": false,
+					"bNeedsUCSSerializationIndexEvaluted": false,
+					"CreationMethod": "Native"
+				}
+			},
+			"AC_InspectPartFocus":
+			{
+				"class": "AC_InspectPartFocus_C",
+				"parent": null,
+				"properties":
+				{
+					"PartFocusAngle": 30,
+					"PartFocusHysteresis": 5,
+					"bDrawPartDebug": false,
+					"PartDebugRadius": 3,
+					"PrimaryComponentTick":
+					{
+						"TickGroup": "TG_DuringPhysics",
+						"EndTickGroup": "TG_PrePhysics",
+						"bTickEvenWhenPaused": false,
+						"bCanEverTick": true,
+						"bStartWithTickEnabled": false,
+						"bAllowTickOnDedicatedServer": true,
+						"TickInterval": 0
+					},
+					"ComponentTags": [],
+					"AssetUserData": [],
+					"AssetUserDataEditorOnly": [],
+					"UCSSerializationIndex": -1,
+					"bNetAddressable": false,
+					"bReplicateUsingRegisteredSubObjectList": false,
+					"bReplicates": false,
+					"bAutoActivate": false,
+					"bEditableWhenInherited": true,
+					"bCanEverAffectNavigation": false,
+					"bIsEditorOnly": false,
+					"bIsVisualizationComponent": false,
+					"bNeedsUCSSerializationIndexEvaluted": false,
+					"CreationMethod": "Native"
+				}
+			},
+			"AC_InspectDiscovery":
+			{
+				"class": "AC_InspectDiscovery_C",
+				"parent": null,
+				"properties":
+				{
+					"UnderstandAction": "/Game/ProjectAtlantis/Core/Engine/Input/Actions/IA_InspectUnderstand.IA_InspectUnderstand",
+					"HoldDuration": 1.5,
+					"EaseOutDuration": 0.29999999999999999,
+					"DiscoveryZoomScale": 0.59999999999999998,
+					"PrimaryComponentTick":
+					{
+						"TickGroup": "TG_DuringPhysics",
+						"EndTickGroup": "TG_PrePhysics",
+						"bTickEvenWhenPaused": false,
+						"bCanEverTick": true,
+						"bStartWithTickEnabled": false,
+						"bAllowTickOnDedicatedServer": true,
+						"TickInterval": 0
+					},
+					"ComponentTags": [],
+					"AssetUserData": [],
+					"AssetUserDataEditorOnly": [],
+					"UCSSerializationIndex": -1,
+					"bNetAddressable": false,
+					"bReplicateUsingRegisteredSubObjectList": false,
+					"bReplicates": false,
+					"bAutoActivate": false,
+					"bEditableWhenInherited": true,
+					"bCanEverAffectNavigation": false,
+					"bIsEditorOnly": false,
+					"bIsVisualizationComponent": false,
+					"bNeedsUCSSerializationIndexEvaluted": false,
+					"CreationMethod": "Native"
+				}
 			}
 		},
 		"defaults":
 		{
+			"AC_InspectDiscovery": null,
+			"AC_InspectPartFocus": null,
+			"AC_InspectPresentation": null,
+			"AC_Inspector": null,
 			"AC_Interactor": null,
 			"FirstPersonCamera": null,
 			"ThirdPersonCamera": null,
@@ -5698,12 +6024,45 @@
 			{
 				"_class": "AtlantisAudioFactBridgeComponent",
 				"_name": "AudioFactBridgeComponent",
+				"UnderwaterExitDelay": 0.5,
+				"ListenerCheckInterval": 0.10000000000000001,
+				"ListenerChangeDelay": 0.20000000000000001,
 				"PrimaryComponentTick":
 				{
 					"TickGroup": "TG_DuringPhysics",
 					"EndTickGroup": "TG_PrePhysics",
 					"bTickEvenWhenPaused": false,
 					"bCanEverTick": false,
+					"bStartWithTickEnabled": true,
+					"bAllowTickOnDedicatedServer": true,
+					"TickInterval": 0
+				},
+				"ComponentTags": [],
+				"AssetUserData": [],
+				"AssetUserDataEditorOnly": [],
+				"UCSSerializationIndex": -1,
+				"bNetAddressable": false,
+				"bReplicateUsingRegisteredSubObjectList": false,
+				"bReplicates": false,
+				"bAutoActivate": false,
+				"bEditableWhenInherited": true,
+				"bCanEverAffectNavigation": false,
+				"bIsEditorOnly": false,
+				"bIsVisualizationComponent": false,
+				"bNeedsUCSSerializationIndexEvaluted": false,
+				"CreationMethod": "Native"
+			},
+			"AudioListenerComponent":
+			{
+				"_class": "AtlantisAudioListenerComponent",
+				"_name": "AudioListenerComponent",
+				"ListenerBlend": 0.5,
+				"PrimaryComponentTick":
+				{
+					"TickGroup": "TG_PostUpdateWork",
+					"EndTickGroup": "TG_PrePhysics",
+					"bTickEvenWhenPaused": false,
+					"bCanEverTick": true,
 					"bStartWithTickEnabled": true,
 					"bAllowTickOnDedicatedServer": true,
 					"TickInterval": 0

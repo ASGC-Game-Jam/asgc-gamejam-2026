@@ -176,21 +176,6 @@ void AAtlantisPlayerController::SetupInputComponent()
 			EnhancedInput->BindAction(DebugInput.Close, ETriggerEvent::Triggered, this, &AAtlantisPlayerController::CloseDebugMenu);
 			RefreshDebugInputContext();
 		}
-		if (DescendBallastAction)
-		{
-			EnhancedInput->BindAction(DescendBallastAction, ETriggerEvent::Started, this,
-									  &AAtlantisPlayerController::RequestBallastState, EAtlantisBallastState::Descend);
-		}
-		if (WanderBallastAction)
-		{
-			EnhancedInput->BindAction(WanderBallastAction, ETriggerEvent::Started, this,
-									  &AAtlantisPlayerController::RequestBallastState, EAtlantisBallastState::Wander);
-		}
-		if (AscendBallastAction)
-		{
-			EnhancedInput->BindAction(AscendBallastAction, ETriggerEvent::Started, this,
-									  &AAtlantisPlayerController::RequestBallastState, EAtlantisBallastState::Ascend);
-		}
 		if (CycleBallastAction)
 		{
 			EnhancedInput->BindAction(CycleBallastAction, ETriggerEvent::Started, this,
@@ -288,21 +273,7 @@ void AAtlantisPlayerController::CycleBallastState(const FInputActionValue& Actio
 
 	const EAtlantisBallastState From =
 		PendingBallastState.IsSet() ? PendingBallastState.GetValue() : State->GetBallastState();
-
-		EAtlantisBallastState Next = EAtlantisBallastState::Descend;
-	switch (From)
-	{
-	case EAtlantisBallastState::Descend:
-		Next = EAtlantisBallastState::Wander;
-		break;
-	case EAtlantisBallastState::Wander:
-		Next = EAtlantisBallastState::Ascend;
-		break;
-	default:
-		Next = EAtlantisBallastState::Descend;
-		break;
-	}
-	PendingBallastState = Next;
+	PendingBallastState = GetNextBallastState(From);
 
 	// Setting the timer again restarts it, so each press extends the window
 	GetWorldTimerManager().SetTimer(BallastCommitTimer, this,
@@ -324,21 +295,7 @@ void AAtlantisPlayerController::CycleBallastBackState(const FInputActionValue& A
 
 	const EAtlantisBallastState From =
 		PendingBallastState.IsSet() ? PendingBallastState.GetValue() : State->GetBallastState();
-
-		EAtlantisBallastState Next = EAtlantisBallastState::Wander;
-	switch (From)
-	{
-	case EAtlantisBallastState::Descend:
-		Next = EAtlantisBallastState::Ascend;
-		break;
-	case EAtlantisBallastState::Wander:
-		Next = EAtlantisBallastState::Descend;
-		break;
-	default:
-		Next = EAtlantisBallastState::Wander;
-		break;
-	}
-	PendingBallastState = Next;
+	PendingBallastState = GetPreviousBallastState(From);
 
 	GetWorldTimerManager().SetTimer(BallastCommitTimer, this,
 		&AAtlantisPlayerController::CommitPendingBallastState, BallastCommitDelay, false);
