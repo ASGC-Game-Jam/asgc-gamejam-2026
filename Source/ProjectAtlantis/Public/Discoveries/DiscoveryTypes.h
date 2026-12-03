@@ -5,7 +5,7 @@
 #include "Engine/Texture2D.h"
 #include "DiscoveryTypes.generated.h"
 
-// Enumerations
+// Enums
 
 UENUM(BlueprintType)
 enum class EDiscoveryCategory : uint8
@@ -31,7 +31,7 @@ enum class EDiscoverySourceType : uint8
     Scripted
 };
 
-// Authored Data
+// Data
 
 USTRUCT(BlueprintType)
 struct FDiscoveryRelationship
