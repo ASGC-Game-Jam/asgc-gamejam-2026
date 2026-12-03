@@ -3,6 +3,7 @@
 #include "Interaction/AtlantisInteractorComponent.h"
 #include "Interaction/AtlantisInteractableComponent.h"
 #include "CollisionQueryParams.h"
+#include "Components/PrimitiveComponent.h"
 #include "DrawDebugHelpers.h"
 #include "EnhancedInputComponent.h"
 #include "Engine/World.h"
@@ -24,8 +25,26 @@ namespace InteractorTraceSettings
 	constexpr uint8 DebugDepthPriority = 0;
 	constexpr float DebugThickness = 1.f;
 
-	// Volumes skipped per sweep before giving up, so overlapping volumes can't loop forever
-	constexpr int32 MaxSkippedVolumes = 4;
+	// Volumes and triggers skipped per sweep before giving up, so overlapping ones can't loop forever
+	constexpr int32 MaxSkippedHits = 4;
+}
+
+namespace
+{
+	bool HasInteractable(const AActor* Actor)
+	{
+		return Actor && Actor->FindComponentByClass<UAtlantisInteractableComponent>() != nullptr;
+	}
+
+	/** True for trigger-like shapes (query only, no physics) on actors that can't be interacted with,
+	 *  e.g. a door's open-trigger box. Walls and other solid geometry have physics collision and still block. */
+	bool IsTriggerHit(const FHitResult& Hit)
+	{
+		const UPrimitiveComponent* Component = Hit.GetComponent();
+		return Component
+			&& Component->GetCollisionEnabled() == ECollisionEnabled::QueryOnly
+			&& !HasInteractable(Hit.GetActor());
+	}
 }
 
 UAtlantisInteractorComponent::UAtlantisInteractorComponent()
@@ -98,16 +117,28 @@ UAtlantisInteractableComponent* UAtlantisInteractorComponent::FindInteractable()
 	FHitResult Hit;
 	bool bHit = false;
 
-	for (int32 Skipped = 0; Skipped <= InteractorTraceSettings::MaxSkippedVolumes; ++Skipped)
+	// Skip volumes (e.g. water) and trigger shapes so they don't hide interactables behind or inside them
+	for (int32 Skipped = 0; Skipped <= InteractorTraceSettings::MaxSkippedHits; ++Skipped)
 	{
 		bHit = World->SweepSingleByChannel(Hit, Start, End, FQuat::Identity, TraceChannel,
 			FCollisionShape::MakeSphere(TraceRadius), Params);
-		AVolume* HitVolume = bHit ? Cast<AVolume>(Hit.GetActor()) : nullptr;
-		if (!HitVolume)
+		if (!bHit)
 		{
 			break;
 		}
-		Params.AddIgnoredActor(HitVolume);
+		if (AVolume* HitVolume = Cast<AVolume>(Hit.GetActor()))
+		{
+			Params.AddIgnoredActor(HitVolume);
+		}
+		else if (IsTriggerHit(Hit))
+		{
+			// Ignore only the trigger, so the rest of its actor (e.g. the door mesh) still blocks
+			Params.AddIgnoredComponent(Hit.GetComponent());
+		}
+		else
+		{
+			break;
+		}
 		bHit = false;
 	}
 
