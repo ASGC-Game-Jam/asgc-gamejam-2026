@@ -3,6 +3,7 @@
 #include "Interaction/AtlantisInteractorComponent.h"
 #include "Interaction/AtlantisInteractableComponent.h"
 #include "CollisionQueryParams.h"
+#include "Components/PrimitiveComponent.h"
 #include "DrawDebugHelpers.h"
 #include "EnhancedInputComponent.h"
 #include "Engine/World.h"
@@ -24,8 +25,33 @@ namespace InteractorTraceSettings
 	constexpr uint8 DebugDepthPriority = 0;
 	constexpr float DebugThickness = 1.f;
 
-	// Volumes skipped per sweep before giving up, so overlapping volumes can't loop forever
-	constexpr int32 MaxSkippedVolumes = 4;
+	// Hit marker: the sweep sphere where it stopped, so the hit is visible even when looking down the line
+	constexpr int32 DebugHitSphereSegments = 12;
+	// Marker size when TraceRadius is 0 (line trace), so it doesn't collapse to nothing
+	constexpr float DebugMinHitSphereRadius = 5.f;
+	// Drawn on top of everything: the camera aims through the character, which would otherwise hide the hit
+	constexpr uint8 DebugHitDepthPriority = SDPG_Foreground;
+
+	// Volumes and triggers skipped per sweep before giving up, so overlapping ones can't loop forever
+	constexpr int32 MaxSkippedHits = 4;
+}
+
+namespace
+{
+	bool HasInteractable(const AActor* Actor)
+	{
+		return Actor && Actor->FindComponentByClass<UAtlantisInteractableComponent>() != nullptr;
+	}
+
+	/** True for trigger-like shapes (query only, no physics) on actors that can't be interacted with,
+	 *  e.g. a door's open-trigger box. Walls and other solid geometry have physics collision and still block. */
+	bool IsTriggerHit(const FHitResult& Hit)
+	{
+		const UPrimitiveComponent* Component = Hit.GetComponent();
+		return Component
+			&& Component->GetCollisionEnabled() == ECollisionEnabled::QueryOnly
+			&& !HasInteractable(Hit.GetActor());
+	}
 }
 
 UAtlantisInteractorComponent::UAtlantisInteractorComponent()
@@ -98,16 +124,28 @@ UAtlantisInteractableComponent* UAtlantisInteractorComponent::FindInteractable()
 	FHitResult Hit;
 	bool bHit = false;
 
-	for (int32 Skipped = 0; Skipped <= InteractorTraceSettings::MaxSkippedVolumes; ++Skipped)
+	// Skip volumes (e.g. water) and trigger shapes so they don't hide interactables behind or inside them
+	for (int32 Skipped = 0; Skipped <= InteractorTraceSettings::MaxSkippedHits; ++Skipped)
 	{
 		bHit = World->SweepSingleByChannel(Hit, Start, End, FQuat::Identity, TraceChannel,
 			FCollisionShape::MakeSphere(TraceRadius), Params);
-		AVolume* HitVolume = bHit ? Cast<AVolume>(Hit.GetActor()) : nullptr;
-		if (!HitVolume)
+		if (!bHit)
 		{
 			break;
 		}
-		Params.AddIgnoredActor(HitVolume);
+		if (AVolume* HitVolume = Cast<AVolume>(Hit.GetActor()))
+		{
+			Params.AddIgnoredActor(HitVolume);
+		}
+		else if (IsTriggerHit(Hit))
+		{
+			// Ignore only the trigger, so the rest of its actor (e.g. the door mesh) still blocks
+			Params.AddIgnoredComponent(Hit.GetComponent());
+		}
+		else
+		{
+			break;
+		}
 		bHit = false;
 	}
 
@@ -117,6 +155,13 @@ UAtlantisInteractableComponent* UAtlantisInteractorComponent::FindInteractable()
 		DrawDebugLine(World, Start, bHit ? Hit.Location : End, bHit ? FColor::Green : FColor::Red,
 			InteractorTraceSettings::bDebugPersistentLines, InteractorTraceSettings::DebugLifeTime,
 			InteractorTraceSettings::DebugDepthPriority, InteractorTraceSettings::DebugThickness);
+		if (bHit)
+		{
+			DrawDebugSphere(World, Hit.Location, FMath::Max(TraceRadius, InteractorTraceSettings::DebugMinHitSphereRadius),
+				InteractorTraceSettings::DebugHitSphereSegments, FColor::Green,
+				InteractorTraceSettings::bDebugPersistentLines, InteractorTraceSettings::DebugLifeTime,
+				InteractorTraceSettings::DebugHitDepthPriority, InteractorTraceSettings::DebugThickness);
+		}
 	}
 #endif
 

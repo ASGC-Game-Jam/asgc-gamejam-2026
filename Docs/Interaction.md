@@ -94,13 +94,18 @@ Presets that **ignore** Interact: `OverlapAll`, `OverlapAllDynamic` (most volume
 
 The player's own collision never blocks their sweep.
 
+The sweep also passes through, even when they block Interact:
+
+- **Volumes** (water, physics, blocking volumes, and so on).
+- **Triggers**: shapes with Collision Enabled set to **Query Only** on an actor that has no `AC_Interactable`, like a door's open-trigger box. Solid geometry (**Query and Physics**) still blocks, so walls keep hiding what's behind them.
+
 
 ## Troubleshooting
 
 **The object doesn't highlight / can't be used:**
 
 1. **The mesh doesn't block Interact.** Check its collision preset against the list above.
-2. **Something else blocks Interact first.** An invisible blocker in front of or around the object stops the sweep before it reaches it: a Blocking Volume, a water body, a box collision set to block. Turn on **Draw Debug** on `AC_Interactor` and see where the green line stops.
+2. **Something else blocks Interact first.** An invisible blocker in front of or around the object stops the sweep before it reaches it: a water body, or a shape with physics collision (Query and Physics) set to block. Volumes and query-only triggers are skipped (see above). Turn on **Draw Debug** on `AC_Interactor` and see where the green line stops.
 3. **It's disabled.** **Enabled** is off, something called **Set Interaction Enabled** (false), or it was **Single Use** and already used.
 4. **It's out of range.** The range is measured from the player, not the camera.
 5. **It's focused but doesn't highlight.** **Highlight When Focused** is off or **Highlight Material** is empty (check the log).
