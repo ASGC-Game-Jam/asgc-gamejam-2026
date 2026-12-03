@@ -25,6 +25,13 @@ namespace InteractorTraceSettings
 	constexpr uint8 DebugDepthPriority = 0;
 	constexpr float DebugThickness = 1.f;
 
+	// Hit marker: the sweep sphere where it stopped, so the hit is visible even when looking down the line
+	constexpr int32 DebugHitSphereSegments = 12;
+	// Marker size when TraceRadius is 0 (line trace), so it doesn't collapse to nothing
+	constexpr float DebugMinHitSphereRadius = 5.f;
+	// Drawn on top of everything: the camera aims through the character, which would otherwise hide the hit
+	constexpr uint8 DebugHitDepthPriority = SDPG_Foreground;
+
 	// Volumes and triggers skipped per sweep before giving up, so overlapping ones can't loop forever
 	constexpr int32 MaxSkippedHits = 4;
 }
@@ -148,6 +155,13 @@ UAtlantisInteractableComponent* UAtlantisInteractorComponent::FindInteractable()
 		DrawDebugLine(World, Start, bHit ? Hit.Location : End, bHit ? FColor::Green : FColor::Red,
 			InteractorTraceSettings::bDebugPersistentLines, InteractorTraceSettings::DebugLifeTime,
 			InteractorTraceSettings::DebugDepthPriority, InteractorTraceSettings::DebugThickness);
+		if (bHit)
+		{
+			DrawDebugSphere(World, Hit.Location, FMath::Max(TraceRadius, InteractorTraceSettings::DebugMinHitSphereRadius),
+				InteractorTraceSettings::DebugHitSphereSegments, FColor::Green,
+				InteractorTraceSettings::bDebugPersistentLines, InteractorTraceSettings::DebugLifeTime,
+				InteractorTraceSettings::DebugHitDepthPriority, InteractorTraceSettings::DebugThickness);
+		}
 	}
 #endif
 
