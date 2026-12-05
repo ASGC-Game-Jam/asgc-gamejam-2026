@@ -1,8 +1,9 @@
 {
-	"version": 1,
+	"version": 2,
 	"generatedBy": "keystone-blueprint-export",
 	"package": "/Game/ProjectAtlantis/Maps/L_JournalTest",
 	"asset": "L_JournalTest",
+	"assetClass": "World",
 	"parentClass": "LevelScriptActor",
 	"blueprintType": "BPTYPE_LevelScript",
 	"graphs": [
@@ -13,7 +14,7 @@
 				{
 					"guid": "022155cb4a42f8573acd50be3798998f",
 					"class": "K2Node_CallFunction",
-					"title": "Add to Viewport",
+					"title": "AddToViewport",
 					"x": 1568,
 					"y": 416,
 					"comment": null,
@@ -115,6 +116,56 @@
 					]
 				},
 				{
+					"guid": "0f5836dd42386905216f869a0678fbee",
+					"class": "K2Node_GetSubsystem",
+					"title": "Get DiscoverySubsystem",
+					"x": 928,
+					"y": 1312,
+					"comment": null,
+					"pins": [
+						{
+							"id": "0f5836dd42386905216f869a0678fbee:o:ReturnValue",
+							"name": "ReturnValue",
+							"direction": "output",
+							"type": "object:/Script/ProjectAtlantis.DiscoverySubsystem",
+							"defaultValue": null,
+							"links": [
+								"b7ef9a6c46185e18aff4ba96194adcb7:i:self"
+							]
+						}
+					]
+				},
+				{
+					"guid": "2b069ca840d67987669bbb8c9819ebb0",
+					"class": "K2Node_Knot",
+					"title": "Reroute Node",
+					"x": 848,
+					"y": 1280,
+					"comment": null,
+					"pins": [
+						{
+							"id": "2b069ca840d67987669bbb8c9819ebb0:i:InputPin",
+							"name": "InputPin",
+							"direction": "input",
+							"type": "exec",
+							"defaultValue": null,
+							"links": [
+								"da013ce047e13ca65dc853836f7d1291:o:then_3"
+							]
+						},
+						{
+							"id": "2b069ca840d67987669bbb8c9819ebb0:o:OutputPin",
+							"name": "OutputPin",
+							"direction": "output",
+							"type": "exec",
+							"defaultValue": null,
+							"links": [
+								"b7ef9a6c46185e18aff4ba96194adcb7:i:execute"
+							]
+						}
+					]
+				},
+				{
 					"guid": "2d1d2b954ecda941047639afdaad9bb9",
 					"class": "K2Node_Event",
 					"title": "Event BeginPlay",
@@ -145,7 +196,7 @@
 				{
 					"guid": "2d382a204fa246d65c41d78d651e6f3f",
 					"class": "K2Node_CallFunction",
-					"title": "Add to Viewport",
+					"title": "AddToViewport",
 					"x": 1568,
 					"y": -16,
 					"comment": null,
@@ -191,7 +242,7 @@
 				{
 					"guid": "30a5726c4c1baf7520951e9f3a787155",
 					"class": "K2Node_CallFunction",
-					"title": "Get Player Controller",
+					"title": "GetPlayerController",
 					"x": 928,
 					"y": 528,
 					"comment": null,
@@ -263,6 +314,100 @@
 					]
 				},
 				{
+					"guid": "4c5639c845536c496ace73b2d6ba545b",
+					"class": "K2Node_CallFunction",
+					"title": "PrintString",
+					"x": 1904,
+					"y": 1248,
+					"comment": null,
+					"pins": [
+						{
+							"id": "4c5639c845536c496ace73b2d6ba545b:i:execute",
+							"name": "execute",
+							"direction": "input",
+							"type": "exec",
+							"defaultValue": null,
+							"links": [
+								"b7ef9a6c46185e18aff4ba96194adcb7:o:then"
+							]
+						},
+						{
+							"id": "4c5639c845536c496ace73b2d6ba545b:o:then",
+							"name": "then",
+							"direction": "output",
+							"type": "exec",
+							"defaultValue": null,
+							"links": []
+						},
+						{
+							"id": "4c5639c845536c496ace73b2d6ba545b:i:self",
+							"name": "self",
+							"direction": "input",
+							"type": "object:/Script/Engine.KismetSystemLibrary",
+							"defaultValue": "/Script/Engine.Default__KismetSystemLibrary",
+							"links": []
+						},
+						{
+							"id": "4c5639c845536c496ace73b2d6ba545b:i:WorldContextObject",
+							"name": "WorldContextObject",
+							"direction": "input",
+							"type": "object:/Script/CoreUObject.Object",
+							"defaultValue": null,
+							"links": []
+						},
+						{
+							"id": "4c5639c845536c496ace73b2d6ba545b:i:InString",
+							"name": "InString",
+							"direction": "input",
+							"type": "string",
+							"defaultValue": null,
+							"links": [
+								"f752264746cbdc76624cd982efc4f16c:o:ReturnValue"
+							]
+						},
+						{
+							"id": "4c5639c845536c496ace73b2d6ba545b:i:bPrintToScreen",
+							"name": "bPrintToScreen",
+							"direction": "input",
+							"type": "bool",
+							"defaultValue": "true",
+							"links": []
+						},
+						{
+							"id": "4c5639c845536c496ace73b2d6ba545b:i:bPrintToLog",
+							"name": "bPrintToLog",
+							"direction": "input",
+							"type": "bool",
+							"defaultValue": "true",
+							"links": []
+						},
+						{
+							"id": "4c5639c845536c496ace73b2d6ba545b:i:TextColor",
+							"name": "TextColor",
+							"direction": "input",
+							"type": "struct:/Script/CoreUObject.LinearColor",
+							"defaultValue": "(R=0.000000,G=0.660000,B=1.000000,A=1.000000)",
+							"links": []
+						},
+						{
+							"id": "4c5639c845536c496ace73b2d6ba545b:i:Duration",
+							"name": "Duration",
+							"direction": "input",
+							"type": "real:float",
+							"defaultValue": "2.000000",
+							"links": []
+						},
+						{
+							"id": "4c5639c845536c496ace73b2d6ba545b:i:Key",
+							"name": "Key",
+							"direction": "input",
+							"type": "name",
+							"defaultValue": "None",
+							"links": []
+						}
+					]
+				},
+				{
 					"guid": "6ea7cc154f4d4b8094de63bf4857797b",
 					"class": "K2Node_Knot",
 					"title": "Reroute Node",
@@ -295,7 +440,7 @@
 				{
 					"guid": "74ab54864e909cca09204a8713df49eb",
 					"class": "K2Node_CallFunction",
-					"title": "Get Player Controller",
+					"title": "GetPlayerController",
 					"x": 912,
 					"y": 96,
 					"comment": null,
@@ -337,10 +482,154 @@
 					]
 				},
 				{
+					"guid": "74b3b76d4475c82143a92ea3107f9308",
+					"class": "K2Node_GetEnumeratorNameAsString",
+					"title": "Enum to String",
+					"x": 1632,
+					"y": 1840,
+					"comment": null,
+					"pins": [
+						{
+							"id": "74b3b76d4475c82143a92ea3107f9308:i:Enumerator",
+							"name": "Enumerator",
+							"direction": "input",
+							"type": "byte:/Script/ProjectAtlantis.EDiscoveryOutcome",
+							"defaultValue": null,
+							"links": [
+								"819ebd8140670f97842b31a974104320:o:ReturnValue"
+							]
+						},
+						{
+							"id": "74b3b76d4475c82143a92ea3107f9308:o:ReturnValue",
+							"name": "ReturnValue",
+							"direction": "output",
+							"type": "string",
+							"defaultValue": null,
+							"links": [
+								"fce65a474725a5850a0fa6b61b130df2:i:InString"
+							]
+						}
+					]
+				},
+				{
+					"guid": "80df02144fd9f7e2b592d3b88a81a7ec",
+					"class": "K2Node_Knot",
+					"title": "Reroute Node",
+					"x": 560,
+					"y": 1808,
+					"comment": null,
+					"pins": [
+						{
+							"id": "80df02144fd9f7e2b592d3b88a81a7ec:i:InputPin",
+							"name": "InputPin",
+							"direction": "input",
+							"type": "exec",
+							"defaultValue": null,
+							"links": [
+								"da013ce047e13ca65dc853836f7d1291:o:then_4"
+							]
+						},
+						{
+							"id": "80df02144fd9f7e2b592d3b88a81a7ec:o:OutputPin",
+							"name": "OutputPin",
+							"direction": "output",
+							"type": "exec",
+							"defaultValue": null,
+							"links": [
+								"da0b2326454806d62b0af9b4e99015e7:i:InputPin"
+							]
+						}
+					]
+				},
+				{
+					"guid": "819ebd8140670f97842b31a974104320",
+					"class": "K2Node_CallFunction",
+					"title": "AcquireDiscoveryFromReference",
+					"x": 1232,
+					"y": 1760,
+					"comment": null,
+					"pins": [
+						{
+							"id": "819ebd8140670f97842b31a974104320:i:execute",
+							"name": "execute",
+							"direction": "input",
+							"type": "exec",
+							"defaultValue": null,
+							"links": [
+								"da0b2326454806d62b0af9b4e99015e7:o:OutputPin"
+							]
+						},
+						{
+							"id": "819ebd8140670f97842b31a974104320:o:then",
+							"name": "then",
+							"direction": "output",
+							"type": "exec",
+							"defaultValue": null,
+							"links": [
+								"fce65a474725a5850a0fa6b61b130df2:i:execute"
+							]
+						},
+						{
+							"id": "819ebd8140670f97842b31a974104320:i:self",
+							"name": "self",
+							"direction": "input",
+							"type": "object:/Script/ProjectAtlantis.DiscoverySubsystem",
+							"defaultValue": null,
+							"links": [
+								"f0e13b9946faa2359da85199af6446e5:o:ReturnValue"
+							]
+						},
+						{
+							"id": "819ebd8140670f97842b31a974104320:i:Reference",
+							"name": "Reference",
+							"direction": "input",
+							"type": "struct:/Script/ProjectAtlantis.DiscoveryReference",
+							"defaultValue": null,
+							"links": [
+								"ee18c8c642889b8df5eac696a5de0d20:o:TestDiscovery"
+							]
+						},
+						{
+							"id": "819ebd8140670f97842b31a974104320:i:SourceType",
+							"name": "SourceType",
+							"direction": "input",
+							"type": "byte:/Script/ProjectAtlantis.EDiscoverySourceType",
+							"defaultValue": "Scripted",
+							"links": []
+						},
+						{
+							"id": "819ebd8140670f97842b31a974104320:i:SourceId",
+							"name": "SourceId",
+							"direction": "input",
+							"type": "name",
+							"defaultValue": "JournalTest",
+							"links": []
+						},
+						{
+							"id": "819ebd8140670f97842b31a974104320:i:InputDiscoveryIds",
+							"name": "InputDiscoveryIds",
+							"direction": "input",
+							"type": "name[]",
+							"defaultValue": null,
+							"links": []
+						},
+						{
+							"id": "819ebd8140670f97842b31a974104320:o:ReturnValue",
+							"name": "ReturnValue",
+							"direction": "output",
+							"type": "byte:/Script/ProjectAtlantis.EDiscoveryOutcome",
+							"defaultValue": null,
+							"links": [
+								"74b3b76d4475c82143a92ea3107f9308:i:Enumerator"
+							]
+						}
+					]
+				},
+				{
 					"guid": "881d1b9c4f673d9664aa8d9b5b92db6d",
 					"class": "K2Node_Knot",
 					"title": "Reroute Node",
-					"x": 944,
+					"x": 1040,
 					"y": 464,
 					"comment": null,
 					"pins": [
@@ -416,6 +705,90 @@
 							"defaultValue": null,
 							"links": [
 								"6ea7cc154f4d4b8094de63bf4857797b:o:OutputPin"
+							]
+						}
+					]
+				},
+				{
+					"guid": "9536dd674ab2adf93c1a7896d104f80f",
+					"class": "K2Node_CallFunction",
+					"title": "AcquireDiscoveryFromReference",
+					"x": 2112,
+					"y": 1760,
+					"comment": null,
+					"pins": [
+						{
+							"id": "9536dd674ab2adf93c1a7896d104f80f:i:execute",
+							"name": "execute",
+							"direction": "input",
+							"type": "exec",
+							"defaultValue": null,
+							"links": [
+								"fce65a474725a5850a0fa6b61b130df2:o:then"
+							]
+						},
+						{
+							"id": "9536dd674ab2adf93c1a7896d104f80f:o:then",
+							"name": "then",
+							"direction": "output",
+							"type": "exec",
+							"defaultValue": null,
+							"links": [
+								"a7e78d8143a20c9fd0760fbd602015ee:i:execute"
+							]
+						},
+						{
+							"id": "9536dd674ab2adf93c1a7896d104f80f:i:self",
+							"name": "self",
+							"direction": "input",
+							"type": "object:/Script/ProjectAtlantis.DiscoverySubsystem",
+							"defaultValue": null,
+							"links": [
+								"e9c6da324515b884a82b7ba4ffd72506:o:OutputPin"
+							]
+						},
+						{
+							"id": "9536dd674ab2adf93c1a7896d104f80f:i:Reference",
+							"name": "Reference",
+							"direction": "input",
+							"type": "struct:/Script/ProjectAtlantis.DiscoveryReference",
+							"defaultValue": null,
+							"links": [
+								"be8ebbc74be7e7a3591da09d0ad5f708:o:OutputPin"
+							]
+						},
+						{
+							"id": "9536dd674ab2adf93c1a7896d104f80f:i:SourceType",
+							"name": "SourceType",
+							"direction": "input",
+							"type": "byte:/Script/ProjectAtlantis.EDiscoverySourceType",
+							"defaultValue": "Scripted",
+							"links": []
+						},
+						{
+							"id": "9536dd674ab2adf93c1a7896d104f80f:i:SourceId",
+							"name": "SourceId",
+							"direction": "input",
+							"type": "name",
+							"defaultValue": "JournalTest",
+							"links": []
+						},
+						{
+							"id": "9536dd674ab2adf93c1a7896d104f80f:i:InputDiscoveryIds",
+							"name": "InputDiscoveryIds",
+							"direction": "input",
+							"type": "name[]",
+							"defaultValue": null,
+							"links": []
+						},
+						{
+							"id": "9536dd674ab2adf93c1a7896d104f80f:o:ReturnValue",
+							"name": "ReturnValue",
+							"direction": "output",
+							"type": "byte:/Script/ProjectAtlantis.EDiscoveryOutcome",
+							"defaultValue": null,
+							"links": [
+								"d080ba714e683c9a8140ef8bb6e1cecc:i:Enumerator"
 							]
 						}
 					]
@@ -503,7 +876,7 @@
 				{
 					"guid": "a6cf5c6846b8cb2357653c893dd745a9",
 					"class": "K2Node_CallFunction",
-					"title": "Get Player Controller",
+					"title": "GetPlayerController",
 					"x": 928,
 					"y": 848,
 					"comment": null,
@@ -546,12 +919,106 @@
 					]
 				},
 				{
+					"guid": "a7e78d8143a20c9fd0760fbd602015ee",
+					"class": "K2Node_CallFunction",
+					"title": "PrintString",
+					"x": 2784,
+					"y": 1776,
+					"comment": null,
+					"pins": [
+						{
+							"id": "a7e78d8143a20c9fd0760fbd602015ee:i:execute",
+							"name": "execute",
+							"direction": "input",
+							"type": "exec",
+							"defaultValue": null,
+							"links": [
+								"9536dd674ab2adf93c1a7896d104f80f:o:then"
+							]
+						},
+						{
+							"id": "a7e78d8143a20c9fd0760fbd602015ee:o:then",
+							"name": "then",
+							"direction": "output",
+							"type": "exec",
+							"defaultValue": null,
+							"links": []
+						},
+						{
+							"id": "a7e78d8143a20c9fd0760fbd602015ee:i:self",
+							"name": "self",
+							"direction": "input",
+							"type": "object:/Script/Engine.KismetSystemLibrary",
+							"defaultValue": "/Script/Engine.Default__KismetSystemLibrary",
+							"links": []
+						},
+						{
+							"id": "a7e78d8143a20c9fd0760fbd602015ee:i:WorldContextObject",
+							"name": "WorldContextObject",
+							"direction": "input",
+							"type": "object:/Script/CoreUObject.Object",
+							"defaultValue": null,
+							"links": []
+						},
+						{
+							"id": "a7e78d8143a20c9fd0760fbd602015ee:i:InString",
+							"name": "InString",
+							"direction": "input",
+							"type": "string",
+							"defaultValue": null,
+							"links": [
+								"d080ba714e683c9a8140ef8bb6e1cecc:o:ReturnValue"
+							]
+						},
+						{
+							"id": "a7e78d8143a20c9fd0760fbd602015ee:i:bPrintToScreen",
+							"name": "bPrintToScreen",
+							"direction": "input",
+							"type": "bool",
+							"defaultValue": "true",
+							"links": []
+						},
+						{
+							"id": "a7e78d8143a20c9fd0760fbd602015ee:i:bPrintToLog",
+							"name": "bPrintToLog",
+							"direction": "input",
+							"type": "bool",
+							"defaultValue": "true",
+							"links": []
+						},
+						{
+							"id": "a7e78d8143a20c9fd0760fbd602015ee:i:TextColor",
+							"name": "TextColor",
+							"direction": "input",
+							"type": "struct:/Script/CoreUObject.LinearColor",
+							"defaultValue": "(R=0.000000,G=0.660000,B=1.000000,A=1.000000)",
+							"links": []
+						},
+						{
+							"id": "a7e78d8143a20c9fd0760fbd602015ee:i:Duration",
+							"name": "Duration",
+							"direction": "input",
+							"type": "real:float",
+							"defaultValue": "2.000000",
+							"links": []
+						},
+						{
+							"id": "a7e78d8143a20c9fd0760fbd602015ee:i:Key",
+							"name": "Key",
+							"direction": "input",
+							"type": "name",
+							"defaultValue": "None",
+							"links": []
+						}
+					]
+				},
+				{
 					"guid": "ad14637149ae649f2e7b2093dba82bdd",
 					"class": "K2Node_Event",
 					"title": "Event Tick",
 					"x": 0,
-					"y": 208,
-					"comment": "This node is disabled and will not be called.\nDrag off pins to build functionality.",
+					"y": 288,
+					"comment": "This node is disabled and will not be called.\r\nDrag off pins to build functionality.",
 					"pins": [
 						{
 							"id": "ad14637149ae649f2e7b2093dba82bdd:o:OutputDelegate",
@@ -580,10 +1047,184 @@
 					]
 				},
 				{
+					"guid": "b5d19e5243ec72ecb6ff07b945042e07",
+					"class": "K2Node_Knot",
+					"title": "Reroute Node",
+					"x": 1168,
+					"y": 2048,
+					"comment": null,
+					"pins": [
+						{
+							"id": "b5d19e5243ec72ecb6ff07b945042e07:i:InputPin",
+							"name": "InputPin",
+							"direction": "input",
+							"type": "struct:/Script/ProjectAtlantis.DiscoveryReference",
+							"defaultValue": null,
+							"links": [
+								"ee18c8c642889b8df5eac696a5de0d20:o:TestDiscovery"
+							]
+						},
+						{
+							"id": "b5d19e5243ec72ecb6ff07b945042e07:o:OutputPin",
+							"name": "OutputPin",
+							"direction": "output",
+							"type": "struct:/Script/ProjectAtlantis.DiscoveryReference",
+							"defaultValue": null,
+							"links": [
+								"be8ebbc74be7e7a3591da09d0ad5f708:i:InputPin"
+							]
+						}
+					]
+				},
+				{
+					"guid": "b5d2c3194dc6fca98a7cd3b988b27e60",
+					"class": "K2Node_Knot",
+					"title": "Reroute Node",
+					"x": 1200,
+					"y": 2032,
+					"comment": null,
+					"pins": [
+						{
+							"id": "b5d2c3194dc6fca98a7cd3b988b27e60:i:InputPin",
+							"name": "InputPin",
+							"direction": "input",
+							"type": "object:/Script/ProjectAtlantis.DiscoverySubsystem",
+							"defaultValue": null,
+							"links": [
+								"f0e13b9946faa2359da85199af6446e5:o:ReturnValue"
+							]
+						},
+						{
+							"id": "b5d2c3194dc6fca98a7cd3b988b27e60:o:OutputPin",
+							"name": "OutputPin",
+							"direction": "output",
+							"type": "object:/Script/ProjectAtlantis.DiscoverySubsystem",
+							"defaultValue": null,
+							"links": [
+								"e9c6da324515b884a82b7ba4ffd72506:i:InputPin"
+							]
+						}
+					]
+				},
+				{
+					"guid": "b7ef9a6c46185e18aff4ba96194adcb7",
+					"class": "K2Node_CallFunction",
+					"title": "AcquireDiscoveryFromReference",
+					"x": 1232,
+					"y": 1232,
+					"comment": null,
+					"pins": [
+						{
+							"id": "b7ef9a6c46185e18aff4ba96194adcb7:i:execute",
+							"name": "execute",
+							"direction": "input",
+							"type": "exec",
+							"defaultValue": null,
+							"links": [
+								"2b069ca840d67987669bbb8c9819ebb0:o:OutputPin"
+							]
+						},
+						{
+							"id": "b7ef9a6c46185e18aff4ba96194adcb7:o:then",
+							"name": "then",
+							"direction": "output",
+							"type": "exec",
+							"defaultValue": null,
+							"links": [
+								"4c5639c845536c496ace73b2d6ba545b:i:execute"
+							]
+						},
+						{
+							"id": "b7ef9a6c46185e18aff4ba96194adcb7:i:self",
+							"name": "self",
+							"direction": "input",
+							"type": "object:/Script/ProjectAtlantis.DiscoverySubsystem",
+							"defaultValue": null,
+							"links": [
+								"0f5836dd42386905216f869a0678fbee:o:ReturnValue"
+							]
+						},
+						{
+							"id": "b7ef9a6c46185e18aff4ba96194adcb7:i:Reference",
+							"name": "Reference",
+							"direction": "input",
+							"type": "struct:/Script/ProjectAtlantis.DiscoveryReference",
+							"defaultValue": null,
+							"links": [
+								"fe74190e4cd63545269920bd5a5ff50c:o:TestDiscovery"
+							]
+						},
+						{
+							"id": "b7ef9a6c46185e18aff4ba96194adcb7:i:SourceType",
+							"name": "SourceType",
+							"direction": "input",
+							"type": "byte:/Script/ProjectAtlantis.EDiscoverySourceType",
+							"defaultValue": "Scripted",
+							"links": []
+						},
+						{
+							"id": "b7ef9a6c46185e18aff4ba96194adcb7:i:SourceId",
+							"name": "SourceId",
+							"direction": "input",
+							"type": "name",
+							"defaultValue": "JournalTest",
+							"links": []
+						},
+						{
+							"id": "b7ef9a6c46185e18aff4ba96194adcb7:i:InputDiscoveryIds",
+							"name": "InputDiscoveryIds",
+							"direction": "input",
+							"type": "name[]",
+							"defaultValue": null,
+							"links": []
+						},
+						{
+							"id": "b7ef9a6c46185e18aff4ba96194adcb7:o:ReturnValue",
+							"name": "ReturnValue",
+							"direction": "output",
+							"type": "byte:/Script/ProjectAtlantis.EDiscoveryOutcome",
+							"defaultValue": null,
+							"links": [
+								"f752264746cbdc76624cd982efc4f16c:i:Enumerator"
+							]
+						}
+					]
+				},
+				{
+					"guid": "be8ebbc74be7e7a3591da09d0ad5f708",
+					"class": "K2Node_Knot",
+					"title": "Reroute Node",
+					"x": 2016,
+					"y": 2048,
+					"comment": null,
+					"pins": [
+						{
+							"id": "be8ebbc74be7e7a3591da09d0ad5f708:i:InputPin",
+							"name": "InputPin",
+							"direction": "input",
+							"type": "struct:/Script/ProjectAtlantis.DiscoveryReference",
+							"defaultValue": null,
+							"links": [
+								"b5d19e5243ec72ecb6ff07b945042e07:o:OutputPin"
+							]
+						},
+						{
+							"id": "be8ebbc74be7e7a3591da09d0ad5f708:o:OutputPin",
+							"name": "OutputPin",
+							"direction": "output",
+							"type": "struct:/Script/ProjectAtlantis.DiscoveryReference",
+							"defaultValue": null,
+							"links": [
+								"9536dd674ab2adf93c1a7896d104f80f:i:Reference"
+							]
+						}
+					]
+				},
+				{
 					"guid": "c16a056347d3271e41a3489ed3bf359a",
 					"class": "K2Node_Knot",
 					"title": "Reroute Node",
-					"x": 944,
+					"x": 1008,
 					"y": 784,
 					"comment": null,
 					"pins": [
@@ -605,6 +1246,36 @@
 							"defaultValue": null,
 							"links": [
 								"9820ab85412f749c318e4fa38bcba4c4:i:execute"
+							]
+						}
+					]
+				},
+				{
+					"guid": "d080ba714e683c9a8140ef8bb6e1cecc",
+					"class": "K2Node_GetEnumeratorNameAsString",
+					"title": "Enum to String",
+					"x": 2512,
+					"y": 1840,
+					"comment": null,
+					"pins": [
+						{
+							"id": "d080ba714e683c9a8140ef8bb6e1cecc:i:Enumerator",
+							"name": "Enumerator",
+							"direction": "input",
+							"type": "byte:/Script/ProjectAtlantis.EDiscoveryOutcome",
+							"defaultValue": null,
+							"links": [
+								"9536dd674ab2adf93c1a7896d104f80f:o:ReturnValue"
+							]
+						},
+						{
+							"id": "d080ba714e683c9a8140ef8bb6e1cecc:o:ReturnValue",
+							"name": "ReturnValue",
+							"direction": "output",
+							"type": "string",
+							"defaultValue": null,
+							"links": [
+								"a7e78d8143a20c9fd0760fbd602015ee:i:InString"
 							]
 						}
 					]
@@ -686,6 +1357,115 @@
 							"links": [
 								"c16a056347d3271e41a3489ed3bf359a:i:InputPin"
 							]
+						},
+						{
+							"id": "da013ce047e13ca65dc853836f7d1291:o:then_3",
+							"name": "then_3",
+							"direction": "output",
+							"type": "exec",
+							"defaultValue": null,
+							"links": [
+								"2b069ca840d67987669bbb8c9819ebb0:i:InputPin"
+							]
+						},
+						{
+							"id": "da013ce047e13ca65dc853836f7d1291:o:then_4",
+							"name": "then_4",
+							"direction": "output",
+							"type": "exec",
+							"defaultValue": null,
+							"links": [
+								"80df02144fd9f7e2b592d3b88a81a7ec:i:InputPin"
+							]
+						}
+					]
+				},
+				{
+					"guid": "da0b2326454806d62b0af9b4e99015e7",
+					"class": "K2Node_Knot",
+					"title": "Reroute Node",
+					"x": 1088,
+					"y": 1808,
+					"comment": null,
+					"pins": [
+						{
+							"id": "da0b2326454806d62b0af9b4e99015e7:i:InputPin",
+							"name": "InputPin",
+							"direction": "input",
+							"type": "exec",
+							"defaultValue": null,
+							"links": [
+								"80df02144fd9f7e2b592d3b88a81a7ec:o:OutputPin"
+							]
+						},
+						{
+							"id": "da0b2326454806d62b0af9b4e99015e7:o:OutputPin",
+							"name": "OutputPin",
+							"direction": "output",
+							"type": "exec",
+							"defaultValue": null,
+							"links": [
+								"819ebd8140670f97842b31a974104320:i:execute"
+							]
+						}
+					]
+				},
+				{
+					"guid": "e9c6da324515b884a82b7ba4ffd72506",
+					"class": "K2Node_Knot",
+					"title": "Reroute Node",
+					"x": 1984,
+					"y": 2032,
+					"comment": null,
+					"pins": [
+						{
+							"id": "e9c6da324515b884a82b7ba4ffd72506:i:InputPin",
+							"name": "InputPin",
+							"direction": "input",
+							"type": "object:/Script/ProjectAtlantis.DiscoverySubsystem",
+							"defaultValue": null,
+							"links": [
+								"b5d2c3194dc6fca98a7cd3b988b27e60:o:OutputPin"
+							]
+						},
+						{
+							"id": "e9c6da324515b884a82b7ba4ffd72506:o:OutputPin",
+							"name": "OutputPin",
+							"direction": "output",
+							"type": "object:/Script/ProjectAtlantis.DiscoverySubsystem",
+							"defaultValue": null,
+							"links": [
+								"9536dd674ab2adf93c1a7896d104f80f:i:self"
+							]
+						}
+					]
+				},
+				{
+					"guid": "ee18c8c642889b8df5eac696a5de0d20",
+					"class": "K2Node_VariableGet",
+					"title": "Get TestDiscovery",
+					"x": 992,
+					"y": 1936,
+					"comment": null,
+					"pins": [
+						{
+							"id": "ee18c8c642889b8df5eac696a5de0d20:o:TestDiscovery",
+							"name": "TestDiscovery",
+							"direction": "output",
+							"type": "struct:/Script/ProjectAtlantis.DiscoveryReference",
+							"defaultValue": null,
+							"links": [
+								"819ebd8140670f97842b31a974104320:i:Reference",
+								"b5d19e5243ec72ecb6ff07b945042e07:i:InputPin"
+							]
+						},
+						{
+							"id": "ee18c8c642889b8df5eac696a5de0d20:i:self",
+							"name": "self",
+							"direction": "input",
+							"type": "object:/Game/ProjectAtlantis/Maps/L_JournalTest.L_JournalTest_C",
+							"defaultValue": null,
+							"links": []
 						}
 					]
 				},
@@ -721,7 +1501,7 @@
 							"id": "f0dab8754a48b668606cd5974e74bfe5:i:Class",
 							"name": "Class",
 							"direction": "input",
-							"type": "class:/Script/UMG.UserWidget",
+							"type": "Class:/Script/UMG.UserWidget",
 							"defaultValue": "/Game/ProjectAtlantis/UI/WBP_Journal.WBP_Journal_C",
 							"links": []
 						},
@@ -746,6 +1526,181 @@
 							]
 						}
 					]
+				},
+				{
+					"guid": "f0e13b9946faa2359da85199af6446e5",
+					"class": "K2Node_GetSubsystem",
+					"title": "Get DiscoverySubsystem",
+					"x": 928,
+					"y": 1840,
+					"comment": null,
+					"pins": [
+						{
+							"id": "f0e13b9946faa2359da85199af6446e5:o:ReturnValue",
+							"name": "ReturnValue",
+							"direction": "output",
+							"type": "object:/Script/ProjectAtlantis.DiscoverySubsystem",
+							"defaultValue": null,
+							"links": [
+								"819ebd8140670f97842b31a974104320:i:self",
+								"b5d2c3194dc6fca98a7cd3b988b27e60:i:InputPin"
+							]
+						}
+					]
+				},
+				{
+					"guid": "f752264746cbdc76624cd982efc4f16c",
+					"class": "K2Node_GetEnumeratorNameAsString",
+					"title": "Enum to String",
+					"x": 1632,
+					"y": 1312,
+					"comment": null,
+					"pins": [
+						{
+							"id": "f752264746cbdc76624cd982efc4f16c:i:Enumerator",
+							"name": "Enumerator",
+							"direction": "input",
+							"type": "byte",
+							"defaultValue": null,
+							"links": [
+								"b7ef9a6c46185e18aff4ba96194adcb7:o:ReturnValue"
+							]
+						},
+						{
+							"id": "f752264746cbdc76624cd982efc4f16c:o:ReturnValue",
+							"name": "ReturnValue",
+							"direction": "output",
+							"type": "string",
+							"defaultValue": null,
+							"links": [
+								"4c5639c845536c496ace73b2d6ba545b:i:InString"
+							]
+						}
+					]
+				},
+				{
+					"guid": "fce65a474725a5850a0fa6b61b130df2",
+					"class": "K2Node_CallFunction",
+					"title": "PrintString",
+					"x": 1904,
+					"y": 1776,
+					"comment": null,
+					"pins": [
+						{
+							"id": "fce65a474725a5850a0fa6b61b130df2:i:execute",
+							"name": "execute",
+							"direction": "input",
+							"type": "exec",
+							"defaultValue": null,
+							"links": [
+								"819ebd8140670f97842b31a974104320:o:then"
+							]
+						},
+						{
+							"id": "fce65a474725a5850a0fa6b61b130df2:o:then",
+							"name": "then",
+							"direction": "output",
+							"type": "exec",
+							"defaultValue": null,
+							"links": [
+								"9536dd674ab2adf93c1a7896d104f80f:i:execute"
+							]
+						},
+						{
+							"id": "fce65a474725a5850a0fa6b61b130df2:i:self",
+							"name": "self",
+							"direction": "input",
+							"type": "object:/Script/Engine.KismetSystemLibrary",
+							"defaultValue": "/Script/Engine.Default__KismetSystemLibrary",
+							"links": []
+						},
+						{
+							"id": "fce65a474725a5850a0fa6b61b130df2:i:WorldContextObject",
+							"name": "WorldContextObject",
+							"direction": "input",
+							"type": "object:/Script/CoreUObject.Object",
+							"defaultValue": null,
+							"links": []
+						},
+						{
+							"id": "fce65a474725a5850a0fa6b61b130df2:i:InString",
+							"name": "InString",
+							"direction": "input",
+							"type": "string",
+							"defaultValue": null,
+							"links": [
+								"74b3b76d4475c82143a92ea3107f9308:o:ReturnValue"
+							]
+						},
+						{
+							"id": "fce65a474725a5850a0fa6b61b130df2:i:bPrintToScreen",
+							"name": "bPrintToScreen",
+							"direction": "input",
+							"type": "bool",
+							"defaultValue": "true",
+							"links": []
+						},
+						{
+							"id": "fce65a474725a5850a0fa6b61b130df2:i:bPrintToLog",
+							"name": "bPrintToLog",
+							"direction": "input",
+							"type": "bool",
+							"defaultValue": "true",
+							"links": []
+						},
+						{
+							"id": "fce65a474725a5850a0fa6b61b130df2:i:TextColor",
+							"name": "TextColor",
+							"direction": "input",
+							"type": "struct:/Script/CoreUObject.LinearColor",
+							"defaultValue": "(R=0.000000,G=0.660000,B=1.000000,A=1.000000)",
+							"links": []
+						},
+						{
+							"id": "fce65a474725a5850a0fa6b61b130df2:i:Duration",
+							"name": "Duration",
+							"direction": "input",
+							"type": "real:float",
+							"defaultValue": "2.000000",
+							"links": []
+						},
+						{
+							"id": "fce65a474725a5850a0fa6b61b130df2:i:Key",
+							"name": "Key",
+							"direction": "input",
+							"type": "name",
+							"defaultValue": "None",
+							"links": []
+						}
+					]
+				},
+				{
+					"guid": "fe74190e4cd63545269920bd5a5ff50c",
+					"class": "K2Node_VariableGet",
+					"title": "Get TestDiscovery",
+					"x": 992,
+					"y": 1408,
+					"comment": null,
+					"pins": [
+						{
+							"id": "fe74190e4cd63545269920bd5a5ff50c:o:TestDiscovery",
+							"name": "TestDiscovery",
+							"direction": "output",
+							"type": "struct:/Script/ProjectAtlantis.DiscoveryReference",
+							"defaultValue": null,
+							"links": [
+								"b7ef9a6c46185e18aff4ba96194adcb7:i:Reference"
+							]
+						},
+						{
+							"id": "fe74190e4cd63545269920bd5a5ff50c:i:self",
+							"name": "self",
+							"direction": "input",
+							"type": "object:/Game/ProjectAtlantis/Maps/L_JournalTest.L_JournalTest_C",
+							"defaultValue": null,
+							"links": []
+						}
+					]
 				}
 			],
 			"comments": [
@@ -756,6 +1711,14 @@
 					"y": -112,
 					"width": 944,
 					"height": 400
+				},
+				{
+					"guid": "1dd7767c4bf40e39c9b5cb979cc448ae",
+					"text": "Test Duplicate Discovery",
+					"x": 896,
+					"y": 1696,
+					"width": 2064,
+					"height": 416
 				},
 				{
 					"guid": "3b7d721640a9370e9f6e40bc5e24c3dd",
@@ -772,8 +1735,387 @@
 					"y": 352,
 					"width": 944,
 					"height": 272
+				},
+				{
+					"guid": "b34fa85b43b35dd8aa5466b683e196f0",
+					"text": "Get and Print Discovery",
+					"x": 896,
+					"y": 1168,
+					"width": 1232,
+					"height": 464
 				}
 			]
 		}
-	]
+	],
+	"properties":
+	{
+		"worldSettings":
+		{
+			"VisibilityCellSize": 200,
+			"VisibilityAggressiveness": "VIS_LeastAggressive",
+			"bPrecomputeVisibility": false,
+			"bPlaceCellsOnlyAlongCameraTracks": false,
+			"bEnableWorldBoundsChecks": true,
+			"bEnableNavigationSystem": true,
+			"bEnableAISystem": true,
+			"bUseAutomaticUGCNavigation": false,
+			"bEnableWorldComposition": false,
+			"bUseClientSideLevelStreamingVolumes": false,
+			"bEnableWorldOriginRebasing": false,
+			"bGlobalGravitySet": false,
+			"bMinimizeBSPSections": false,
+			"bForceNoPrecomputedLighting": false,
+			"bForceVolumetricLightmapsOnly": false,
+			"bHighPriorityLoading": false,
+			"bHighPriorityLoadingLocal": false,
+			"bOverrideDefaultBroadphaseSettings": false,
+			"bGenerateSingleClusterForLevel": false,
+			"DynamicLoadingRangeScaling":
+			{
+				"bEnabled": false,
+				"InitialDynamicLoadingRangeScaling": 100,
+				"DynamicLoadingRangeScalingDelay": 0,
+				"DynamicLoadingRangeScalingDuration": 10
+			},
+			"bHideEnableStreamingWarning": false,
+			"bIncludeGridSizeInNameForFoliageActors": false,
+			"bIncludeGridSizeInNameForPartitionedActors": false,
+			"bReuseAddressAndPort": false,
+			"AISystemClass": "/Script/AIModule.AISystem",
+			"LevelInstancePivotOffset":
+			{
+				"X": 0,
+				"Y": 0,
+				"Z": 0
+			},
+			"NavigationSystemConfig":
+			{
+				"_class": "NavigationSystemModuleConfig",
+				"_name": "NavigationSystemModuleConfig_0",
+				"bDirtyNavDataPackageOnNavigationGenerationFinished": false,
+				"bStrictlyStatic": false,
+				"bCreateOnClient": false,
+				"bAutoSpawnMissingNavData": true,
+				"bSpawnNavDataInNavBoundsLevel": false,
+				"NavigationSystemClass": "/Script/NavigationSystem.NavigationSystemV1",
+				"SupportedAgentsMask":
+				{
+					"bSupportsAgent0": true,
+					"bSupportsAgent1": true,
+					"bSupportsAgent2": true,
+					"bSupportsAgent3": true,
+					"bSupportsAgent4": true,
+					"bSupportsAgent5": true,
+					"bSupportsAgent6": true,
+					"bSupportsAgent7": true,
+					"bSupportsAgent8": true,
+					"bSupportsAgent9": true,
+					"bSupportsAgent10": true,
+					"bSupportsAgent11": true,
+					"bSupportsAgent12": true,
+					"bSupportsAgent13": true,
+					"bSupportsAgent14": true,
+					"bSupportsAgent15": true,
+					"bSupportsAgent16": true,
+					"bSupportsAgent17": true,
+					"bSupportsAgent18": true,
+					"bSupportsAgent19": true,
+					"bSupportsAgent20": true,
+					"bSupportsAgent21": true,
+					"bSupportsAgent22": true,
+					"bSupportsAgent23": true,
+					"bSupportsAgent24": true,
+					"bSupportsAgent25": true,
+					"bSupportsAgent26": true,
+					"bSupportsAgent27": true,
+					"bSupportsAgent28": true,
+					"bSupportsAgent29": true,
+					"bSupportsAgent30": true
+				},
+				"DefaultAgentName": "None",
+				"bIsOverriden": false
+			},
+			"WorldPartition": null,
+			"InstancedFoliageGridSize": 25600,
+			"LandscapeSplineMeshesGridSize": 25600,
+			"NavigationDataChunkGridSize": 102400,
+			"NavigationDataBuilderLoadingCellSize": 409600,
+			"DefaultPlacementGridSize": 25600,
+			"BaseNavmeshDataLayers": [],
+			"WorldToMeters": 100,
+			"KillZ": -1048575,
+			"KillZDamageType": "/Engine/EngineDamageTypes/DmgTypeBP_Environmental.DmgTypeBP_Environmental_C",
+			"GlobalGravityZ": 0,
+			"DefaultPhysicsVolumeClass": "/Script/Engine.DefaultPhysicsVolume",
+			"PhysicsCollisionHandlerClass": null,
+			"DefaultGameMode": null,
+			"GameNetworkManagerClass": "/Script/Engine.GameNetworkManager",
+			"PackedLightAndShadowMapTextureSize": 1024,
+			"DefaultColorScale":
+			{
+				"X": 1,
+				"Y": 1,
+				"Z": 1
+			},
+			"DefaultMaxDistanceFieldOcclusionDistance": 600,
+			"GlobalDistanceFieldViewDistance": 20000,
+			"DynamicIndirectShadowsSelfShadowingIntensity": 0.80000000000000004,
+			"LightmassSettings":
+			{
+				"StaticLightingLevelScale": 1,
+				"NumIndirectLightingBounces": 3,
+				"NumSkyLightingBounces": 1,
+				"IndirectLightingQuality": 1,
+				"IndirectLightingSmoothness": 1,
+				"EnvironmentColor":
+				{
+					"B": 0,
+					"G": 0,
+					"R": 0,
+					"A": 0
+				},
+				"EnvironmentIntensity": 1,
+				"EmissiveBoost": 1,
+				"DiffuseBoost": 1,
+				"VolumeLightingMethod": "VLM_VolumetricLightmap",
+				"bUseAmbientOcclusion": false,
+				"bGenerateAmbientOcclusionMaterialMask": false,
+				"bVisualizeMaterialDiffuse": false,
+				"bVisualizeAmbientOcclusion": false,
+				"bCompressLightmaps": true,
+				"VolumetricLightmapDetailCellSize": 200,
+				"VolumetricLightmapMaximumBrickMemoryMb": 30,
+				"VolumetricLightmapLoadingCellSize": 3200,
+				"VolumetricLightmapSphericalHarmonicSmoothing": 0.02,
+				"VolumeLightSamplePlacementScale": 1,
+				"DirectIlluminationOcclusionFraction": 0.5,
+				"IndirectIlluminationOcclusionFraction": 1,
+				"OcclusionExponent": 1,
+				"FullyOccludedSamplesFraction": 1,
+				"MaxOcclusionDistance": 200
+			},
+			"VolumetricLightmapLoadingRange": 6400,
+			"NaniteSettings":
+			{
+				"bAllowMaskedMaterials": true
+			},
+			"DefaultReverbSettings":
+			{
+				"bApplyReverb": true,
+				"ReverbEffect": null,
+				"ReverbPluginEffect": null,
+				"Volume": 0.5,
+				"FadeTime": 2
+			},
+			"DefaultAmbientZoneSettings":
+			{
+				"bIsWorldSettings": true,
+				"ExteriorVolume": 1,
+				"ExteriorTime": 0.5,
+				"ExteriorLPF": 20000,
+				"ExteriorLPFTime": 0.5,
+				"InteriorVolume": 1,
+				"InteriorTime": 0.5,
+				"InteriorLPF": 20000,
+				"InteriorLPFTime": 0.5
+			},
+			"DefaultBaseSoundMix": null,
+			"HLODSetupAsset": null,
+			"OverrideBaseMaterial": null,
+			"HierarchicalLODSetup": [],
+			"NumHLODLevels": 0,
+			"HLODBakingTransform":
+			{
+				"Rotation":
+				{
+					"X": 0,
+					"Y": 0,
+					"Z": 0,
+					"W": 1
+				},
+				"Translation":
+				{
+					"X": 0,
+					"Y": 0,
+					"Z": 0
+				},
+				"Scale3D":
+				{
+					"X": 1,
+					"Y": 1,
+					"Z": 1
+				}
+			},
+			"BookMarks": null,
+			"MinGlobalTimeDilation": 0.0001,
+			"MaxGlobalTimeDilation": 20,
+			"MinCinematicTimeDilation": 0.0001,
+			"MaxCinematicTimeDilation": 20,
+			"MinUndilatedFrameTime": 0.00050000000000000001,
+			"MaxUndilatedFrameTime": 0.40000000000000002,
+			"BroadphaseSettings":
+			{
+				"bUseMBPOnClient": false,
+				"bUseMBPOnServer": false,
+				"bUseMBPOuterBounds": false,
+				"MBPBounds":
+				{
+					"Min":
+					{
+						"X": 0,
+						"Y": 0,
+						"Z": 0
+					},
+					"Max":
+					{
+						"X": 0,
+						"Y": 0,
+						"Z": 0
+					},
+					"IsValid": false
+				},
+				"MBPOuterBounds":
+				{
+					"Min":
+					{
+						"X": 0,
+						"Y": 0,
+						"Z": 0
+					},
+					"Max":
+					{
+						"X": 0,
+						"Y": 0,
+						"Z": 0
+					},
+					"IsValid": false
+				},
+				"MBPNumSubdivs": 2
+			},
+			"ReplicationViewers": [],
+			"AssetUserData": [],
+			"AssetUserDataEditorOnly": [],
+			"DefaultWorldPartitionSettings":
+			{
+				"LoadedEditorRegions": [],
+				"LoadedEditorLocationVolumes": [],
+				"NotLoadedDataLayers": [],
+				"LoadedDataLayers": [],
+				"bForceDisableDynamicLoadingRangeScaling": false
+			},
+			"MaxNumberOfBookmarks": 10,
+			"DefaultBookmarkClass": "/Script/Engine.BookMark",
+			"BookmarkArray": [
+				null,
+				null,
+				null,
+				null,
+				null,
+				null,
+				null,
+				null,
+				null,
+				null
+			],
+			"LastBookmarkClass": "/Script/Engine.BookMark",
+			"DefaultBookmark": null,
+			"SpriteComponent": null,
+			"PrimaryActorTick":
+			{
+				"TickGroup": "TG_PrePhysics",
+				"EndTickGroup": "TG_PrePhysics",
+				"bTickEvenWhenPaused": false,
+				"bCanEverTick": false,
+				"bStartWithTickEnabled": true,
+				"bAllowTickOnDedicatedServer": true,
+				"TickInterval": 0
+			},
+			"bNetTemporary": false,
+			"bOnlyRelevantToOwner": false,
+			"bAlwaysRelevant": true,
+			"bReplicateMovement": false,
+			"bCallPreReplication": true,
+			"bCallPreReplicationForReplay": true,
+			"bHidden": false,
+			"bTearOff": false,
+			"bForceNetAddressable": false,
+			"bIsMainWorldOnly": false,
+			"bNetLoadOnClient": true,
+			"bNetUseOwnerRelevancy": false,
+			"bRelevantForNetworkReplays": true,
+			"bRelevantForLevelBounds": true,
+			"bReplayRewindable": true,
+			"bAllowTickBeforeBeginPlay": true,
+			"bAutoDestroyWhenFinished": false,
+			"bCanBeDamaged": false,
+			"bBlockInput": false,
+			"bCollideWhenPlacing": false,
+			"bFindCameraComponentWhenViewTarget": true,
+			"bGenerateOverlapEventsDuringLevelStreaming": false,
+			"bIgnoresOriginShifting": false,
+			"bEnableAutoLODGeneration": false,
+			"bIsEditorOnlyActor": false,
+			"bReplicates": true,
+			"bCanBeInCluster": false,
+			"bMigratingAsset": false,
+			"bAllowReceiveTickEventOnDedicatedServer": true,
+			"bReplicateUsingRegisteredSubObjectList": false,
+			"bActorEnableCollision": true,
+			"bAsyncPhysicsTickEnabled": false,
+			"UpdateOverlapsMethodDuringLevelStreaming": "UseConfigDefault",
+			"DefaultUpdateOverlapsMethodDuringLevelStreaming": "OnlyUpdateMovable",
+			"InitialLifeSpan": 0,
+			"CustomTimeDilation": 1,
+			"RayTracingGroupId": -1,
+			"RuntimeGrid": "None",
+			"ReplicatedMovement":
+			{
+				"LocationQuantizationLevel": "RoundWholeNumber",
+				"VelocityQuantizationLevel": "RoundWholeNumber",
+				"RotationQuantizationLevel": "ByteComponents"
+			},
+			"Owner": null,
+			"NetDriverName": "GameNetDriver",
+			"Role": "ROLE_Authority",
+			"NetDormancy": "DORM_Awake",
+			"SpawnCollisionHandlingMethod": "AlwaysSpawn",
+			"AutoReceiveInput": "Disabled",
+			"InputPriority": 0,
+			"NetCullDistanceSquared": 225000000,
+			"NetUpdateFrequency": 10,
+			"MinNetUpdateFrequency": 2,
+			"NetPriority": 1,
+			"PhysicsReplicationMode": "Default",
+			"Instigator": null,
+			"RootComponent": null,
+			"PivotOffset":
+			{
+				"X": 0,
+				"Y": 0,
+				"Z": 0
+			},
+			"HLODLayer": null,
+			"Layers": [],
+			"ParentComponent": null,
+			"ContentBundleGuid": "00000000000000000000000000000000",
+			"DataLayers": [],
+			"DataLayerAssets": [],
+			"ExternalDataLayerAsset": null,
+			"SpriteScale": 1,
+			"ActorLabel": "WorldSettings",
+			"FolderPath": "None",
+			"FolderGuid": "00000000000000000000000000000000",
+			"bHiddenEd": false,
+			"bLockLocation": false,
+			"bActorLabelEditable": false,
+			"bEditable": true,
+			"bListedInSceneOutliner": true,
+			"bOptimizeBPComponentData": false,
+			"bCanPlayFromHere": false,
+			"bIsSpatiallyLoaded": false,
+			"Tags": [],
+			"InstanceComponents": [],
+			"BlueprintCreatedComponents": []
+		}
+	}
 }

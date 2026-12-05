@@ -7,123 +7,178 @@
 
 // Enums
 
+/// Classification of a Discovery
 UENUM(BlueprintType)
 enum class EDiscoveryCategory : uint8
 {
-    Person,
-    Place,
-    Thing,
-    Idea
+	Person, // Character bios
+	Place,  // Districts or landmarks
+	Thing,  // Physical objects, systems and inventory items
+	Idea    // Concepts, conclusions or abstract knowledge
 };
 
+/// How the player acquires knowledge
 UENUM(BlueprintType)
 enum class EDiscoverySourceType : uint8
 {
-    Pickup,
-    Exploration,
-    Interaction,
-    Examination,
-    Inspection,
-    Dialogue,
-    Eavesdropping,
-    Observation,
-    Eureka,
-    Scripted
+	Pickup,        // Acquiring physical inventory items
+	Exploration,   // Discovering locations
+	Interaction,   // Interacting with objects or systems
+	Examination,   // Examining things in the world
+	Inspection,    // Closely inspecting objects or their parts
+	Dialogue,      // Conversing with NPCs
+	Eavesdropping, // Overhearing conversations
+	Witnessing,    // Witnessing events, behaviors or circumstances
+	Eureka,        // Combining acquired Discoveries
+	Scripted       // Acquiring knowledge through scripted events
 };
 
-// Data
+/// Outcome of a Discovery acquisition attempt
+UENUM(BlueprintType)
+enum class EDiscoveryOutcome : uint8
+{
+	Failed,   // Invalid acquisition
+	NoChange, // Valid acquisition without state changes
+	Updated   // Knowledge or acquisition history changed
+};
 
+// Authored Data
+
+/// Defines a relationship revealed through acquired Discovery information
 USTRUCT(BlueprintType)
 struct FDiscoveryRelationship
 {
-    GENERATED_BODY()
+	GENERATED_BODY()
 
-    UPROPERTY(EditAnywhere, BlueprintReadOnly)
-    FName RelationshipId = NAME_None;
+	/// Stable identifier for this relationship within its owning Discovery
+	UPROPERTY(EditAnywhere, BlueprintReadOnly)
+	FName RelationshipId = NAME_None;
 
-    UPROPERTY(EditAnywhere, BlueprintReadOnly)
-    FDataTableRowHandle TargetDiscovery;
+	/// Authored Discovery referenced by this relationship
+	UPROPERTY(EditAnywhere, BlueprintReadOnly)
+	FDataTableRowHandle TargetDiscovery;
 
-    UPROPERTY(EditAnywhere, BlueprintReadOnly)
-    FText Description;
+	/// Description of how the Discoveries are related
+	UPROPERTY(EditAnywhere, BlueprintReadOnly)
+	FText Description;
 
-    UPROPERTY(EditAnywhere, BlueprintReadOnly)
-    bool bConsolidate = false;
+	/// Presents the target Discovery as supporting knowledge
+	/// without removing its independent state
+	UPROPERTY(EditAnywhere, BlueprintReadOnly)
+	bool bConsolidate = false;
 };
 
+/// Defines an independently unlockable piece of information about a Discovery
 USTRUCT(BlueprintType)
 struct FDiscoveryInformation
 {
-    GENERATED_BODY()
+	GENERATED_BODY()
 
-    UPROPERTY(EditAnywhere, BlueprintReadOnly)
-    FName InformationId = NAME_None;
+	/// Stable identifier for this information within its owning Discovery
+	UPROPERTY(EditAnywhere, BlueprintReadOnly)
+	FName InformationId = NAME_None;
 
-    UPROPERTY(EditAnywhere, BlueprintReadOnly)
-    FText Title;
+	/// Optional display title for this information
+	UPROPERTY(EditAnywhere, BlueprintReadOnly)
+	FText Title;
 
-    UPROPERTY(EditAnywhere, BlueprintReadOnly)
-    FText Description;
+	/// Knowledge revealed to the player when this information is acquired
+	UPROPERTY(EditAnywhere, BlueprintReadOnly)
+	FText Description;
 
-    UPROPERTY(EditAnywhere, BlueprintReadOnly)
-    TSoftObjectPtr<UTexture2D> Image;
+	/// Optional image associated with this information
+	UPROPERTY(EditAnywhere, BlueprintReadOnly)
+	TSoftObjectPtr<UTexture2D> Image;
 
-    UPROPERTY(EditAnywhere, BlueprintReadOnly)
-    bool bIsNotable = false;
+	/// If acquiring this information should qualify for notable discovery feedback
+	UPROPERTY(EditAnywhere, BlueprintReadOnly)
+	bool bIsNotable = false;
 
-    UPROPERTY(EditAnywhere, BlueprintReadOnly)
-    TArray<FDiscoveryRelationship> Relationships;
+	/// Relationships revealed when this information is acquired
+	UPROPERTY(EditAnywhere, BlueprintReadOnly)
+	TArray<FDiscoveryRelationship> Relationships;
 };
 
+/// Authored definition of a Discovery and its available information
+/// The data table row name serves as the stable Discovery identifier
 USTRUCT(BlueprintType)
 struct FDiscoveryDefinition : public FTableRowBase
 {
-    GENERATED_BODY()
+	GENERATED_BODY()
 
-    UPROPERTY(EditAnywhere, BlueprintReadOnly)
-    EDiscoveryCategory Category = EDiscoveryCategory::Idea;
+	/// Classification of this Discovery
+	UPROPERTY(EditAnywhere, BlueprintReadOnly)
+	EDiscoveryCategory Category = EDiscoveryCategory::Idea;
 
-    UPROPERTY(EditAnywhere, BlueprintReadOnly)
-    FText Title;
+	/// Display title of this Discovery
+	UPROPERTY(EditAnywhere, BlueprintReadOnly)
+	FText Title;
 
-    UPROPERTY(EditAnywhere, BlueprintReadOnly)
-    TArray<FDiscoveryInformation> Information;
+	/// All authored information that can be independently acquired
+	UPROPERTY(EditAnywhere, BlueprintReadOnly)
+	TArray<FDiscoveryInformation> Information;
+};
+
+/// Configures the knowledge acquired through a gameplay action
+USTRUCT(BlueprintType)
+struct FDiscoveryReference
+{
+	GENERATED_BODY()
+
+	/// Authored Discovery to acquire or update
+	UPROPERTY(EditAnywhere, BlueprintReadOnly,
+		meta = (RowType = "/Script/ProjectAtlantis.DiscoveryDefinition"))
+	FDataTableRowHandle Discovery;
+
+	/// Information to unlock within the referenced Discovery
+	UPROPERTY(EditAnywhere, BlueprintReadOnly)
+	TArray<FName> InformationIds;
 };
 
 // Runtime State
 
+/// Records a distinct acquisition source and the knowledge it contributed
 USTRUCT(BlueprintType)
 struct FDiscoveryAcquisition
 {
-    GENERATED_BODY()
+	GENERATED_BODY()
 
-    UPROPERTY(BlueprintReadOnly, SaveGame)
-    EDiscoverySourceType SourceType = EDiscoverySourceType::Interaction;
+	/// Method through which the knowledge was acquired
+	UPROPERTY(BlueprintReadOnly, SaveGame)
+	EDiscoverySourceType SourceType = EDiscoverySourceType::Interaction;
 
-    UPROPERTY(BlueprintReadOnly, SaveGame)
-    FName SourceId = NAME_None;
+	/// Stable identifier for the acquisition source
+	UPROPERTY(BlueprintReadOnly, SaveGame)
+	FName SourceId = NAME_None;
 
-    UPROPERTY(BlueprintReadOnly, SaveGame)
-    TArray<FName> InformationIds;
+	/// Information contributed by this source, including previously known information
+	UPROPERTY(BlueprintReadOnly, SaveGame)
+	TArray<FName> InformationIds;
 
-    UPROPERTY(BlueprintReadOnly, SaveGame)
-    TArray<FName> InputDiscoveryIds;
+	/// Discoveries combined through Eureka, empty for other acquisition methods
+	UPROPERTY(BlueprintReadOnly, SaveGame)
+	TArray<FName> InputDiscoveryIds;
 };
 
+/// Represents the player's acquired knowledge and history for a Discovery
 USTRUCT(BlueprintType)
 struct FDiscoveryState
 {
-    GENERATED_BODY()
+	GENERATED_BODY()
 
-    UPROPERTY(BlueprintReadOnly, SaveGame)
-    FName DiscoveryId = NAME_None;
+	/// Stable identifier referencing the authored Discovery definition
+	UPROPERTY(BlueprintReadOnly, SaveGame)
+	FName DiscoveryId = NAME_None;
 
-    UPROPERTY(BlueprintReadOnly, SaveGame)
-    TArray<FName> AcquiredInformationIds;
+	/// Information currently known to the player
+	UPROPERTY(BlueprintReadOnly, SaveGame)
+	TArray<FName> AcquiredInformationIds;
 
-    UPROPERTY(BlueprintReadOnly, SaveGame)
-    TArray<FName> ReviewedInformationIds;
+	/// Acquired information the player has reviewed
+	UPROPERTY(BlueprintReadOnly, SaveGame)
+	TArray<FName> ReviewedInformationIds;
 
-    UPROPERTY(BlueprintReadOnly, SaveGame)
-    TArray<FDiscoveryAcquisition> Acquisitions;
+	/// Distinct acquisition sources and the information each contributed
+	UPROPERTY(BlueprintReadOnly, SaveGame)
+	TArray<FDiscoveryAcquisition> Acquisitions;
 };

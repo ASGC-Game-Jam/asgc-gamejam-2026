@@ -1,5 +1,7 @@
 #include "Discoveries/DiscoverySubsystem.h"
 
+// Lifecycle
+
 void UDiscoverySubsystem::Initialize(
 	FSubsystemCollectionBase& Collection)
 {
@@ -28,6 +30,8 @@ void UDiscoverySubsystem::Deinitialize()
 	Super::Deinitialize();
 }
 
+// Definitions
+
 bool UDiscoverySubsystem::GetDiscoveryDefinition(
 	FName DiscoveryId,
 	FDiscoveryDefinition& OutDefinition) const
@@ -53,4 +57,256 @@ bool UDiscoverySubsystem::GetDiscoveryDefinition(
 
 	OutDefinition = *Definition;
 	return true;
+}
+
+// Acquisition
+
+EDiscoveryOutcome UDiscoverySubsystem::AcquireDiscovery(
+	FName DiscoveryId,
+	const TArray<FName>& InformationIds,
+	EDiscoverySourceType SourceType,
+	FName SourceId,
+	const TArray<FName>& InputDiscoveryIds)
+{
+	FDiscoveryDefinition Definition;
+
+	// Validate the Discovery and acquisition source
+
+	if (!GetDiscoveryDefinition(DiscoveryId, Definition) ||
+		SourceId.IsNone())
+	{
+		return EDiscoveryOutcome::Failed;
+	}
+
+	// Validate information before modifying player state
+
+	TArray<FName> ValidatedInformationIds;
+
+	for (const FName InformationId : InformationIds)
+	{
+		const bool bInformationExists =
+			Definition.Information.ContainsByPredicate(
+				[InformationId](const FDiscoveryInformation& Information)
+				{
+					return Information.InformationId == InformationId;
+				}
+			);
+
+		if (InformationId.IsNone() || !bInformationExists)
+		{
+			return EDiscoveryOutcome::Failed;
+		}
+
+		ValidatedInformationIds.AddUnique(InformationId);
+	}
+
+	// Validate Eureka inputs
+
+	TArray<FName> ValidatedInputIds;
+
+	if (SourceType == EDiscoverySourceType::Eureka)
+	{
+		if (InputDiscoveryIds.Num() != 2 ||
+			InputDiscoveryIds[0] == InputDiscoveryIds[1])
+		{
+			return EDiscoveryOutcome::Failed;
+		}
+
+		for (const FName InputId : InputDiscoveryIds)
+		{
+			if (InputId.IsNone() || !HasDiscovery(InputId))
+			{
+				return EDiscoveryOutcome::Failed;
+			}
+
+			ValidatedInputIds.AddUnique(InputId);
+		}
+
+		// Normalize input order so reversed combinations share the same source
+
+		ValidatedInputIds.Sort(FNameLexicalLess());
+	}
+	else if (!InputDiscoveryIds.IsEmpty())
+	{
+		return EDiscoveryOutcome::Failed;
+	}
+
+	// Create or retrieve acquired Discovery state
+
+	const bool bNewDiscovery = !HasDiscovery(DiscoveryId);
+
+	FDiscoveryState& State =
+		AcquiredDiscoveries.FindOrAdd(DiscoveryId);
+
+	State.DiscoveryId = DiscoveryId;
+
+	bool bChanged = bNewDiscovery;
+
+	// Track newly unlocked information for event notifications
+
+	TArray<FName> NewlyUnlockedInformationIds;
+
+	for (const FName InformationId : ValidatedInformationIds)
+	{
+		if (!State.AcquiredInformationIds.Contains(InformationId))
+		{
+			State.AcquiredInformationIds.Add(InformationId);
+			NewlyUnlockedInformationIds.Add(InformationId);
+
+			bChanged = true;
+		}
+	}
+
+	// Identify an existing acquisition from the same source
+
+	FDiscoveryAcquisition* Acquisition =
+		State.Acquisitions.FindByPredicate(
+			[SourceType, SourceId, &ValidatedInputIds](
+				const FDiscoveryAcquisition& Existing)
+			{
+				return Existing.SourceType == SourceType &&
+					Existing.SourceId == SourceId &&
+					Existing.InputDiscoveryIds == ValidatedInputIds;
+			}
+		);
+
+	// Preserve distinct acquisition sources
+
+	if (!Acquisition)
+	{
+		Acquisition = &State.Acquisitions.AddDefaulted_GetRef();
+
+		Acquisition->SourceType = SourceType;
+		Acquisition->SourceId = SourceId;
+		Acquisition->InputDiscoveryIds = ValidatedInputIds;
+
+		bChanged = true;
+	}
+
+	// Preserve the information contributed by each source
+
+	for (const FName InformationId : ValidatedInformationIds)
+	{
+		if (!Acquisition->InformationIds.Contains(InformationId))
+		{
+			Acquisition->InformationIds.Add(InformationId);
+
+			bChanged = true;
+		}
+	}
+
+	// Avoid broadcasting events for repeated acquisitions
+
+	if (!bChanged)
+	{
+		return EDiscoveryOutcome::NoChange;
+	}
+
+	// Broadcast events after all acquisition state has been committed
+
+	if (bNewDiscovery)
+	{
+		OnDiscoveryAcquired.Broadcast(DiscoveryId);
+	}
+
+	for (const FName InformationId : NewlyUnlockedInformationIds)
+	{
+		const FDiscoveryInformation* Information =
+			Definition.Information.FindByPredicate(
+				[InformationId](const FDiscoveryInformation& Entry)
+				{
+					return Entry.InformationId == InformationId;
+				}
+			);
+
+		if (Information)
+		{
+			OnInformationUnlocked.Broadcast(
+				DiscoveryId,
+				InformationId,
+				Information->bIsNotable
+			);
+		}
+	}
+
+	OnDiscoveryStateChanged.Broadcast(DiscoveryId);
+
+	return EDiscoveryOutcome::Updated;
+}
+
+EDiscoveryOutcome UDiscoverySubsystem::AcquireDiscoveryFromReference(
+	const FDiscoveryReference& Reference,
+	EDiscoverySourceType SourceType,
+	FName SourceId,
+	const TArray<FName>& InputDiscoveryIds)
+{
+	// Only accept references to the canonical Discovery table
+
+	if (!DiscoveryTable ||
+		Reference.Discovery.DataTable != DiscoveryTable.Get())
+	{
+		return EDiscoveryOutcome::Failed;
+	}
+
+	return AcquireDiscovery(
+		Reference.Discovery.RowName,
+		Reference.InformationIds,
+		SourceType,
+		SourceId,
+		InputDiscoveryIds
+	);
+}
+
+// Queries
+
+bool UDiscoverySubsystem::HasDiscovery(
+	FName DiscoveryId) const
+{
+	return AcquiredDiscoveries.Contains(DiscoveryId);
+}
+
+bool UDiscoverySubsystem::HasInformation(
+	FName DiscoveryId,
+	FName InformationId) const
+{
+	const FDiscoveryState* State =
+		AcquiredDiscoveries.Find(DiscoveryId);
+
+	return State &&
+		State->AcquiredInformationIds.Contains(InformationId);
+}
+
+bool UDiscoverySubsystem::GetDiscoveryState(
+	FName DiscoveryId,
+	FDiscoveryState& OutState) const
+{
+	const FDiscoveryState* State =
+		AcquiredDiscoveries.Find(DiscoveryId);
+
+	if (!State)
+	{
+		OutState = FDiscoveryState();
+		return false;
+	}
+
+	OutState = *State;
+	return true;
+}
+
+TArray<FDiscoveryState> UDiscoverySubsystem::GetAcquiredDiscoveries() const
+{
+	TArray<FDiscoveryState> States;
+
+	AcquiredDiscoveries.GenerateValueArray(States);
+
+	// Return states in a deterministic order
+
+	States.Sort(
+		[](const FDiscoveryState& A, const FDiscoveryState& B)
+		{
+			return A.DiscoveryId.LexicalLess(B.DiscoveryId);
+		}
+	);
+
+	return States;
 }
