@@ -3,6 +3,8 @@
 #include "AI/Detection/AtlantisDetectionComponent.h"
 
 #include "AIController.h"
+#include "AI/Detection/AtlantisConcealmentComponent.h"
+#include "GameFramework/Character.h"
 #include "Core/AtlantisEnemyController.h"
 #include "Core/AtlantisHidingComponent.h"
 #include "Core/AtlantisPlayerCharacter.h"
@@ -58,8 +60,30 @@ FAtlantisDetectionTuning UAtlantisDetectionComponent::MakeTuning() const
 
 bool UAtlantisDetectionComponent::IsConcealed(const AActor* Target)
 {
-	const UAtlantisHidingComponent* Hiding = Target != nullptr ? Target->FindComponentByClass<UAtlantisHidingComponent>() : nullptr;
-	return Hiding != nullptr && Hiding->IsHiding();
+	if (Target == nullptr)
+	{
+		return false;
+	}
+
+	// Inside a hiding spot (smart object).
+	const UAtlantisHidingComponent* Hiding = Target->FindComponentByClass<UAtlantisHidingComponent>();
+	if (Hiding != nullptr && Hiding->IsHiding())
+	{
+		return true;
+	}
+
+	// Inside a concealment volume (tall grass, ...) and meeting its stance requirement.
+	TArray<UPrimitiveComponent*> Overlaps;
+	Target->GetOverlappingComponents(Overlaps);
+	for (const UPrimitiveComponent* Overlap : Overlaps)
+	{
+		const UAtlantisConcealmentComponent* Concealment = Cast<UAtlantisConcealmentComponent>(Overlap);
+		if (Concealment != nullptr && Concealment->Conceals(Target))
+		{
+			return true;
+		}
+	}
+	return false;
 }
 
 UAIPerceptionComponent* UAtlantisDetectionComponent::GetPerception() const
@@ -181,6 +205,8 @@ void UAtlantisDetectionComponent::UpdateDetection(float DeltaTime)
 
 		FAtlantisDetectionFactors Factors;
 		Factors.Distance = GetSightDistance(EnemyPawn->GetActorLocation(), SeenLocation);
+		const ACharacter* SensedCharacter = Cast<ACharacter>(SensedActor);
+		Factors.StanceMultiplier = SensedCharacter != nullptr && SensedCharacter->bIsCrouched ? CrouchedSightMultiplier : 1.f;
 		TickSensed(Players.FindOrAdd(SensedActor), ComputeSightFillRate(Factors, SightDistanceCurve), DeltaTime, SeenLocation, Now);
 		SensedThisTick.Add(SensedActor);
 	}
