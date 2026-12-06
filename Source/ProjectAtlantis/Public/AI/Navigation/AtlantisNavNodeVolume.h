@@ -53,6 +53,7 @@ protected:
 private:
 #if WITH_EDITOR
 	void DestroyGeneratedNodes();
-	bool IsPointInWater(const FVector& Point) const;
+	/** Checks spacing, node class and grid size; shows a dialog and returns false if generating would be unsafe. */
+	bool ValidateGeneration(const FIntVector& Counts) const;
 #endif
 };
