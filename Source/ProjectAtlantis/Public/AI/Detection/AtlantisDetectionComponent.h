@@ -18,7 +18,8 @@ DECLARE_DYNAMIC_MULTICAST_DELEGATE_TwoParams(FOnAtlantisDetectionStatusChanged, 
  * Far Cry-style detection for one enemy. Add it to the enemy's AI controller (next to its AI Perception).
  *
  * Every player the sight sense reports fills a per-player meter (rate from SightDistanceCurve over 3D distance;
- * no instant detection). Hidden players (UAtlantisHidingComponent::IsHiding) count as unseen even in line of sight.
+ * scaled down while crouched; no instant detection). Hidden players (UAtlantisHidingComponent::IsHiding, or inside a
+ * UAtlantisConcealmentComponent such as tall grass) count as unseen even in line of sight.
  * Status: Combat at a full meter > Alerted while seeing a player at >= SuspicionThreshold > Searching after losing
  * one (up to MaxSearchDuration) > Idle. Also keeps the search memory (origin + checked points) for the search tasks.
  *
@@ -79,6 +80,10 @@ public:
 	UPROPERTY(EditAnywhere, BlueprintReadOnly, Category = "Atlantis|AI|Detection")
 	TObjectPtr<UCurveFloat> SightDistanceCurve;
 
+	/** Scales the meter fill rate while the player is crouched (0.5 = crouched players are spotted half as fast). */
+	UPROPERTY(EditAnywhere, BlueprintReadOnly, Category = "Atlantis|AI|Detection", meta = (ClampMin = 0, UIMin = 0, UIMax = 1))
+	float CrouchedSightMultiplier = 0.5f;
+
 	/** Meter level (0-1) at which the enemy reacts: Alerted while it sees the player, Searching after losing them. Below it, the enemy carries on. */
 	UPROPERTY(EditAnywhere, BlueprintReadOnly, Category = "Atlantis|AI|Detection", meta = (ClampMin = 0, ClampMax = 1, UIMin = 0, UIMax = 1))
 	float SuspicionThreshold = 0.3f;
@@ -107,7 +112,7 @@ private:
 	/** Debug view, CVar Atlantis.AI.Detection.Draw 1: last known locations, search points, status line above the enemy. */
 	void DrawDebug() const;
 
-	/** True when the player can't be seen right now even in line of sight (e.g. inside a hiding spot). Seam S6. */
+	/** True when the player can't be seen right now even in line of sight (hiding spot, or crouched in tall grass). Seam S6. */
 	static bool IsConcealed(const AActor* Target);
 
 	UAIPerceptionComponent* GetPerception() const;
