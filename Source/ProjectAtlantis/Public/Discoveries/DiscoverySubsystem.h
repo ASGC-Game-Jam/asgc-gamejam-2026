@@ -79,7 +79,7 @@ public:
 	/// @param SourceId Stable identifier for the acquisition source
 	/// @param InputDiscoveryIds Eureka inputs, empty otherwise
 	/// @return Outcome of the acquisition attempt
-	UFUNCTION(BlueprintCallable, Category = "Discoveries|Acquisition",
+	UFUNCTION(BlueprintCallable, Category = "Atlantis|Discoveries|Acquisition",
 		meta = (AutoCreateRefTerm = "InputDiscoveryIds"))
 	EDiscoveryOutcome AcquireDiscoveryFromReference(
 		const FDiscoveryReference& Reference,
