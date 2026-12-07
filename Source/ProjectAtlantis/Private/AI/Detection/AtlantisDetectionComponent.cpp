@@ -3,6 +3,9 @@
 #include "AI/Detection/AtlantisDetectionComponent.h"
 
 #include "AIController.h"
+#include "AI/Detection/AtlantisConcealmentComponent.h"
+#include "AI/Detection/AtlantisDetectionSubsystem.h"
+#include "GameFramework/Character.h"
 #include "Core/AtlantisEnemyController.h"
 #include "Core/AtlantisHidingComponent.h"
 #include "Core/AtlantisPlayerCharacter.h"
@@ -35,6 +38,20 @@ void UAtlantisDetectionComponent::BeginPlay()
 
 	ensureMsgf(Cast<AAIController>(GetOwner()) != nullptr, TEXT("[%hs] %s must be added to an AI controller, not %s."),
 		__FUNCTION__, *GetName(), *GetNameSafe(GetOwner()));
+
+	if (UAtlantisDetectionSubsystem* Subsystem = UWorld::GetSubsystem<UAtlantisDetectionSubsystem>(GetWorld()))
+	{
+		Subsystem->Register(this);
+	}
+}
+
+void UAtlantisDetectionComponent::EndPlay(const EEndPlayReason::Type EndPlayReason)
+{
+	if (UAtlantisDetectionSubsystem* Subsystem = UWorld::GetSubsystem<UAtlantisDetectionSubsystem>(GetWorld()))
+	{
+		Subsystem->Unregister(this);
+	}
+	Super::EndPlay(EndPlayReason);
 }
 
 UAtlantisDetectionComponent* UAtlantisDetectionComponent::FindFor(const AActor* ControllerOrPawn)
@@ -58,8 +75,30 @@ FAtlantisDetectionTuning UAtlantisDetectionComponent::MakeTuning() const
 
 bool UAtlantisDetectionComponent::IsConcealed(const AActor* Target)
 {
-	const UAtlantisHidingComponent* Hiding = Target != nullptr ? Target->FindComponentByClass<UAtlantisHidingComponent>() : nullptr;
-	return Hiding != nullptr && Hiding->IsHiding();
+	if (Target == nullptr)
+	{
+		return false;
+	}
+
+	// Inside a hiding spot (smart object).
+	const UAtlantisHidingComponent* Hiding = Target->FindComponentByClass<UAtlantisHidingComponent>();
+	if (Hiding != nullptr && Hiding->IsHiding())
+	{
+		return true;
+	}
+
+	// Inside a concealment volume (tall grass, ...) and meeting its stance requirement.
+	TArray<UPrimitiveComponent*> Overlaps;
+	Target->GetOverlappingComponents(Overlaps);
+	for (const UPrimitiveComponent* Overlap : Overlaps)
+	{
+		const UAtlantisConcealmentComponent* Concealment = Cast<UAtlantisConcealmentComponent>(Overlap);
+		if (Concealment != nullptr && Concealment->Conceals(Target))
+		{
+			return true;
+		}
+	}
+	return false;
 }
 
 UAIPerceptionComponent* UAtlantisDetectionComponent::GetPerception() const
@@ -135,6 +174,11 @@ void UAtlantisDetectionComponent::UpdateDetection(float DeltaTime)
 		return;
 	}
 
+	if (!HomeTransform.IsSet())
+	{
+		HomeTransform = EnemyPawn->GetActorTransform();
+	}
+
 	UAIPerceptionComponent* Perception = GetPerception();
 	if (Perception == nullptr || SightDistanceCurve == nullptr)
 	{
@@ -181,6 +225,8 @@ void UAtlantisDetectionComponent::UpdateDetection(float DeltaTime)
 
 		FAtlantisDetectionFactors Factors;
 		Factors.Distance = GetSightDistance(EnemyPawn->GetActorLocation(), SeenLocation);
+		const ACharacter* SensedCharacter = Cast<ACharacter>(SensedActor);
+		Factors.StanceMultiplier = SensedCharacter != nullptr && SensedCharacter->bIsCrouched ? CrouchedSightMultiplier : 1.f;
 		TickSensed(Players.FindOrAdd(SensedActor), ComputeSightFillRate(Factors, SightDistanceCurve), DeltaTime, SeenLocation, Now);
 		SensedThisTick.Add(SensedActor);
 	}
@@ -243,6 +289,10 @@ void UAtlantisDetectionComponent::RefreshStatus()
 		Status = NewStatus;
 		UE_VLOG(GetOwner(), LogAtlantisAI, Log, TEXT("Detection status %s -> %s"), *UEnum::GetValueAsString(OldStatus), *UEnum::GetValueAsString(NewStatus));
 		OnStatusChanged.Broadcast(OldStatus, NewStatus);
+		if (UAtlantisDetectionSubsystem* Subsystem = UWorld::GetSubsystem<UAtlantisDetectionSubsystem>(GetWorld()))
+		{
+			Subsystem->NotifyStatusChanged(this, OldStatus, NewStatus);
+		}
 	}
 
 	// Existing enemy controller drives the sight cone colour, its status event and the detection marker.
@@ -267,6 +317,38 @@ void UAtlantisDetectionComponent::ForgetLostTargets()
 {
 	Atlantis::AI::Perception::ForgetUnsensed(Players);
 	RefreshStatus();
+}
+
+void UAtlantisDetectionComponent::ForgetTarget(AActor* Target)
+{
+	if (Target == nullptr)
+	{
+		return;
+	}
+
+	const bool bWasSuspect = Suspect.Get() == Target;
+	Players.Remove(Target);
+	// Drop the sight stimulus too, so the next tick doesn't re-add the player from a stale "currently perceived".
+	if (UAIPerceptionComponent* Perception = GetPerception())
+	{
+		Perception->ForgetActor(Target);
+	}
+	if (bWasSuspect || Players.IsEmpty())
+	{
+		SearchMemory = FAtlantisSearchMemory();
+		SuspectLastKnownLocation = FVector::ZeroVector;
+	}
+	RefreshStatus();
+}
+
+bool UAtlantisDetectionComponent::GetHomeTransform(FTransform& OutTransform) const
+{
+	if (!HomeTransform.IsSet())
+	{
+		return false;
+	}
+	OutTransform = HomeTransform.GetValue();
+	return true;
 }
 
 void UAtlantisDetectionComponent::ResetDetection()

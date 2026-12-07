@@ -1,0 +1,864 @@
+{
+	"version": 2,
+	"generatedBy": "keystone-blueprint-export",
+	"package": "/Game/Developers/axhem/BP_PatrolPath",
+	"asset": "BP_PatrolPath",
+	"assetClass": "Blueprint",
+	"parentClass": "AtlantisPatrolPath",
+	"blueprintType": "BPTYPE_Normal",
+	"graphs": [
+		{
+			"name": "UserConstructionScript",
+			"type": "Function",
+			"nodes": [
+				{
+					"guid": "fff7c8d544d2b5c5c17c34bc5a32cff0",
+					"class": "K2Node_FunctionEntry",
+					"title": "Construction Script",
+					"x": 0,
+					"y": 0,
+					"comment": null,
+					"pins": [
+						{
+							"id": "fff7c8d544d2b5c5c17c34bc5a32cff0:o:then",
+							"name": "then",
+							"direction": "output",
+							"type": "exec",
+							"defaultValue": null,
+							"links": []
+						}
+					]
+				}
+			],
+			"comments": []
+		},
+		{
+			"name": "EventGraph",
+			"type": "Ubergraph",
+			"nodes": [
+				{
+					"guid": "8313357945cc7729c090238ce16a4bc8",
+					"class": "K2Node_Event",
+					"title": "Event BeginPlay",
+					"x": 0,
+					"y": 0,
+					"comment": "This node is disabled and will not be called.\nDrag off pins to build functionality.",
+					"pins": [
+						{
+							"id": "8313357945cc7729c090238ce16a4bc8:o:OutputDelegate",
+							"name": "OutputDelegate",
+							"direction": "output",
+							"type": "delegate",
+							"defaultValue": null,
+							"links": []
+						},
+						{
+							"id": "8313357945cc7729c090238ce16a4bc8:o:then",
+							"name": "then",
+							"direction": "output",
+							"type": "exec",
+							"defaultValue": null,
+							"links": []
+						}
+					]
+				},
+				{
+					"guid": "cfea6fe64f4749c87b37548d0ed22771",
+					"class": "K2Node_Event",
+					"title": "Event Tick",
+					"x": 0,
+					"y": 416,
+					"comment": "This node is disabled and will not be called.\nDrag off pins to build functionality.",
+					"pins": [
+						{
+							"id": "cfea6fe64f4749c87b37548d0ed22771:o:OutputDelegate",
+							"name": "OutputDelegate",
+							"direction": "output",
+							"type": "delegate",
+							"defaultValue": null,
+							"links": []
+						},
+						{
+							"id": "cfea6fe64f4749c87b37548d0ed22771:o:then",
+							"name": "then",
+							"direction": "output",
+							"type": "exec",
+							"defaultValue": null,
+							"links": []
+						},
+						{
+							"id": "cfea6fe64f4749c87b37548d0ed22771:o:DeltaSeconds",
+							"name": "DeltaSeconds",
+							"direction": "output",
+							"type": "real:float",
+							"defaultValue": "0.0",
+							"links": []
+						}
+					]
+				},
+				{
+					"guid": "fd8e94234dc758e703d095a13dc3008a",
+					"class": "K2Node_Event",
+					"title": "Event ActorBeginOverlap",
+					"x": 0,
+					"y": 208,
+					"comment": "This node is disabled and will not be called.\nDrag off pins to build functionality.",
+					"pins": [
+						{
+							"id": "fd8e94234dc758e703d095a13dc3008a:o:OutputDelegate",
+							"name": "OutputDelegate",
+							"direction": "output",
+							"type": "delegate",
+							"defaultValue": null,
+							"links": []
+						},
+						{
+							"id": "fd8e94234dc758e703d095a13dc3008a:o:then",
+							"name": "then",
+							"direction": "output",
+							"type": "exec",
+							"defaultValue": null,
+							"links": []
+						},
+						{
+							"id": "fd8e94234dc758e703d095a13dc3008a:o:OtherActor",
+							"name": "OtherActor",
+							"direction": "output",
+							"type": "object:/Script/Engine.Actor",
+							"defaultValue": null,
+							"links": []
+						}
+					]
+				}
+			],
+			"comments": []
+		}
+	],
+	"properties":
+	{
+		"variables":
+		{
+		},
+		"components":
+		{
+			"DefaultSceneRoot":
+			{
+				"class": "SceneComponent",
+				"parent": null,
+				"properties":
+				{
+					"AttachParent": null,
+					"AttachSocketName": "None",
+					"RelativeLocation":
+					{
+						"X": 0,
+						"Y": 0,
+						"Z": 0
+					},
+					"RelativeRotation":
+					{
+						"Pitch": 0,
+						"Yaw": 0,
+						"Roll": 0
+					},
+					"RelativeScale3D":
+					{
+						"X": 1,
+						"Y": 1,
+						"Z": 1
+					},
+					"ComponentVelocity":
+					{
+						"X": 0,
+						"Y": 0,
+						"Z": 0
+					},
+					"bAbsoluteLocation": false,
+					"bAbsoluteRotation": false,
+					"bAbsoluteScale": false,
+					"bVisible": true,
+					"bShouldUpdatePhysicsVolume": false,
+					"bHiddenInGame": false,
+					"bBoundsChangeTriggersStreamingDataRebuild": false,
+					"bUseAttachParentBound": false,
+					"bComputeFastLocalBounds": false,
+					"bComputeBoundsOnceForGame": false,
+					"bComputedBoundsOnceForGame": false,
+					"bIsNotRenderAttachmentRoot": false,
+					"bVisualizeComponent": true,
+					"Mobility": "Movable",
+					"DetailMode": "DM_Low",
+					"PrimaryComponentTick":
+					{
+						"TickGroup": "TG_DuringPhysics",
+						"EndTickGroup": "TG_PrePhysics",
+						"bTickEvenWhenPaused": false,
+						"bCanEverTick": false,
+						"bStartWithTickEnabled": true,
+						"bAllowTickOnDedicatedServer": true,
+						"TickInterval": 0
+					},
+					"ComponentTags": [],
+					"AssetUserData": [],
+					"AssetUserDataEditorOnly": [],
+					"UCSSerializationIndex": -1,
+					"bNetAddressable": false,
+					"bReplicateUsingRegisteredSubObjectList": false,
+					"bReplicates": false,
+					"bAutoActivate": false,
+					"bEditableWhenInherited": true,
+					"bCanEverAffectNavigation": false,
+					"bIsEditorOnly": false,
+					"bIsVisualizationComponent": false,
+					"bNeedsUCSSerializationIndexEvaluted": false,
+					"CreationMethod": "Native"
+				}
+			},
+			"Spline":
+			{
+				"class": "SplineComponent",
+				"parent": "DefaultSceneRoot",
+				"properties":
+				{
+					"Spline": "SplineData SplineDataLen=2 SplineData=00\r\n",
+					"SplineCurves":
+					{
+						"Position":
+						{
+							"Points": [
+								{
+									"InVal": 0,
+									"OutVal":
+									{
+										"X": 0,
+										"Y": 0,
+										"Z": 0
+									},
+									"ArriveTangent":
+									{
+										"X": 161.07609982050536,
+										"Y": -89.37634497191884,
+										"Z": 3.1584796206259265
+									},
+									"LeaveTangent":
+									{
+										"X": 161.07609982050536,
+										"Y": -89.37634497191884,
+										"Z": 3.1584796206259265
+									},
+									"InterpMode": "CIM_CurveAuto"
+								},
+								{
+									"InVal": 1,
+									"OutVal":
+									{
+										"X": 161.07609982050536,
+										"Y": -89.37634497191884,
+										"Z": 3.1584796206259265
+									},
+									"ArriveTangent":
+									{
+										"X": 75.785975613662572,
+										"Y": -300.39551965281589,
+										"Z": 53.171051243971235
+									},
+									"LeaveTangent":
+									{
+										"X": 75.785975613662572,
+										"Y": -300.39551965281589,
+										"Z": 53.171051243971235
+									},
+									"InterpMode": "CIM_CurveUser"
+								}
+							],
+							"bIsLooped": false,
+							"LoopKeyOffset": 0
+						},
+						"Rotation":
+						{
+							"Points": [
+								{
+									"InVal": 0,
+									"OutVal":
+									{
+										"X": 0,
+										"Y": 0,
+										"Z": 0,
+										"W": 1
+									},
+									"ArriveTangent":
+									{
+										"X": -5.3874845122418637e-17,
+										"Y": 2.1050345166729408e-17,
+										"Z": 0,
+										"W": 1
+									},
+									"LeaveTangent":
+									{
+										"X": -5.3874845122418637e-17,
+										"Y": 2.1050345166729408e-17,
+										"Z": 0,
+										"W": 1
+									},
+									"InterpMode": "CIM_CurveAuto"
+								},
+								{
+									"InVal": 1,
+									"OutVal":
+									{
+										"X": 1.0774969024483727e-16,
+										"Y": -4.2100690333458815e-17,
+										"Z": 0,
+										"W": 1
+									},
+									"ArriveTangent":
+									{
+										"X": 1.6162453536725592e-16,
+										"Y": -6.3151035500188226e-17,
+										"Z": 0,
+										"W": 1
+									},
+									"LeaveTangent":
+									{
+										"X": 1.6162453536725592e-16,
+										"Y": -6.3151035500188226e-17,
+										"Z": 0,
+										"W": 1
+									},
+									"InterpMode": "CIM_CurveAuto"
+								}
+							],
+							"bIsLooped": false,
+							"LoopKeyOffset": 0
+						},
+						"Scale":
+						{
+							"Points": [
+								{
+									"InVal": 0,
+									"OutVal":
+									{
+										"X": 1,
+										"Y": 1,
+										"Z": 1
+									},
+									"ArriveTangent":
+									{
+										"X": 0,
+										"Y": 0,
+										"Z": 0
+									},
+									"LeaveTangent":
+									{
+										"X": 0,
+										"Y": 0,
+										"Z": 0
+									},
+									"InterpMode": "CIM_CurveAuto"
+								},
+								{
+									"InVal": 1,
+									"OutVal":
+									{
+										"X": 1,
+										"Y": 1,
+										"Z": 1
+									},
+									"ArriveTangent":
+									{
+										"X": 0,
+										"Y": 0,
+										"Z": 0
+									},
+									"LeaveTangent":
+									{
+										"X": 0,
+										"Y": 0,
+										"Z": 0
+									},
+									"InterpMode": "CIM_CurveAuto"
+								}
+							],
+							"bIsLooped": false,
+							"LoopKeyOffset": 0
+						},
+						"ReparamTable":
+						{
+							"Points": [
+								{
+									"InVal": 0,
+									"OutVal": 0,
+									"ArriveTangent": 0,
+									"LeaveTangent": 0,
+									"InterpMode": "CIM_Linear"
+								},
+								{
+									"InVal": 18.320489999999999,
+									"OutVal": 0.10000000000000001,
+									"ArriveTangent": 0,
+									"LeaveTangent": 0,
+									"InterpMode": "CIM_Linear"
+								},
+								{
+									"InVal": 36.878810000000001,
+									"OutVal": 0.20000000000000001,
+									"ArriveTangent": 0,
+									"LeaveTangent": 0,
+									"InterpMode": "CIM_Linear"
+								},
+								{
+									"InVal": 55.826000000000001,
+									"OutVal": 0.29999999999999999,
+									"ArriveTangent": 0,
+									"LeaveTangent": 0,
+									"InterpMode": "CIM_Linear"
+								},
+								{
+									"InVal": 74.897800000000004,
+									"OutVal": 0.40000000000000002,
+									"ArriveTangent": 0,
+									"LeaveTangent": 0,
+									"InterpMode": "CIM_Linear"
+								},
+								{
+									"InVal": 93.73115,
+									"OutVal": 0.5,
+									"ArriveTangent": 0,
+									"LeaveTangent": 0,
+									"InterpMode": "CIM_Linear"
+								},
+								{
+									"InVal": 112.163,
+									"OutVal": 0.59999999999999998,
+									"ArriveTangent": 0,
+									"LeaveTangent": 0,
+									"InterpMode": "CIM_Linear"
+								},
+								{
+									"InVal": 130.5582,
+									"OutVal": 0.69999999999999996,
+									"ArriveTangent": 0,
+									"LeaveTangent": 0,
+									"InterpMode": "CIM_Linear"
+								},
+								{
+									"InVal": 150.0917,
+									"OutVal": 0.80000000000000004,
+									"ArriveTangent": 0,
+									"LeaveTangent": 0,
+									"InterpMode": "CIM_Linear"
+								},
+								{
+									"InVal": 172.71190000000001,
+									"OutVal": 0.90000000000000002,
+									"ArriveTangent": 0,
+									"LeaveTangent": 0,
+									"InterpMode": "CIM_Linear"
+								},
+								{
+									"InVal": 200.71789999999999,
+									"OutVal": 1,
+									"ArriveTangent": 0,
+									"LeaveTangent": 0,
+									"InterpMode": "CIM_Linear"
+								}
+							],
+							"bIsLooped": false,
+							"LoopKeyOffset": 0
+						}
+					},
+					"ReparamStepsPerSegment": 10,
+					"Duration": 1,
+					"bStationaryEndpoints": false,
+					"bSplineHasBeenEdited": false,
+					"bModifiedByConstructionScript": false,
+					"bInputSplinePointsToConstructionScript": false,
+					"bDrawDebug": true,
+					"bClosedLoop": false,
+					"bLoopPositionOverride": false,
+					"LoopPosition": 0,
+					"DefaultUpVector":
+					{
+						"X": 0,
+						"Y": 0,
+						"Z": 1
+					},
+					"EditorUnselectedSplineSegmentColor":
+					{
+						"R": 1,
+						"G": 1,
+						"B": 1,
+						"A": 1
+					},
+					"EditorSelectedSplineSegmentColor":
+					{
+						"R": 0.82799999999999996,
+						"G": 0.36399999999999999,
+						"B": 0.0030000000000000001,
+						"A": 1
+					},
+					"EditorTangentColor":
+					{
+						"R": 0.71799999999999997,
+						"G": 0.58899999999999997,
+						"B": 0.92100000000000004,
+						"A": 1
+					},
+					"bAllowDiscontinuousSpline": false,
+					"bAdjustTangentsOnSnap": true,
+					"bShouldVisualizeScale": false,
+					"ScaleVisualizationWidth": 30,
+					"LastAuthority": "SplineCurves",
+					"MinDrawDistance": 0,
+					"LDMaxDrawDistance": 0,
+					"CachedMaxDrawDistance": 0,
+					"DepthPriorityGroup": "SDPG_World",
+					"ViewOwnerDepthPriorityGroup": "SDPG_World",
+					"IndirectLightingCacheQuality": "ILCQ_Point",
+					"LightmapType": "Default",
+					"HLODBatchingPolicy": "None",
+					"ShadowCacheInvalidationBehavior": "Auto",
+					"bEnableAutoLODGeneration": true,
+					"bIsActorTextureStreamingBuiltData": false,
+					"bIsValidTextureStreamingBuiltData": false,
+					"bNeverDistanceCull": false,
+					"bAlwaysCreatePhysicsState": false,
+					"bGenerateOverlapEvents": false,
+					"bMultiBodyOverlap": false,
+					"bTraceComplexOnMove": false,
+					"bReturnMaterialOnMove": false,
+					"bUseViewOwnerDepthPriorityGroup": false,
+					"bAllowCullDistanceVolume": true,
+					"bVisibleInReflectionCaptures": true,
+					"bVisibleInRealTimeSkyCaptures": true,
+					"bVisibleInRayTracing": true,
+					"bVisibleInReflections": true,
+					"bRenderInMainPass": true,
+					"bRenderInDepthPass": true,
+					"bReceivesDecals": true,
+					"bHoldout": false,
+					"bOwnerNoSee": false,
+					"bOnlyOwnerSee": false,
+					"bTreatAsBackgroundForOcclusion": false,
+					"bUseAsOccluder": false,
+					"bSelectable": true,
+					"bWantsEditorEffects": false,
+					"bConsiderForActorPlacementWhenHidden": false,
+					"bForceMipStreaming": false,
+					"bHasPerInstanceHitProxies": false,
+					"CastShadow": false,
+					"bEmissiveLightSource": false,
+					"bAffectDynamicIndirectLighting": true,
+					"bAffectIndirectLightingWhileHidden": false,
+					"bAffectDistanceFieldLighting": true,
+					"bCastDynamicShadow": true,
+					"bCastStaticShadow": true,
+					"bCastVolumetricTranslucentShadow": false,
+					"bCastContactShadow": true,
+					"bSelfShadowOnly": false,
+					"bCastFarShadow": false,
+					"bCastInsetShadow": false,
+					"bCastCinematicShadow": false,
+					"bCastHiddenShadow": false,
+					"bCastShadowAsTwoSided": false,
+					"bLightAttachmentsAsGroup": false,
+					"bExcludeFromLightAttachmentGroup": false,
+					"bReceiveMobileCSMShadows": true,
+					"bSingleSampleShadowFromStationaryLights": false,
+					"bIgnoreRadialImpulse": false,
+					"bIgnoreRadialForce": false,
+					"bApplyImpulseOnDamage": true,
+					"bReplicatePhysicsToAutonomousProxy": true,
+					"bFillCollisionUnderneathForNavmesh": false,
+					"bRasterizeAsFilledConvexVolume": false,
+					"AlwaysLoadOnClient": true,
+					"AlwaysLoadOnServer": true,
+					"bUseEditorCompositing": false,
+					"bRenderCustomDepth": false,
+					"bVisibleInSceneCaptureOnly": false,
+					"bHiddenInSceneCapture": false,
+					"bRayTracingFarField": false,
+					"bLumenHeightfield": false,
+					"FirstPersonPrimitiveType": "None",
+					"bHasNoStreamableTextures": false,
+					"bStaticWhenNotMoveable": true,
+					"bHasCustomNavigableGeometry": "No",
+					"HitProxyPriority": "HPP_World",
+					"CanCharacterStepUpOn": "ECB_Yes",
+					"LightingChannels":
+					{
+						"bChannel0": true,
+						"bChannel1": false,
+						"bChannel2": false
+					},
+					"RayTracingGroupCullingPriority": "CP_4_DEFAULT",
+					"CustomDepthStencilWriteMask": "ERSM_Default",
+					"ExcludeFromHLODLevels": 0,
+					"RayTracingGroupId": -1,
+					"VisibilityId": -1,
+					"CustomDepthStencilValue": 0,
+					"CustomPrimitiveData":
+					{
+						"Data": []
+					},
+					"TranslucencySortPriority": 0,
+					"TranslucencySortDistanceOffset": 0,
+					"RuntimeVirtualTextures": [],
+					"VirtualTextureLodBias": 0,
+					"VirtualTextureCullMips": 0,
+					"VirtualTextureMinCoverage": 0,
+					"VirtualTextureRenderPassType": "Exclusive",
+					"BoundsScale": 1,
+					"BodyInstance":
+					{
+						"PositionSolverIterationCount": 8,
+						"VelocitySolverIterationCount": 2,
+						"ProjectionSolverIterationCount": 1,
+						"ObjectType": "ECC_WorldStatic",
+						"CollisionEnabled": "NoCollision",
+						"SleepFamily": "Normal",
+						"DOFMode": "Default",
+						"bUseCCD": false,
+						"bUseMACD": false,
+						"bAllowPartialIslandSleep": true,
+						"bIgnoreAnalyticCollisions": false,
+						"bNotifyRigidBodyCollision": false,
+						"bSmoothEdgeCollisions": false,
+						"bLockTranslation": true,
+						"bLockRotation": true,
+						"bLockXTranslation": false,
+						"bLockYTranslation": false,
+						"bLockZTranslation": false,
+						"bLockXRotation": false,
+						"bLockYRotation": false,
+						"bLockZRotation": false,
+						"bOverrideMaxAngularVelocity": false,
+						"bOverrideMaxDepenetrationVelocity": false,
+						"bOverrideWalkableSlopeOnInstance": false,
+						"bOverrideIterationCounts": false,
+						"bInterpolateWhenSubStepping": true,
+						"bInertiaConditioning": true,
+						"bOneWayInteraction": false,
+						"bOverrideSolverAsyncDeltaTime": false,
+						"SolverAsyncDeltaTime": 0.016666670000000001,
+						"CollisionProfileName": "Custom",
+						"CollisionResponses":
+						{
+							"ResponseArray": []
+						},
+						"MaxDepenetrationVelocity": 0,
+						"MassInKgOverride": 100,
+						"LinearDamping": 0.01,
+						"AngularDamping": 0,
+						"CustomDOFPlaneNormal":
+						{
+							"X": 0,
+							"Y": 0,
+							"Z": 0
+						},
+						"COMNudge":
+						{
+							"X": 0,
+							"Y": 0,
+							"Z": 0
+						},
+						"MassScale": 1,
+						"GravityGroupIndex": 0,
+						"InertiaTensorScale":
+						{
+							"X": 1,
+							"Y": 1,
+							"Z": 1
+						},
+						"WalkableSlopeOverride":
+						{
+							"WalkableSlopeBehavior": "WalkableSlope_Default",
+							"WalkableSlopeAngle": 0
+						},
+						"PhysMaterialOverride": null,
+						"MaxAngularVelocity": 3600,
+						"CustomSleepThresholdMultiplier": 1,
+						"StabilizationThresholdMultiplier": 1,
+						"PhysicsBlendWeight": 0,
+						"bSimulatePhysics": false,
+						"bOverrideMass": false,
+						"bEnableGravity": true,
+						"bUpdateKinematicFromSimulation": false,
+						"bGyroscopicTorqueEnabled": false,
+						"bAutoWeld": false,
+						"bStartAwake": true,
+						"bGenerateWakeEvents": false,
+						"bUpdateMassWhenScaleChanges": true
+					},
+					"AttachParent": null,
+					"AttachSocketName": "None",
+					"RelativeLocation":
+					{
+						"X": 24,
+						"Y": 0,
+						"Z": 0
+					},
+					"RelativeRotation":
+					{
+						"Pitch": 0,
+						"Yaw": 0,
+						"Roll": 0
+					},
+					"RelativeScale3D":
+					{
+						"X": 1,
+						"Y": 1,
+						"Z": 1
+					},
+					"ComponentVelocity":
+					{
+						"X": 0,
+						"Y": 0,
+						"Z": 0
+					},
+					"bAbsoluteLocation": false,
+					"bAbsoluteRotation": false,
+					"bAbsoluteScale": false,
+					"bVisible": true,
+					"bShouldUpdatePhysicsVolume": false,
+					"bHiddenInGame": false,
+					"bBoundsChangeTriggersStreamingDataRebuild": false,
+					"bUseAttachParentBound": false,
+					"bComputeFastLocalBounds": false,
+					"bComputeBoundsOnceForGame": false,
+					"bComputedBoundsOnceForGame": false,
+					"bIsNotRenderAttachmentRoot": false,
+					"bVisualizeComponent": false,
+					"Mobility": "Movable",
+					"DetailMode": "DM_Low",
+					"PrimaryComponentTick":
+					{
+						"TickGroup": "TG_DuringPhysics",
+						"EndTickGroup": "TG_PrePhysics",
+						"bTickEvenWhenPaused": false,
+						"bCanEverTick": false,
+						"bStartWithTickEnabled": true,
+						"bAllowTickOnDedicatedServer": true,
+						"TickInterval": 0
+					},
+					"ComponentTags": [],
+					"AssetUserData": [],
+					"AssetUserDataEditorOnly": [],
+					"UCSSerializationIndex": -1,
+					"bNetAddressable": false,
+					"bReplicateUsingRegisteredSubObjectList": false,
+					"bReplicates": false,
+					"bAutoActivate": false,
+					"bEditableWhenInherited": true,
+					"bCanEverAffectNavigation": false,
+					"bIsEditorOnly": false,
+					"bIsVisualizationComponent": false,
+					"bNeedsUCSSerializationIndexEvaluted": false,
+					"CreationMethod": "Native"
+				}
+			}
+		},
+		"defaults":
+		{
+			"Spline": null,
+			"DefaultSceneRoot": null,
+			"DefaultWaitTime": 0,
+			"PrimaryActorTick":
+			{
+				"TickGroup": "TG_PrePhysics",
+				"EndTickGroup": "TG_PrePhysics",
+				"bTickEvenWhenPaused": false,
+				"bCanEverTick": false,
+				"bStartWithTickEnabled": true,
+				"bAllowTickOnDedicatedServer": true,
+				"TickInterval": 0
+			},
+			"bNetTemporary": false,
+			"bOnlyRelevantToOwner": false,
+			"bAlwaysRelevant": false,
+			"bReplicateMovement": false,
+			"bCallPreReplication": true,
+			"bCallPreReplicationForReplay": true,
+			"bHidden": false,
+			"bTearOff": false,
+			"bForceNetAddressable": false,
+			"bIsMainWorldOnly": false,
+			"bNetLoadOnClient": true,
+			"bNetUseOwnerRelevancy": false,
+			"bRelevantForNetworkReplays": true,
+			"bRelevantForLevelBounds": true,
+			"bReplayRewindable": false,
+			"bAllowTickBeforeBeginPlay": false,
+			"bAutoDestroyWhenFinished": false,
+			"bCanBeDamaged": true,
+			"bBlockInput": false,
+			"bCollideWhenPlacing": false,
+			"bFindCameraComponentWhenViewTarget": true,
+			"bGenerateOverlapEventsDuringLevelStreaming": false,
+			"bIgnoresOriginShifting": false,
+			"bEnableAutoLODGeneration": true,
+			"bIsEditorOnlyActor": false,
+			"bReplicates": false,
+			"bCanBeInCluster": false,
+			"bMigratingAsset": false,
+			"bAllowReceiveTickEventOnDedicatedServer": true,
+			"bReplicateUsingRegisteredSubObjectList": false,
+			"bActorEnableCollision": true,
+			"bAsyncPhysicsTickEnabled": false,
+			"UpdateOverlapsMethodDuringLevelStreaming": "UseConfigDefault",
+			"DefaultUpdateOverlapsMethodDuringLevelStreaming": "OnlyUpdateMovable",
+			"InitialLifeSpan": 0,
+			"CustomTimeDilation": 1,
+			"RayTracingGroupId": -1,
+			"RuntimeGrid": "None",
+			"ReplicatedMovement":
+			{
+				"LocationQuantizationLevel": "RoundWholeNumber",
+				"VelocityQuantizationLevel": "RoundWholeNumber",
+				"RotationQuantizationLevel": "ByteComponents"
+			},
+			"Owner": null,
+			"NetDriverName": "GameNetDriver",
+			"Role": "ROLE_Authority",
+			"NetDormancy": "DORM_Awake",
+			"SpawnCollisionHandlingMethod": "AlwaysSpawn",
+			"AutoReceiveInput": "Disabled",
+			"InputPriority": 0,
+			"NetCullDistanceSquared": 225000000,
+			"NetUpdateFrequency": 100,
+			"MinNetUpdateFrequency": 2,
+			"NetPriority": 1,
+			"PhysicsReplicationMode": "Default",
+			"Instigator": null,
+			"RootComponent": null,
+			"PivotOffset":
+			{
+				"X": 0,
+				"Y": 0,
+				"Z": 0
+			},
+			"HLODLayer": null,
+			"Layers": [],
+			"ParentComponent": null,
+			"ContentBundleGuid": "00000000000000000000000000000000",
+			"DataLayers": [],
+			"DataLayerAssets": [],
+			"ExternalDataLayerAsset": null,
+			"SpriteScale": 1,
+			"ActorLabel": "",
+			"FolderPath": "None",
+			"FolderGuid": "00000000000000000000000000000000",
+			"bHiddenEd": false,
+			"bLockLocation": false,
+			"bActorLabelEditable": true,
+			"bEditable": true,
+			"bListedInSceneOutliner": true,
+			"bOptimizeBPComponentData": false,
+			"bCanPlayFromHere": false,
+			"bIsSpatiallyLoaded": true,
+			"Tags": [],
+			"InstanceComponents": [],
+			"BlueprintCreatedComponents": []
+		}
+	}
+}
