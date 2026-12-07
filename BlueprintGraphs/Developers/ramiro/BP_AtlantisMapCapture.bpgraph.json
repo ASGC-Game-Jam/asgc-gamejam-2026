@@ -1,0 +1,1346 @@
+{
+	"version": 2,
+	"generatedBy": "keystone-blueprint-export",
+	"package": "/Game/Developers/ramiro/BP_AtlantisMapCapture",
+	"asset": "BP_AtlantisMapCapture",
+	"assetClass": "Blueprint",
+	"parentClass": "AtlantisMapCapture",
+	"blueprintType": "BPTYPE_Normal",
+	"graphs": [
+		{
+			"name": "UserConstructionScript",
+			"type": "Function",
+			"nodes": [
+				{
+					"guid": "6de815b94ad65761ea5e459155ac8383",
+					"class": "K2Node_FunctionEntry",
+					"title": "Construction Script",
+					"x": 0,
+					"y": 0,
+					"comment": null,
+					"pins": [
+						{
+							"id": "6de815b94ad65761ea5e459155ac8383:o:then",
+							"name": "then",
+							"direction": "output",
+							"type": "exec",
+							"defaultValue": null,
+							"links": []
+						}
+					]
+				}
+			],
+			"comments": []
+		},
+		{
+			"name": "EventGraph",
+			"type": "Ubergraph",
+			"nodes": [
+				{
+					"guid": "258f31454b093c40f2c96ebeeb76dbe6",
+					"class": "K2Node_Event",
+					"title": "Event BeginPlay",
+					"x": 0,
+					"y": 0,
+					"comment": "This node is disabled and will not be called.\nDrag off pins to build functionality.",
+					"pins": [
+						{
+							"id": "258f31454b093c40f2c96ebeeb76dbe6:o:OutputDelegate",
+							"name": "OutputDelegate",
+							"direction": "output",
+							"type": "delegate",
+							"defaultValue": null,
+							"links": []
+						},
+						{
+							"id": "258f31454b093c40f2c96ebeeb76dbe6:o:then",
+							"name": "then",
+							"direction": "output",
+							"type": "exec",
+							"defaultValue": null,
+							"links": []
+						}
+					]
+				},
+				{
+					"guid": "81a877694a2866a246d5baacf8120849",
+					"class": "K2Node_Event",
+					"title": "Event ActorBeginOverlap",
+					"x": 0,
+					"y": 208,
+					"comment": "This node is disabled and will not be called.\nDrag off pins to build functionality.",
+					"pins": [
+						{
+							"id": "81a877694a2866a246d5baacf8120849:o:OutputDelegate",
+							"name": "OutputDelegate",
+							"direction": "output",
+							"type": "delegate",
+							"defaultValue": null,
+							"links": []
+						},
+						{
+							"id": "81a877694a2866a246d5baacf8120849:o:then",
+							"name": "then",
+							"direction": "output",
+							"type": "exec",
+							"defaultValue": null,
+							"links": []
+						},
+						{
+							"id": "81a877694a2866a246d5baacf8120849:o:OtherActor",
+							"name": "OtherActor",
+							"direction": "output",
+							"type": "object:/Script/Engine.Actor",
+							"defaultValue": null,
+							"links": []
+						}
+					]
+				},
+				{
+					"guid": "c0eea16446ab2a6aa156b3b2ac446048",
+					"class": "K2Node_Event",
+					"title": "Event Tick",
+					"x": 0,
+					"y": 416,
+					"comment": "This node is disabled and will not be called.\nDrag off pins to build functionality.",
+					"pins": [
+						{
+							"id": "c0eea16446ab2a6aa156b3b2ac446048:o:OutputDelegate",
+							"name": "OutputDelegate",
+							"direction": "output",
+							"type": "delegate",
+							"defaultValue": null,
+							"links": []
+						},
+						{
+							"id": "c0eea16446ab2a6aa156b3b2ac446048:o:then",
+							"name": "then",
+							"direction": "output",
+							"type": "exec",
+							"defaultValue": null,
+							"links": []
+						},
+						{
+							"id": "c0eea16446ab2a6aa156b3b2ac446048:o:DeltaSeconds",
+							"name": "DeltaSeconds",
+							"direction": "output",
+							"type": "real:float",
+							"defaultValue": "0.0",
+							"links": []
+						}
+					]
+				}
+			],
+			"comments": []
+		}
+	],
+	"properties":
+	{
+		"variables":
+		{
+		},
+		"components":
+		{
+		},
+		"defaults":
+		{
+			"GeometrySource":
+			{
+				"_class": "AtlantisMapRuntimeScanSource",
+				"_name": "AtlantisMapRuntimeScanSource_0",
+				"IncludedComponentClasses": [
+					"/Script/Engine.StaticMeshComponent"
+				],
+				"MinBoundsSize": 100,
+				"HiddenActorTag": "MapHidden"
+			},
+			"HologramMaterial": null,
+			"RenderResolutionScale": 1,
+			"OpenPitch": -50,
+			"OpenDistance": 3000,
+			"PivotRoot":
+			{
+				"_class": "SceneComponent",
+				"_name": "PivotRoot",
+				"AttachParent": null,
+				"AttachSocketName": "None",
+				"RelativeLocation":
+				{
+					"X": 0,
+					"Y": 0,
+					"Z": 0
+				},
+				"RelativeRotation":
+				{
+					"Pitch": 0,
+					"Yaw": 0,
+					"Roll": 0
+				},
+				"RelativeScale3D":
+				{
+					"X": 1,
+					"Y": 1,
+					"Z": 1
+				},
+				"ComponentVelocity":
+				{
+					"X": 0,
+					"Y": 0,
+					"Z": 0
+				},
+				"bAbsoluteLocation": false,
+				"bAbsoluteRotation": false,
+				"bAbsoluteScale": false,
+				"bVisible": true,
+				"bShouldUpdatePhysicsVolume": false,
+				"bHiddenInGame": false,
+				"bBoundsChangeTriggersStreamingDataRebuild": false,
+				"bUseAttachParentBound": false,
+				"bComputeFastLocalBounds": false,
+				"bComputeBoundsOnceForGame": false,
+				"bComputedBoundsOnceForGame": false,
+				"bIsNotRenderAttachmentRoot": false,
+				"bVisualizeComponent": false,
+				"Mobility": "Movable",
+				"DetailMode": "DM_Low",
+				"PrimaryComponentTick":
+				{
+					"TickGroup": "TG_DuringPhysics",
+					"EndTickGroup": "TG_PrePhysics",
+					"bTickEvenWhenPaused": false,
+					"bCanEverTick": false,
+					"bStartWithTickEnabled": true,
+					"bAllowTickOnDedicatedServer": true,
+					"TickInterval": 0
+				},
+				"ComponentTags": [],
+				"AssetUserData": [],
+				"AssetUserDataEditorOnly": [],
+				"UCSSerializationIndex": -1,
+				"bNetAddressable": false,
+				"bReplicateUsingRegisteredSubObjectList": false,
+				"bReplicates": false,
+				"bAutoActivate": false,
+				"bEditableWhenInherited": true,
+				"bCanEverAffectNavigation": false,
+				"bIsEditorOnly": false,
+				"bIsVisualizationComponent": false,
+				"bNeedsUCSSerializationIndexEvaluted": false,
+				"CreationMethod": "Native"
+			},
+			"CaptureComponent":
+			{
+				"_class": "SceneCaptureComponent2D",
+				"_name": "CaptureComponent",
+				"ProjectionType": "Perspective",
+				"FOVAngle": 90,
+				"FirstPersonFieldOfView": 90,
+				"FirstPersonScale": 1,
+				"OrthoWidth": 1536,
+				"bAutoCalculateOrthoPlanes": true,
+				"AutoPlaneShift": 0,
+				"bUpdateOrthoPlanes": false,
+				"bUseCameraHeightAsViewTarget": false,
+				"Overscan": 0,
+				"TextureTarget": null,
+				"CompositeMode": "SCCM_Overwrite",
+				"PostProcessSettings":
+				{
+					"bOverride_TemperatureType": false,
+					"bOverride_WhiteTemp": false,
+					"bOverride_WhiteTint": false,
+					"bOverride_ColorSaturation": false,
+					"bOverride_ColorContrast": false,
+					"bOverride_ColorGamma": false,
+					"bOverride_ColorGain": false,
+					"bOverride_ColorOffset": false,
+					"bOverride_ColorSaturationShadows": false,
+					"bOverride_ColorContrastShadows": false,
+					"bOverride_ColorGammaShadows": false,
+					"bOverride_ColorGainShadows": false,
+					"bOverride_ColorOffsetShadows": false,
+					"bOverride_ColorSaturationMidtones": false,
+					"bOverride_ColorContrastMidtones": false,
+					"bOverride_ColorGammaMidtones": false,
+					"bOverride_ColorGainMidtones": false,
+					"bOverride_ColorOffsetMidtones": false,
+					"bOverride_ColorSaturationHighlights": false,
+					"bOverride_ColorContrastHighlights": false,
+					"bOverride_ColorGammaHighlights": false,
+					"bOverride_ColorGainHighlights": false,
+					"bOverride_ColorOffsetHighlights": false,
+					"bOverride_ColorCorrectionShadowsMax": false,
+					"bOverride_ColorCorrectionHighlightsMin": false,
+					"bOverride_ColorCorrectionHighlightsMax": false,
+					"bOverride_BlueCorrection": false,
+					"bOverride_ExpandGamut": false,
+					"bOverride_ToneCurveAmount": false,
+					"bOverride_TonemappingMethod": false,
+					"bOverride_FilmSlope": false,
+					"bOverride_FilmToe": false,
+					"bOverride_FilmShoulder": false,
+					"bOverride_FilmBlackClip": false,
+					"bOverride_FilmWhiteClip": false,
+					"bOverride_SceneColorTint": false,
+					"bOverride_SceneFringeIntensity": false,
+					"bOverride_ChromaticAberrationStartOffset": false,
+					"bOverride_bMegaLights": false,
+					"bOverride_MegaLightsFrontLayerTranslucency": false,
+					"bOverride_AmbientCubemapTint": false,
+					"bOverride_AmbientCubemapIntensity": false,
+					"bOverride_BloomMethod": false,
+					"bOverride_BloomIntensity": false,
+					"bOverride_BloomGaussianIntensity": false,
+					"bOverride_BloomThreshold": false,
+					"bOverride_Bloom1Tint": false,
+					"bOverride_Bloom1Size": false,
+					"bOverride_Bloom2Size": false,
+					"bOverride_Bloom2Tint": false,
+					"bOverride_Bloom3Tint": false,
+					"bOverride_Bloom3Size": false,
+					"bOverride_Bloom4Tint": false,
+					"bOverride_Bloom4Size": false,
+					"bOverride_Bloom5Tint": false,
+					"bOverride_Bloom5Size": false,
+					"bOverride_Bloom6Tint": false,
+					"bOverride_Bloom6Size": false,
+					"bOverride_BloomSizeScale": false,
+					"bOverride_BloomConvolutionIntensity": false,
+					"bOverride_BloomConvolutionTexture": false,
+					"bOverride_BloomConvolutionScatterDispersion": false,
+					"bOverride_BloomConvolutionSize": false,
+					"bOverride_BloomConvolutionCenterUV": false,
+					"bOverride_BloomConvolutionPreFilterMin": false,
+					"bOverride_BloomConvolutionPreFilterMax": false,
+					"bOverride_BloomConvolutionPreFilterMult": false,
+					"bOverride_BloomConvolutionBufferScale": false,
+					"bOverride_BloomDirtMaskIntensity": false,
+					"bOverride_BloomDirtMaskTint": false,
+					"bOverride_BloomDirtMask": false,
+					"bOverride_CameraShutterSpeed": false,
+					"bOverride_CameraISO": false,
+					"bOverride_AutoExposureMethod": false,
+					"bOverride_AutoExposureLowPercent": false,
+					"bOverride_AutoExposureHighPercent": false,
+					"bOverride_AutoExposureMinBrightness": false,
+					"bOverride_AutoExposureMaxBrightness": false,
+					"bOverride_AutoExposureSpeedUp": false,
+					"bOverride_AutoExposureSpeedDown": false,
+					"bOverride_AutoExposureBias": false,
+					"bOverride_AutoExposureBiasCurve": false,
+					"bOverride_AutoExposureMeterMask": false,
+					"bOverride_AutoExposureApplyPhysicalCameraExposure": false,
+					"bOverride_HistogramLogMin": false,
+					"bOverride_HistogramLogMax": false,
+					"bOverride_LocalExposureMethod": false,
+					"bOverride_LocalExposureHighlightContrastScale": false,
+					"bOverride_LocalExposureShadowContrastScale": false,
+					"bOverride_LocalExposureHighlightContrastCurve": false,
+					"bOverride_LocalExposureShadowContrastCurve": false,
+					"bOverride_LocalExposureHighlightThreshold": false,
+					"bOverride_LocalExposureShadowThreshold": false,
+					"bOverride_LocalExposureDetailStrength": false,
+					"bOverride_LocalExposureBlurredLuminanceBlend": false,
+					"bOverride_LocalExposureBlurredLuminanceKernelSizePercent": false,
+					"bOverride_LocalExposureHighlightThresholdStrength": false,
+					"bOverride_LocalExposureShadowThresholdStrength": false,
+					"bOverride_LocalExposureMiddleGreyBias": false,
+					"bOverride_LensFlareIntensity": false,
+					"bOverride_LensFlareTint": false,
+					"bOverride_LensFlareTints": false,
+					"bOverride_LensFlareBokehSize": false,
+					"bOverride_LensFlareBokehShape": false,
+					"bOverride_LensFlareThreshold": false,
+					"bOverride_VignetteIntensity": false,
+					"bOverride_VignetteType": false,
+					"bOverride_VignetteCenter": false,
+					"bOverride_VignetteColor": false,
+					"bOverride_VignetteSize": false,
+					"bOverride_VignetteSoftness": false,
+					"bOverride_VignetteTexture": false,
+					"bOverride_Sharpen": false,
+					"bOverride_FilmGrainIntensity": false,
+					"bOverride_FilmGrainIntensityShadows": false,
+					"bOverride_FilmGrainIntensityMidtones": false,
+					"bOverride_FilmGrainIntensityHighlights": false,
+					"bOverride_FilmGrainShadowsMax": false,
+					"bOverride_FilmGrainHighlightsMin": false,
+					"bOverride_FilmGrainHighlightsMax": false,
+					"bOverride_FilmGrainScale": false,
+					"bOverride_FilmGrainTexture": false,
+					"bOverride_AmbientOcclusionIntensity": false,
+					"bOverride_AmbientOcclusionStaticFraction": false,
+					"bOverride_AmbientOcclusionRadius": false,
+					"bOverride_AmbientOcclusionFadeDistance": false,
+					"bOverride_AmbientOcclusionFadeRadius": false,
+					"bOverride_AmbientOcclusionRadiusInWS": false,
+					"bOverride_AmbientOcclusionPower": false,
+					"bOverride_AmbientOcclusionBias": false,
+					"bOverride_AmbientOcclusionQuality": false,
+					"bOverride_AmbientOcclusionMipBlend": false,
+					"bOverride_AmbientOcclusionMipScale": false,
+					"bOverride_AmbientOcclusionMipThreshold": false,
+					"bOverride_AmbientOcclusionTemporalBlendWeight": false,
+					"bOverride_RayTracingAO": false,
+					"bOverride_RayTracingAOSamplesPerPixel": false,
+					"bOverride_RayTracingAOIntensity": false,
+					"bOverride_RayTracingAORadius": false,
+					"bOverride_IndirectLightingColor": false,
+					"bOverride_IndirectLightingIntensity": false,
+					"bOverride_ColorGradingIntensity": false,
+					"bOverride_ColorGradingLUT": false,
+					"bOverride_DepthOfFieldEnabled": false,
+					"bOverride_DepthOfFieldFocalDistance": false,
+					"bOverride_DepthOfFieldFstop": false,
+					"bOverride_DepthOfFieldMinFstop": false,
+					"bOverride_DepthOfFieldBladeCount": false,
+					"bOverride_DepthOfFieldSensorWidth": false,
+					"bOverride_DepthOfFieldSqueezeFactor": false,
+					"bOverride_DepthOfFieldDepthBlurRadius": false,
+					"bOverride_DepthOfFieldUseHairDepth": false,
+					"bOverride_DepthOfFieldPetzvalBokeh": false,
+					"bOverride_DepthOfFieldPetzvalBokehFalloff": false,
+					"bOverride_DepthOfFieldPetzvalExclusionBoxExtents": false,
+					"bOverride_DepthOfFieldPetzvalExclusionBoxRadius": false,
+					"bOverride_DepthOfFieldAspectRatioScalar": false,
+					"bOverride_DepthOfFieldMatteBoxFlags": false,
+					"bOverride_DepthOfFieldBarrelRadius": false,
+					"bOverride_DepthOfFieldBarrelLength": false,
+					"bOverride_DepthOfFieldDepthBlurAmount": false,
+					"bOverride_DepthOfFieldFocalRegion": false,
+					"bOverride_DepthOfFieldNearTransitionRegion": false,
+					"bOverride_DepthOfFieldFarTransitionRegion": false,
+					"bOverride_DepthOfFieldScale": false,
+					"bOverride_DepthOfFieldNearBlurSize": false,
+					"bOverride_DepthOfFieldFarBlurSize": false,
+					"bOverride_MobileHQGaussian": false,
+					"bOverride_DepthOfFieldOcclusion": false,
+					"bOverride_DepthOfFieldSkyFocusDistance": false,
+					"bOverride_DepthOfFieldVignetteSize": false,
+					"bOverride_MotionBlurAmount": false,
+					"bOverride_MotionBlurMax": false,
+					"bOverride_MotionBlurTargetFPS": false,
+					"bOverride_MotionBlurPerObjectSize": false,
+					"bOverride_ReflectionMethod": false,
+					"bOverride_LumenReflectionQuality": false,
+					"bOverride_ScreenSpaceReflectionIntensity": false,
+					"bOverride_ScreenSpaceReflectionQuality": false,
+					"bOverride_ScreenSpaceReflectionMaxRoughness": false,
+					"bOverride_ScreenSpaceReflectionRoughnessScale": false,
+					"bOverride_UserFlags": false,
+					"bOverride_RayTracingReflectionsMaxRoughness": false,
+					"bOverride_RayTracingReflectionsMaxBounces": false,
+					"bOverride_RayTracingReflectionsSamplesPerPixel": false,
+					"bOverride_RayTracingReflectionsShadows": false,
+					"bOverride_RayTracingReflectionsTranslucency": false,
+					"bOverride_TranslucencyType": false,
+					"bOverride_RayTracingTranslucencyMaxRoughness": false,
+					"bOverride_RayTracingTranslucencyRefractionRays": false,
+					"bOverride_RayTracingTranslucencySamplesPerPixel": false,
+					"bOverride_RayTracingTranslucencyShadows": false,
+					"bOverride_RayTracingTranslucencyRefraction": false,
+					"bOverride_RayTracingTranslucencyMaxPrimaryHitEvents": false,
+					"bOverride_RayTracingTranslucencyMaxSecondaryHitEvents": false,
+					"bOverride_RayTracingTranslucencyUseRayTracedRefraction": false,
+					"bOverride_DynamicGlobalIlluminationMethod": false,
+					"bOverride_LumenSceneLightingQuality": false,
+					"bOverride_LumenSceneDetail": false,
+					"bOverride_LumenSceneViewDistance": false,
+					"bOverride_LumenSceneLightingUpdateSpeed": false,
+					"bOverride_LumenFinalGatherQuality": false,
+					"bOverride_LumenFinalGatherLightingUpdateSpeed": false,
+					"bOverride_LumenFinalGatherScreenTraces": false,
+					"bOverride_LumenMaxTraceDistance": false,
+					"bOverride_LumenDiffuseColorBoost": false,
+					"bOverride_LumenAmbientOcclusionIntensity": false,
+					"bOverride_LumenSkylightLeaking": false,
+					"bOverride_LumenSkylightLeakingTint": false,
+					"bOverride_LumenFullSkylightLeakingDistance": false,
+					"bOverride_LumenRayLightingMode": false,
+					"bOverride_LumenReflectionsScreenTraces": false,
+					"bOverride_LumenFrontLayerTranslucencyReflections": false,
+					"bOverride_LumenMaxRoughnessToTraceReflections": false,
+					"bOverride_LumenMaxReflectionBounces": false,
+					"bOverride_LumenMaxRefractionBounces": false,
+					"bOverride_LumenSurfaceCacheResolution": false,
+					"bOverride_RayTracingGI": false,
+					"bOverride_RayTracingGIMaxBounces": false,
+					"bOverride_RayTracingGISamplesPerPixel": false,
+					"bOverride_PathTracingMaxBounces": false,
+					"bOverride_PathTracingSamplesPerPixel": false,
+					"bOverride_PathTracingMaxPathIntensity": false,
+					"bOverride_PathTracingEnableEmissiveMaterials": false,
+					"bOverride_PathTracingEnableReferenceDOF": false,
+					"bOverride_PathTracingEnableReferenceAtmosphere": false,
+					"bOverride_PathTracingEnableDenoiser": false,
+					"bOverride_PathTracingIncludeEmissive": false,
+					"bOverride_PathTracingIncludeDiffuse": false,
+					"bOverride_PathTracingIncludeIndirectDiffuse": false,
+					"bOverride_PathTracingIncludeSpecular": false,
+					"bOverride_PathTracingIncludeIndirectSpecular": false,
+					"bOverride_PathTracingIncludeVolume": false,
+					"bOverride_PathTracingIncludeIndirectVolume": false,
+					"bMobileHQGaussian": false,
+					"BloomMethod": "BM_SOG",
+					"AutoExposureMethod": "AEM_Histogram",
+					"TemperatureType": "TEMP_WhiteBalance",
+					"WhiteTemp": 6500,
+					"WhiteTint": 0,
+					"ColorSaturation":
+					{
+						"X": 1,
+						"Y": 1,
+						"Z": 1,
+						"W": 1
+					},
+					"ColorContrast":
+					{
+						"X": 1,
+						"Y": 1,
+						"Z": 1,
+						"W": 1
+					},
+					"ColorGamma":
+					{
+						"X": 1,
+						"Y": 1,
+						"Z": 1,
+						"W": 1
+					},
+					"ColorGain":
+					{
+						"X": 1,
+						"Y": 1,
+						"Z": 1,
+						"W": 1
+					},
+					"ColorOffset":
+					{
+						"X": 0,
+						"Y": 0,
+						"Z": 0,
+						"W": 0
+					},
+					"ColorSaturationShadows":
+					{
+						"X": 1,
+						"Y": 1,
+						"Z": 1,
+						"W": 1
+					},
+					"ColorContrastShadows":
+					{
+						"X": 1,
+						"Y": 1,
+						"Z": 1,
+						"W": 1
+					},
+					"ColorGammaShadows":
+					{
+						"X": 1,
+						"Y": 1,
+						"Z": 1,
+						"W": 1
+					},
+					"ColorGainShadows":
+					{
+						"X": 1,
+						"Y": 1,
+						"Z": 1,
+						"W": 1
+					},
+					"ColorOffsetShadows":
+					{
+						"X": 0,
+						"Y": 0,
+						"Z": 0,
+						"W": 0
+					},
+					"ColorSaturationMidtones":
+					{
+						"X": 1,
+						"Y": 1,
+						"Z": 1,
+						"W": 1
+					},
+					"ColorContrastMidtones":
+					{
+						"X": 1,
+						"Y": 1,
+						"Z": 1,
+						"W": 1
+					},
+					"ColorGammaMidtones":
+					{
+						"X": 1,
+						"Y": 1,
+						"Z": 1,
+						"W": 1
+					},
+					"ColorGainMidtones":
+					{
+						"X": 1,
+						"Y": 1,
+						"Z": 1,
+						"W": 1
+					},
+					"ColorOffsetMidtones":
+					{
+						"X": 0,
+						"Y": 0,
+						"Z": 0,
+						"W": 0
+					},
+					"ColorSaturationHighlights":
+					{
+						"X": 1,
+						"Y": 1,
+						"Z": 1,
+						"W": 1
+					},
+					"ColorContrastHighlights":
+					{
+						"X": 1,
+						"Y": 1,
+						"Z": 1,
+						"W": 1
+					},
+					"ColorGammaHighlights":
+					{
+						"X": 1,
+						"Y": 1,
+						"Z": 1,
+						"W": 1
+					},
+					"ColorGainHighlights":
+					{
+						"X": 1,
+						"Y": 1,
+						"Z": 1,
+						"W": 1
+					},
+					"ColorOffsetHighlights":
+					{
+						"X": 0,
+						"Y": 0,
+						"Z": 0,
+						"W": 0
+					},
+					"ColorCorrectionHighlightsMin": 0.5,
+					"ColorCorrectionHighlightsMax": 1,
+					"ColorCorrectionShadowsMax": 0.089999999999999997,
+					"BlueCorrection": 0.59999999999999998,
+					"ExpandGamut": 1,
+					"ToneCurveAmount": 1,
+					"TonemappingMethod": "Filmic",
+					"FilmSlope": 0.88,
+					"FilmToe": 0.55000000000000004,
+					"FilmShoulder": 0.26000000000000001,
+					"FilmBlackClip": 0,
+					"FilmWhiteClip": 0.040000000000000001,
+					"SceneColorTint":
+					{
+						"R": 1,
+						"G": 1,
+						"B": 1,
+						"A": 1
+					},
+					"SceneFringeIntensity": 0,
+					"ChromaticAberrationStartOffset": 0,
+					"BloomIntensity": 0.67500000000000004,
+					"BloomGaussianIntensity": 1,
+					"BloomThreshold": -1,
+					"BloomSizeScale": 4,
+					"Bloom1Size": 0.29999999999999999,
+					"Bloom2Size": 1,
+					"Bloom3Size": 2,
+					"Bloom4Size": 10,
+					"Bloom5Size": 30,
+					"Bloom6Size": 64,
+					"Bloom1Tint":
+					{
+						"R": 0.34649999999999997,
+						"G": 0.34649999999999997,
+						"B": 0.34649999999999997,
+						"A": 1
+					},
+					"Bloom2Tint":
+					{
+						"R": 0.13800000000000001,
+						"G": 0.13800000000000001,
+						"B": 0.13800000000000001,
+						"A": 1
+					},
+					"Bloom3Tint":
+					{
+						"R": 0.1176,
+						"G": 0.1176,
+						"B": 0.1176,
+						"A": 1
+					},
+					"Bloom4Tint":
+					{
+						"R": 0.066000000000000003,
+						"G": 0.066000000000000003,
+						"B": 0.066000000000000003,
+						"A": 1
+					},
+					"Bloom5Tint":
+					{
+						"R": 0.066000000000000003,
+						"G": 0.066000000000000003,
+						"B": 0.066000000000000003,
+						"A": 1
+					},
+					"Bloom6Tint":
+					{
+						"R": 0.060999999999999999,
+						"G": 0.060999999999999999,
+						"B": 0.060999999999999999,
+						"A": 1
+					},
+					"BloomConvolutionIntensity": 1,
+					"BloomConvolutionScatterDispersion": 1,
+					"BloomConvolutionSize": 1,
+					"BloomConvolutionTexture": null,
+					"BloomConvolutionCenterUV":
+					{
+						"X": 0.5,
+						"Y": 0.5
+					},
+					"BloomConvolutionPreFilterMin": 7,
+					"BloomConvolutionPreFilterMax": 15000,
+					"BloomConvolutionPreFilterMult": 15,
+					"BloomConvolutionBufferScale": 0.13300000000000001,
+					"BloomDirtMask": null,
+					"BloomDirtMaskIntensity": 0,
+					"BloomDirtMaskTint":
+					{
+						"R": 0.5,
+						"G": 0.5,
+						"B": 0.5,
+						"A": 1
+					},
+					"DynamicGlobalIlluminationMethod": "None",
+					"IndirectLightingColor":
+					{
+						"R": 1,
+						"G": 1,
+						"B": 1,
+						"A": 1
+					},
+					"IndirectLightingIntensity": 1,
+					"LumenRayLightingMode": "Default",
+					"LumenSceneLightingQuality": 1,
+					"LumenSceneDetail": 1,
+					"LumenSceneViewDistance": 20000,
+					"LumenSceneLightingUpdateSpeed": 1,
+					"LumenFinalGatherQuality": 1,
+					"LumenFinalGatherLightingUpdateSpeed": 1,
+					"LumenFinalGatherScreenTraces": true,
+					"LumenMaxTraceDistance": 20000,
+					"LumenDiffuseColorBoost": 1,
+					"LumenAmbientOcclusionIntensity": 1,
+					"LumenSkylightLeaking": 0,
+					"LumenSkylightLeakingTint":
+					{
+						"R": 1,
+						"G": 1,
+						"B": 1,
+						"A": 1
+					},
+					"LumenFullSkylightLeakingDistance": 1000,
+					"LumenSurfaceCacheResolution": 0.5,
+					"ReflectionMethod": "None",
+					"LumenReflectionQuality": 1,
+					"LumenReflectionsScreenTraces": true,
+					"LumenFrontLayerTranslucencyReflections": false,
+					"LumenMaxRoughnessToTraceReflections": 0.40000000000000002,
+					"LumenMaxReflectionBounces": 1,
+					"LumenMaxRefractionBounces": 0,
+					"ScreenSpaceReflectionIntensity": 100,
+					"ScreenSpaceReflectionQuality": 50,
+					"ScreenSpaceReflectionMaxRoughness": 0.59999999999999998,
+					"bMegaLights": true,
+					"MegaLightsFrontLayerTranslucency": false,
+					"AmbientCubemapTint":
+					{
+						"R": 1,
+						"G": 1,
+						"B": 1,
+						"A": 1
+					},
+					"AmbientCubemapIntensity": 1,
+					"AmbientCubemap": null,
+					"CameraShutterSpeed": 60,
+					"CameraISO": 100,
+					"DepthOfFieldFstop": 4,
+					"DepthOfFieldMinFstop": 1.2,
+					"DepthOfFieldBladeCount": 5,
+					"AutoExposureBias": 1,
+					"AutoExposureBiasBackup": 0,
+					"bOverride_AutoExposureBiasBackup": false,
+					"AutoExposureApplyPhysicalCameraExposure": true,
+					"AutoExposureBiasCurve": null,
+					"AutoExposureMeterMask": null,
+					"AutoExposureLowPercent": 10,
+					"AutoExposureHighPercent": 90,
+					"AutoExposureMinBrightness": -10,
+					"AutoExposureMaxBrightness": 20,
+					"AutoExposureSpeedUp": 3,
+					"AutoExposureSpeedDown": 1,
+					"HistogramLogMin": -10,
+					"HistogramLogMax": 20,
+					"LocalExposureMethod": "Bilateral",
+					"LocalExposureHighlightContrastScale": 1,
+					"LocalExposureShadowContrastScale": 1,
+					"LocalExposureHighlightContrastCurve": null,
+					"LocalExposureShadowContrastCurve": null,
+					"LocalExposureHighlightThreshold": 0,
+					"LocalExposureShadowThreshold": 0,
+					"LocalExposureDetailStrength": 1,
+					"LocalExposureBlurredLuminanceBlend": 0.59999999999999998,
+					"LocalExposureBlurredLuminanceKernelSizePercent": 50,
+					"LocalExposureHighlightThresholdStrength": 1,
+					"LocalExposureShadowThresholdStrength": 1,
+					"LocalExposureMiddleGreyBias": 0,
+					"LensFlareIntensity": 1,
+					"LensFlareTint":
+					{
+						"R": 1,
+						"G": 1,
+						"B": 1,
+						"A": 1
+					},
+					"LensFlareBokehSize": 3,
+					"LensFlareThreshold": 8,
+					"LensFlareBokehShape": null,
+					"LensFlareTints":
+					{
+						"R": 1,
+						"G": 0.80000000000000004,
+						"B": 0.40000000000000002,
+						"A": 0.59999999999999998
+					},
+					"VignetteIntensity": 0.40000000000000002,
+					"VignetteType": "CosineFourthLaw",
+					"VignetteCenter":
+					{
+						"X": 0.5,
+						"Y": 0.5
+					},
+					"VignetteColor":
+					{
+						"R": 0,
+						"G": 0,
+						"B": 0,
+						"A": 1
+					},
+					"VignetteSize":
+					{
+						"X": 1,
+						"Y": 1
+					},
+					"VignetteSoftness": 5,
+					"VignetteTexture": null,
+					"Sharpen": 0,
+					"FilmGrainIntensity": 0,
+					"FilmGrainIntensityShadows": 1,
+					"FilmGrainIntensityMidtones": 1,
+					"FilmGrainIntensityHighlights": 1,
+					"FilmGrainShadowsMax": 0.089999999999999997,
+					"FilmGrainHighlightsMin": 0.5,
+					"FilmGrainHighlightsMax": 1,
+					"FilmGrainScale":
+					{
+						"X": 1,
+						"Y": 1
+					},
+					"FilmGrainTexture": null,
+					"AmbientOcclusionIntensity": 0.5,
+					"AmbientOcclusionStaticFraction": 1,
+					"AmbientOcclusionRadius": 200,
+					"AmbientOcclusionRadiusInWS": false,
+					"AmbientOcclusionFadeDistance": 8000,
+					"AmbientOcclusionFadeRadius": 5000,
+					"AmbientOcclusionPower": 2,
+					"AmbientOcclusionBias": 3,
+					"AmbientOcclusionQuality": 50,
+					"AmbientOcclusionMipBlend": 0.59999999999999998,
+					"AmbientOcclusionMipScale": 1.7,
+					"AmbientOcclusionMipThreshold": 0.01,
+					"AmbientOcclusionTemporalBlendWeight": 0.10000000000000001,
+					"RayTracingAO": false,
+					"RayTracingAOSamplesPerPixel": 1,
+					"RayTracingAOIntensity": 1,
+					"RayTracingAORadius": 200,
+					"ColorGradingIntensity": 1,
+					"ColorGradingLUT": null,
+					"DepthOfFieldEnabled": true,
+					"DepthOfFieldSensorWidth": 24.576000000000001,
+					"DepthOfFieldSqueezeFactor": 1,
+					"DepthOfFieldFocalDistance": 0,
+					"DepthOfFieldDepthBlurAmount": 1,
+					"DepthOfFieldDepthBlurRadius": 0,
+					"DepthOfFieldUseHairDepth": false,
+					"DepthOfFieldPetzvalBokeh": 0,
+					"DepthOfFieldPetzvalBokehFalloff": 1,
+					"DepthOfFieldPetzvalExclusionBoxExtents":
+					{
+						"X": 0,
+						"Y": 0
+					},
+					"DepthOfFieldPetzvalExclusionBoxRadius": 0,
+					"DepthOfFieldAspectRatioScalar": 1,
+					"DepthOfFieldBarrelRadius": 5,
+					"DepthOfFieldBarrelLength": 0,
+					"DepthOfFieldMatteBoxFlags":
+					{
+						"Pitch": 0,
+						"Roll": 0,
+						"Length": 0
+					},
+					"DepthOfFieldFocalRegion": 0,
+					"DepthOfFieldNearTransitionRegion": 300,
+					"DepthOfFieldFarTransitionRegion": 500,
+					"DepthOfFieldScale": 0,
+					"DepthOfFieldNearBlurSize": 15,
+					"DepthOfFieldFarBlurSize": 15,
+					"DepthOfFieldOcclusion": 0.40000000000000002,
+					"DepthOfFieldSkyFocusDistance": 0,
+					"DepthOfFieldVignetteSize": 200,
+					"MotionBlurAmount": 0.5,
+					"MotionBlurMax": 5,
+					"MotionBlurTargetFPS": 30,
+					"MotionBlurPerObjectSize": 0,
+					"TranslucencyType": "Raster",
+					"RayTracingTranslucencyMaxRoughness": 0.59999999999999998,
+					"RayTracingTranslucencyRefractionRays": 3,
+					"RayTracingTranslucencySamplesPerPixel": 1,
+					"RayTracingTranslucencyMaxPrimaryHitEvents": 4,
+					"RayTracingTranslucencyMaxSecondaryHitEvents": 2,
+					"RayTracingTranslucencyShadows": "Hard_shadows",
+					"RayTracingTranslucencyRefraction": true,
+					"RayTracingTranslucencyUseRayTracedRefraction": false,
+					"PathTracingMaxBounces": 32,
+					"PathTracingSamplesPerPixel": 2048,
+					"PathTracingMaxPathIntensity": 24,
+					"PathTracingEnableEmissiveMaterials": true,
+					"PathTracingEnableReferenceDOF": false,
+					"PathTracingEnableReferenceAtmosphere": false,
+					"PathTracingEnableDenoiser": true,
+					"PathTracingIncludeEmissive": true,
+					"PathTracingIncludeDiffuse": true,
+					"PathTracingIncludeIndirectDiffuse": true,
+					"PathTracingIncludeSpecular": true,
+					"PathTracingIncludeIndirectSpecular": true,
+					"PathTracingIncludeVolume": true,
+					"PathTracingIncludeIndirectVolume": true,
+					"UserFlags": 0,
+					"WeightedBlendables":
+					{
+						"Array": []
+					}
+				},
+				"PostProcessBlendWeight": 1,
+				"bOverride_CustomNearClippingPlane": false,
+				"CustomNearClippingPlane": 0,
+				"bUseCustomProjectionMatrix": false,
+				"CustomProjectionMatrix":
+				{
+					"XPlane":
+					{
+						"W": 0,
+						"X": 1,
+						"Y": 0,
+						"Z": 0
+					},
+					"YPlane":
+					{
+						"W": 0,
+						"X": 0,
+						"Y": 1,
+						"Z": 0
+					},
+					"ZPlane":
+					{
+						"W": 0,
+						"X": 0,
+						"Y": 0,
+						"Z": 1
+					},
+					"WPlane":
+					{
+						"W": 1,
+						"X": 0,
+						"Y": 0,
+						"Z": 0
+					}
+				},
+				"bUseFauxOrthoViewPos": false,
+				"bEnableOrthographicTiling": false,
+				"NumXTiles": 4,
+				"NumYTiles": 4,
+				"bEnableClipPlane": false,
+				"ClipPlaneBase":
+				{
+					"X": 0,
+					"Y": 0,
+					"Z": 0
+				},
+				"ClipPlaneNormal":
+				{
+					"X": 0,
+					"Y": 0,
+					"Z": 1
+				},
+				"bRenderInMainRenderer": false,
+				"UnlitViewmode": "Capture",
+				"bEnableFirstPersonFieldOfView": false,
+				"bEnableFirstPersonScale": false,
+				"bConsiderUnrenderedOpaquePixelAsFullyTranslucent": false,
+				"bMainViewFamily": false,
+				"bMainViewResolution": false,
+				"bMainViewCamera": false,
+				"bInheritMainViewCameraPostProcessSettings": false,
+				"bIgnoreScreenPercentage": false,
+				"MainViewResolutionDivisor":
+				{
+					"X": 1,
+					"Y": 1
+				},
+				"UserSceneTextureBaseColor": "None",
+				"UserSceneTextureNormal": "None",
+				"UserSceneTextureSceneColor": "None",
+				"PrimitiveRenderMode": "PRM_UseShowOnlyList",
+				"CaptureSource": "SCS_FinalColorLDR",
+				"bCaptureEveryFrame": false,
+				"bCaptureOnMovement": false,
+				"bOverrideVirtualTextureThrottle": false,
+				"bExcludeFromSceneTextureExtents": false,
+				"bFiniteFarPlane": false,
+				"bAlwaysPersistRenderingState": false,
+				"HiddenComponents": [],
+				"HiddenActors": [],
+				"ShowOnlyComponents": [],
+				"ShowOnlyActors": [],
+				"LODDistanceFactor": 1,
+				"MaxViewDistanceOverride": -1,
+				"CaptureSortPriority": 1,
+				"bUseRayTracingIfEnabled": false,
+				"CollectionTransform": null,
+				"CollectionTransformWorldToLocal": "None",
+				"CollectionTransformProjection": "None",
+				"ViewLightingChannels":
+				{
+					"bViewChannel0": true,
+					"bViewChannel1": false,
+					"bViewChannel2": false,
+					"bViewChannel3": false,
+					"bViewChannel4": false
+				},
+				"ShowFlagSettings": [],
+				"ProfilingEventName": "",
+				"AttachParent":
+				{
+					"_class": "SceneComponent",
+					"_name": "PivotRoot",
+					"AttachParent": null,
+					"AttachSocketName": "None",
+					"RelativeLocation":
+					{
+						"X": 0,
+						"Y": 0,
+						"Z": 0
+					},
+					"RelativeRotation":
+					{
+						"Pitch": 0,
+						"Yaw": 0,
+						"Roll": 0
+					},
+					"RelativeScale3D":
+					{
+						"X": 1,
+						"Y": 1,
+						"Z": 1
+					},
+					"ComponentVelocity":
+					{
+						"X": 0,
+						"Y": 0,
+						"Z": 0
+					},
+					"bAbsoluteLocation": false,
+					"bAbsoluteRotation": false,
+					"bAbsoluteScale": false,
+					"bVisible": true,
+					"bShouldUpdatePhysicsVolume": false,
+					"bHiddenInGame": false,
+					"bBoundsChangeTriggersStreamingDataRebuild": false,
+					"bUseAttachParentBound": false,
+					"bComputeFastLocalBounds": false,
+					"bComputeBoundsOnceForGame": false,
+					"bComputedBoundsOnceForGame": false,
+					"bIsNotRenderAttachmentRoot": false,
+					"bVisualizeComponent": false,
+					"Mobility": "Movable",
+					"DetailMode": "DM_Low",
+					"PrimaryComponentTick":
+					{
+						"TickGroup": "TG_DuringPhysics",
+						"EndTickGroup": "TG_PrePhysics",
+						"bTickEvenWhenPaused": false,
+						"bCanEverTick": false,
+						"bStartWithTickEnabled": true,
+						"bAllowTickOnDedicatedServer": true,
+						"TickInterval": 0
+					},
+					"ComponentTags": [],
+					"AssetUserData": [],
+					"AssetUserDataEditorOnly": [],
+					"UCSSerializationIndex": -1,
+					"bNetAddressable": false,
+					"bReplicateUsingRegisteredSubObjectList": false,
+					"bReplicates": false,
+					"bAutoActivate": false,
+					"bEditableWhenInherited": true,
+					"bCanEverAffectNavigation": false,
+					"bIsEditorOnly": false,
+					"bIsVisualizationComponent": false,
+					"bNeedsUCSSerializationIndexEvaluted": false,
+					"CreationMethod": "Native"
+				},
+				"AttachSocketName": "None",
+				"RelativeLocation":
+				{
+					"X": 0,
+					"Y": 0,
+					"Z": 0
+				},
+				"RelativeRotation":
+				{
+					"Pitch": 0,
+					"Yaw": 0,
+					"Roll": 0
+				},
+				"RelativeScale3D":
+				{
+					"X": 1,
+					"Y": 1,
+					"Z": 1
+				},
+				"ComponentVelocity":
+				{
+					"X": 0,
+					"Y": 0,
+					"Z": 0
+				},
+				"bAbsoluteLocation": false,
+				"bAbsoluteRotation": false,
+				"bAbsoluteScale": false,
+				"bVisible": true,
+				"bShouldUpdatePhysicsVolume": false,
+				"bHiddenInGame": false,
+				"bBoundsChangeTriggersStreamingDataRebuild": false,
+				"bUseAttachParentBound": false,
+				"bComputeFastLocalBounds": false,
+				"bComputeBoundsOnceForGame": false,
+				"bComputedBoundsOnceForGame": false,
+				"bIsNotRenderAttachmentRoot": false,
+				"bVisualizeComponent": false,
+				"Mobility": "Movable",
+				"DetailMode": "DM_Low",
+				"PrimaryComponentTick":
+				{
+					"TickGroup": "TG_DuringPhysics",
+					"EndTickGroup": "TG_PrePhysics",
+					"bTickEvenWhenPaused": false,
+					"bCanEverTick": true,
+					"bStartWithTickEnabled": true,
+					"bAllowTickOnDedicatedServer": false,
+					"TickInterval": 0
+				},
+				"ComponentTags": [],
+				"AssetUserData": [],
+				"AssetUserDataEditorOnly": [],
+				"UCSSerializationIndex": -1,
+				"bNetAddressable": false,
+				"bReplicateUsingRegisteredSubObjectList": false,
+				"bReplicates": false,
+				"bAutoActivate": true,
+				"bEditableWhenInherited": true,
+				"bCanEverAffectNavigation": false,
+				"bIsEditorOnly": false,
+				"bIsVisualizationComponent": false,
+				"bNeedsUCSSerializationIndexEvaluted": false,
+				"CreationMethod": "Native"
+			},
+			"PrimaryActorTick":
+			{
+				"TickGroup": "TG_PrePhysics",
+				"EndTickGroup": "TG_PrePhysics",
+				"bTickEvenWhenPaused": false,
+				"bCanEverTick": false,
+				"bStartWithTickEnabled": true,
+				"bAllowTickOnDedicatedServer": true,
+				"TickInterval": 0
+			},
+			"bNetTemporary": false,
+			"bOnlyRelevantToOwner": false,
+			"bAlwaysRelevant": false,
+			"bReplicateMovement": false,
+			"bCallPreReplication": true,
+			"bCallPreReplicationForReplay": true,
+			"bHidden": false,
+			"bTearOff": false,
+			"bForceNetAddressable": false,
+			"bIsMainWorldOnly": false,
+			"bNetLoadOnClient": true,
+			"bNetUseOwnerRelevancy": false,
+			"bRelevantForNetworkReplays": true,
+			"bRelevantForLevelBounds": true,
+			"bReplayRewindable": false,
+			"bAllowTickBeforeBeginPlay": false,
+			"bAutoDestroyWhenFinished": false,
+			"bCanBeDamaged": true,
+			"bBlockInput": false,
+			"bCollideWhenPlacing": false,
+			"bFindCameraComponentWhenViewTarget": true,
+			"bGenerateOverlapEventsDuringLevelStreaming": false,
+			"bIgnoresOriginShifting": false,
+			"bEnableAutoLODGeneration": true,
+			"bIsEditorOnlyActor": false,
+			"bReplicates": false,
+			"bCanBeInCluster": false,
+			"bMigratingAsset": false,
+			"bAllowReceiveTickEventOnDedicatedServer": true,
+			"bReplicateUsingRegisteredSubObjectList": false,
+			"bActorEnableCollision": true,
+			"bAsyncPhysicsTickEnabled": false,
+			"UpdateOverlapsMethodDuringLevelStreaming": "UseConfigDefault",
+			"DefaultUpdateOverlapsMethodDuringLevelStreaming": "OnlyUpdateMovable",
+			"InitialLifeSpan": 0,
+			"CustomTimeDilation": 1,
+			"RayTracingGroupId": -1,
+			"RuntimeGrid": "None",
+			"ReplicatedMovement":
+			{
+				"LocationQuantizationLevel": "RoundWholeNumber",
+				"VelocityQuantizationLevel": "RoundWholeNumber",
+				"RotationQuantizationLevel": "ByteComponents"
+			},
+			"Owner": null,
+			"NetDriverName": "GameNetDriver",
+			"Role": "ROLE_Authority",
+			"NetDormancy": "DORM_Awake",
+			"SpawnCollisionHandlingMethod": "AlwaysSpawn",
+			"AutoReceiveInput": "Disabled",
+			"InputPriority": 0,
+			"NetCullDistanceSquared": 225000000,
+			"NetUpdateFrequency": 100,
+			"MinNetUpdateFrequency": 2,
+			"NetPriority": 1,
+			"PhysicsReplicationMode": "Default",
+			"Instigator": null,
+			"RootComponent":
+			{
+				"_class": "SceneComponent",
+				"_name": "PivotRoot",
+				"AttachParent": null,
+				"AttachSocketName": "None",
+				"RelativeLocation":
+				{
+					"X": 0,
+					"Y": 0,
+					"Z": 0
+				},
+				"RelativeRotation":
+				{
+					"Pitch": 0,
+					"Yaw": 0,
+					"Roll": 0
+				},
+				"RelativeScale3D":
+				{
+					"X": 1,
+					"Y": 1,
+					"Z": 1
+				},
+				"ComponentVelocity":
+				{
+					"X": 0,
+					"Y": 0,
+					"Z": 0
+				},
+				"bAbsoluteLocation": false,
+				"bAbsoluteRotation": false,
+				"bAbsoluteScale": false,
+				"bVisible": true,
+				"bShouldUpdatePhysicsVolume": false,
+				"bHiddenInGame": false,
+				"bBoundsChangeTriggersStreamingDataRebuild": false,
+				"bUseAttachParentBound": false,
+				"bComputeFastLocalBounds": false,
+				"bComputeBoundsOnceForGame": false,
+				"bComputedBoundsOnceForGame": false,
+				"bIsNotRenderAttachmentRoot": false,
+				"bVisualizeComponent": false,
+				"Mobility": "Movable",
+				"DetailMode": "DM_Low",
+				"PrimaryComponentTick":
+				{
+					"TickGroup": "TG_DuringPhysics",
+					"EndTickGroup": "TG_PrePhysics",
+					"bTickEvenWhenPaused": false,
+					"bCanEverTick": false,
+					"bStartWithTickEnabled": true,
+					"bAllowTickOnDedicatedServer": true,
+					"TickInterval": 0
+				},
+				"ComponentTags": [],
+				"AssetUserData": [],
+				"AssetUserDataEditorOnly": [],
+				"UCSSerializationIndex": -1,
+				"bNetAddressable": false,
+				"bReplicateUsingRegisteredSubObjectList": false,
+				"bReplicates": false,
+				"bAutoActivate": false,
+				"bEditableWhenInherited": true,
+				"bCanEverAffectNavigation": false,
+				"bIsEditorOnly": false,
+				"bIsVisualizationComponent": false,
+				"bNeedsUCSSerializationIndexEvaluted": false,
+				"CreationMethod": "Native"
+			},
+			"PivotOffset":
+			{
+				"X": 0,
+				"Y": 0,
+				"Z": 0
+			},
+			"HLODLayer": null,
+			"Layers": [],
+			"ParentComponent": null,
+			"ContentBundleGuid": "00000000000000000000000000000000",
+			"DataLayers": [],
+			"DataLayerAssets": [],
+			"ExternalDataLayerAsset": null,
+			"SpriteScale": 1,
+			"ActorLabel": "",
+			"FolderPath": "None",
+			"FolderGuid": "00000000000000000000000000000000",
+			"bHiddenEd": false,
+			"bLockLocation": false,
+			"bActorLabelEditable": true,
+			"bEditable": true,
+			"bListedInSceneOutliner": true,
+			"bOptimizeBPComponentData": false,
+			"bCanPlayFromHere": false,
+			"bIsSpatiallyLoaded": true,
+			"Tags": [],
+			"InstanceComponents": [],
+			"BlueprintCreatedComponents": []
+		}
+	}
+}
