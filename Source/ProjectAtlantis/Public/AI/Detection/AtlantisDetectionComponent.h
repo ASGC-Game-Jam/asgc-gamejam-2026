@@ -59,6 +59,17 @@ public:
 	UFUNCTION(BlueprintCallable, Category = "Atlantis|AI|Detection")
 	void ForgetLostTargets();
 
+	/**
+	 * Forgets one player entirely, even if seen or aggroed right now: meter, aggro, perception stimulus, and the
+	 * search if it was for them. Status is recomputed immediately. Used when the player respawns after being caught.
+	 */
+	UFUNCTION(BlueprintCallable, Category = "Atlantis|AI|Detection")
+	void ForgetTarget(AActor* Target);
+
+	/** Where the enemy pawn stood when detection first ran (its spawn). False before that. */
+	UFUNCTION(BlueprintPure, Category = "Atlantis|AI|Detection")
+	bool GetHomeTransform(FTransform& OutTransform) const;
+
 	/** Starts a new search around Origin (clears checked points). Called by the Begin Search task. */
 	void BeginSearch(const FVector& Origin) { SearchMemory.BeginSearch(Origin); }
 	void MarkSearchPointVisited(const FVector& Point) { SearchMemory.MarkVisited(Point); }
@@ -102,6 +113,7 @@ public:
 
 protected:
 	virtual void BeginPlay() override;
+	virtual void EndPlay(const EEndPlayReason::Type EndPlayReason) override;
 
 private:
 	void UpdateDetection(float DeltaTime);
@@ -124,6 +136,9 @@ private:
 	TWeakObjectPtr<AActor> Suspect;
 	float SuspectMeter = 0.f;
 	FVector SuspectLastKnownLocation = FVector::ZeroVector;
+
+	/** Pawn transform on the first tick with a pawn; enemies return here on a respawn reset. */
+	TOptional<FTransform> HomeTransform;
 
 	bool bHasLoggedMissingSetup = false;
 };
