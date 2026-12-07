@@ -30,4 +30,8 @@ public:
 	/** How many of the nearest nodes are tested for a clear line when entering or leaving the graph. */
 	UPROPERTY(config, EditAnywhere, Category = "Queries", meta = (ClampMin = 1, UIMin = 1, UIMax = 32))
 	int32 MaxNearestCandidates = 8;
+
+	/** Safety cap for Atlantis Nav Node Volume: Generate Nodes refuses to run if its grid would exceed this many points. */
+	UPROPERTY(config, EditAnywhere, Category = "Authoring", meta = (ClampMin = 1, UIMin = 100, UIMax = 20000))
+	int32 MaxNodesPerVolume = 5000;
 };

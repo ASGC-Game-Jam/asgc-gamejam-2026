@@ -17,8 +17,8 @@ namespace Atlantis::AI::Perception
 		{
 			return 0.f;
 		}
-		// Detection multipliers (light, movement, ...) would scale this.
-		return FMath::Max(0.f, SightDistanceCurve->GetFloatValue(Factors.Distance));
+		// More detection multipliers (light, movement, ...) would scale this too.
+		return FMath::Max(0.f, SightDistanceCurve->GetFloatValue(Factors.Distance) * Factors.StanceMultiplier);
 	}
 
 	void TickSensed(FAtlantisPlayerDetection& Data, float FillRate, float DeltaTime, const FVector& PlayerLocation, float Now)

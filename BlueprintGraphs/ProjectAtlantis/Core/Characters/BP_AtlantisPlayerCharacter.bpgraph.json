@@ -2719,6 +2719,52 @@
 					]
 				},
 				{
+					"guid": "1cd553e9485ebfe2a819ac81bd7c026f",
+					"class": "K2Node_CallFunction",
+					"title": "UnCrouch",
+					"x": 1200,
+					"y": 944,
+					"comment": null,
+					"pins": [
+						{
+							"id": "1cd553e9485ebfe2a819ac81bd7c026f:i:execute",
+							"name": "execute",
+							"direction": "input",
+							"type": "exec",
+							"defaultValue": null,
+							"links": [
+								"6a23fb7843db31e6fb15208b938830fe:o:Completed"
+							]
+						},
+						{
+							"id": "1cd553e9485ebfe2a819ac81bd7c026f:o:then",
+							"name": "then",
+							"direction": "output",
+							"type": "exec",
+							"defaultValue": null,
+							"links": [
+								"2d22f0fa42189c067e92568ba0d8d316:i:execute"
+							]
+						},
+						{
+							"id": "1cd553e9485ebfe2a819ac81bd7c026f:i:self",
+							"name": "self",
+							"direction": "input",
+							"type": "object:/Script/Engine.Character",
+							"defaultValue": null,
+							"links": []
+						},
+						{
+							"id": "1cd553e9485ebfe2a819ac81bd7c026f:i:bClientSimulation",
+							"name": "bClientSimulation",
+							"direction": "input",
+							"type": "bool",
+							"defaultValue": "false",
+							"links": []
+						}
+					]
+				},
+				{
 					"guid": "2a22b1914527e64b6c6293a8d6916ac2",
 					"class": "K2Node_GetSubsystemFromPC",
 					"title": "Get EnhancedInputLocalPlayerSubsystem",
@@ -2749,11 +2795,103 @@
 					]
 				},
 				{
+					"guid": "2d22f0fa42189c067e92568ba0d8d316",
+					"class": "K2Node_CallFunction",
+					"title": "PrintString",
+					"x": 1456,
+					"y": 976,
+					"comment": null,
+					"pins": [
+						{
+							"id": "2d22f0fa42189c067e92568ba0d8d316:i:execute",
+							"name": "execute",
+							"direction": "input",
+							"type": "exec",
+							"defaultValue": null,
+							"links": [
+								"1cd553e9485ebfe2a819ac81bd7c026f:o:then"
+							]
+						},
+						{
+							"id": "2d22f0fa42189c067e92568ba0d8d316:o:then",
+							"name": "then",
+							"direction": "output",
+							"type": "exec",
+							"defaultValue": null,
+							"links": []
+						},
+						{
+							"id": "2d22f0fa42189c067e92568ba0d8d316:i:self",
+							"name": "self",
+							"direction": "input",
+							"type": "object:/Script/Engine.KismetSystemLibrary",
+							"defaultValue": "/Script/Engine.Default__KismetSystemLibrary",
+							"links": []
+						},
+						{
+							"id": "2d22f0fa42189c067e92568ba0d8d316:i:WorldContextObject",
+							"name": "WorldContextObject",
+							"direction": "input",
+							"type": "object:/Script/CoreUObject.Object",
+							"defaultValue": null,
+							"links": []
+						},
+						{
+							"id": "2d22f0fa42189c067e92568ba0d8d316:i:InString",
+							"name": "InString",
+							"direction": "input",
+							"type": "string",
+							"defaultValue": "Un Sneek",
+							"links": []
+						},
+						{
+							"id": "2d22f0fa42189c067e92568ba0d8d316:i:bPrintToScreen",
+							"name": "bPrintToScreen",
+							"direction": "input",
+							"type": "bool",
+							"defaultValue": "true",
+							"links": []
+						},
+						{
+							"id": "2d22f0fa42189c067e92568ba0d8d316:i:bPrintToLog",
+							"name": "bPrintToLog",
+							"direction": "input",
+							"type": "bool",
+							"defaultValue": "true",
+							"links": []
+						},
+						{
+							"id": "2d22f0fa42189c067e92568ba0d8d316:i:TextColor",
+							"name": "TextColor",
+							"direction": "input",
+							"type": "struct:/Script/CoreUObject.LinearColor",
+							"defaultValue": "(R=0.000000,G=0.660000,B=1.000000,A=1.000000)",
+							"links": []
+						},
+						{
+							"id": "2d22f0fa42189c067e92568ba0d8d316:i:Duration",
+							"name": "Duration",
+							"direction": "input",
+							"type": "real:float",
+							"defaultValue": "2.000000",
+							"links": []
+						},
+						{
+							"id": "2d22f0fa42189c067e92568ba0d8d316:i:Key",
+							"name": "Key",
+							"direction": "input",
+							"type": "name",
+							"defaultValue": "None",
+							"links": []
+						}
+					]
+				},
+				{
 					"guid": "3410409e486b3f9a3a0008b417b44b02",
 					"class": "K2Node_CallFunction",
 					"title": "Crouch",
 					"x": 1200,
-					"y": 768,
+					"y": 800,
 					"comment": null,
 					"pins": [
 						{
@@ -2763,7 +2901,7 @@
 							"type": "exec",
 							"defaultValue": null,
 							"links": [
-								"6a23fb7843db31e6fb15208b938830fe:o:Triggered"
+								"6a23fb7843db31e6fb15208b938830fe:o:Started"
 							]
 						},
 						{
@@ -2772,7 +2910,9 @@
 							"direction": "output",
 							"type": "exec",
 							"defaultValue": null,
-							"links": []
+							"links": [
+								"e684949349185332e0fa3fb9fef1470f:i:execute"
+							]
 						},
 						{
 							"id": "3410409e486b3f9a3a0008b417b44b02:i:self",
@@ -2982,9 +3122,7 @@
 							"direction": "output",
 							"type": "exec",
 							"defaultValue": null,
-							"links": [
-								"3410409e486b3f9a3a0008b417b44b02:i:execute"
-							]
+							"links": []
 						},
 						{
 							"id": "6a23fb7843db31e6fb15208b938830fe:o:Started",
@@ -2992,7 +3130,9 @@
 							"direction": "output",
 							"type": "exec",
 							"defaultValue": null,
-							"links": []
+							"links": [
+								"3410409e486b3f9a3a0008b417b44b02:i:execute"
+							]
 						},
 						{
 							"id": "6a23fb7843db31e6fb15208b938830fe:o:Ongoing",
@@ -3016,7 +3156,9 @@
 							"direction": "output",
 							"type": "exec",
 							"defaultValue": null,
-							"links": []
+							"links": [
+								"1cd553e9485ebfe2a819ac81bd7c026f:i:execute"
+							]
 						},
 						{
 							"id": "6a23fb7843db31e6fb15208b938830fe:o:ActionValue",
@@ -3297,7 +3439,7 @@
 							"name": "Key",
 							"direction": "output",
 							"type": "struct:/Script/InputCore.Key",
-							"defaultValue": null,
+							"defaultValue": "None",
 							"links": []
 						}
 					]
@@ -3728,6 +3870,98 @@
 							"direction": "output",
 							"type": "object:/Script/EnhancedInput.InputAction",
 							"defaultValue": "/Game/ProjectAtlantis/Core/Engine/Input/Actions/IA_Move.IA_Move",
+							"links": []
+						}
+					]
+				},
+				{
+					"guid": "e684949349185332e0fa3fb9fef1470f",
+					"class": "K2Node_CallFunction",
+					"title": "PrintString",
+					"x": 1456,
+					"y": 800,
+					"comment": null,
+					"pins": [
+						{
+							"id": "e684949349185332e0fa3fb9fef1470f:i:execute",
+							"name": "execute",
+							"direction": "input",
+							"type": "exec",
+							"defaultValue": null,
+							"links": [
+								"3410409e486b3f9a3a0008b417b44b02:o:then"
+							]
+						},
+						{
+							"id": "e684949349185332e0fa3fb9fef1470f:o:then",
+							"name": "then",
+							"direction": "output",
+							"type": "exec",
+							"defaultValue": null,
+							"links": []
+						},
+						{
+							"id": "e684949349185332e0fa3fb9fef1470f:i:self",
+							"name": "self",
+							"direction": "input",
+							"type": "object:/Script/Engine.KismetSystemLibrary",
+							"defaultValue": "/Script/Engine.Default__KismetSystemLibrary",
+							"links": []
+						},
+						{
+							"id": "e684949349185332e0fa3fb9fef1470f:i:WorldContextObject",
+							"name": "WorldContextObject",
+							"direction": "input",
+							"type": "object:/Script/CoreUObject.Object",
+							"defaultValue": null,
+							"links": []
+						},
+						{
+							"id": "e684949349185332e0fa3fb9fef1470f:i:InString",
+							"name": "InString",
+							"direction": "input",
+							"type": "string",
+							"defaultValue": "Sneek",
+							"links": []
+						},
+						{
+							"id": "e684949349185332e0fa3fb9fef1470f:i:bPrintToScreen",
+							"name": "bPrintToScreen",
+							"direction": "input",
+							"type": "bool",
+							"defaultValue": "true",
+							"links": []
+						},
+						{
+							"id": "e684949349185332e0fa3fb9fef1470f:i:bPrintToLog",
+							"name": "bPrintToLog",
+							"direction": "input",
+							"type": "bool",
+							"defaultValue": "true",
+							"links": []
+						},
+						{
+							"id": "e684949349185332e0fa3fb9fef1470f:i:TextColor",
+							"name": "TextColor",
+							"direction": "input",
+							"type": "struct:/Script/CoreUObject.LinearColor",
+							"defaultValue": "(R=0.000000,G=0.660000,B=1.000000,A=1.000000)",
+							"links": []
+						},
+						{
+							"id": "e684949349185332e0fa3fb9fef1470f:i:Duration",
+							"name": "Duration",
+							"direction": "input",
+							"type": "real:float",
+							"defaultValue": "2.000000",
+							"links": []
+						},
+						{
+							"id": "e684949349185332e0fa3fb9fef1470f:i:Key",
+							"name": "Key",
+							"direction": "input",
+							"type": "name",
+							"defaultValue": "None",
 							"links": []
 						}
 					]
@@ -7132,7 +7366,7 @@
 					"AgentStepHeight": -1,
 					"NavWalkingSearchHeightScale": 0.5,
 					"PreferredNavData": "None",
-					"bCanCrouch": false,
+					"bCanCrouch": true,
 					"bCanJump": true,
 					"bCanWalk": true,
 					"bCanSwim": true,

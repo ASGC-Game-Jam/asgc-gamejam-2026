@@ -23,7 +23,7 @@ class PROJECTATLANTIS_API UAtlantisInteractorComponent : public UActorComponent
 
 public:
 	UAtlantisInteractorComponent();
-
+	
 	/** Max distance from the owner (not the camera) at which things can be interacted with. This should be set on Blueprint. */
 	UPROPERTY(EditAnywhere, BlueprintReadWrite, Category = "Atlantis|Interaction", meta = (ClampMin = "0"))
 	float InteractionRange = 0.f;
