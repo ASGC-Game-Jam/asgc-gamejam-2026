@@ -185,6 +185,7 @@ FAtlantisViewControlSettings UAtlantisInspectorComponent::MakeControlSettings() 
 {
 	FAtlantisViewControlSettings Settings;
 	Settings.MappingContext = InspectMappingContext;
+	Settings.RestrictedMappingContexts = RestrictedMappingContexts;
 	Settings.CloseAction = CloseAction;
 	Settings.RotateHoldAction = RotateHoldAction;
 	Settings.RotateAction = RotateAction;

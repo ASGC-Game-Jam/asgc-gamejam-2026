@@ -30,6 +30,10 @@ public:
 	UPROPERTY(EditAnywhere, BlueprintReadOnly, Category = "Atlantis|Inspection|Input")
 	TObjectPtr<UInputMappingContext> InspectMappingContext;
 
+	/** Gameplay contexts taken away while inspecting (movement, swimming, ballast...). Only the active ones are taken, and they come back on close */
+	UPROPERTY(EditAnywhere, BlueprintReadOnly, Category = "Atlantis|Inspection|Input")
+	TArray<TObjectPtr<UInputMappingContext>> RestrictedMappingContexts;
+
 	/** Closes the inspect screen */
 	UPROPERTY(EditAnywhere, BlueprintReadOnly, Category = "Atlantis|Inspection|Input")
 	TObjectPtr<UInputAction> CloseAction;

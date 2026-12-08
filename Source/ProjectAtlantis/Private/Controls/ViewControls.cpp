@@ -2,6 +2,7 @@
 
 #include "Controls/ViewControls.h"
 
+#include "Core/AtlantisPlayerController.h"
 #include "EnhancedInputComponent.h"
 #include "EnhancedInputSubsystems.h"
 #include "Engine/LocalPlayer.h"
@@ -60,7 +61,7 @@ void UAtlantisViewControls::Close()
 
 void UAtlantisViewControls::PushInput(APlayerController& PlayerController)
 {
-	// Blocking, so gameplay bindings below it don't fire while the view is open
+	// Blocking, so bindings below it that no mapping context covers (raw key events) don't fire while the view is open
 
 	InputComponent = NewObject<UEnhancedInputComponent>(&PlayerController, UEnhancedInputComponent::StaticClass(), NAME_None, RF_Transient);
 	InputComponent->bBlockInput = true;
@@ -87,22 +88,14 @@ void UAtlantisViewControls::PushInput(APlayerController& PlayerController)
 	InputPlayerController = &PlayerController;
 	bRotateHeld = false;
 
-	// The view's keys win over gameplay contexts that use the same keys
-
-	if (UEnhancedInputLocalPlayerSubsystem* Subsystem = ULocalPlayer::GetSubsystem<UEnhancedInputLocalPlayerSubsystem>(PlayerController.GetLocalPlayer()))
-	{
-		Subsystem->AddMappingContext(ActiveSettings.MappingContext, ViewMappingPriority);
-	}
+	AddMappingContexts(PlayerController);
 }
 
 void UAtlantisViewControls::PopInput()
 {
 	if (APlayerController* PlayerController = InputPlayerController.Get())
 	{
-		if (UEnhancedInputLocalPlayerSubsystem* Subsystem = ULocalPlayer::GetSubsystem<UEnhancedInputLocalPlayerSubsystem>(PlayerController->GetLocalPlayer()))
-		{
-			Subsystem->RemoveMappingContext(ActiveSettings.MappingContext);
-		}
+		RemoveMappingContexts(*PlayerController);
 
 		if (InputComponent)
 		{
@@ -112,7 +105,56 @@ void UAtlantisViewControls::PopInput()
 
 	InputComponent = nullptr;
 	InputPlayerController.Reset();
+	RestrictedContexts.Reset();
 	bRotateHeld = false;
+}
+
+void UAtlantisViewControls::AddMappingContexts(APlayerController& PlayerController)
+{
+	AAtlantisPlayerController* AtlantisController = Cast<AAtlantisPlayerController>(&PlayerController);
+	if (!AtlantisController)
+	{
+		if (UEnhancedInputLocalPlayerSubsystem* Subsystem = ULocalPlayer::GetSubsystem<UEnhancedInputLocalPlayerSubsystem>(PlayerController.GetLocalPlayer()))
+		{
+			Subsystem->AddMappingContext(ActiveSettings.MappingContext, ViewMappingPriority);
+		}
+		return;
+	}
+
+	// The view's keys win over gameplay contexts that use the same keys
+
+	AtlantisController->AddControls(ActiveSettings.MappingContext, ViewMappingPriority);
+
+	// Only active contexts are restricted: unrestricting one that wasn't active would turn it on
+
+	RestrictedContexts.Reset();
+	for (UInputMappingContext* MappingContext : ActiveSettings.RestrictedMappingContexts)
+	{
+		if (MappingContext && AtlantisController->GetCurrentMappingContexts().Contains(MappingContext))
+		{
+			AtlantisController->RestrictControls(GetFName(), MappingContext);
+			RestrictedContexts.Add(MappingContext);
+		}
+	}
+}
+
+void UAtlantisViewControls::RemoveMappingContexts(APlayerController& PlayerController)
+{
+	AAtlantisPlayerController* AtlantisController = Cast<AAtlantisPlayerController>(&PlayerController);
+	if (!AtlantisController)
+	{
+		if (UEnhancedInputLocalPlayerSubsystem* Subsystem = ULocalPlayer::GetSubsystem<UEnhancedInputLocalPlayerSubsystem>(PlayerController.GetLocalPlayer()))
+		{
+			Subsystem->RemoveMappingContext(ActiveSettings.MappingContext);
+		}
+		return;
+	}
+
+	for (UInputMappingContext* MappingContext : RestrictedContexts)
+	{
+		AtlantisController->UnrestrictControls(GetFName(), MappingContext);
+	}
+	AtlantisController->RemoveControls(ActiveSettings.MappingContext);
 }
 
 void UAtlantisViewControls::FreezeWorld()

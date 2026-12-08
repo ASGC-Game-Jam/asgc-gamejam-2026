@@ -24,6 +24,11 @@ struct PROJECTATLANTIS_API FAtlantisViewControlSettings
 	UPROPERTY(EditAnywhere, BlueprintReadWrite, Category = "Atlantis|View Controls")
 	TObjectPtr<UInputMappingContext> MappingContext;
 
+	/// Gameplay contexts taken away while the view is open, e.g. movement and swimming. Only the ones
+	/// active when the view opens are taken, and they come back on close
+	UPROPERTY(EditAnywhere, BlueprintReadWrite, Category = "Atlantis|View Controls")
+	TArray<TObjectPtr<UInputMappingContext>> RestrictedMappingContexts;
+
 	/// Closes the view
 	UPROPERTY(EditAnywhere, BlueprintReadWrite, Category = "Atlantis|View Controls")
 	TObjectPtr<UInputAction> CloseAction;
@@ -126,13 +131,25 @@ public:
 private:
 	// Setup
 
-	/// Pushes a blocking input component with the view's bindings and adds its mapping context
+	/// Pushes a blocking input component with the view's bindings, adds its mapping context and
+	/// restricts the gameplay contexts
 	///
 	/// @param PlayerController Player whose input is taken over
 	void PushInput(APlayerController& PlayerController);
 
 	/// Undoes PushInput
 	void PopInput();
+
+	/// Adds the view's mapping context through the Atlantis controller, or straight to the input
+	/// subsystem for any other controller, and restricts the active gameplay contexts
+	///
+	/// @param PlayerController Player whose contexts change
+	void AddMappingContexts(APlayerController& PlayerController);
+
+	/// Undoes AddMappingContexts
+	///
+	/// @param PlayerController Player whose contexts change
+	void RemoveMappingContexts(APlayerController& PlayerController);
 
 	/// Slows the world to the engine's minimum time dilation, so it looks paused
 	void FreezeWorld();
@@ -177,6 +194,10 @@ private:
 
 	/// Player whose input was taken over
 	TWeakObjectPtr<APlayerController> InputPlayerController;
+
+	/// Gameplay contexts this view restricted, so only those are given back
+	UPROPERTY(Transient)
+	TArray<TObjectPtr<UInputMappingContext>> RestrictedContexts;
 
 	/// Global time dilation before FreezeWorld
 	float SavedTimeDilation = 1.f;
