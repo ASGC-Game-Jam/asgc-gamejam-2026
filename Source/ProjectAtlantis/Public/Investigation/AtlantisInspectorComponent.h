@@ -7,12 +7,12 @@
 #include "AtlantisInspectorComponent.generated.h"
 
 class UAtlantisInspectableComponent;
-class UEnhancedInputComponent;
+class UAtlantisInspectStage;
+class UAtlantisViewControls;
+struct FAtlantisViewControlSettings;
 class UInputAction;
 class UInputMappingContext;
 class APlayerController;
-class UPrimitiveComponent;
-struct FInputActionValue;
 
 DECLARE_DYNAMIC_MULTICAST_DELEGATE_OneParam(FOnAtlantisInspectChanged, UAtlantisInspectableComponent*, Inspectable);
 DECLARE_DYNAMIC_MULTICAST_DELEGATE(FOnAtlantisInspectZoomChanged);
@@ -90,21 +90,21 @@ public:
 
 	/** The camera view the object was framed for. Fixed for the whole inspection, only valid while inspecting */
 	UFUNCTION(BlueprintPure, Category = "Atlantis|Inspection")
-	FTransform GetInspectView() const { return FTransform(ViewRotation, ViewLocation); }
+	FTransform GetInspectView() const;
 
 	/** How far in front of the camera the object's center is right now (cm, along the view direction), zoom included */
 	UFUNCTION(BlueprintPure, Category = "Atlantis|Inspection")
-	float GetInspectedObjectDistance() const { return FramedDistance * GetAppliedZoomScale(); }
+	float GetInspectedObjectDistance() const;
 
 	/** Where the inspected object's bounds center is right now (world), zoom included. Only valid while inspecting */
 	UFUNCTION(BlueprintPure, Category = "Atlantis|Inspection")
 	FVector GetInspectedObjectCenter() const;
 
 	/** The rotation the player has turned the object to. A pose override doesn't change it */
-	FQuat GetPlayerObjectRotation() const { return ObjectRotation; }
+	FQuat GetPlayerObjectRotation() const;
 
 	/** The zoom the player picked. A pose override doesn't change it */
-	float GetPlayerZoomScale() const { return ZoomScale; }
+	float GetPlayerZoomScale() const;
 
 	/**
 	 * Places the object at this rotation and zoom instead of the player's, and ignores rotate and zoom input until
@@ -135,87 +135,42 @@ protected:
 	virtual void EndPlay(const EEndPlayReason::Type EndPlayReason) override;
 
 private:
-	/**
-	 * Priority of InspectMappingContext. Above the gameplay contexts (0) that also use the mouse (look, UI click) so ours
-	 * gets it first, below the debug menu (1000). 
-	 */
-	static constexpr int32 InspectMappingPriority = 10;
+	// Setup
 
+	/// The player controller driving the owner, if any
 	APlayerController* GetPlayerController() const;
 
-	/** Adds the inspect mapping context */
-	void PushInspectInput(APlayerController* PlayerController);
+	/// Packs this component's input and tuning properties for the view controls
+	FAtlantisViewControlSettings MakeControlSettings() const;
 
-	/** Undoes PushInspectInput */
-	void PopInspectInput();
+	// Control Handlers
 
-	void HandleCloseInput() { EndInspect(); }
-	void HandleRotateHoldStarted() { bRotateHeld = true; }
-	void HandleRotateHoldCompleted() { bRotateHeld = false; }
-	void HandleRotate(const FInputActionValue& Value);
-	void HandleZoom(const FInputActionValue& Value);
+	/// The player pressed close
+	void HandleCloseRequested() { EndInspect(); }
 
-	/** Saves the object's state, works out the framing, then moves it in front of the camera with collision and physics off */
-	void MoveObjectIntoView(AActor* Object, const UAtlantisInspectableComponent& Inspectable,
-							const APlayerController& PlayerController);
+	/// The player turned the object
+	///
+	/// @param DegreesDelta Turn from the view controls
+	void HandleRotated(FVector2D DegreesDelta);
 
-	/** Places the object from the framing below plus the applied rotation and zoom */
-	void ApplyObjectTransform();
+	/// The player zoomed
+	///
+	/// @param NewZoomScale Zoom from the view controls
+	void HandleZoomed(float NewZoomScale);
 
-	/** The pose override's if there is one, the player's otherwise */
-	FQuat GetAppliedRotation() const { return bHasPoseOverride ? OverrideRotation : ObjectRotation; }
-	float GetAppliedZoomScale() const { return bHasPoseOverride ? OverrideZoomScale : ZoomScale; }
+	// Runtime State
 
-	/** Puts the object back exactly as MoveObjectIntoView found it */
-	void RestoreObject();
+	/// Input, world freeze, rotate and zoom while inspecting
+	UPROPERTY(Transient)
+	TObjectPtr<UAtlantisViewControls> Controls;
 
-	/** Re-runs the owner's interaction trace, so the object loses its highlight once its collision is off */
-	void RefreshInteractorFocus() const;
+	/// Holds the object in front of the camera while inspecting
+	UPROPERTY(Transient)
+	TObjectPtr<UAtlantisInspectStage> Stage;
 
-	/** What MoveObjectIntoView changed, so RestoreObject can undo it */
-	TWeakObjectPtr<AActor> MovedObject;
-	FTransform OriginalTransform;
-	bool bOriginalCollisionEnabled = true;
-	TArray<TWeakObjectPtr<UPrimitiveComponent>> PausedPhysicsComponents;
-
-	/**
-	 * Slows the world down to the engine's minimum time dilation instead of pausing it
-	 */
-	void FreezeWorld();
-
-	/** Puts the world's time dilation back to what it was before FreezeWorld */
-	void UnfreezeWorld();
-
-	/** Global time dilation before FreezeWorld */
-	float SavedTimeDilation = 1.f;
-
-	/** Framing worked out once on open. The camera can't move while the world is frozen */
-	FVector ViewLocation = FVector::ZeroVector;
-	FQuat ViewRotation = FQuat::Identity;
-	float TanHalfHorizontalFOV = 0.f;
-	float TanHalfVerticalFOV = 0.f;
-	FVector2D FramedScreenOffset = FVector2D::ZeroVector;
-	float FramedDistance = 0.f;
-	/** The object's bounds center relative to its pivot, scaled but not rotated. Used to rotate around the center */
-	FVector ScaledLocalBoundsCenter = FVector::ZeroVector;
-
-	/** What the player changes while inspecting */
-	FQuat ObjectRotation = FQuat::Identity;
-	float ZoomScale = 1.f;
-	bool bRotateHeld = false;
-
-	/** Set by SetPoseOverride: placed like this instead, and the player's input is ignored */
-	bool bHasPoseOverride = false;
-	FQuat OverrideRotation = FQuat::Identity;
-	float OverrideZoomScale = 1.f;
-
+	/// Object being inspected
 	TWeakObjectPtr<UAtlantisInspectableComponent> InspectedObject;
 
-	/** Separate from InspectedObject so we can still clean up if the object gets destroyed mid-inspect */
+	/// Separate from InspectedObject so we can still clean up if the object gets destroyed mid-inspect
 	bool bInspecting = false;
-
-	UPROPERTY(Transient)
-	TObjectPtr<UEnhancedInputComponent> InspectInputComponent;
-
-	TWeakObjectPtr<APlayerController> InputPlayerController;
 };
