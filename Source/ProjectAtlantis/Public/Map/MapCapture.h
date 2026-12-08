@@ -8,6 +8,7 @@
 
 class APawn;
 class UAtlantisMapGeometrySource;
+class UMaterialInstanceDynamic;
 class UMaterialInterface;
 class USceneCaptureComponent2D;
 class USceneComponent;
@@ -59,6 +60,15 @@ public:
 	UFUNCTION(BlueprintPure, Category = "Atlantis|Map")
 	int32 GetMapPrimitiveCount() const { return MapPrimitiveCount; }
 
+	/// World height of the floor the player was on when the map was built, or the player's own
+	/// height when no floor was found below them
+	UFUNCTION(BlueprintPure, Category = "Atlantis|Map")
+	float GetFloorHeight() const { return FloorHeight; }
+
+	/// World height of the ceiling cut, only meaningful while Cut Above Floor is on
+	UFUNCTION(BlueprintPure, Category = "Atlantis|Map")
+	float GetCutHeight() const { return CutHeight; }
+
 	// Authored Data
 
 	/// Decides which level geometry appears on the map
@@ -71,7 +81,8 @@ public:
 	/// What it receives: only the map geometry is drawn, so Scene Depth and World Normal hold
 	/// just the map, and empty pixels have sky-far depth. The level's post-process volumes still
 	/// blend into this capture, so the look should be built from depth and normals, not Scene Color,
-	/// and run after them (After Tonemapping, high Blendable Priority)
+	/// and run after them (After Tonemapping, high Blendable Priority). It must write alpha (Output Alpha
+	/// on, Opacity 1) or the map shows see-through in UI
 	UPROPERTY(EditAnywhere, BlueprintReadOnly, Category = "Atlantis|Map")
 	TObjectPtr<UMaterialInterface> HologramMaterial;
 
@@ -87,14 +98,48 @@ public:
 	UPROPERTY(EditAnywhere, BlueprintReadOnly, Category = "Atlantis|Map|Camera", meta = (ClampMin = "0", Units = "cm"))
 	float OpenDistance = 0.f;
 
-	/// Cuts away all geometry above the player so cave ceilings don't hide the floor.
+	/// Cuts away all geometry a set height above the floor the player is on, so ceilings, roofs and
+	/// the upper part of the room's walls don't hide the floor. The cut follows the player's floor,
+	/// not the player, so it stays the same while they swim up and down inside a room.
 	/// Needs "Support global clip plane for Planar Reflections" in the project's rendering settings
 	UPROPERTY(EditAnywhere, BlueprintReadOnly, Category = "Atlantis|Map|Ceiling Cut")
-	bool bCutAboveViewer = false;
+	bool bCutAboveFloor = false;
 
-	/// How far above the player's position the cut sits
-	UPROPERTY(EditAnywhere, BlueprintReadOnly, Category = "Atlantis|Map|Ceiling Cut", meta = (EditCondition = "bCutAboveViewer", Units = "cm"))
-	float CutHeightAboveViewer = 0.f;
+	/// How far above the player's floor the cut sits. Low cuts show more floor, like a floor plan
+	UPROPERTY(EditAnywhere, BlueprintReadOnly, Category = "Atlantis|Map|Ceiling Cut", meta = (EditCondition = "bCutAboveFloor", Units = "cm"))
+	float CutHeightAboveFloor = 0.f;
+
+	/// How far below the player the floor probes reach. A player swimming higher than this above
+	/// any floor counts as floating, and the cut is measured from the player instead
+	UPROPERTY(EditAnywhere, BlueprintReadOnly, Category = "Atlantis|Map|Ceiling Cut", meta = (ClampMin = "0", Units = "cm"))
+	float FloorProbeDistance = 0.f;
+
+	/// Radius of the ring of extra floor probes around the player. The floor is the middle height
+	/// of all probe hits, so a small step or rock right under the player doesn't decide it
+	UPROPERTY(EditAnywhere, BlueprintReadOnly, Category = "Atlantis|Map|Ceiling Cut", meta = (ClampMin = "0", Units = "cm"))
+	float FloorProbeRadius = 0.f;
+
+	/// Number of probes on the ring, on top of the one straight down
+	UPROPERTY(EditAnywhere, BlueprintReadOnly, Category = "Atlantis|Map|Ceiling Cut", meta = (ClampMin = "0"))
+	int32 FloorProbeCount = 0;
+
+	/// Hides everything between the camera and the point it orbits, so walls never cover the player
+	UPROPERTY(EditAnywhere, BlueprintReadOnly, Category = "Atlantis|Map|Cutaway")
+	bool bCutAwayInFrontOfPivot = false;
+
+	/// How much geometry stays in front of the orbit point, toward the camera
+	UPROPERTY(EditAnywhere, BlueprintReadOnly, Category = "Atlantis|Map|Cutaway", meta = (EditCondition = "bCutAwayInFrontOfPivot", ClampMin = "0", Units = "cm"))
+	float CutawayKeptDepth = 0.f;
+
+	/// Scalar parameter of the Hologram Material that receives the player's floor height (world Z),
+	/// e.g. to colour the map by height relative to the player. Not set if None
+	UPROPERTY(EditAnywhere, BlueprintReadOnly, Category = "Atlantis|Map|Hologram Data")
+	FName FloorHeightParameter;
+
+	/// Scalar parameter of the Hologram Material that receives the ceiling cut height (world Z),
+	/// e.g. to highlight where geometry was cut. Only set while the cut is on, and not set if None
+	UPROPERTY(EditAnywhere, BlueprintReadOnly, Category = "Atlantis|Map|Hologram Data")
+	FName CutHeightParameter;
 
 protected:
 	// Components
@@ -118,10 +163,19 @@ private:
 	/// Applies the capture settings the hologram relies on
 	void ConfigureCapture();
 
-	/// Places the ceiling cut above the viewer, or turns it off
+	/// Finds the floor the viewer is on and places the ceiling cut above it, or turns the cut off
 	///
 	/// @param Viewer Pawn the map is opened for
 	void ConfigureCeilingCut(const APawn& Viewer);
+
+	/// Probes down from the viewer for the floor they are on
+	///
+	/// @param Viewer Pawn the map is opened for
+	/// @return Floor height (world Z), or the viewer's own height if no floor is in reach
+	float FindFloorHeight(const APawn& Viewer) const;
+
+	/// Passes the floor and cut heights to the hologram material
+	void ApplyHologramParameters();
 
 	// Runtime State
 
@@ -129,6 +183,16 @@ private:
 	UPROPERTY(Transient)
 	TObjectPtr<UTextureRenderTarget2D> RenderTarget;
 
+	/// Instance of the Hologram Material that receives the map's height parameters
+	UPROPERTY(Transient)
+	TObjectPtr<UMaterialInstanceDynamic> HologramInstance;
+
 	/// Number of primitives on the show-only list
 	int32 MapPrimitiveCount = 0;
+
+	/// Floor height found when the map was built
+	float FloorHeight = 0.f;
+
+	/// Ceiling cut height set when the map was built
+	float CutHeight = 0.f;
 };

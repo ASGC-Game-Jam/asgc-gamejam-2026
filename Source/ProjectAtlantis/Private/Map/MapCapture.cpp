@@ -10,7 +10,9 @@
 #include "HAL/IConsoleManager.h"
 #include "Kismet/KismetRenderingLibrary.h"
 #include "Map/MapGeometrySource.h"
+#include "Engine/World.h"
 #include "Materials/Material.h"
+#include "Materials/MaterialInstanceDynamic.h"
 #include "Materials/MaterialInterface.h"
 
 DEFINE_LOG_CATEGORY_STATIC(LogAtlantisMapCapture, Log, All);
@@ -58,6 +60,7 @@ bool AAtlantisMapCapture::BuildMap(APawn* Viewer)
 
 	ConfigureCapture();
 	ConfigureCeilingCut(*Viewer);
+	ApplyHologramParameters();
 
 	// Put the picked geometry on the show-only list
 
@@ -85,6 +88,12 @@ void AAtlantisMapCapture::SetView(
 
 	SetActorLocationAndRotation(Pivot, FRotator(Orientation.Pitch, Orientation.Yaw, 0.f));
 	CaptureComponent->SetRelativeLocation(FVector(-Distance, 0.f, 0.f));
+
+	// Everything nearer to the camera than the kept depth in front of the pivot is dropped
+
+	const float NearClip = Distance - CutawayKeptDepth;
+	CaptureComponent->bOverride_CustomNearClippingPlane = bCutAwayInFrontOfPivot && NearClip > 0.f;
+	CaptureComponent->CustomNearClippingPlane = NearClip;
 
 	if (RenderTarget)
 	{
@@ -144,13 +153,16 @@ void AAtlantisMapCapture::ConfigureCapture()
 			*GetName(), *HologramMaterial->GetName());
 	}
 
-	// The hologram material is the only post-process the map adds. Without one the meshes show as lit
+	// The hologram material is the only post-process the map adds. Without one the meshes show as lit.
+	// An instance of it is used so the map can pass it height parameters
+
+	HologramInstance = HologramMaterial ? UMaterialInstanceDynamic::Create(HologramMaterial, this) : nullptr;
 
 	FPostProcessSettings& Settings = CaptureComponent->PostProcessSettings;
 	Settings.WeightedBlendables.Array.Reset();
-	if (HologramMaterial)
+	if (HologramInstance)
 	{
-		Settings.WeightedBlendables.Array.Add(FWeightedBlendable(1.f, HologramMaterial));
+		Settings.WeightedBlendables.Array.Add(FWeightedBlendable(1.f, HologramInstance));
 	}
 	CaptureComponent->PostProcessBlendWeight = 1.f;
 
@@ -169,8 +181,10 @@ void AAtlantisMapCapture::ConfigureCapture()
 
 void AAtlantisMapCapture::ConfigureCeilingCut(const APawn& Viewer)
 {
-	CaptureComponent->bEnableClipPlane = bCutAboveViewer;
-	if (!bCutAboveViewer)
+	FloorHeight = FindFloorHeight(Viewer);
+
+	CaptureComponent->bEnableClipPlane = bCutAboveFloor;
+	if (!bCutAboveFloor)
 	{
 		return;
 	}
@@ -186,8 +200,86 @@ void AAtlantisMapCapture::ConfigureCeilingCut(const APawn& Viewer)
 			*GetName());
 	}
 
-	// Horizontal plane above the viewer, keeping everything below it
+	// Horizontal plane above the viewer's floor, keeping everything below it. It never sits below
+	// the viewer, so a player swimming high in a room keeps their surroundings
 
-	CaptureComponent->ClipPlaneBase = Viewer.GetActorLocation() + FVector::UpVector * CutHeightAboveViewer;
+	const FVector ViewerLocation = Viewer.GetActorLocation();
+	CutHeight = FMath::Max(FloorHeight + CutHeightAboveFloor, ViewerLocation.Z);
+
+	CaptureComponent->ClipPlaneBase = FVector(ViewerLocation.X, ViewerLocation.Y, CutHeight);
 	CaptureComponent->ClipPlaneNormal = FVector::DownVector;
+}
+
+float AAtlantisMapCapture::FindFloorHeight(const APawn& Viewer) const
+{
+	const FVector ViewerLocation = Viewer.GetActorLocation();
+
+	// A floor is something that blocks the viewer, so the viewer's own collision type is the test channel
+
+	const UPrimitiveComponent* ViewerRoot = Cast<UPrimitiveComponent>(Viewer.GetRootComponent());
+	if (!ViewerRoot || FloorProbeDistance <= 0.f)
+	{
+		return ViewerLocation.Z;
+	}
+
+	// Only level geometry counts as floor, never doors, props or characters
+
+	FCollisionQueryParams Params(SCENE_QUERY_STAT(AtlantisMapFloorProbe), false, &Viewer);
+	Params.MobilityType = EQueryMobilityType::Static;
+
+	// One probe straight down, then a ring around the viewer
+
+	TArray<float> HitHeights;
+	const int32 RingCount = FMath::Max(0, FloorProbeCount);
+	for (int32 Index = -1; Index < RingCount; ++Index)
+	{
+		FVector Offset = FVector::ZeroVector;
+		if (Index >= 0)
+		{
+			const float Angle = UE_TWO_PI * Index / RingCount;
+			Offset = FVector(FMath::Cos(Angle), FMath::Sin(Angle), 0.f) * FloorProbeRadius;
+		}
+
+		const FVector Start = ViewerLocation + Offset;
+		const FVector End = Start + FVector::DownVector * FloorProbeDistance;
+
+		// Probes that start inside rock say nothing about the floor
+
+		FHitResult Hit;
+		if (GetWorld()->LineTraceSingleByChannel(Hit, Start, End, ViewerRoot->GetCollisionObjectType(), Params)
+			&& !Hit.bStartPenetrating)
+		{
+			HitHeights.Add(Hit.ImpactPoint.Z);
+		}
+	}
+
+	// Floating with nothing below in reach
+
+	if (HitHeights.IsEmpty())
+	{
+		return ViewerLocation.Z;
+	}
+
+	// The middle hit height ignores the odd step or rock under one probe
+
+	HitHeights.Sort();
+	return HitHeights[HitHeights.Num() / 2];
+}
+
+void AAtlantisMapCapture::ApplyHologramParameters()
+{
+	if (!HologramInstance)
+	{
+		return;
+	}
+
+	if (!FloorHeightParameter.IsNone())
+	{
+		HologramInstance->SetScalarParameterValue(FloorHeightParameter, FloorHeight);
+	}
+
+	if (bCutAboveFloor && !CutHeightParameter.IsNone())
+	{
+		HologramInstance->SetScalarParameterValue(CutHeightParameter, CutHeight);
+	}
 }
