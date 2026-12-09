@@ -50,6 +50,8 @@ VAR trust = 0
 
 VAR clocktime = ""
 
+VAR spk = ""
+
 LIST Items = cone, cube, sphere, watch
     VAR InventoryItems = ()
     VAR shapes = (cone, cube, sphere)
@@ -85,6 +87,8 @@ On to your next adventure.
 -> intro
 
 = intro
+
+~ spk = "Castella"
 Crates of waterlogged notebooks are stacked to the ceiling. A young jellyfolk woman in a bubble helmet and a healer's coat sits among them, hands clasped tight in her lap. She looks up at you with tired eyes. # Linetime: 2.5 italic: true
 
 (wary)Hmmm… You're not one of the King's guards. And you're certainly not Richard.
