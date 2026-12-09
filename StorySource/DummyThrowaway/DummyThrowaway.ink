@@ -3,7 +3,7 @@
 INCLUDE GlobalFunctions.ink
 INCLUDE EavesdropOpportunity.ink
 
-EXT. OUTSIDE THE BUBBLING THOUGHTS, KORALIS-3.
+EXT. <b>OUTSIDE THE </b>BUBBLING THOUGHTS, <b>KORALIS-3</b>.
 
 You look up at the giant fluorescent sign, a shining beacon deep within a pitch-black darkness, hung above a small opening of a cave-like structure. It's where the waypoint on your map is pointing to.
 
