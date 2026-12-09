@@ -4,19 +4,19 @@ VAR t_rh = 0
 VAR t_gb = 0
 VAR t_ee = 0
 VAR t_sb = 0
+VAR spk = ""
 
 // --- Set speaker and dialogue ---
 === function Set_Speaker(char_name, mood_int) ===
 ~ temp set_mood = moods(mood_int)
 ~ temp mood_text = "{set_mood}"
-~ temp spk = ""
 { char_name:
     - rh: ~ spk = "RANHUMA"
     - gb: ~ spk = "GUMBOH"
     - ee: ~ spk = "EELIS"
     - sb: ~ spk = "SABELLE"
 }
-~ return "<center>" + spk + " (" + mood_text + ") </center>"
+~ spk = "<center>" + spk + " (" + mood_text + ") </center>"
 
 === function Set_Dialogue(my_dialogue) ===
 ~  return "<center><i>"+my_dialogue+"</i></center>"
@@ -33,7 +33,6 @@ VAR t_sb = 0
 ~ return char
 
 === function Print_Speaker_Name(char_name) ===
-~ temp spk = ""
 { char_name:
     - rh: ~ spk = "RANHUMA"
     - gb: ~ spk = "GUMBOH"
