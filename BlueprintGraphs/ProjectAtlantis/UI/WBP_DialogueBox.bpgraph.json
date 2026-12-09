@@ -4,567 +4,13 @@
 	"package": "/Game/ProjectAtlantis/UI/WBP_DialogueBox",
 	"asset": "WBP_DialogueBox",
 	"assetClass": "WidgetBlueprint",
-	"parentClass": "UserWidget",
+	"parentClass": "DialogueUserWidget",
 	"blueprintType": "BPTYPE_Normal",
 	"graphs": [
 		{
 			"name": "SetText",
 			"type": "Function",
 			"nodes": [
-				{
-					"guid": "079a1da84149d1fe446cba966ece9782",
-					"class": "K2Node_VariableGet",
-					"title": "Get MultiLineEditableTextBox_110",
-					"x": 496,
-					"y": 144,
-					"comment": null,
-					"pins": [
-						{
-							"id": "079a1da84149d1fe446cba966ece9782:o:MultiLineEditableTextBox_110",
-							"name": "MultiLineEditableTextBox_110",
-							"direction": "output",
-							"type": "object:/Script/UMG.MultiLineEditableTextBox",
-							"defaultValue": null,
-							"links": [
-								"98124e1a43692ed40c54089776e174bb:i:self"
-							]
-						},
-						{
-							"id": "079a1da84149d1fe446cba966ece9782:i:self",
-							"name": "self",
-							"direction": "input",
-							"type": "object:/Game/ProjectAtlantis/UI/WBP_DialogueBox.WBP_DialogueBox_C",
-							"defaultValue": null,
-							"links": []
-						}
-					]
-				},
-				{
-					"guid": "116203584998b931fda922a1cf12596a",
-					"class": "K2Node_CallFunction",
-					"title": "Make Slate Font Info",
-					"x": -960,
-					"y": 832,
-					"comment": null,
-					"pins": [
-						{
-							"id": "116203584998b931fda922a1cf12596a:i:self",
-							"name": "self",
-							"direction": "input",
-							"type": "object:/Script/SlateRHIRenderer.SlateFontBlueprintLibrary",
-							"defaultValue": "/Script/SlateRHIRenderer.Default__SlateFontBlueprintLibrary",
-							"links": []
-						},
-						{
-							"id": "116203584998b931fda922a1cf12596a:i:FontObject",
-							"name": "FontObject",
-							"direction": "input",
-							"type": "object:/Script/CoreUObject.Object",
-							"defaultValue": "/Engine/EngineFonts/Roboto.Roboto",
-							"links": []
-						},
-						{
-							"id": "116203584998b931fda922a1cf12596a:i:FontMaterial",
-							"name": "FontMaterial",
-							"direction": "input",
-							"type": "object:/Script/CoreUObject.Object",
-							"defaultValue": null,
-							"links": []
-						},
-						{
-							"id": "116203584998b931fda922a1cf12596a:i:OutlineSettings",
-							"name": "OutlineSettings",
-							"direction": "input",
-							"type": "struct:/Script/SlateCore.FontOutlineSettings",
-							"defaultValue": null,
-							"links": []
-						},
-						{
-							"id": "116203584998b931fda922a1cf12596a:i:TypefaceFontName",
-							"name": "TypefaceFontName",
-							"direction": "input",
-							"type": "name",
-							"defaultValue": "Italic",
-							"links": []
-						},
-						{
-							"id": "116203584998b931fda922a1cf12596a:i:Size",
-							"name": "Size",
-							"direction": "input",
-							"type": "real:float",
-							"defaultValue": "24.000000",
-							"links": []
-						},
-						{
-							"id": "116203584998b931fda922a1cf12596a:i:LetterSpacing",
-							"name": "LetterSpacing",
-							"direction": "input",
-							"type": "int",
-							"defaultValue": "0",
-							"links": []
-						},
-						{
-							"id": "116203584998b931fda922a1cf12596a:i:SkewAmount",
-							"name": "SkewAmount",
-							"direction": "input",
-							"type": "real:float",
-							"defaultValue": "0.000000",
-							"links": []
-						},
-						{
-							"id": "116203584998b931fda922a1cf12596a:i:bForceMonospaced",
-							"name": "bForceMonospaced",
-							"direction": "input",
-							"type": "bool",
-							"defaultValue": "false",
-							"links": []
-						},
-						{
-							"id": "116203584998b931fda922a1cf12596a:i:bMaterialIsStencil",
-							"name": "bMaterialIsStencil",
-							"direction": "input",
-							"type": "bool",
-							"defaultValue": "false",
-							"links": []
-						},
-						{
-							"id": "116203584998b931fda922a1cf12596a:i:MonospacedWidth",
-							"name": "MonospacedWidth",
-							"direction": "input",
-							"type": "real:float",
-							"defaultValue": "1.000000",
-							"links": []
-						},
-						{
-							"id": "116203584998b931fda922a1cf12596a:o:ReturnValue",
-							"name": "ReturnValue",
-							"direction": "output",
-							"type": "struct:/Script/SlateCore.SlateFontInfo",
-							"defaultValue": null,
-							"links": [
-								"8c779d48404774fcc3d40b869d5b5418:i:Font"
-							]
-						}
-					]
-				},
-				{
-					"guid": "13e3ba4e48a34279c2d9229746067281",
-					"class": "K2Node_MakeStruct",
-					"title": "Make Text Block Style",
-					"x": 1984,
-					"y": 192,
-					"comment": null,
-					"pins": [
-						{
-							"id": "13e3ba4e48a34279c2d9229746067281:o:TextBlockStyle",
-							"name": "TextBlockStyle",
-							"direction": "output",
-							"type": "struct:/Script/SlateCore.TextBlockStyle",
-							"defaultValue": null,
-							"links": [
-								"e8e4de68411148bced946c91a7835dcb:i:InTextStyle"
-							]
-						},
-						{
-							"id": "13e3ba4e48a34279c2d9229746067281:i:Font",
-							"name": "Font",
-							"direction": "input",
-							"type": "struct:/Script/SlateCore.SlateFontInfo",
-							"defaultValue": null,
-							"links": [
-								"d1a500214562428e2d2f6998dbbbe0cd:o:ReturnValue"
-							]
-						},
-						{
-							"id": "13e3ba4e48a34279c2d9229746067281:i:ColorAndOpacity",
-							"name": "ColorAndOpacity",
-							"direction": "input",
-							"type": "struct:/Script/SlateCore.SlateColor",
-							"defaultValue": null,
-							"links": [
-								"a5798f9d4c8db950b70c30b62e9a3481:o:SlateColor"
-							]
-						},
-						{
-							"id": "13e3ba4e48a34279c2d9229746067281:i:ShadowOffset",
-							"name": "ShadowOffset",
-							"direction": "input",
-							"type": "struct:/Script/SlateCore.DeprecateSlateVector2D",
-							"defaultValue": "(X=0.000000,Y=0.000000)",
-							"links": []
-						},
-						{
-							"id": "13e3ba4e48a34279c2d9229746067281:i:ShadowColorAndOpacity",
-							"name": "ShadowColorAndOpacity",
-							"direction": "input",
-							"type": "struct:/Script/CoreUObject.LinearColor",
-							"defaultValue": "(R=0.000000,G=0.000000,B=0.000000,A=1.000000)",
-							"links": []
-						},
-						{
-							"id": "13e3ba4e48a34279c2d9229746067281:i:HighlightColor",
-							"name": "HighlightColor",
-							"direction": "input",
-							"type": "struct:/Script/SlateCore.SlateColor",
-							"defaultValue": "(SpecifiedColor=(R=0.000000,G=0.000000,B=0.000000,A=1.000000),ColorUseRule=UseColor_Specified)",
-							"links": []
-						},
-						{
-							"id": "13e3ba4e48a34279c2d9229746067281:i:HighlightShape",
-							"name": "HighlightShape",
-							"direction": "input",
-							"type": "struct:/Script/SlateCore.SlateBrush",
-							"defaultValue": "(TintColor=(SpecifiedColor=(R=1.000000,G=1.000000,B=1.000000,A=1.000000),ColorUseRule=UseColor_Specified),DrawAs=Image,Tiling=NoTile,Mirroring=NoMirror,ImageType=NoImage,ImageSize=(X=32.000000,Y=32.000000),Margin=(Left=0.000000,Top=0.000000,Right=0.000000,Bottom=0.000000),ResourceObject=None,OutlineSettings=(CornerRadii=(X=0.000000,Y=0.000000,Z=0.000000,W=0.000000),Color=(SpecifiedColor=(R=0.000000,G=0.000000,B=0.000000,A=0.000000),ColorUseRule=UseColor_Specified),Width=0.000000,RoundingType=HalfHeightRadius,bUseBrushTransparency=False),UVRegion=(Min=(X=0.000000,Y=0.000000),Max=(X=0.000000,Y=0.000000),bIsValid=False),bIsDynamicallyLoaded=False,ResourceName=\"\")",
-							"links": []
-						},
-						{
-							"id": "13e3ba4e48a34279c2d9229746067281:i:StrikeBrush",
-							"name": "StrikeBrush",
-							"direction": "input",
-							"type": "struct:/Script/SlateCore.SlateBrush",
-							"defaultValue": "(TintColor=(SpecifiedColor=(R=1.000000,G=1.000000,B=1.000000,A=1.000000),ColorUseRule=UseColor_Specified),DrawAs=Image,Tiling=NoTile,Mirroring=NoMirror,ImageType=NoImage,ImageSize=(X=32.000000,Y=32.000000),Margin=(Left=0.000000,Top=0.000000,Right=0.000000,Bottom=0.000000),ResourceObject=None,OutlineSettings=(CornerRadii=(X=0.000000,Y=0.000000,Z=0.000000,W=0.000000),Color=(SpecifiedColor=(R=0.000000,G=0.000000,B=0.000000,A=0.000000),ColorUseRule=UseColor_Specified),Width=0.000000,RoundingType=HalfHeightRadius,bUseBrushTransparency=False),UVRegion=(Min=(X=0.000000,Y=0.000000),Max=(X=0.000000,Y=0.000000),bIsValid=False),bIsDynamicallyLoaded=False,ResourceName=\"\")",
-							"links": []
-						},
-						{
-							"id": "13e3ba4e48a34279c2d9229746067281:i:UnderlineBrush",
-							"name": "UnderlineBrush",
-							"direction": "input",
-							"type": "struct:/Script/SlateCore.SlateBrush",
-							"defaultValue": "(TintColor=(SpecifiedColor=(R=1.000000,G=1.000000,B=1.000000,A=1.000000),ColorUseRule=UseColor_Specified),DrawAs=Image,Tiling=NoTile,Mirroring=NoMirror,ImageType=NoImage,ImageSize=(X=32.000000,Y=32.000000),Margin=(Left=0.000000,Top=0.000000,Right=0.000000,Bottom=0.000000),ResourceObject=None,OutlineSettings=(CornerRadii=(X=0.000000,Y=0.000000,Z=0.000000,W=0.000000),Color=(SpecifiedColor=(R=0.000000,G=0.000000,B=0.000000,A=0.000000),ColorUseRule=UseColor_Specified),Width=0.000000,RoundingType=HalfHeightRadius,bUseBrushTransparency=False),UVRegion=(Min=(X=0.000000,Y=0.000000),Max=(X=0.000000,Y=0.000000),bIsValid=False),bIsDynamicallyLoaded=False,ResourceName=\"\")",
-							"links": []
-						},
-						{
-							"id": "13e3ba4e48a34279c2d9229746067281:i:TransformPolicy",
-							"name": "TransformPolicy",
-							"direction": "input",
-							"type": "byte:/Script/SlateCore.ETextTransformPolicy",
-							"defaultValue": "None",
-							"links": []
-						},
-						{
-							"id": "13e3ba4e48a34279c2d9229746067281:i:OverflowPolicy",
-							"name": "OverflowPolicy",
-							"direction": "input",
-							"type": "byte:/Script/SlateCore.ETextOverflowPolicy",
-							"defaultValue": "Clip",
-							"links": []
-						}
-					]
-				},
-				{
-					"guid": "19e36a534d9bfdf0300e9b97f9aeed0c",
-					"class": "K2Node_IfThenElse",
-					"title": "Branch",
-					"x": 464,
-					"y": 0,
-					"comment": null,
-					"pins": [
-						{
-							"id": "19e36a534d9bfdf0300e9b97f9aeed0c:i:execute",
-							"name": "execute",
-							"direction": "input",
-							"type": "exec",
-							"defaultValue": null,
-							"links": [
-								"1c230ef64bdcd8484bdb419cd0e4fe5f:o:then"
-							]
-						},
-						{
-							"id": "19e36a534d9bfdf0300e9b97f9aeed0c:i:Condition",
-							"name": "Condition",
-							"direction": "input",
-							"type": "bool",
-							"defaultValue": null,
-							"links": [
-								"6a5644f44cbfb2d49c9ce8b80fac6695:o:Bold"
-							]
-						},
-						{
-							"id": "19e36a534d9bfdf0300e9b97f9aeed0c:o:then",
-							"name": "then",
-							"direction": "output",
-							"type": "exec",
-							"defaultValue": null,
-							"links": [
-								"98124e1a43692ed40c54089776e174bb:i:execute"
-							]
-						},
-						{
-							"id": "19e36a534d9bfdf0300e9b97f9aeed0c:o:else",
-							"name": "else",
-							"direction": "output",
-							"type": "exec",
-							"defaultValue": null,
-							"links": [
-								"a440db23411987024f39f096ca9e4a26:i:execute"
-							]
-						}
-					]
-				},
-				{
-					"guid": "1c230ef64bdcd8484bdb419cd0e4fe5f",
-					"class": "K2Node_CallFunction",
-					"title": "SetText (Multi-Line Text Box)",
-					"x": 80,
-					"y": -16,
-					"comment": null,
-					"pins": [
-						{
-							"id": "1c230ef64bdcd8484bdb419cd0e4fe5f:i:execute",
-							"name": "execute",
-							"direction": "input",
-							"type": "exec",
-							"defaultValue": null,
-							"links": [
-								"55e6849a43313c44c90589bfdfa062e6:o:else"
-							]
-						},
-						{
-							"id": "1c230ef64bdcd8484bdb419cd0e4fe5f:o:then",
-							"name": "then",
-							"direction": "output",
-							"type": "exec",
-							"defaultValue": null,
-							"links": [
-								"19e36a534d9bfdf0300e9b97f9aeed0c:i:execute"
-							]
-						},
-						{
-							"id": "1c230ef64bdcd8484bdb419cd0e4fe5f:i:self",
-							"name": "self",
-							"direction": "input",
-							"type": "object:/Script/UMG.MultiLineEditableTextBox",
-							"defaultValue": null,
-							"links": [
-								"a3cb0ddd457c4666104af5a7a30f00ab:o:MultiLineEditableTextBox_110"
-							]
-						},
-						{
-							"id": "1c230ef64bdcd8484bdb419cd0e4fe5f:i:InText",
-							"name": "InText",
-							"direction": "input",
-							"type": "text",
-							"defaultValue": null,
-							"links": [
-								"6a5644f44cbfb2d49c9ce8b80fac6695:o:Text"
-							]
-						}
-					]
-				},
-				{
-					"guid": "22e0e9d0492515efbacb0fb9ef9a3268",
-					"class": "K2Node_VariableGet",
-					"title": "Get MultiLineEditableTextBox_110",
-					"x": -208,
-					"y": -96,
-					"comment": null,
-					"pins": [
-						{
-							"id": "22e0e9d0492515efbacb0fb9ef9a3268:o:MultiLineEditableTextBox_110",
-							"name": "MultiLineEditableTextBox_110",
-							"direction": "output",
-							"type": "object:/Script/UMG.MultiLineEditableTextBox",
-							"defaultValue": null,
-							"links": [
-								"8c823ddd4fbb14b931616895a08452c7:i:self"
-							]
-						},
-						{
-							"id": "22e0e9d0492515efbacb0fb9ef9a3268:i:self",
-							"name": "self",
-							"direction": "input",
-							"type": "object:/Game/ProjectAtlantis/UI/WBP_DialogueBox.WBP_DialogueBox_C",
-							"defaultValue": null,
-							"links": []
-						}
-					]
-				},
-				{
-					"guid": "4f116bea4f7cd0796815ad94e6f53d67",
-					"class": "K2Node_VariableGet",
-					"title": "Get MultiLineEditableTextBox_110",
-					"x": 2128,
-					"y": 592,
-					"comment": null,
-					"pins": [
-						{
-							"id": "4f116bea4f7cd0796815ad94e6f53d67:o:MultiLineEditableTextBox_110",
-							"name": "MultiLineEditableTextBox_110",
-							"direction": "output",
-							"type": "object:/Script/UMG.MultiLineEditableTextBox",
-							"defaultValue": null,
-							"links": [
-								"e8e4de68411148bced946c91a7835dcb:i:self"
-							]
-						},
-						{
-							"id": "4f116bea4f7cd0796815ad94e6f53d67:i:self",
-							"name": "self",
-							"direction": "input",
-							"type": "object:/Game/ProjectAtlantis/UI/WBP_DialogueBox.WBP_DialogueBox_C",
-							"defaultValue": null,
-							"links": []
-						}
-					]
-				},
-				{
-					"guid": "528b8e76464b1cd343873f8260546908",
-					"class": "K2Node_CallFunction",
-					"title": "Make Slate Font Info",
-					"x": -960,
-					"y": 368,
-					"comment": null,
-					"pins": [
-						{
-							"id": "528b8e76464b1cd343873f8260546908:i:self",
-							"name": "self",
-							"direction": "input",
-							"type": "object:/Script/SlateRHIRenderer.SlateFontBlueprintLibrary",
-							"defaultValue": "/Script/SlateRHIRenderer.Default__SlateFontBlueprintLibrary",
-							"links": []
-						},
-						{
-							"id": "528b8e76464b1cd343873f8260546908:i:FontObject",
-							"name": "FontObject",
-							"direction": "input",
-							"type": "object:/Script/CoreUObject.Object",
-							"defaultValue": "/Engine/EngineFonts/Roboto.Roboto",
-							"links": []
-						},
-						{
-							"id": "528b8e76464b1cd343873f8260546908:i:FontMaterial",
-							"name": "FontMaterial",
-							"direction": "input",
-							"type": "object:/Script/CoreUObject.Object",
-							"defaultValue": null,
-							"links": []
-						},
-						{
-							"id": "528b8e76464b1cd343873f8260546908:i:OutlineSettings",
-							"name": "OutlineSettings",
-							"direction": "input",
-							"type": "struct:/Script/SlateCore.FontOutlineSettings",
-							"defaultValue": null,
-							"links": []
-						},
-						{
-							"id": "528b8e76464b1cd343873f8260546908:i:TypefaceFontName",
-							"name": "TypefaceFontName",
-							"direction": "input",
-							"type": "name",
-							"defaultValue": "Bold",
-							"links": []
-						},
-						{
-							"id": "528b8e76464b1cd343873f8260546908:i:Size",
-							"name": "Size",
-							"direction": "input",
-							"type": "real:float",
-							"defaultValue": "24.000000",
-							"links": []
-						},
-						{
-							"id": "528b8e76464b1cd343873f8260546908:i:LetterSpacing",
-							"name": "LetterSpacing",
-							"direction": "input",
-							"type": "int",
-							"defaultValue": "0",
-							"links": []
-						},
-						{
-							"id": "528b8e76464b1cd343873f8260546908:i:SkewAmount",
-							"name": "SkewAmount",
-							"direction": "input",
-							"type": "real:float",
-							"defaultValue": "0.000000",
-							"links": []
-						},
-						{
-							"id": "528b8e76464b1cd343873f8260546908:i:bForceMonospaced",
-							"name": "bForceMonospaced",
-							"direction": "input",
-							"type": "bool",
-							"defaultValue": "false",
-							"links": []
-						},
-						{
-							"id": "528b8e76464b1cd343873f8260546908:i:bMaterialIsStencil",
-							"name": "bMaterialIsStencil",
-							"direction": "input",
-							"type": "bool",
-							"defaultValue": "false",
-							"links": []
-						},
-						{
-							"id": "528b8e76464b1cd343873f8260546908:i:MonospacedWidth",
-							"name": "MonospacedWidth",
-							"direction": "input",
-							"type": "real:float",
-							"defaultValue": "1.000000",
-							"links": []
-						},
-						{
-							"id": "528b8e76464b1cd343873f8260546908:o:ReturnValue",
-							"name": "ReturnValue",
-							"direction": "output",
-							"type": "struct:/Script/SlateCore.SlateFontInfo",
-							"defaultValue": null,
-							"links": [
-								"df4a76a944ad9dece204289721e9d03e:i:Font"
-							]
-						}
-					]
-				},
-				{
-					"guid": "55e6849a43313c44c90589bfdfa062e6",
-					"class": "K2Node_IfThenElse",
-					"title": "Branch",
-					"x": -224,
-					"y": -32,
-					"comment": null,
-					"pins": [
-						{
-							"id": "55e6849a43313c44c90589bfdfa062e6:i:execute",
-							"name": "execute",
-							"direction": "input",
-							"type": "exec",
-							"defaultValue": null,
-							"links": [
-								"6a5644f44cbfb2d49c9ce8b80fac6695:o:then"
-							]
-						},
-						{
-							"id": "55e6849a43313c44c90589bfdfa062e6:i:Condition",
-							"name": "Condition",
-							"direction": "input",
-							"type": "bool",
-							"defaultValue": null,
-							"links": [
-								"6a5644f44cbfb2d49c9ce8b80fac6695:o:IgnoreAboveVariables"
-							]
-						},
-						{
-							"id": "55e6849a43313c44c90589bfdfa062e6:o:then",
-							"name": "then",
-							"direction": "output",
-							"type": "exec",
-							"defaultValue": null,
-							"links": [
-								"8c823ddd4fbb14b931616895a08452c7:i:execute"
-							]
-						},
-						{
-							"id": "55e6849a43313c44c90589bfdfa062e6:o:else",
-							"name": "else",
-							"direction": "output",
-							"type": "exec",
-							"defaultValue": null,
-							"links": [
-								"1c230ef64bdcd8484bdb419cd0e4fe5f:i:execute"
-							]
-						}
-					]
-				},
 				{
 					"guid": "6a5644f44cbfb2d49c9ce8b80fac6695",
 					"class": "K2Node_FunctionEntry",
@@ -580,7 +26,7 @@
 							"type": "exec",
 							"defaultValue": null,
 							"links": [
-								"55e6849a43313c44c90589bfdfa062e6:i:execute"
+								"a1cf341340792167e3cbe98dd793c301:i:execute"
 							]
 						},
 						{
@@ -590,99 +36,31 @@
 							"type": "Text",
 							"defaultValue": null,
 							"links": [
-								"1c230ef64bdcd8484bdb419cd0e4fe5f:i:InText",
-								"8c823ddd4fbb14b931616895a08452c7:i:InText"
-							]
-						},
-						{
-							"id": "6a5644f44cbfb2d49c9ce8b80fac6695:o:Bold",
-							"name": "Bold",
-							"direction": "output",
-							"type": "bool",
-							"defaultValue": null,
-							"links": [
-								"19e36a534d9bfdf0300e9b97f9aeed0c:i:Condition"
-							]
-						},
-						{
-							"id": "6a5644f44cbfb2d49c9ce8b80fac6695:o:Italic",
-							"name": "Italic",
-							"direction": "output",
-							"type": "bool",
-							"defaultValue": null,
-							"links": [
-								"a440db23411987024f39f096ca9e4a26:i:Condition"
-							]
-						},
-						{
-							"id": "6a5644f44cbfb2d49c9ce8b80fac6695:o:IgnoreAboveVariables",
-							"name": "IgnoreAboveVariables",
-							"direction": "output",
-							"type": "bool",
-							"defaultValue": null,
-							"links": [
-								"55e6849a43313c44c90589bfdfa062e6:i:Condition"
+								"a1cf341340792167e3cbe98dd793c301:i:InText"
 							]
 						}
 					]
 				},
 				{
-					"guid": "73db15f44d83af6cbe4f6faddc5bfec4",
-					"class": "K2Node_MakeStruct",
-					"title": "Make Slate Color",
-					"x": -624,
-					"y": 688,
-					"comment": null,
-					"pins": [
-						{
-							"id": "73db15f44d83af6cbe4f6faddc5bfec4:o:SlateColor",
-							"name": "SlateColor",
-							"direction": "output",
-							"type": "struct:/Script/SlateCore.SlateColor",
-							"defaultValue": null,
-							"links": [
-								"8c779d48404774fcc3d40b869d5b5418:i:ColorAndOpacity",
-								"df4a76a944ad9dece204289721e9d03e:i:ColorAndOpacity"
-							]
-						},
-						{
-							"id": "73db15f44d83af6cbe4f6faddc5bfec4:i:SpecifiedColor",
-							"name": "SpecifiedColor",
-							"direction": "input",
-							"type": "struct:/Script/CoreUObject.LinearColor",
-							"defaultValue": "(R=1.000000,G=1.000000,B=1.000000,A=1.000000)",
-							"links": []
-						},
-						{
-							"id": "73db15f44d83af6cbe4f6faddc5bfec4:i:ColorUseRule",
-							"name": "ColorUseRule",
-							"direction": "input",
-							"type": "byte:/Script/SlateCore.ESlateColorStylingMode",
-							"defaultValue": "UseColor_Specified",
-							"links": []
-						}
-					]
-				},
-				{
-					"guid": "7cb2eeee466567706966b0ad87f57e6d",
+					"guid": "a1cf341340792167e3cbe98dd793c301",
 					"class": "K2Node_CallFunction",
-					"title": "SetTextStyle (Multi-Line Text Box)",
-					"x": 944,
-					"y": 176,
+					"title": "Set Text",
+					"x": -128,
+					"y": -48,
 					"comment": null,
 					"pins": [
 						{
-							"id": "7cb2eeee466567706966b0ad87f57e6d:i:execute",
+							"id": "a1cf341340792167e3cbe98dd793c301:i:execute",
 							"name": "execute",
 							"direction": "input",
 							"type": "exec",
 							"defaultValue": null,
 							"links": [
-								"a440db23411987024f39f096ca9e4a26:o:then"
+								"6a5644f44cbfb2d49c9ce8b80fac6695:o:then"
 							]
 						},
 						{
-							"id": "7cb2eeee466567706966b0ad87f57e6d:o:then",
+							"id": "a1cf341340792167e3cbe98dd793c301:o:then",
 							"name": "then",
 							"direction": "output",
 							"type": "exec",
@@ -690,197 +68,17 @@
 							"links": []
 						},
 						{
-							"id": "7cb2eeee466567706966b0ad87f57e6d:i:self",
+							"id": "a1cf341340792167e3cbe98dd793c301:i:self",
 							"name": "self",
 							"direction": "input",
-							"type": "object:/Script/UMG.MultiLineEditableTextBox",
+							"type": "object:/Script/UMG.RichTextBlock",
 							"defaultValue": null,
 							"links": [
-								"8aaa0c22400a42a052b66e8220fffef9:o:MultiLineEditableTextBox_110"
+								"ca7abb0147c7bcd1bfa467a4012520a1:o:DialogueRichTextBlock"
 							]
 						},
 						{
-							"id": "7cb2eeee466567706966b0ad87f57e6d:i:InTextStyle",
-							"name": "InTextStyle",
-							"direction": "input",
-							"type": "struct:/Script/SlateCore.TextBlockStyle",
-							"defaultValue": null,
-							"links": [
-								"8c779d48404774fcc3d40b869d5b5418:o:TextBlockStyle"
-							]
-						}
-					]
-				},
-				{
-					"guid": "8aaa0c22400a42a052b66e8220fffef9",
-					"class": "K2Node_VariableGet",
-					"title": "Get MultiLineEditableTextBox_110",
-					"x": 672,
-					"y": 320,
-					"comment": null,
-					"pins": [
-						{
-							"id": "8aaa0c22400a42a052b66e8220fffef9:o:MultiLineEditableTextBox_110",
-							"name": "MultiLineEditableTextBox_110",
-							"direction": "output",
-							"type": "object:/Script/UMG.MultiLineEditableTextBox",
-							"defaultValue": null,
-							"links": [
-								"7cb2eeee466567706966b0ad87f57e6d:i:self"
-							]
-						},
-						{
-							"id": "8aaa0c22400a42a052b66e8220fffef9:i:self",
-							"name": "self",
-							"direction": "input",
-							"type": "object:/Game/ProjectAtlantis/UI/WBP_DialogueBox.WBP_DialogueBox_C",
-							"defaultValue": null,
-							"links": []
-						}
-					]
-				},
-				{
-					"guid": "8c779d48404774fcc3d40b869d5b5418",
-					"class": "K2Node_MakeStruct",
-					"title": "Make Text Block Style",
-					"x": -176,
-					"y": 832,
-					"comment": null,
-					"pins": [
-						{
-							"id": "8c779d48404774fcc3d40b869d5b5418:o:TextBlockStyle",
-							"name": "TextBlockStyle",
-							"direction": "output",
-							"type": "struct:/Script/SlateCore.TextBlockStyle",
-							"defaultValue": null,
-							"links": [
-								"7cb2eeee466567706966b0ad87f57e6d:i:InTextStyle"
-							]
-						},
-						{
-							"id": "8c779d48404774fcc3d40b869d5b5418:i:Font",
-							"name": "Font",
-							"direction": "input",
-							"type": "struct:/Script/SlateCore.SlateFontInfo",
-							"defaultValue": null,
-							"links": [
-								"116203584998b931fda922a1cf12596a:o:ReturnValue"
-							]
-						},
-						{
-							"id": "8c779d48404774fcc3d40b869d5b5418:i:ColorAndOpacity",
-							"name": "ColorAndOpacity",
-							"direction": "input",
-							"type": "struct:/Script/SlateCore.SlateColor",
-							"defaultValue": null,
-							"links": [
-								"73db15f44d83af6cbe4f6faddc5bfec4:o:SlateColor"
-							]
-						},
-						{
-							"id": "8c779d48404774fcc3d40b869d5b5418:i:ShadowOffset",
-							"name": "ShadowOffset",
-							"direction": "input",
-							"type": "struct:/Script/SlateCore.DeprecateSlateVector2D",
-							"defaultValue": "(X=0.000000,Y=0.000000)",
-							"links": []
-						},
-						{
-							"id": "8c779d48404774fcc3d40b869d5b5418:i:ShadowColorAndOpacity",
-							"name": "ShadowColorAndOpacity",
-							"direction": "input",
-							"type": "struct:/Script/CoreUObject.LinearColor",
-							"defaultValue": "(R=0.000000,G=0.000000,B=0.000000,A=1.000000)",
-							"links": []
-						},
-						{
-							"id": "8c779d48404774fcc3d40b869d5b5418:i:HighlightColor",
-							"name": "HighlightColor",
-							"direction": "input",
-							"type": "struct:/Script/SlateCore.SlateColor",
-							"defaultValue": "(SpecifiedColor=(R=0.000000,G=0.000000,B=0.000000,A=1.000000),ColorUseRule=UseColor_Specified)",
-							"links": []
-						},
-						{
-							"id": "8c779d48404774fcc3d40b869d5b5418:i:HighlightShape",
-							"name": "HighlightShape",
-							"direction": "input",
-							"type": "struct:/Script/SlateCore.SlateBrush",
-							"defaultValue": "(TintColor=(SpecifiedColor=(R=1.000000,G=1.000000,B=1.000000,A=1.000000),ColorUseRule=UseColor_Specified),DrawAs=Image,Tiling=NoTile,Mirroring=NoMirror,ImageType=NoImage,ImageSize=(X=32.000000,Y=32.000000),Margin=(Left=0.000000,Top=0.000000,Right=0.000000,Bottom=0.000000),ResourceObject=None,OutlineSettings=(CornerRadii=(X=0.000000,Y=0.000000,Z=0.000000,W=0.000000),Color=(SpecifiedColor=(R=0.000000,G=0.000000,B=0.000000,A=0.000000),ColorUseRule=UseColor_Specified),Width=0.000000,RoundingType=HalfHeightRadius,bUseBrushTransparency=False),UVRegion=(Min=(X=0.000000,Y=0.000000),Max=(X=0.000000,Y=0.000000),bIsValid=False),bIsDynamicallyLoaded=False,ResourceName=\"\")",
-							"links": []
-						},
-						{
-							"id": "8c779d48404774fcc3d40b869d5b5418:i:StrikeBrush",
-							"name": "StrikeBrush",
-							"direction": "input",
-							"type": "struct:/Script/SlateCore.SlateBrush",
-							"defaultValue": "(TintColor=(SpecifiedColor=(R=1.000000,G=1.000000,B=1.000000,A=1.000000),ColorUseRule=UseColor_Specified),DrawAs=Image,Tiling=NoTile,Mirroring=NoMirror,ImageType=NoImage,ImageSize=(X=32.000000,Y=32.000000),Margin=(Left=0.000000,Top=0.000000,Right=0.000000,Bottom=0.000000),ResourceObject=None,OutlineSettings=(CornerRadii=(X=0.000000,Y=0.000000,Z=0.000000,W=0.000000),Color=(SpecifiedColor=(R=0.000000,G=0.000000,B=0.000000,A=0.000000),ColorUseRule=UseColor_Specified),Width=0.000000,RoundingType=HalfHeightRadius,bUseBrushTransparency=False),UVRegion=(Min=(X=0.000000,Y=0.000000),Max=(X=0.000000,Y=0.000000),bIsValid=False),bIsDynamicallyLoaded=False,ResourceName=\"\")",
-							"links": []
-						},
-						{
-							"id": "8c779d48404774fcc3d40b869d5b5418:i:UnderlineBrush",
-							"name": "UnderlineBrush",
-							"direction": "input",
-							"type": "struct:/Script/SlateCore.SlateBrush",
-							"defaultValue": "(TintColor=(SpecifiedColor=(R=1.000000,G=1.000000,B=1.000000,A=1.000000),ColorUseRule=UseColor_Specified),DrawAs=Image,Tiling=NoTile,Mirroring=NoMirror,ImageType=NoImage,ImageSize=(X=32.000000,Y=32.000000),Margin=(Left=0.000000,Top=0.000000,Right=0.000000,Bottom=0.000000),ResourceObject=None,OutlineSettings=(CornerRadii=(X=0.000000,Y=0.000000,Z=0.000000,W=0.000000),Color=(SpecifiedColor=(R=0.000000,G=0.000000,B=0.000000,A=0.000000),ColorUseRule=UseColor_Specified),Width=0.000000,RoundingType=HalfHeightRadius,bUseBrushTransparency=False),UVRegion=(Min=(X=0.000000,Y=0.000000),Max=(X=0.000000,Y=0.000000),bIsValid=False),bIsDynamicallyLoaded=False,ResourceName=\"\")",
-							"links": []
-						},
-						{
-							"id": "8c779d48404774fcc3d40b869d5b5418:i:TransformPolicy",
-							"name": "TransformPolicy",
-							"direction": "input",
-							"type": "byte:/Script/SlateCore.ETextTransformPolicy",
-							"defaultValue": "None",
-							"links": []
-						},
-						{
-							"id": "8c779d48404774fcc3d40b869d5b5418:i:OverflowPolicy",
-							"name": "OverflowPolicy",
-							"direction": "input",
-							"type": "byte:/Script/SlateCore.ETextOverflowPolicy",
-							"defaultValue": "Clip",
-							"links": []
-						}
-					]
-				},
-				{
-					"guid": "8c823ddd4fbb14b931616895a08452c7",
-					"class": "K2Node_CallFunction",
-					"title": "SetText (Multi-Line Text Box)",
-					"x": 48,
-					"y": -208,
-					"comment": null,
-					"pins": [
-						{
-							"id": "8c823ddd4fbb14b931616895a08452c7:i:execute",
-							"name": "execute",
-							"direction": "input",
-							"type": "exec",
-							"defaultValue": null,
-							"links": [
-								"55e6849a43313c44c90589bfdfa062e6:o:then"
-							]
-						},
-						{
-							"id": "8c823ddd4fbb14b931616895a08452c7:o:then",
-							"name": "then",
-							"direction": "output",
-							"type": "exec",
-							"defaultValue": null,
-							"links": []
-						},
-						{
-							"id": "8c823ddd4fbb14b931616895a08452c7:i:self",
-							"name": "self",
-							"direction": "input",
-							"type": "object:/Script/UMG.MultiLineEditableTextBox",
-							"defaultValue": null,
-							"links": [
-								"22e0e9d0492515efbacb0fb9ef9a3268:o:MultiLineEditableTextBox_110"
-							]
-						},
-						{
-							"id": "8c823ddd4fbb14b931616895a08452c7:i:InText",
+							"id": "a1cf341340792167e3cbe98dd793c301:i:InText",
 							"name": "InText",
 							"direction": "input",
 							"type": "text",
@@ -892,424 +90,30 @@
 					]
 				},
 				{
-					"guid": "98124e1a43692ed40c54089776e174bb",
-					"class": "K2Node_CallFunction",
-					"title": "SetTextStyle (Multi-Line Text Box)",
-					"x": 736,
-					"y": -16,
-					"comment": null,
-					"pins": [
-						{
-							"id": "98124e1a43692ed40c54089776e174bb:i:execute",
-							"name": "execute",
-							"direction": "input",
-							"type": "exec",
-							"defaultValue": null,
-							"links": [
-								"19e36a534d9bfdf0300e9b97f9aeed0c:o:then"
-							]
-						},
-						{
-							"id": "98124e1a43692ed40c54089776e174bb:o:then",
-							"name": "then",
-							"direction": "output",
-							"type": "exec",
-							"defaultValue": null,
-							"links": []
-						},
-						{
-							"id": "98124e1a43692ed40c54089776e174bb:i:self",
-							"name": "self",
-							"direction": "input",
-							"type": "object:/Script/UMG.MultiLineEditableTextBox",
-							"defaultValue": null,
-							"links": [
-								"079a1da84149d1fe446cba966ece9782:o:MultiLineEditableTextBox_110"
-							]
-						},
-						{
-							"id": "98124e1a43692ed40c54089776e174bb:i:InTextStyle",
-							"name": "InTextStyle",
-							"direction": "input",
-							"type": "struct:/Script/SlateCore.TextBlockStyle",
-							"defaultValue": null,
-							"links": [
-								"df4a76a944ad9dece204289721e9d03e:o:TextBlockStyle"
-							]
-						}
-					]
-				},
-				{
-					"guid": "a3cb0ddd457c4666104af5a7a30f00ab",
+					"guid": "ca7abb0147c7bcd1bfa467a4012520a1",
 					"class": "K2Node_VariableGet",
-					"title": "Get MultiLineEditableTextBox_110",
-					"x": -192,
-					"y": 176,
+					"title": "Get DialogueRichTextBlock",
+					"x": -352,
+					"y": -80,
 					"comment": null,
 					"pins": [
 						{
-							"id": "a3cb0ddd457c4666104af5a7a30f00ab:o:MultiLineEditableTextBox_110",
-							"name": "MultiLineEditableTextBox_110",
+							"id": "ca7abb0147c7bcd1bfa467a4012520a1:o:DialogueRichTextBlock",
+							"name": "DialogueRichTextBlock",
 							"direction": "output",
-							"type": "object:/Script/UMG.MultiLineEditableTextBox",
+							"type": "object:/Script/UMG.RichTextBlock",
 							"defaultValue": null,
 							"links": [
-								"1c230ef64bdcd8484bdb419cd0e4fe5f:i:self"
+								"a1cf341340792167e3cbe98dd793c301:i:self"
 							]
 						},
 						{
-							"id": "a3cb0ddd457c4666104af5a7a30f00ab:i:self",
+							"id": "ca7abb0147c7bcd1bfa467a4012520a1:i:self",
 							"name": "self",
 							"direction": "input",
-							"type": "object:/Game/ProjectAtlantis/UI/WBP_DialogueBox.WBP_DialogueBox_C",
+							"type": "object:/Script/ProjectAtlantis.DialogueUserWidget",
 							"defaultValue": null,
 							"links": []
-						}
-					]
-				},
-				{
-					"guid": "a440db23411987024f39f096ca9e4a26",
-					"class": "K2Node_IfThenElse",
-					"title": "Branch",
-					"x": 688,
-					"y": 192,
-					"comment": null,
-					"pins": [
-						{
-							"id": "a440db23411987024f39f096ca9e4a26:i:execute",
-							"name": "execute",
-							"direction": "input",
-							"type": "exec",
-							"defaultValue": null,
-							"links": [
-								"19e36a534d9bfdf0300e9b97f9aeed0c:o:else"
-							]
-						},
-						{
-							"id": "a440db23411987024f39f096ca9e4a26:i:Condition",
-							"name": "Condition",
-							"direction": "input",
-							"type": "bool",
-							"defaultValue": null,
-							"links": [
-								"6a5644f44cbfb2d49c9ce8b80fac6695:o:Italic"
-							]
-						},
-						{
-							"id": "a440db23411987024f39f096ca9e4a26:o:then",
-							"name": "then",
-							"direction": "output",
-							"type": "exec",
-							"defaultValue": null,
-							"links": [
-								"7cb2eeee466567706966b0ad87f57e6d:i:execute"
-							]
-						},
-						{
-							"id": "a440db23411987024f39f096ca9e4a26:o:else",
-							"name": "else",
-							"direction": "output",
-							"type": "exec",
-							"defaultValue": null,
-							"links": [
-								"e8e4de68411148bced946c91a7835dcb:i:execute"
-							]
-						}
-					]
-				},
-				{
-					"guid": "a5798f9d4c8db950b70c30b62e9a3481",
-					"class": "K2Node_MakeStruct",
-					"title": "Make Slate Color",
-					"x": 1568,
-					"y": 16,
-					"comment": null,
-					"pins": [
-						{
-							"id": "a5798f9d4c8db950b70c30b62e9a3481:o:SlateColor",
-							"name": "SlateColor",
-							"direction": "output",
-							"type": "struct:/Script/SlateCore.SlateColor",
-							"defaultValue": null,
-							"links": [
-								"13e3ba4e48a34279c2d9229746067281:i:ColorAndOpacity"
-							]
-						},
-						{
-							"id": "a5798f9d4c8db950b70c30b62e9a3481:i:SpecifiedColor",
-							"name": "SpecifiedColor",
-							"direction": "input",
-							"type": "struct:/Script/CoreUObject.LinearColor",
-							"defaultValue": "(R=1.000000,G=1.000000,B=1.000000,A=1.000000)",
-							"links": []
-						},
-						{
-							"id": "a5798f9d4c8db950b70c30b62e9a3481:i:ColorUseRule",
-							"name": "ColorUseRule",
-							"direction": "input",
-							"type": "byte:/Script/SlateCore.ESlateColorStylingMode",
-							"defaultValue": "UseColor_Specified",
-							"links": []
-						}
-					]
-				},
-				{
-					"guid": "d1a500214562428e2d2f6998dbbbe0cd",
-					"class": "K2Node_CallFunction",
-					"title": "Make Slate Font Info",
-					"x": 1344,
-					"y": 192,
-					"comment": null,
-					"pins": [
-						{
-							"id": "d1a500214562428e2d2f6998dbbbe0cd:i:self",
-							"name": "self",
-							"direction": "input",
-							"type": "object:/Script/SlateRHIRenderer.SlateFontBlueprintLibrary",
-							"defaultValue": "/Script/SlateRHIRenderer.Default__SlateFontBlueprintLibrary",
-							"links": []
-						},
-						{
-							"id": "d1a500214562428e2d2f6998dbbbe0cd:i:FontObject",
-							"name": "FontObject",
-							"direction": "input",
-							"type": "object:/Script/CoreUObject.Object",
-							"defaultValue": "/Engine/EngineFonts/Roboto.Roboto",
-							"links": []
-						},
-						{
-							"id": "d1a500214562428e2d2f6998dbbbe0cd:i:FontMaterial",
-							"name": "FontMaterial",
-							"direction": "input",
-							"type": "object:/Script/CoreUObject.Object",
-							"defaultValue": null,
-							"links": []
-						},
-						{
-							"id": "d1a500214562428e2d2f6998dbbbe0cd:i:OutlineSettings",
-							"name": "OutlineSettings",
-							"direction": "input",
-							"type": "struct:/Script/SlateCore.FontOutlineSettings",
-							"defaultValue": null,
-							"links": []
-						},
-						{
-							"id": "d1a500214562428e2d2f6998dbbbe0cd:i:TypefaceFontName",
-							"name": "TypefaceFontName",
-							"direction": "input",
-							"type": "name",
-							"defaultValue": "Regular",
-							"links": []
-						},
-						{
-							"id": "d1a500214562428e2d2f6998dbbbe0cd:i:Size",
-							"name": "Size",
-							"direction": "input",
-							"type": "real:float",
-							"defaultValue": "24.000000",
-							"links": []
-						},
-						{
-							"id": "d1a500214562428e2d2f6998dbbbe0cd:i:LetterSpacing",
-							"name": "LetterSpacing",
-							"direction": "input",
-							"type": "int",
-							"defaultValue": "0",
-							"links": []
-						},
-						{
-							"id": "d1a500214562428e2d2f6998dbbbe0cd:i:SkewAmount",
-							"name": "SkewAmount",
-							"direction": "input",
-							"type": "real:float",
-							"defaultValue": "0.000000",
-							"links": []
-						},
-						{
-							"id": "d1a500214562428e2d2f6998dbbbe0cd:i:bForceMonospaced",
-							"name": "bForceMonospaced",
-							"direction": "input",
-							"type": "bool",
-							"defaultValue": "false",
-							"links": []
-						},
-						{
-							"id": "d1a500214562428e2d2f6998dbbbe0cd:i:bMaterialIsStencil",
-							"name": "bMaterialIsStencil",
-							"direction": "input",
-							"type": "bool",
-							"defaultValue": "false",
-							"links": []
-						},
-						{
-							"id": "d1a500214562428e2d2f6998dbbbe0cd:i:MonospacedWidth",
-							"name": "MonospacedWidth",
-							"direction": "input",
-							"type": "real:float",
-							"defaultValue": "1.000000",
-							"links": []
-						},
-						{
-							"id": "d1a500214562428e2d2f6998dbbbe0cd:o:ReturnValue",
-							"name": "ReturnValue",
-							"direction": "output",
-							"type": "struct:/Script/SlateCore.SlateFontInfo",
-							"defaultValue": null,
-							"links": [
-								"13e3ba4e48a34279c2d9229746067281:i:Font"
-							]
-						}
-					]
-				},
-				{
-					"guid": "df4a76a944ad9dece204289721e9d03e",
-					"class": "K2Node_MakeStruct",
-					"title": "Make Text Block Style",
-					"x": -160,
-					"y": 368,
-					"comment": null,
-					"pins": [
-						{
-							"id": "df4a76a944ad9dece204289721e9d03e:o:TextBlockStyle",
-							"name": "TextBlockStyle",
-							"direction": "output",
-							"type": "struct:/Script/SlateCore.TextBlockStyle",
-							"defaultValue": null,
-							"links": [
-								"98124e1a43692ed40c54089776e174bb:i:InTextStyle"
-							]
-						},
-						{
-							"id": "df4a76a944ad9dece204289721e9d03e:i:Font",
-							"name": "Font",
-							"direction": "input",
-							"type": "struct:/Script/SlateCore.SlateFontInfo",
-							"defaultValue": null,
-							"links": [
-								"528b8e76464b1cd343873f8260546908:o:ReturnValue"
-							]
-						},
-						{
-							"id": "df4a76a944ad9dece204289721e9d03e:i:ColorAndOpacity",
-							"name": "ColorAndOpacity",
-							"direction": "input",
-							"type": "struct:/Script/SlateCore.SlateColor",
-							"defaultValue": null,
-							"links": [
-								"73db15f44d83af6cbe4f6faddc5bfec4:o:SlateColor"
-							]
-						},
-						{
-							"id": "df4a76a944ad9dece204289721e9d03e:i:ShadowOffset",
-							"name": "ShadowOffset",
-							"direction": "input",
-							"type": "struct:/Script/SlateCore.DeprecateSlateVector2D",
-							"defaultValue": "(X=0.000000,Y=0.000000)",
-							"links": []
-						},
-						{
-							"id": "df4a76a944ad9dece204289721e9d03e:i:ShadowColorAndOpacity",
-							"name": "ShadowColorAndOpacity",
-							"direction": "input",
-							"type": "struct:/Script/CoreUObject.LinearColor",
-							"defaultValue": "(R=0.000000,G=0.000000,B=0.000000,A=1.000000)",
-							"links": []
-						},
-						{
-							"id": "df4a76a944ad9dece204289721e9d03e:i:HighlightColor",
-							"name": "HighlightColor",
-							"direction": "input",
-							"type": "struct:/Script/SlateCore.SlateColor",
-							"defaultValue": "(SpecifiedColor=(R=0.000000,G=0.000000,B=0.000000,A=1.000000),ColorUseRule=UseColor_Specified)",
-							"links": []
-						},
-						{
-							"id": "df4a76a944ad9dece204289721e9d03e:i:HighlightShape",
-							"name": "HighlightShape",
-							"direction": "input",
-							"type": "struct:/Script/SlateCore.SlateBrush",
-							"defaultValue": "(TintColor=(SpecifiedColor=(R=1.000000,G=1.000000,B=1.000000,A=1.000000),ColorUseRule=UseColor_Specified),DrawAs=Image,Tiling=NoTile,Mirroring=NoMirror,ImageType=NoImage,ImageSize=(X=32.000000,Y=32.000000),Margin=(Left=0.000000,Top=0.000000,Right=0.000000,Bottom=0.000000),ResourceObject=None,OutlineSettings=(CornerRadii=(X=0.000000,Y=0.000000,Z=0.000000,W=0.000000),Color=(SpecifiedColor=(R=0.000000,G=0.000000,B=0.000000,A=0.000000),ColorUseRule=UseColor_Specified),Width=0.000000,RoundingType=HalfHeightRadius,bUseBrushTransparency=False),UVRegion=(Min=(X=0.000000,Y=0.000000),Max=(X=0.000000,Y=0.000000),bIsValid=False),bIsDynamicallyLoaded=False,ResourceName=\"\")",
-							"links": []
-						},
-						{
-							"id": "df4a76a944ad9dece204289721e9d03e:i:StrikeBrush",
-							"name": "StrikeBrush",
-							"direction": "input",
-							"type": "struct:/Script/SlateCore.SlateBrush",
-							"defaultValue": "(TintColor=(SpecifiedColor=(R=1.000000,G=1.000000,B=1.000000,A=1.000000),ColorUseRule=UseColor_Specified),DrawAs=Image,Tiling=NoTile,Mirroring=NoMirror,ImageType=NoImage,ImageSize=(X=32.000000,Y=32.000000),Margin=(Left=0.000000,Top=0.000000,Right=0.000000,Bottom=0.000000),ResourceObject=None,OutlineSettings=(CornerRadii=(X=0.000000,Y=0.000000,Z=0.000000,W=0.000000),Color=(SpecifiedColor=(R=0.000000,G=0.000000,B=0.000000,A=0.000000),ColorUseRule=UseColor_Specified),Width=0.000000,RoundingType=HalfHeightRadius,bUseBrushTransparency=False),UVRegion=(Min=(X=0.000000,Y=0.000000),Max=(X=0.000000,Y=0.000000),bIsValid=False),bIsDynamicallyLoaded=False,ResourceName=\"\")",
-							"links": []
-						},
-						{
-							"id": "df4a76a944ad9dece204289721e9d03e:i:UnderlineBrush",
-							"name": "UnderlineBrush",
-							"direction": "input",
-							"type": "struct:/Script/SlateCore.SlateBrush",
-							"defaultValue": "(TintColor=(SpecifiedColor=(R=1.000000,G=1.000000,B=1.000000,A=1.000000),ColorUseRule=UseColor_Specified),DrawAs=Image,Tiling=NoTile,Mirroring=NoMirror,ImageType=NoImage,ImageSize=(X=32.000000,Y=32.000000),Margin=(Left=0.000000,Top=0.000000,Right=0.000000,Bottom=0.000000),ResourceObject=None,OutlineSettings=(CornerRadii=(X=0.000000,Y=0.000000,Z=0.000000,W=0.000000),Color=(SpecifiedColor=(R=0.000000,G=0.000000,B=0.000000,A=0.000000),ColorUseRule=UseColor_Specified),Width=0.000000,RoundingType=HalfHeightRadius,bUseBrushTransparency=False),UVRegion=(Min=(X=0.000000,Y=0.000000),Max=(X=0.000000,Y=0.000000),bIsValid=False),bIsDynamicallyLoaded=False,ResourceName=\"\")",
-							"links": []
-						},
-						{
-							"id": "df4a76a944ad9dece204289721e9d03e:i:TransformPolicy",
-							"name": "TransformPolicy",
-							"direction": "input",
-							"type": "byte:/Script/SlateCore.ETextTransformPolicy",
-							"defaultValue": "None",
-							"links": []
-						},
-						{
-							"id": "df4a76a944ad9dece204289721e9d03e:i:OverflowPolicy",
-							"name": "OverflowPolicy",
-							"direction": "input",
-							"type": "byte:/Script/SlateCore.ETextOverflowPolicy",
-							"defaultValue": "Clip",
-							"links": []
-						}
-					]
-				},
-				{
-					"guid": "e8e4de68411148bced946c91a7835dcb",
-					"class": "K2Node_CallFunction",
-					"title": "SetTextStyle (Multi-Line Text Box)",
-					"x": 2480,
-					"y": 16,
-					"comment": null,
-					"pins": [
-						{
-							"id": "e8e4de68411148bced946c91a7835dcb:i:execute",
-							"name": "execute",
-							"direction": "input",
-							"type": "exec",
-							"defaultValue": null,
-							"links": [
-								"a440db23411987024f39f096ca9e4a26:o:else"
-							]
-						},
-						{
-							"id": "e8e4de68411148bced946c91a7835dcb:o:then",
-							"name": "then",
-							"direction": "output",
-							"type": "exec",
-							"defaultValue": null,
-							"links": []
-						},
-						{
-							"id": "e8e4de68411148bced946c91a7835dcb:i:self",
-							"name": "self",
-							"direction": "input",
-							"type": "object:/Script/UMG.MultiLineEditableTextBox",
-							"defaultValue": null,
-							"links": [
-								"4f116bea4f7cd0796815ad94e6f53d67:o:MultiLineEditableTextBox_110"
-							]
-						},
-						{
-							"id": "e8e4de68411148bced946c91a7835dcb:i:InTextStyle",
-							"name": "InTextStyle",
-							"direction": "input",
-							"type": "struct:/Script/SlateCore.TextBlockStyle",
-							"defaultValue": null,
-							"links": [
-								"13e3ba4e48a34279c2d9229746067281:o:TextBlockStyle"
-							]
 						}
 					]
 				}
@@ -1317,1043 +121,92 @@
 			"comments": []
 		},
 		{
-			"name": "Foreach With Delay",
-			"type": "Macro",
-			"nodes": [
-				{
-					"guid": "0316f9a045a00e84cccd908c2aa57064",
-					"class": "K2Node_Tunnel",
-					"title": "Inputs",
-					"x": -176,
-					"y": -6,
-					"comment": null,
-					"pins": [
-						{
-							"id": "0316f9a045a00e84cccd908c2aa57064:o:Exec",
-							"name": "Exec",
-							"direction": "output",
-							"type": "Exec",
-							"defaultValue": null,
-							"links": [
-								"c0edcb1b4ed7e12212d7dcb1dd786be5:i:execute"
-							]
-						},
-						{
-							"id": "0316f9a045a00e84cccd908c2aa57064:o:Array",
-							"name": "Array",
-							"direction": "output",
-							"type": "wildcard[]",
-							"defaultValue": null,
-							"links": [
-								"41172bf44ab2c9af541a3eb229d181a1:i:TargetArray",
-								"d4c0417b45cc39b57e7202ac7f0744fe:i:Array"
-							]
-						},
-						{
-							"id": "0316f9a045a00e84cccd908c2aa57064:o:DelayDuration",
-							"name": "DelayDuration",
-							"direction": "output",
-							"type": "real:float",
-							"defaultValue": null,
-							"links": [
-								"15cb5b144f6f2593c1f1d6ab546516e0:i:Duration",
-								"cf43aa4c405a20f54802ec8c96ec38f6:i:A"
-							]
-						},
-						{
-							"id": "0316f9a045a00e84cccd908c2aa57064:o:Break",
-							"name": "Break",
-							"direction": "output",
-							"type": "Exec",
-							"defaultValue": null,
-							"links": [
-								"85eabd1d43276edfc89c05ad01601ca9:i:execute"
-							]
-						}
-					]
-				},
-				{
-					"guid": "100a2229403d7a07faeb21bd3dc111da",
-					"class": "K2Node_AssignmentStatement",
-					"title": "Assign",
-					"x": 1920,
-					"y": -48,
-					"comment": null,
-					"pins": [
-						{
-							"id": "100a2229403d7a07faeb21bd3dc111da:i:execute",
-							"name": "execute",
-							"direction": "input",
-							"type": "exec",
-							"defaultValue": null,
-							"links": [
-								"ed78c6ea4f5f8cefdc7c9aa828cf8ced:o:then"
-							]
-						},
-						{
-							"id": "100a2229403d7a07faeb21bd3dc111da:o:then",
-							"name": "then",
-							"direction": "output",
-							"type": "exec",
-							"defaultValue": null,
-							"links": [
-								"6f575e434253b2b780f4f984c7bcab44:i:execute"
-							]
-						},
-						{
-							"id": "100a2229403d7a07faeb21bd3dc111da:i:Variable",
-							"name": "Variable",
-							"direction": "input",
-							"type": "int",
-							"defaultValue": null,
-							"links": [
-								"77d0e92b429e278289cedeb54911cc30:o:Variable"
-							]
-						},
-						{
-							"id": "100a2229403d7a07faeb21bd3dc111da:i:Value",
-							"name": "Value",
-							"direction": "input",
-							"type": "int",
-							"defaultValue": null,
-							"links": [
-								"7c0bd55e42693b7fea6124b8a07f0229:o:Variable"
-							]
-						}
-					]
-				},
-				{
-					"guid": "15cb5b144f6f2593c1f1d6ab546516e0",
-					"class": "K2Node_CallFunction",
-					"title": "Delay",
-					"x": 2576,
-					"y": 336,
-					"comment": null,
-					"pins": [
-						{
-							"id": "15cb5b144f6f2593c1f1d6ab546516e0:i:execute",
-							"name": "execute",
-							"direction": "input",
-							"type": "exec",
-							"defaultValue": null,
-							"links": [
-								"6789fafc4815f67b4e811a882a62a1f9:o:then"
-							]
-						},
-						{
-							"id": "15cb5b144f6f2593c1f1d6ab546516e0:o:then",
-							"name": "then",
-							"direction": "output",
-							"type": "exec",
-							"defaultValue": null,
-							"links": [
-								"ed78c6ea4f5f8cefdc7c9aa828cf8ced:i:execute"
-							]
-						},
-						{
-							"id": "15cb5b144f6f2593c1f1d6ab546516e0:i:self",
-							"name": "self",
-							"direction": "input",
-							"type": "object:/Script/Engine.KismetSystemLibrary",
-							"defaultValue": "/Script/Engine.Default__KismetSystemLibrary",
-							"links": []
-						},
-						{
-							"id": "15cb5b144f6f2593c1f1d6ab546516e0:i:WorldContextObject",
-							"name": "WorldContextObject",
-							"direction": "input",
-							"type": "object:/Script/CoreUObject.Object",
-							"defaultValue": null,
-							"links": []
-						},
-						{
-							"id": "15cb5b144f6f2593c1f1d6ab546516e0:i:Duration",
-							"name": "Duration",
-							"direction": "input",
-							"type": "real:float",
-							"defaultValue": null,
-							"links": [
-								"0316f9a045a00e84cccd908c2aa57064:o:DelayDuration"
-							]
-						},
-						{
-							"id": "15cb5b144f6f2593c1f1d6ab546516e0:i:LatentInfo",
-							"name": "LatentInfo",
-							"direction": "input",
-							"type": "struct:/Script/Engine.LatentActionInfo",
-							"defaultValue": "(Linkage=-1,UUID=-1,ExecutionFunction=\"\",CallbackTarget=None)",
-							"links": []
-						}
-					]
-				},
-				{
-					"guid": "3040bb4e4fe947050dafbbbd824e991c",
-					"class": "K2Node_Tunnel",
-					"title": "Outputs",
-					"x": 2512,
-					"y": 64,
-					"comment": null,
-					"pins": [
-						{
-							"id": "3040bb4e4fe947050dafbbbd824e991c:i:Loop Body",
-							"name": "Loop Body",
-							"direction": "input",
-							"type": "exec",
-							"defaultValue": null,
-							"links": [
-								"6f575e434253b2b780f4f984c7bcab44:o:then_0"
-							]
-						},
-						{
-							"id": "3040bb4e4fe947050dafbbbd824e991c:i:Array Element",
-							"name": "Array Element",
-							"direction": "input",
-							"type": "wildcard",
-							"defaultValue": null,
-							"links": [
-								"d4c0417b45cc39b57e7202ac7f0744fe:o:Output"
-							]
-						},
-						{
-							"id": "3040bb4e4fe947050dafbbbd824e991c:i:Array Index",
-							"name": "Array Index",
-							"direction": "input",
-							"type": "int",
-							"defaultValue": null,
-							"links": [
-								"77d0e92b429e278289cedeb54911cc30:o:Variable"
-							]
-						},
-						{
-							"id": "3040bb4e4fe947050dafbbbd824e991c:i:Completed",
-							"name": "Completed",
-							"direction": "input",
-							"type": "exec",
-							"defaultValue": null,
-							"links": [
-								"9e8043cd494d73882a652aad1c01d41e:o:then"
-							]
-						}
-					]
-				},
-				{
-					"guid": "3234097d464e1390d510c1ba67c42905",
-					"class": "K2Node_CallFunction",
-					"title": "integer < integer",
-					"x": 1296,
-					"y": -16,
-					"comment": null,
-					"pins": [
-						{
-							"id": "3234097d464e1390d510c1ba67c42905:i:self",
-							"name": "self",
-							"direction": "input",
-							"type": "object:/Script/Engine.KismetMathLibrary",
-							"defaultValue": "/Script/Engine.Default__KismetMathLibrary",
-							"links": []
-						},
-						{
-							"id": "3234097d464e1390d510c1ba67c42905:i:A",
-							"name": "A",
-							"direction": "input",
-							"type": "int",
-							"defaultValue": null,
-							"links": [
-								"7c0bd55e42693b7fea6124b8a07f0229:o:Variable"
-							]
-						},
-						{
-							"id": "3234097d464e1390d510c1ba67c42905:i:B",
-							"name": "B",
-							"direction": "input",
-							"type": "int",
-							"defaultValue": null,
-							"links": [
-								"41172bf44ab2c9af541a3eb229d181a1:o:ReturnValue"
-							]
-						},
-						{
-							"id": "3234097d464e1390d510c1ba67c42905:o:ReturnValue",
-							"name": "ReturnValue",
-							"direction": "output",
-							"type": "bool",
-							"defaultValue": null,
-							"links": [
-								"b179e3a247277a0cf81b419cb8aa6322:i:B"
-							]
-						}
-					]
-				},
-				{
-					"guid": "41172bf44ab2c9af541a3eb229d181a1",
-					"class": "K2Node_CallArrayFunction",
-					"title": "Length",
-					"x": 1008,
-					"y": 16,
-					"comment": null,
-					"pins": [
-						{
-							"id": "41172bf44ab2c9af541a3eb229d181a1:i:self",
-							"name": "self",
-							"direction": "input",
-							"type": "object:/Script/Engine.KismetArrayLibrary",
-							"defaultValue": "/Script/Engine.Default__KismetArrayLibrary",
-							"links": []
-						},
-						{
-							"id": "41172bf44ab2c9af541a3eb229d181a1:i:TargetArray",
-							"name": "TargetArray",
-							"direction": "input",
-							"type": "wildcard[]",
-							"defaultValue": null,
-							"links": [
-								"0316f9a045a00e84cccd908c2aa57064:o:Array"
-							]
-						},
-						{
-							"id": "41172bf44ab2c9af541a3eb229d181a1:o:ReturnValue",
-							"name": "ReturnValue",
-							"direction": "output",
-							"type": "int",
-							"defaultValue": null,
-							"links": [
-								"3234097d464e1390d510c1ba67c42905:i:B"
-							]
-						}
-					]
-				},
-				{
-					"guid": "6789fafc4815f67b4e811a882a62a1f9",
-					"class": "K2Node_AssignmentStatement",
-					"title": "Assign",
-					"x": 2320,
-					"y": 336,
-					"comment": null,
-					"pins": [
-						{
-							"id": "6789fafc4815f67b4e811a882a62a1f9:i:execute",
-							"name": "execute",
-							"direction": "input",
-							"type": "exec",
-							"defaultValue": null,
-							"links": [
-								"6f575e434253b2b780f4f984c7bcab44:o:then_1"
-							]
-						},
-						{
-							"id": "6789fafc4815f67b4e811a882a62a1f9:o:then",
-							"name": "then",
-							"direction": "output",
-							"type": "exec",
-							"defaultValue": null,
-							"links": [
-								"15cb5b144f6f2593c1f1d6ab546516e0:i:execute"
-							]
-						},
-						{
-							"id": "6789fafc4815f67b4e811a882a62a1f9:i:Variable",
-							"name": "Variable",
-							"direction": "input",
-							"type": "int",
-							"defaultValue": null,
-							"links": [
-								"7c0bd55e42693b7fea6124b8a07f0229:o:Variable"
-							]
-						},
-						{
-							"id": "6789fafc4815f67b4e811a882a62a1f9:i:Value",
-							"name": "Value",
-							"direction": "input",
-							"type": "int",
-							"defaultValue": null,
-							"links": [
-								"799369ab41059d3ae5a2baaa37c5da38:o:ReturnValue"
-							]
-						}
-					]
-				},
-				{
-					"guid": "6f575e434253b2b780f4f984c7bcab44",
-					"class": "K2Node_ExecutionSequence",
-					"title": "Sequence",
-					"x": 2128,
-					"y": -48,
-					"comment": null,
-					"pins": [
-						{
-							"id": "6f575e434253b2b780f4f984c7bcab44:i:execute",
-							"name": "execute",
-							"direction": "input",
-							"type": "exec",
-							"defaultValue": null,
-							"links": [
-								"100a2229403d7a07faeb21bd3dc111da:o:then"
-							]
-						},
-						{
-							"id": "6f575e434253b2b780f4f984c7bcab44:o:then_0",
-							"name": "then_0",
-							"direction": "output",
-							"type": "exec",
-							"defaultValue": null,
-							"links": [
-								"3040bb4e4fe947050dafbbbd824e991c:i:Loop Body"
-							]
-						},
-						{
-							"id": "6f575e434253b2b780f4f984c7bcab44:o:then_1",
-							"name": "then_1",
-							"direction": "output",
-							"type": "exec",
-							"defaultValue": null,
-							"links": [
-								"6789fafc4815f67b4e811a882a62a1f9:i:execute"
-							]
-						}
-					]
-				},
-				{
-					"guid": "705348f8427646628cfc029b68fba361",
-					"class": "K2Node_AssignmentStatement",
-					"title": "Assign",
-					"x": 752,
-					"y": -64,
-					"comment": null,
-					"pins": [
-						{
-							"id": "705348f8427646628cfc029b68fba361:i:execute",
-							"name": "execute",
-							"direction": "input",
-							"type": "exec",
-							"defaultValue": null,
-							"links": [
-								"e332277f4e9945416930e88ca5d19909:o:then"
-							]
-						},
-						{
-							"id": "705348f8427646628cfc029b68fba361:o:then",
-							"name": "then",
-							"direction": "output",
-							"type": "exec",
-							"defaultValue": null,
-							"links": [
-								"ed78c6ea4f5f8cefdc7c9aa828cf8ced:i:execute"
-							]
-						},
-						{
-							"id": "705348f8427646628cfc029b68fba361:i:Variable",
-							"name": "Variable",
-							"direction": "input",
-							"type": "int",
-							"defaultValue": null,
-							"links": [
-								"77d0e92b429e278289cedeb54911cc30:o:Variable"
-							]
-						},
-						{
-							"id": "705348f8427646628cfc029b68fba361:i:Value",
-							"name": "Value",
-							"direction": "input",
-							"type": "int",
-							"defaultValue": null,
-							"links": []
-						}
-					]
-				},
-				{
-					"guid": "77d0e92b429e278289cedeb54911cc30",
-					"class": "K2Node_TemporaryVariable",
-					"title": "Local Integer",
-					"x": 672,
-					"y": 448,
-					"comment": "Array Index",
-					"pins": [
-						{
-							"id": "77d0e92b429e278289cedeb54911cc30:o:Variable",
-							"name": "Variable",
-							"direction": "output",
-							"type": "int",
-							"defaultValue": null,
-							"links": [
-								"100a2229403d7a07faeb21bd3dc111da:i:Variable",
-								"3040bb4e4fe947050dafbbbd824e991c:i:Array Index",
-								"705348f8427646628cfc029b68fba361:i:Variable",
-								"d4c0417b45cc39b57e7202ac7f0744fe:i:Dimension 1"
-							]
-						}
-					]
-				},
-				{
-					"guid": "799369ab41059d3ae5a2baaa37c5da38",
-					"class": "K2Node_CallFunction",
-					"title": "int + int",
-					"x": 2160,
-					"y": 416,
-					"comment": null,
-					"pins": [
-						{
-							"id": "799369ab41059d3ae5a2baaa37c5da38:i:self",
-							"name": "self",
-							"direction": "input",
-							"type": "object:/Script/Engine.KismetMathLibrary",
-							"defaultValue": "/Script/Engine.Default__KismetMathLibrary",
-							"links": []
-						},
-						{
-							"id": "799369ab41059d3ae5a2baaa37c5da38:i:A",
-							"name": "A",
-							"direction": "input",
-							"type": "int",
-							"defaultValue": null,
-							"links": [
-								"7c0bd55e42693b7fea6124b8a07f0229:o:Variable"
-							]
-						},
-						{
-							"id": "799369ab41059d3ae5a2baaa37c5da38:i:B",
-							"name": "B",
-							"direction": "input",
-							"type": "int",
-							"defaultValue": "1",
-							"links": []
-						},
-						{
-							"id": "799369ab41059d3ae5a2baaa37c5da38:o:ReturnValue",
-							"name": "ReturnValue",
-							"direction": "output",
-							"type": "int",
-							"defaultValue": null,
-							"links": [
-								"6789fafc4815f67b4e811a882a62a1f9:i:Value"
-							]
-						}
-					]
-				},
-				{
-					"guid": "7becff404be0dac425e0b8a24efdc642",
-					"class": "K2Node_TemporaryVariable",
-					"title": "Local Boolean",
-					"x": 160,
-					"y": 208,
-					"comment": null,
-					"pins": [
-						{
-							"id": "7becff404be0dac425e0b8a24efdc642:o:Variable",
-							"name": "Variable",
-							"direction": "output",
-							"type": "bool",
-							"defaultValue": null,
-							"links": [
-								"85eabd1d43276edfc89c05ad01601ca9:i:Variable",
-								"9e8043cd494d73882a652aad1c01d41e:i:Variable",
-								"b962df1d417f6dc6a50e8ca941b2fe4a:i:A"
-							]
-						}
-					]
-				},
-				{
-					"guid": "7c0bd55e42693b7fea6124b8a07f0229",
-					"class": "K2Node_TemporaryVariable",
-					"title": "Local Integer",
-					"x": 672,
-					"y": 336,
-					"comment": "Loop Counter",
-					"pins": [
-						{
-							"id": "7c0bd55e42693b7fea6124b8a07f0229:o:Variable",
-							"name": "Variable",
-							"direction": "output",
-							"type": "int",
-							"defaultValue": null,
-							"links": [
-								"100a2229403d7a07faeb21bd3dc111da:i:Value",
-								"3234097d464e1390d510c1ba67c42905:i:A",
-								"6789fafc4815f67b4e811a882a62a1f9:i:Variable",
-								"799369ab41059d3ae5a2baaa37c5da38:i:A",
-								"e332277f4e9945416930e88ca5d19909:i:Variable"
-							]
-						}
-					]
-				},
-				{
-					"guid": "85eabd1d43276edfc89c05ad01601ca9",
-					"class": "K2Node_AssignmentStatement",
-					"title": "Assign",
-					"x": 368,
-					"y": 352,
-					"comment": null,
-					"pins": [
-						{
-							"id": "85eabd1d43276edfc89c05ad01601ca9:i:execute",
-							"name": "execute",
-							"direction": "input",
-							"type": "exec",
-							"defaultValue": null,
-							"links": [
-								"0316f9a045a00e84cccd908c2aa57064:o:Break"
-							]
-						},
-						{
-							"id": "85eabd1d43276edfc89c05ad01601ca9:o:then",
-							"name": "then",
-							"direction": "output",
-							"type": "exec",
-							"defaultValue": null,
-							"links": []
-						},
-						{
-							"id": "85eabd1d43276edfc89c05ad01601ca9:i:Variable",
-							"name": "Variable",
-							"direction": "input",
-							"type": "bool",
-							"defaultValue": null,
-							"links": [
-								"7becff404be0dac425e0b8a24efdc642:o:Variable"
-							]
-						},
-						{
-							"id": "85eabd1d43276edfc89c05ad01601ca9:i:Value",
-							"name": "Value",
-							"direction": "input",
-							"type": "bool",
-							"defaultValue": "true",
-							"links": []
-						}
-					]
-				},
-				{
-					"guid": "9e8043cd494d73882a652aad1c01d41e",
-					"class": "K2Node_AssignmentStatement",
-					"title": "Assign",
-					"x": 2320,
-					"y": 160,
-					"comment": null,
-					"pins": [
-						{
-							"id": "9e8043cd494d73882a652aad1c01d41e:i:execute",
-							"name": "execute",
-							"direction": "input",
-							"type": "exec",
-							"defaultValue": null,
-							"links": [
-								"c0edcb1b4ed7e12212d7dcb1dd786be5:o:then",
-								"ed78c6ea4f5f8cefdc7c9aa828cf8ced:o:else"
-							]
-						},
-						{
-							"id": "9e8043cd494d73882a652aad1c01d41e:o:then",
-							"name": "then",
-							"direction": "output",
-							"type": "exec",
-							"defaultValue": null,
-							"links": [
-								"3040bb4e4fe947050dafbbbd824e991c:i:Completed"
-							]
-						},
-						{
-							"id": "9e8043cd494d73882a652aad1c01d41e:i:Variable",
-							"name": "Variable",
-							"direction": "input",
-							"type": "bool",
-							"defaultValue": null,
-							"links": [
-								"7becff404be0dac425e0b8a24efdc642:o:Variable"
-							]
-						},
-						{
-							"id": "9e8043cd494d73882a652aad1c01d41e:i:Value",
-							"name": "Value",
-							"direction": "input",
-							"type": "bool",
-							"defaultValue": null,
-							"links": []
-						}
-					]
-				},
-				{
-					"guid": "b179e3a247277a0cf81b419cb8aa6322",
-					"class": "K2Node_CommutativeAssociativeBinaryOperator",
-					"title": "AND Boolean",
-					"x": 1456,
-					"y": -208,
-					"comment": null,
-					"pins": [
-						{
-							"id": "b179e3a247277a0cf81b419cb8aa6322:i:self",
-							"name": "self",
-							"direction": "input",
-							"type": "object:/Script/Engine.KismetMathLibrary",
-							"defaultValue": "/Script/Engine.Default__KismetMathLibrary",
-							"links": []
-						},
-						{
-							"id": "b179e3a247277a0cf81b419cb8aa6322:i:A",
-							"name": "A",
-							"direction": "input",
-							"type": "bool",
-							"defaultValue": null,
-							"links": [
-								"b962df1d417f6dc6a50e8ca941b2fe4a:o:ReturnValue"
-							]
-						},
-						{
-							"id": "b179e3a247277a0cf81b419cb8aa6322:i:B",
-							"name": "B",
-							"direction": "input",
-							"type": "bool",
-							"defaultValue": null,
-							"links": [
-								"3234097d464e1390d510c1ba67c42905:o:ReturnValue"
-							]
-						},
-						{
-							"id": "b179e3a247277a0cf81b419cb8aa6322:o:ReturnValue",
-							"name": "ReturnValue",
-							"direction": "output",
-							"type": "bool",
-							"defaultValue": null,
-							"links": [
-								"ed78c6ea4f5f8cefdc7c9aa828cf8ced:i:Condition"
-							]
-						}
-					]
-				},
-				{
-					"guid": "b962df1d417f6dc6a50e8ca941b2fe4a",
-					"class": "K2Node_CallFunction",
-					"title": "NOT Boolean",
-					"x": 1232,
-					"y": -209,
-					"comment": null,
-					"pins": [
-						{
-							"id": "b962df1d417f6dc6a50e8ca941b2fe4a:i:self",
-							"name": "self",
-							"direction": "input",
-							"type": "object:/Script/Engine.KismetMathLibrary",
-							"defaultValue": "/Script/Engine.Default__KismetMathLibrary",
-							"links": []
-						},
-						{
-							"id": "b962df1d417f6dc6a50e8ca941b2fe4a:i:A",
-							"name": "A",
-							"direction": "input",
-							"type": "bool",
-							"defaultValue": null,
-							"links": [
-								"7becff404be0dac425e0b8a24efdc642:o:Variable"
-							]
-						},
-						{
-							"id": "b962df1d417f6dc6a50e8ca941b2fe4a:o:ReturnValue",
-							"name": "ReturnValue",
-							"direction": "output",
-							"type": "bool",
-							"defaultValue": null,
-							"links": [
-								"b179e3a247277a0cf81b419cb8aa6322:i:A"
-							]
-						}
-					]
-				},
-				{
-					"guid": "c0edcb1b4ed7e12212d7dcb1dd786be5",
-					"class": "K2Node_IfThenElse",
-					"title": "Branch",
-					"x": 224,
-					"y": 0,
-					"comment": null,
-					"pins": [
-						{
-							"id": "c0edcb1b4ed7e12212d7dcb1dd786be5:i:execute",
-							"name": "execute",
-							"direction": "input",
-							"type": "exec",
-							"defaultValue": null,
-							"links": [
-								"0316f9a045a00e84cccd908c2aa57064:o:Exec"
-							]
-						},
-						{
-							"id": "c0edcb1b4ed7e12212d7dcb1dd786be5:i:Condition",
-							"name": "Condition",
-							"direction": "input",
-							"type": "bool",
-							"defaultValue": null,
-							"links": [
-								"cf43aa4c405a20f54802ec8c96ec38f6:o:ReturnValue"
-							]
-						},
-						{
-							"id": "c0edcb1b4ed7e12212d7dcb1dd786be5:o:then",
-							"name": "then",
-							"direction": "output",
-							"type": "exec",
-							"defaultValue": null,
-							"links": [
-								"9e8043cd494d73882a652aad1c01d41e:i:execute"
-							]
-						},
-						{
-							"id": "c0edcb1b4ed7e12212d7dcb1dd786be5:o:else",
-							"name": "else",
-							"direction": "output",
-							"type": "exec",
-							"defaultValue": null,
-							"links": [
-								"e332277f4e9945416930e88ca5d19909:i:execute"
-							]
-						}
-					]
-				},
-				{
-					"guid": "cf43aa4c405a20f54802ec8c96ec38f6",
-					"class": "K2Node_PromotableOperator",
-					"title": "Equal (Float)",
-					"x": 16,
-					"y": 80,
-					"comment": null,
-					"pins": [
-						{
-							"id": "cf43aa4c405a20f54802ec8c96ec38f6:i:A",
-							"name": "A",
-							"direction": "input",
-							"type": "real:double",
-							"defaultValue": null,
-							"links": [
-								"0316f9a045a00e84cccd908c2aa57064:o:DelayDuration"
-							]
-						},
-						{
-							"id": "cf43aa4c405a20f54802ec8c96ec38f6:i:B",
-							"name": "B",
-							"direction": "input",
-							"type": "real:double",
-							"defaultValue": null,
-							"links": []
-						},
-						{
-							"id": "cf43aa4c405a20f54802ec8c96ec38f6:o:ReturnValue",
-							"name": "ReturnValue",
-							"direction": "output",
-							"type": "bool",
-							"defaultValue": null,
-							"links": [
-								"c0edcb1b4ed7e12212d7dcb1dd786be5:i:Condition"
-							]
-						},
-						{
-							"id": "cf43aa4c405a20f54802ec8c96ec38f6:i:ErrorTolerance",
-							"name": "ErrorTolerance",
-							"direction": "input",
-							"type": "None",
-							"defaultValue": null,
-							"links": []
-						}
-					]
-				},
-				{
-					"guid": "d4c0417b45cc39b57e7202ac7f0744fe",
-					"class": "K2Node_GetArrayItem",
-					"title": "Get (a copy)",
-					"x": 1920,
-					"y": -144,
-					"comment": null,
-					"pins": [
-						{
-							"id": "d4c0417b45cc39b57e7202ac7f0744fe:i:Array",
-							"name": "Array",
-							"direction": "input",
-							"type": "wildcard[]",
-							"defaultValue": null,
-							"links": [
-								"0316f9a045a00e84cccd908c2aa57064:o:Array"
-							]
-						},
-						{
-							"id": "d4c0417b45cc39b57e7202ac7f0744fe:i:Dimension 1",
-							"name": "Dimension 1",
-							"direction": "input",
-							"type": "int",
-							"defaultValue": null,
-							"links": [
-								"77d0e92b429e278289cedeb54911cc30:o:Variable"
-							]
-						},
-						{
-							"id": "d4c0417b45cc39b57e7202ac7f0744fe:o:Output",
-							"name": "Output",
-							"direction": "output",
-							"type": "wildcard",
-							"defaultValue": null,
-							"links": [
-								"3040bb4e4fe947050dafbbbd824e991c:i:Array Element"
-							]
-						}
-					]
-				},
-				{
-					"guid": "e332277f4e9945416930e88ca5d19909",
-					"class": "K2Node_AssignmentStatement",
-					"title": "Assign",
-					"x": 496,
-					"y": -64,
-					"comment": null,
-					"pins": [
-						{
-							"id": "e332277f4e9945416930e88ca5d19909:i:execute",
-							"name": "execute",
-							"direction": "input",
-							"type": "exec",
-							"defaultValue": null,
-							"links": [
-								"c0edcb1b4ed7e12212d7dcb1dd786be5:o:else"
-							]
-						},
-						{
-							"id": "e332277f4e9945416930e88ca5d19909:o:then",
-							"name": "then",
-							"direction": "output",
-							"type": "exec",
-							"defaultValue": null,
-							"links": [
-								"705348f8427646628cfc029b68fba361:i:execute"
-							]
-						},
-						{
-							"id": "e332277f4e9945416930e88ca5d19909:i:Variable",
-							"name": "Variable",
-							"direction": "input",
-							"type": "int",
-							"defaultValue": null,
-							"links": [
-								"7c0bd55e42693b7fea6124b8a07f0229:o:Variable"
-							]
-						},
-						{
-							"id": "e332277f4e9945416930e88ca5d19909:i:Value",
-							"name": "Value",
-							"direction": "input",
-							"type": "int",
-							"defaultValue": null,
-							"links": []
-						}
-					]
-				},
-				{
-					"guid": "ed78c6ea4f5f8cefdc7c9aa828cf8ced",
-					"class": "K2Node_IfThenElse",
-					"title": "Branch",
-					"x": 1472,
-					"y": -32,
-					"comment": null,
-					"pins": [
-						{
-							"id": "ed78c6ea4f5f8cefdc7c9aa828cf8ced:i:execute",
-							"name": "execute",
-							"direction": "input",
-							"type": "exec",
-							"defaultValue": null,
-							"links": [
-								"15cb5b144f6f2593c1f1d6ab546516e0:o:then",
-								"705348f8427646628cfc029b68fba361:o:then"
-							]
-						},
-						{
-							"id": "ed78c6ea4f5f8cefdc7c9aa828cf8ced:i:Condition",
-							"name": "Condition",
-							"direction": "input",
-							"type": "bool",
-							"defaultValue": null,
-							"links": [
-								"b179e3a247277a0cf81b419cb8aa6322:o:ReturnValue"
-							]
-						},
-						{
-							"id": "ed78c6ea4f5f8cefdc7c9aa828cf8ced:o:then",
-							"name": "then",
-							"direction": "output",
-							"type": "exec",
-							"defaultValue": null,
-							"links": [
-								"100a2229403d7a07faeb21bd3dc111da:i:execute"
-							]
-						},
-						{
-							"id": "ed78c6ea4f5f8cefdc7c9aa828cf8ced:o:else",
-							"name": "else",
-							"direction": "output",
-							"type": "exec",
-							"defaultValue": null,
-							"links": [
-								"9e8043cd494d73882a652aad1c01d41e:i:execute"
-							]
-						}
-					]
-				}
-			],
-			"comments": [
-				{
-					"guid": "268d384748f4bcdca5a234946a5a17d5",
-					"text": "Execute Loop Body",
-					"x": 1872,
-					"y": -192,
-					"width": 448,
-					"height": 320
-				},
-				{
-					"guid": "2a181cb442148e1114f2e587a762e212",
-					"text": "Increment Loop Counter",
-					"x": 2112,
-					"y": 272,
-					"width": 416,
-					"height": 240
-				},
-				{
-					"guid": "32d53f0141d99e83418e2095b0d24591",
-					"text": "Init Loop Counter",
-					"x": 448,
-					"y": -128,
-					"width": 240,
-					"height": 224
-				},
-				{
-					"guid": "4b6a4de74b3b563b0354b0b6d1a40b96",
-					"text": "Init Array Index",
-					"x": 704,
-					"y": -128,
-					"width": 240,
-					"height": 224
-				},
-				{
-					"guid": "ae98846a40b1b9344e1066878c0a956a",
-					"text": "Warning: Do not add, remove, or reorder elements in the input array during the execution of the loop body!",
-					"x": 368,
-					"y": -288,
-					"width": 2256,
-					"height": 48
-				},
-				{
-					"guid": "b123d9b646c0a43df34d9781a5900b39",
-					"text": "Test Loop Condition",
-					"x": 976,
-					"y": -96,
-					"width": 704,
-					"height": 208
-				}
-			]
-		},
-		{
 			"name": "EventGraph",
 			"type": "Ubergraph",
 			"nodes": [
+				{
+					"guid": "0157ae3c4c0a23e23c4bf2afc448c45e",
+					"class": "K2Node_CallFunction",
+					"title": "To String (Text)",
+					"x": 480,
+					"y": 715,
+					"comment": null,
+					"pins": [
+						{
+							"id": "0157ae3c4c0a23e23c4bf2afc448c45e:i:self",
+							"name": "self",
+							"direction": "input",
+							"type": "object:/Script/Engine.KismetTextLibrary",
+							"defaultValue": "/Script/Engine.Default__KismetTextLibrary",
+							"links": []
+						},
+						{
+							"id": "0157ae3c4c0a23e23c4bf2afc448c45e:i:InText",
+							"name": "InText",
+							"direction": "input",
+							"type": "text",
+							"defaultValue": null,
+							"links": [
+								"0b1628214664779c384ec38c0145480d:o:Dialogue Sentence"
+							]
+						},
+						{
+							"id": "0157ae3c4c0a23e23c4bf2afc448c45e:o:ReturnValue",
+							"name": "ReturnValue",
+							"direction": "output",
+							"type": "string",
+							"defaultValue": null,
+							"links": [
+								"f4122f894e0d8ce54fb67b820e30d14b:i:InHtmlText"
+							]
+						}
+					]
+				},
+				{
+					"guid": "01c8c17643d880689d8353b9bf9515c4",
+					"class": "K2Node_CallFunction",
+					"title": "NOT Boolean",
+					"x": 1216,
+					"y": 1016,
+					"comment": null,
+					"pins": [
+						{
+							"id": "01c8c17643d880689d8353b9bf9515c4:i:self",
+							"name": "self",
+							"direction": "input",
+							"type": "object:/Script/Engine.KismetMathLibrary",
+							"defaultValue": "/Script/Engine.Default__KismetMathLibrary",
+							"links": []
+						},
+						{
+							"id": "01c8c17643d880689d8353b9bf9515c4:i:A",
+							"name": "A",
+							"direction": "input",
+							"type": "bool",
+							"defaultValue": null,
+							"links": [
+								"04b293ce4601cbcc028d06a5b339664a:o:HasChoices"
+							]
+						},
+						{
+							"id": "01c8c17643d880689d8353b9bf9515c4:o:ReturnValue",
+							"name": "ReturnValue",
+							"direction": "output",
+							"type": "bool",
+							"defaultValue": null,
+							"links": [
+								"1baee81c4d25ed19be09b88edd4be92a:i:Condition"
+							]
+						}
+					]
+				},
 				{
 					"guid": "02965a0945c78096200372b468121ea4",
 					"class": "K2Node_Event",
 					"title": "Event Pre Construct",
 					"x": 0,
 					"y": 0,
-					"comment": "This node is disabled and will not be called.\nDrag off pins to build functionality.",
+					"comment": "This node is disabled and will not be called.\r\nDrag off pins to build functionality.",
 					"pins": [
 						{
 							"id": "02965a0945c78096200372b468121ea4:o:OutputDelegate",
@@ -2385,8 +238,8 @@
 					"guid": "04b293ce4601cbcc028d06a5b339664a",
 					"class": "K2Node_CallFunction",
 					"title": "UpdateChoicesView",
-					"x": 2704,
-					"y": 880,
+					"x": 928,
+					"y": 946,
 					"comment": null,
 					"pins": [
 						{
@@ -2396,7 +249,7 @@
 							"type": "exec",
 							"defaultValue": null,
 							"links": [
-								"47c0c1f245ef96aad6cda79ba101d57c:o:then"
+								"11fd372348b19f7611d4e2aee607794d:o:then"
 							]
 						},
 						{
@@ -2405,7 +258,9 @@
 							"direction": "output",
 							"type": "exec",
 							"defaultValue": null,
-							"links": []
+							"links": [
+								"1baee81c4d25ed19be09b88edd4be92a:i:execute"
+							]
 						},
 						{
 							"id": "04b293ce4601cbcc028d06a5b339664a:i:self",
@@ -2432,31 +287,33 @@
 							"name": "HasChoices",
 							"direction": "output",
 							"type": "bool",
-							"defaultValue": "false",
-							"links": []
+							"defaultValue": null,
+							"links": [
+								"01c8c17643d880689d8353b9bf9515c4:i:A"
+							]
 						}
 					]
 				},
 				{
-					"guid": "066ffdd845da7af5e1750b82027c0bc2",
+					"guid": "0b1628214664779c384ec38c0145480d",
 					"class": "K2Node_VariableGet",
 					"title": "Get Dialogue Sentence",
-					"x": 208,
-					"y": 544,
+					"x": 288,
+					"y": 714,
 					"comment": null,
 					"pins": [
 						{
-							"id": "066ffdd845da7af5e1750b82027c0bc2:o:Dialogue Sentence",
+							"id": "0b1628214664779c384ec38c0145480d:o:Dialogue Sentence",
 							"name": "Dialogue Sentence",
 							"direction": "output",
 							"type": "text",
 							"defaultValue": null,
 							"links": [
-								"11789c7e4be7ce6f50612e9eaa22a49f:i:InText"
+								"0157ae3c4c0a23e23c4bf2afc448c45e:i:InText"
 							]
 						},
 						{
-							"id": "066ffdd845da7af5e1750b82027c0bc2:i:self",
+							"id": "0b1628214664779c384ec38c0145480d:i:self",
 							"name": "self",
 							"direction": "input",
 							"type": "object:/Game/ProjectAtlantis/UI/WBP_DialogueBox.WBP_DialogueBox_C",
@@ -2469,8 +326,8 @@
 					"guid": "0cbd289b45bdc7e82ef434bc063245de",
 					"class": "K2Node_AssignDelegate",
 					"title": "Assign On Story Begin",
-					"x": 2752,
-					"y": 73,
+					"x": 1408,
+					"y": -128,
 					"comment": null,
 					"pins": [
 						{
@@ -2505,7 +362,7 @@
 							"id": "0cbd289b45bdc7e82ef434bc063245de:i:Delegate",
 							"name": "Delegate",
 							"direction": "input",
-							"type": "Delegate",
+							"type": "delegate",
 							"defaultValue": null,
 							"links": [
 								"7ee31ee6457b33061aaee4ab871bc65d:o:OutputDelegate"
@@ -2514,65 +371,11 @@
 					]
 				},
 				{
-					"guid": "0d1b6c56491e76b84474b8979f16d4ed",
-					"class": "K2Node_VariableSet",
-					"title": "Set Type Writer Finished",
-					"x": 160,
-					"y": 864,
-					"comment": null,
-					"pins": [
-						{
-							"id": "0d1b6c56491e76b84474b8979f16d4ed:i:execute",
-							"name": "execute",
-							"direction": "input",
-							"type": "exec",
-							"defaultValue": null,
-							"links": [
-								"62a7f87040cef80eb696bd985d7f2907:o:then"
-							]
-						},
-						{
-							"id": "0d1b6c56491e76b84474b8979f16d4ed:o:then",
-							"name": "then",
-							"direction": "output",
-							"type": "exec",
-							"defaultValue": null,
-							"links": [
-								"83df2a8142c42612df78a383f1254e80:i:Break"
-							]
-						},
-						{
-							"id": "0d1b6c56491e76b84474b8979f16d4ed:i:Type Writer Finished",
-							"name": "Type Writer Finished",
-							"direction": "input",
-							"type": "bool",
-							"defaultValue": "true",
-							"links": []
-						},
-						{
-							"id": "0d1b6c56491e76b84474b8979f16d4ed:o:Output_Get",
-							"name": "Output_Get",
-							"direction": "output",
-							"type": "bool",
-							"defaultValue": "false",
-							"links": []
-						},
-						{
-							"id": "0d1b6c56491e76b84474b8979f16d4ed:i:self",
-							"name": "self",
-							"direction": "input",
-							"type": "object:/Game/ProjectAtlantis/UI/WBP_DialogueBox.WBP_DialogueBox_C",
-							"defaultValue": null,
-							"links": []
-						}
-					]
-				},
-				{
 					"guid": "101c35b747baa0bc6482d69dfa131770",
 					"class": "K2Node_CallFunction",
 					"title": "Get All Widgets Of Class",
-					"x": 1632,
-					"y": 73,
+					"x": 288,
+					"y": -128,
 					"comment": null,
 					"pins": [
 						{
@@ -2640,53 +443,51 @@
 					]
 				},
 				{
-					"guid": "10f32efe44d8c87514b726a61db434bd",
+					"guid": "11fd372348b19f7611d4e2aee607794d",
 					"class": "K2Node_VariableSet",
-					"title": "Set Type Writer Delay Duration",
-					"x": 0,
-					"y": 608,
+					"title": "Set Type Writer Finished",
+					"x": 320,
+					"y": 976,
 					"comment": null,
 					"pins": [
 						{
-							"id": "10f32efe44d8c87514b726a61db434bd:i:execute",
+							"id": "11fd372348b19f7611d4e2aee607794d:i:execute",
 							"name": "execute",
 							"direction": "input",
 							"type": "exec",
 							"defaultValue": null,
 							"links": [
-								"8eeb4af0427e0e4169bc778c5e06508c:o:then"
+								"df07f8d441ce4a48f737c4975b4e7c23:o:then"
 							]
 						},
 						{
-							"id": "10f32efe44d8c87514b726a61db434bd:o:then",
+							"id": "11fd372348b19f7611d4e2aee607794d:o:then",
 							"name": "then",
 							"direction": "output",
 							"type": "exec",
 							"defaultValue": null,
 							"links": [
-								"6578361f41bf46d9fc10f5b0d1e7408c:i:execute"
+								"04b293ce4601cbcc028d06a5b339664a:i:execute"
 							]
 						},
 						{
-							"id": "10f32efe44d8c87514b726a61db434bd:i:Type Writer Delay Duration",
-							"name": "Type Writer Delay Duration",
+							"id": "11fd372348b19f7611d4e2aee607794d:i:Type Writer Finished",
+							"name": "Type Writer Finished",
 							"direction": "input",
-							"type": "real:float",
-							"defaultValue": null,
-							"links": [
-								"8eeb4af0427e0e4169bc778c5e06508c:o:Speed"
-							]
-						},
-						{
-							"id": "10f32efe44d8c87514b726a61db434bd:o:Output_Get",
-							"name": "Output_Get",
-							"direction": "output",
-							"type": "real:float",
-							"defaultValue": "0.0",
+							"type": "bool",
+							"defaultValue": "true",
 							"links": []
 						},
 						{
-							"id": "10f32efe44d8c87514b726a61db434bd:i:self",
+							"id": "11fd372348b19f7611d4e2aee607794d:o:Output_Get",
+							"name": "Output_Get",
+							"direction": "output",
+							"type": "bool",
+							"defaultValue": "false",
+							"links": []
+						},
+						{
+							"id": "11fd372348b19f7611d4e2aee607794d:i:self",
 							"name": "self",
 							"direction": "input",
 							"type": "object:/Game/ProjectAtlantis/UI/WBP_DialogueBox.WBP_DialogueBox_C",
@@ -2696,87 +497,155 @@
 					]
 				},
 				{
-					"guid": "11789c7e4be7ce6f50612e9eaa22a49f",
-					"class": "K2Node_CallFunction",
-					"title": "To String (Text)",
-					"x": 400,
-					"y": 545,
+					"guid": "19461ba248dc8aea8c530cb503d1c1d5",
+					"class": "K2Node_Knot",
+					"title": "Reroute Node",
+					"x": 192,
+					"y": 784,
 					"comment": null,
 					"pins": [
 						{
-							"id": "11789c7e4be7ce6f50612e9eaa22a49f:i:self",
-							"name": "self",
+							"id": "19461ba248dc8aea8c530cb503d1c1d5:i:InputPin",
+							"name": "InputPin",
 							"direction": "input",
-							"type": "object:/Script/Engine.KismetTextLibrary",
-							"defaultValue": "/Script/Engine.Default__KismetTextLibrary",
-							"links": []
-						},
-						{
-							"id": "11789c7e4be7ce6f50612e9eaa22a49f:i:InText",
-							"name": "InText",
-							"direction": "input",
-							"type": "text",
+							"type": "real:double",
 							"defaultValue": null,
 							"links": [
-								"066ffdd845da7af5e1750b82027c0bc2:o:Dialogue Sentence"
+								"8eeb4af0427e0e4169bc778c5e06508c:o:Speed"
 							]
 						},
 						{
-							"id": "11789c7e4be7ce6f50612e9eaa22a49f:o:ReturnValue",
-							"name": "ReturnValue",
+							"id": "19461ba248dc8aea8c530cb503d1c1d5:o:OutputPin",
+							"name": "OutputPin",
 							"direction": "output",
-							"type": "string",
+							"type": "real:double",
 							"defaultValue": null,
 							"links": [
-								"90492da04c0c90932eb66d94a92c00be:i:SourceString"
+								"f4122f894e0d8ce54fb67b820e30d14b:i:DialogueSpeed"
 							]
 						}
 					]
 				},
 				{
-					"guid": "1d8932534744f09e9961a18d29a0d1ea",
-					"class": "K2Node_CommutativeAssociativeBinaryOperator",
-					"title": "Append",
-					"x": 2192,
-					"y": 720,
+					"guid": "1baee81c4d25ed19be09b88edd4be92a",
+					"class": "K2Node_IfThenElse",
+					"title": "Branch",
+					"x": 1408,
+					"y": 960,
 					"comment": null,
 					"pins": [
 						{
-							"id": "1d8932534744f09e9961a18d29a0d1ea:i:self",
-							"name": "self",
+							"id": "1baee81c4d25ed19be09b88edd4be92a:i:execute",
+							"name": "execute",
 							"direction": "input",
-							"type": "object:/Script/Engine.KismetStringLibrary",
-							"defaultValue": "/Script/Engine.Default__KismetStringLibrary",
+							"type": "exec",
+							"defaultValue": null,
+							"links": [
+								"04b293ce4601cbcc028d06a5b339664a:o:then"
+							]
+						},
+						{
+							"id": "1baee81c4d25ed19be09b88edd4be92a:i:Condition",
+							"name": "Condition",
+							"direction": "input",
+							"type": "bool",
+							"defaultValue": null,
+							"links": [
+								"01c8c17643d880689d8353b9bf9515c4:o:ReturnValue"
+							]
+						},
+						{
+							"id": "1baee81c4d25ed19be09b88edd4be92a:o:then",
+							"name": "then",
+							"direction": "output",
+							"type": "exec",
+							"defaultValue": null,
+							"links": [
+								"fd2c68e44a4fb52e05aa10a2aa36669e:i:execute"
+							]
+						},
+						{
+							"id": "1baee81c4d25ed19be09b88edd4be92a:o:else",
+							"name": "else",
+							"direction": "output",
+							"type": "exec",
+							"defaultValue": null,
+							"links": []
+						}
+					]
+				},
+				{
+					"guid": "1f28aa6342f0bf40a06a4ea45fc21432",
+					"class": "K2Node_CallFunction",
+					"title": "SkipToNextLine",
+					"x": 2576,
+					"y": 1282,
+					"comment": null,
+					"pins": [
+						{
+							"id": "1f28aa6342f0bf40a06a4ea45fc21432:i:execute",
+							"name": "execute",
+							"direction": "input",
+							"type": "exec",
+							"defaultValue": null,
+							"links": [
+								"b81dfc1b4ce29c6df1cf59b82d505011:o:then"
+							]
+						},
+						{
+							"id": "1f28aa6342f0bf40a06a4ea45fc21432:o:then",
+							"name": "then",
+							"direction": "output",
+							"type": "exec",
+							"defaultValue": null,
 							"links": []
 						},
 						{
-							"id": "1d8932534744f09e9961a18d29a0d1ea:i:A",
-							"name": "A",
+							"id": "1f28aa6342f0bf40a06a4ea45fc21432:i:self",
+							"name": "self",
 							"direction": "input",
-							"type": "string",
+							"type": "object:/Game/InkpotDemo/UI/WBP_Display_Adventure.WBP_Display_Adventure_C",
 							"defaultValue": null,
 							"links": [
-								"d4896d5d4be6d4464fc6aa85e21d6ca1:o:ReturnValue"
+								"311d8678421ade98192182a14380d112:o:DisplayWidget"
 							]
 						},
 						{
-							"id": "1d8932534744f09e9961a18d29a0d1ea:i:B",
-							"name": "B",
+							"id": "1f28aa6342f0bf40a06a4ea45fc21432:o:DidContinue",
+							"name": "DidContinue",
+							"direction": "output",
+							"type": "bool",
+							"defaultValue": "false",
+							"links": []
+						}
+					]
+				},
+				{
+					"guid": "259b77ad42dccde6ca599db42def059f",
+					"class": "K2Node_CallFunction",
+					"title": "HasChoices",
+					"x": 1792,
+					"y": 1403,
+					"comment": null,
+					"pins": [
+						{
+							"id": "259b77ad42dccde6ca599db42def059f:i:self",
+							"name": "self",
 							"direction": "input",
-							"type": "string",
+							"type": "object:/Script/Inkpot.InkpotStory",
 							"defaultValue": null,
 							"links": [
-								"83df2a8142c42612df78a383f1254e80:o:Array Element"
+								"a639420046b0bb435c4b0aa6d26573ac:o:Story"
 							]
 						},
 						{
-							"id": "1d8932534744f09e9961a18d29a0d1ea:o:ReturnValue",
+							"id": "259b77ad42dccde6ca599db42def059f:o:ReturnValue",
 							"name": "ReturnValue",
 							"direction": "output",
-							"type": "string",
+							"type": "bool",
 							"defaultValue": null,
 							"links": [
-								"d13f555541ff5f7a249d5190f6aad9c4:i:InString"
+								"5eb1a2bb4edb6945d18308995927c161:i:A"
 							]
 						}
 					]
@@ -2785,8 +654,8 @@
 					"guid": "27a862b4468d5e7a54b2098b6164ecdb",
 					"class": "K2Node_VariableSet",
 					"title": "Set DisplayWidget",
-					"x": 2240,
-					"y": 89,
+					"x": 896,
+					"y": -112,
 					"comment": null,
 					"pins": [
 						{
@@ -2838,63 +707,25 @@
 					]
 				},
 				{
-					"guid": "2eba045f42dc17fdaf5a6c9aa8fafe50",
-					"class": "K2Node_CallArrayFunction",
-					"title": "Length",
-					"x": 944,
-					"y": 896,
-					"comment": null,
-					"pins": [
-						{
-							"id": "2eba045f42dc17fdaf5a6c9aa8fafe50:i:self",
-							"name": "self",
-							"direction": "input",
-							"type": "object:/Script/Engine.KismetArrayLibrary",
-							"defaultValue": "/Script/Engine.Default__KismetArrayLibrary",
-							"links": []
-						},
-						{
-							"id": "2eba045f42dc17fdaf5a6c9aa8fafe50:i:TargetArray",
-							"name": "TargetArray",
-							"direction": "input",
-							"type": "string[]",
-							"defaultValue": null,
-							"links": [
-								"90492da04c0c90932eb66d94a92c00be:o:ReturnValue"
-							]
-						},
-						{
-							"id": "2eba045f42dc17fdaf5a6c9aa8fafe50:o:ReturnValue",
-							"name": "ReturnValue",
-							"direction": "output",
-							"type": "int",
-							"defaultValue": null,
-							"links": [
-								"740f77c64421801c34e7608be9683e9b:i:B"
-							]
-						}
-					]
-				},
-				{
-					"guid": "3484df484dcf784e337b0bbc480d4a1d",
+					"guid": "311d8678421ade98192182a14380d112",
 					"class": "K2Node_VariableGet",
-					"title": "Get Type Writer Delay Duration",
-					"x": 928,
-					"y": 768,
+					"title": "Get DisplayWidget",
+					"x": 2416,
+					"y": 1250,
 					"comment": null,
 					"pins": [
 						{
-							"id": "3484df484dcf784e337b0bbc480d4a1d:o:Type Writer Delay Duration",
-							"name": "Type Writer Delay Duration",
+							"id": "311d8678421ade98192182a14380d112:o:DisplayWidget",
+							"name": "DisplayWidget",
 							"direction": "output",
-							"type": "real:float",
+							"type": "object:/Game/InkpotDemo/UI/WBP_Display_Adventure.WBP_Display_Adventure_C",
 							"defaultValue": null,
 							"links": [
-								"740f77c64421801c34e7608be9683e9b:i:A"
+								"1f28aa6342f0bf40a06a4ea45fc21432:i:self"
 							]
 						},
 						{
-							"id": "3484df484dcf784e337b0bbc480d4a1d:i:self",
+							"id": "311d8678421ade98192182a14380d112:i:self",
 							"name": "self",
 							"direction": "input",
 							"type": "object:/Game/ProjectAtlantis/UI/WBP_DialogueBox.WBP_DialogueBox_C",
@@ -2904,11 +735,57 @@
 					]
 				},
 				{
+					"guid": "34b2a45a4a9643234d67149eab1b9eb5",
+					"class": "K2Node_CommutativeAssociativeBinaryOperator",
+					"title": "Max (Float)",
+					"x": 1920,
+					"y": 1136,
+					"comment": "Sets a min line length for lines with no tag",
+					"pins": [
+						{
+							"id": "34b2a45a4a9643234d67149eab1b9eb5:i:self",
+							"name": "self",
+							"direction": "input",
+							"type": "object:/Script/Engine.KismetMathLibrary",
+							"defaultValue": "/Script/Engine.Default__KismetMathLibrary",
+							"links": []
+						},
+						{
+							"id": "34b2a45a4a9643234d67149eab1b9eb5:i:A",
+							"name": "A",
+							"direction": "input",
+							"type": "real:double",
+							"defaultValue": null,
+							"links": [
+								"b3eb8a1d4b2c7b014e1f1ab9e4447ccb:o:ReturnValue"
+							]
+						},
+						{
+							"id": "34b2a45a4a9643234d67149eab1b9eb5:i:B",
+							"name": "B",
+							"direction": "input",
+							"type": "real:double",
+							"defaultValue": "2.000000",
+							"links": []
+						},
+						{
+							"id": "34b2a45a4a9643234d67149eab1b9eb5:o:ReturnValue",
+							"name": "ReturnValue",
+							"direction": "output",
+							"type": "real:double",
+							"defaultValue": null,
+							"links": [
+								"9f04e5244c025196e0b4aa9ea9107135:i:Time"
+							]
+						}
+					]
+				},
+				{
 					"guid": "3f6a779c40ed1123247326b20d4e65e5",
 					"class": "K2Node_VariableSet",
 					"title": "Set Story",
-					"x": 2912,
-					"y": 240,
+					"x": 1568,
+					"y": 39,
 					"comment": null,
 					"pins": [
 						{
@@ -2940,91 +817,19 @@
 							]
 						},
 						{
-							"id": "3f6a779c40ed1123247326b20d4e65e5:i:self",
-							"name": "self",
-							"direction": "input",
-							"type": "object:/Game/ProjectAtlantis/UI/WBP_DialogueBox.WBP_DialogueBox_C",
-							"defaultValue": null,
-							"links": []
-						},
-						{
 							"id": "3f6a779c40ed1123247326b20d4e65e5:o:Output_Get",
 							"name": "Output_Get",
 							"direction": "output",
 							"type": "object:/Script/Inkpot.InkpotStory",
 							"defaultValue": null,
 							"links": []
-						}
-					]
-				},
-				{
-					"guid": "47c0c1f245ef96aad6cda79ba101d57c",
-					"class": "K2Node_CallFunction",
-					"title": "SetText",
-					"x": 1888,
-					"y": 880,
-					"comment": null,
-					"pins": [
-						{
-							"id": "47c0c1f245ef96aad6cda79ba101d57c:i:execute",
-							"name": "execute",
-							"direction": "input",
-							"type": "exec",
-							"defaultValue": null,
-							"links": [
-								"83df2a8142c42612df78a383f1254e80:o:Completed"
-							]
 						},
 						{
-							"id": "47c0c1f245ef96aad6cda79ba101d57c:o:then",
-							"name": "then",
-							"direction": "output",
-							"type": "exec",
-							"defaultValue": null,
-							"links": [
-								"04b293ce4601cbcc028d06a5b339664a:i:execute"
-							]
-						},
-						{
-							"id": "47c0c1f245ef96aad6cda79ba101d57c:i:self",
+							"id": "3f6a779c40ed1123247326b20d4e65e5:i:self",
 							"name": "self",
 							"direction": "input",
-							"type": "object:self",
+							"type": "object:/Script/ProjectAtlantis.DialogueUserWidget",
 							"defaultValue": null,
-							"links": []
-						},
-						{
-							"id": "47c0c1f245ef96aad6cda79ba101d57c:i:Text",
-							"name": "Text",
-							"direction": "input",
-							"type": "text",
-							"defaultValue": null,
-							"links": [
-								"fbfc883044ed661ecc5875923e6c9280:o:Dialogue Sentence"
-							]
-						},
-						{
-							"id": "47c0c1f245ef96aad6cda79ba101d57c:i:Bold",
-							"name": "Bold",
-							"direction": "input",
-							"type": "bool",
-							"defaultValue": "false",
-							"links": []
-						},
-						{
-							"id": "47c0c1f245ef96aad6cda79ba101d57c:i:Italic",
-							"name": "Italic",
-							"direction": "input",
-							"type": "bool",
-							"defaultValue": "false",
-							"links": []
-						},
-						{
-							"id": "47c0c1f245ef96aad6cda79ba101d57c:i:IgnoreAboveVariables",
-							"name": "IgnoreAboveVariables",
-							"direction": "input",
-							"type": "bool",
-							"defaultValue": "true",
 							"links": []
 						}
 					]
@@ -3033,8 +838,8 @@
 					"guid": "5669611a431bef9036dee1bf3ce65b74",
 					"class": "K2Node_VariableGet",
 					"title": "Get DisplayWidget",
-					"x": 2368,
-					"y": 950,
+					"x": 592,
+					"y": 1015,
 					"comment": null,
 					"pins": [
 						{
@@ -3061,8 +866,8 @@
 					"guid": "5a5a371649cbcf03d8d4eea1e578bfee",
 					"class": "K2Node_GetArrayItem",
 					"title": "Get (a copy)",
-					"x": 2000,
-					"y": 127,
+					"x": 656,
+					"y": -74,
 					"comment": null,
 					"pins": [
 						{
@@ -3096,100 +901,40 @@
 					]
 				},
 				{
-					"guid": "62a7f87040cef80eb696bd985d7f2907",
-					"class": "K2Node_CustomEvent",
-					"title": "SkipTypeWriterEffect",
-					"x": -176,
-					"y": 832,
-					"comment": null,
-					"pins": [
-						{
-							"id": "62a7f87040cef80eb696bd985d7f2907:o:OutputDelegate",
-							"name": "OutputDelegate",
-							"direction": "output",
-							"type": "delegate",
-							"defaultValue": null,
-							"links": []
-						},
-						{
-							"id": "62a7f87040cef80eb696bd985d7f2907:o:then",
-							"name": "then",
-							"direction": "output",
-							"type": "exec",
-							"defaultValue": null,
-							"links": [
-								"0d1b6c56491e76b84474b8979f16d4ed:i:execute"
-							]
-						}
-					]
-				},
-				{
-					"guid": "6578361f41bf46d9fc10f5b0d1e7408c",
+					"guid": "5eb1a2bb4edb6945d18308995927c161",
 					"class": "K2Node_CallFunction",
-					"title": "SetText",
-					"x": 272,
-					"y": 576,
+					"title": "NOT Boolean",
+					"x": 2032,
+					"y": 1442,
 					"comment": null,
 					"pins": [
 						{
-							"id": "6578361f41bf46d9fc10f5b0d1e7408c:i:execute",
-							"name": "execute",
-							"direction": "input",
-							"type": "exec",
-							"defaultValue": null,
-							"links": [
-								"10f32efe44d8c87514b726a61db434bd:o:then"
-							]
-						},
-						{
-							"id": "6578361f41bf46d9fc10f5b0d1e7408c:o:then",
-							"name": "then",
-							"direction": "output",
-							"type": "exec",
-							"defaultValue": null,
-							"links": [
-								"83df2a8142c42612df78a383f1254e80:i:Exec"
-							]
-						},
-						{
-							"id": "6578361f41bf46d9fc10f5b0d1e7408c:i:self",
+							"id": "5eb1a2bb4edb6945d18308995927c161:i:self",
 							"name": "self",
 							"direction": "input",
-							"type": "object:self",
+							"type": "object:/Script/Engine.KismetMathLibrary",
+							"defaultValue": "/Script/Engine.Default__KismetMathLibrary",
+							"links": []
+						},
+						{
+							"id": "5eb1a2bb4edb6945d18308995927c161:i:A",
+							"name": "A",
+							"direction": "input",
+							"type": "bool",
 							"defaultValue": null,
-							"links": []
+							"links": [
+								"259b77ad42dccde6ca599db42def059f:o:ReturnValue"
+							]
 						},
 						{
-							"id": "6578361f41bf46d9fc10f5b0d1e7408c:i:Text",
-							"name": "Text",
-							"direction": "input",
-							"type": "text",
+							"id": "5eb1a2bb4edb6945d18308995927c161:o:ReturnValue",
+							"name": "ReturnValue",
+							"direction": "output",
+							"type": "bool",
 							"defaultValue": null,
-							"links": []
-						},
-						{
-							"id": "6578361f41bf46d9fc10f5b0d1e7408c:i:Bold",
-							"name": "Bold",
-							"direction": "input",
-							"type": "bool",
-							"defaultValue": "false",
-							"links": []
-						},
-						{
-							"id": "6578361f41bf46d9fc10f5b0d1e7408c:i:Italic",
-							"name": "Italic",
-							"direction": "input",
-							"type": "bool",
-							"defaultValue": "false",
-							"links": []
-						},
-						{
-							"id": "6578361f41bf46d9fc10f5b0d1e7408c:i:IgnoreAboveVariables",
-							"name": "IgnoreAboveVariables",
-							"direction": "input",
-							"type": "bool",
-							"defaultValue": "true",
-							"links": []
+							"links": [
+								"b81dfc1b4ce29c6df1cf59b82d505011:i:Condition"
+							]
 						}
 					]
 				},
@@ -3197,8 +942,8 @@
 					"guid": "6b4e4ddd4586532ed6d9738ecaf6e903",
 					"class": "K2Node_VariableGet",
 					"title": "Get Story",
-					"x": 2512,
-					"y": 1008,
+					"x": 736,
+					"y": 1046,
 					"comment": null,
 					"pins": [
 						{
@@ -3215,9 +960,55 @@
 							"id": "6b4e4ddd4586532ed6d9738ecaf6e903:i:self",
 							"name": "self",
 							"direction": "input",
-							"type": "object:/Game/ProjectAtlantis/UI/WBP_DialogueBox.WBP_DialogueBox_C",
+							"type": "object:/Script/ProjectAtlantis.DialogueUserWidget",
 							"defaultValue": null,
 							"links": []
+						}
+					]
+				},
+				{
+					"guid": "70b376c44cc375a7dca2dc9974ed1f56",
+					"class": "K2Node_CallFunction",
+					"title": "GetTagWithPrefixAndStrip",
+					"x": 1456,
+					"y": 1111,
+					"comment": null,
+					"pins": [
+						{
+							"id": "70b376c44cc375a7dca2dc9974ed1f56:i:self",
+							"name": "self",
+							"direction": "input",
+							"type": "object:/Script/Inkpot.InkpotLibrary",
+							"defaultValue": "/Script/Inkpot.Default__InkpotLibrary",
+							"links": []
+						},
+						{
+							"id": "70b376c44cc375a7dca2dc9974ed1f56:i:Story",
+							"name": "Story",
+							"direction": "input",
+							"type": "object:/Script/Inkpot.InkpotStory",
+							"defaultValue": null,
+							"links": [
+								"b1a4f97940872e8b3cd75db73bb36604:o:Story"
+							]
+						},
+						{
+							"id": "70b376c44cc375a7dca2dc9974ed1f56:i:TagPrefix",
+							"name": "TagPrefix",
+							"direction": "input",
+							"type": "string",
+							"defaultValue": "Linetime: ",
+							"links": []
+						},
+						{
+							"id": "70b376c44cc375a7dca2dc9974ed1f56:o:ReturnValue",
+							"name": "ReturnValue",
+							"direction": "output",
+							"type": "string",
+							"defaultValue": null,
+							"links": [
+								"b3eb8a1d4b2c7b014e1f1ab9e4447ccb:i:InString"
+							]
 						}
 					]
 				},
@@ -3225,8 +1016,8 @@
 					"guid": "7320dc8a40a4cdee34fcf1ba2c50fa77",
 					"class": "K2Node_Event",
 					"title": "Event On Initialized",
-					"x": 1344,
-					"y": 73,
+					"x": 0,
+					"y": -128,
 					"comment": null,
 					"pins": [
 						{
@@ -3250,41 +1041,31 @@
 					]
 				},
 				{
-					"guid": "740f77c64421801c34e7608be9683e9b",
-					"class": "K2Node_PromotableOperator",
-					"title": "float / float",
-					"x": 1200,
-					"y": 768,
+					"guid": "7873f1304f4d355db06a70938d18bcce",
+					"class": "K2Node_CustomEvent",
+					"title": "Line Completed",
+					"x": 1936,
+					"y": 1282,
 					"comment": null,
 					"pins": [
 						{
-							"id": "740f77c64421801c34e7608be9683e9b:i:A",
-							"name": "A",
-							"direction": "input",
-							"type": "real:double",
-							"defaultValue": null,
-							"links": [
-								"3484df484dcf784e337b0bbc480d4a1d:o:Type Writer Delay Duration"
-							]
-						},
-						{
-							"id": "740f77c64421801c34e7608be9683e9b:i:B",
-							"name": "B",
-							"direction": "input",
-							"type": "int",
-							"defaultValue": null,
-							"links": [
-								"2eba045f42dc17fdaf5a6c9aa8fafe50:o:ReturnValue"
-							]
-						},
-						{
-							"id": "740f77c64421801c34e7608be9683e9b:o:ReturnValue",
-							"name": "ReturnValue",
+							"id": "7873f1304f4d355db06a70938d18bcce:o:OutputDelegate",
+							"name": "OutputDelegate",
 							"direction": "output",
-							"type": "real:double",
+							"type": "delegate",
 							"defaultValue": null,
 							"links": [
-								"83df2a8142c42612df78a383f1254e80:i:DelayDuration"
+								"9f04e5244c025196e0b4aa9ea9107135:i:Delegate"
+							]
+						},
+						{
+							"id": "7873f1304f4d355db06a70938d18bcce:o:then",
+							"name": "then",
+							"direction": "output",
+							"type": "exec",
+							"defaultValue": null,
+							"links": [
+								"b81dfc1b4ce29c6df1cf59b82d505011:i:execute"
 							]
 						}
 					]
@@ -3335,8 +1116,8 @@
 					"guid": "7ee31ee6457b33061aaee4ab871bc65d",
 					"class": "K2Node_CustomEvent",
 					"title": "EventOnStoryBegin_Event",
-					"x": 2496,
-					"y": 208,
+					"x": 1152,
+					"y": 7,
 					"comment": null,
 					"pins": [
 						{
@@ -3375,8 +1156,8 @@
 					"guid": "8293156341cc643b092a03b434f243e1",
 					"class": "K2Node_GetEngineSubsystem",
 					"title": "Get Inkpot",
-					"x": 2480,
-					"y": 128,
+					"x": 1136,
+					"y": -73,
 					"comment": null,
 					"pins": [
 						{
@@ -3392,99 +1173,11 @@
 					]
 				},
 				{
-					"guid": "83df2a8142c42612df78a383f1254e80",
-					"class": "K2Node_MacroInstance",
-					"title": "Foreach with Delay",
-					"x": 1360,
-					"y": 591,
-					"comment": null,
-					"pins": [
-						{
-							"id": "83df2a8142c42612df78a383f1254e80:i:Exec",
-							"name": "Exec",
-							"direction": "input",
-							"type": "Exec",
-							"defaultValue": null,
-							"links": [
-								"6578361f41bf46d9fc10f5b0d1e7408c:o:then"
-							]
-						},
-						{
-							"id": "83df2a8142c42612df78a383f1254e80:i:Array",
-							"name": "Array",
-							"direction": "input",
-							"type": "string[]",
-							"defaultValue": null,
-							"links": [
-								"90492da04c0c90932eb66d94a92c00be:o:ReturnValue"
-							]
-						},
-						{
-							"id": "83df2a8142c42612df78a383f1254e80:i:DelayDuration",
-							"name": "DelayDuration",
-							"direction": "input",
-							"type": "real:float",
-							"defaultValue": null,
-							"links": [
-								"740f77c64421801c34e7608be9683e9b:o:ReturnValue"
-							]
-						},
-						{
-							"id": "83df2a8142c42612df78a383f1254e80:i:Break",
-							"name": "Break",
-							"direction": "input",
-							"type": "Exec",
-							"defaultValue": null,
-							"links": [
-								"0d1b6c56491e76b84474b8979f16d4ed:o:then"
-							]
-						},
-						{
-							"id": "83df2a8142c42612df78a383f1254e80:o:Loop Body",
-							"name": "Loop Body",
-							"direction": "output",
-							"type": "exec",
-							"defaultValue": null,
-							"links": [
-								"f52277d14fb7b00352f297bda58173f2:i:execute"
-							]
-						},
-						{
-							"id": "83df2a8142c42612df78a383f1254e80:o:Array Element",
-							"name": "Array Element",
-							"direction": "output",
-							"type": "string",
-							"defaultValue": null,
-							"links": [
-								"1d8932534744f09e9961a18d29a0d1ea:i:B"
-							]
-						},
-						{
-							"id": "83df2a8142c42612df78a383f1254e80:o:Array Index",
-							"name": "Array Index",
-							"direction": "output",
-							"type": "int",
-							"defaultValue": null,
-							"links": []
-						},
-						{
-							"id": "83df2a8142c42612df78a383f1254e80:o:Completed",
-							"name": "Completed",
-							"direction": "output",
-							"type": "exec",
-							"defaultValue": null,
-							"links": [
-								"47c0c1f245ef96aad6cda79ba101d57c:i:execute"
-							]
-						}
-					]
-				},
-				{
 					"guid": "8eeb4af0427e0e4169bc778c5e06508c",
 					"class": "K2Node_CustomEvent",
 					"title": "StartDialogue",
-					"x": -176,
-					"y": 576,
+					"x": 0,
+					"y": 608,
 					"comment": null,
 					"pins": [
 						{
@@ -3502,7 +1195,7 @@
 							"type": "exec",
 							"defaultValue": null,
 							"links": [
-								"10f32efe44d8c87514b726a61db434bd:i:execute"
+								"f4122f894e0d8ce54fb67b820e30d14b:i:execute"
 							]
 						},
 						{
@@ -3512,100 +1205,193 @@
 							"type": "real:double",
 							"defaultValue": null,
 							"links": [
-								"10f32efe44d8c87514b726a61db434bd:i:Type Writer Delay Duration"
+								"19461ba248dc8aea8c530cb503d1c1d5:i:InputPin"
 							]
+						},
+						{
+							"id": "8eeb4af0427e0e4169bc778c5e06508c:o:ManualMode",
+							"name": "ManualMode",
+							"direction": "output",
+							"type": "bool",
+							"defaultValue": "true",
+							"links": []
 						}
 					]
 				},
 				{
-					"guid": "90492da04c0c90932eb66d94a92c00be",
-					"class": "K2Node_CallFunction",
-					"title": "Get Character Array from String",
-					"x": 560,
-					"y": 522,
+					"guid": "9268618a47a76386b9873a8d5cc71155",
+					"class": "K2Node_VariableGet",
+					"title": "Get DialogueRichTextBlock",
+					"x": 400,
+					"y": 816,
 					"comment": null,
 					"pins": [
 						{
-							"id": "90492da04c0c90932eb66d94a92c00be:i:self",
+							"id": "9268618a47a76386b9873a8d5cc71155:o:DialogueRichTextBlock",
+							"name": "DialogueRichTextBlock",
+							"direction": "output",
+							"type": "object:/Script/UMG.RichTextBlock",
+							"defaultValue": null,
+							"links": [
+								"f4122f894e0d8ce54fb67b820e30d14b:i:TextContainer"
+							]
+						},
+						{
+							"id": "9268618a47a76386b9873a8d5cc71155:i:self",
 							"name": "self",
 							"direction": "input",
-							"type": "object:/Script/Engine.KismetStringLibrary",
-							"defaultValue": "/Script/Engine.Default__KismetStringLibrary",
+							"type": "object:/Script/ProjectAtlantis.DialogueUserWidget",
+							"defaultValue": null,
+							"links": []
+						}
+					]
+				},
+				{
+					"guid": "9f04e5244c025196e0b4aa9ea9107135",
+					"class": "K2Node_CallFunction",
+					"title": "Set Timer by Event",
+					"x": 2176,
+					"y": 962,
+					"comment": null,
+					"pins": [
+						{
+							"id": "9f04e5244c025196e0b4aa9ea9107135:i:execute",
+							"name": "execute",
+							"direction": "input",
+							"type": "exec",
+							"defaultValue": null,
+							"links": [
+								"fd2c68e44a4fb52e05aa10a2aa36669e:o:then"
+							]
+						},
+						{
+							"id": "9f04e5244c025196e0b4aa9ea9107135:o:then",
+							"name": "then",
+							"direction": "output",
+							"type": "exec",
+							"defaultValue": null,
+							"links": [
+								"a4034d004dca93969214c988568f549a:i:execute"
+							]
+						},
+						{
+							"id": "9f04e5244c025196e0b4aa9ea9107135:i:self",
+							"name": "self",
+							"direction": "input",
+							"type": "object:/Script/Engine.KismetSystemLibrary",
+							"defaultValue": "/Script/Engine.Default__KismetSystemLibrary",
 							"links": []
 						},
 						{
-							"id": "90492da04c0c90932eb66d94a92c00be:i:SourceString",
-							"name": "SourceString",
+							"id": "9f04e5244c025196e0b4aa9ea9107135:i:Delegate",
+							"name": "Delegate",
 							"direction": "input",
-							"type": "string",
+							"type": "delegate",
 							"defaultValue": null,
 							"links": [
-								"11789c7e4be7ce6f50612e9eaa22a49f:o:ReturnValue"
+								"7873f1304f4d355db06a70938d18bcce:o:OutputDelegate"
 							]
 						},
 						{
-							"id": "90492da04c0c90932eb66d94a92c00be:o:ReturnValue",
+							"id": "9f04e5244c025196e0b4aa9ea9107135:i:Time",
+							"name": "Time",
+							"direction": "input",
+							"type": "real:float",
+							"defaultValue": null,
+							"links": [
+								"34b2a45a4a9643234d67149eab1b9eb5:o:ReturnValue"
+							]
+						},
+						{
+							"id": "9f04e5244c025196e0b4aa9ea9107135:i:bLooping",
+							"name": "bLooping",
+							"direction": "input",
+							"type": "bool",
+							"defaultValue": "false",
+							"links": []
+						},
+						{
+							"id": "9f04e5244c025196e0b4aa9ea9107135:i:bMaxOncePerFrame",
+							"name": "bMaxOncePerFrame",
+							"direction": "input",
+							"type": "bool",
+							"defaultValue": "false",
+							"links": []
+						},
+						{
+							"id": "9f04e5244c025196e0b4aa9ea9107135:i:InitialStartDelay",
+							"name": "InitialStartDelay",
+							"direction": "input",
+							"type": "real:float",
+							"defaultValue": "0.000000",
+							"links": []
+						},
+						{
+							"id": "9f04e5244c025196e0b4aa9ea9107135:i:InitialStartDelayVariance",
+							"name": "InitialStartDelayVariance",
+							"direction": "input",
+							"type": "real:float",
+							"defaultValue": "0.000000",
+							"links": []
+						},
+						{
+							"id": "9f04e5244c025196e0b4aa9ea9107135:o:ReturnValue",
 							"name": "ReturnValue",
 							"direction": "output",
-							"type": "string[]",
+							"type": "struct:/Script/Engine.TimerHandle",
 							"defaultValue": null,
 							"links": [
-								"2eba045f42dc17fdaf5a6c9aa8fafe50:i:TargetArray",
-								"83df2a8142c42612df78a383f1254e80:i:Array"
+								"a4034d004dca93969214c988568f549a:i:SkipOnLineComplete"
 							]
 						}
 					]
 				},
 				{
-					"guid": "a46940d04a78ddc10f9a21a5586d4e3a",
-					"class": "K2Node_VariableGet",
-					"title": "Get Text",
-					"x": 1760,
-					"y": 480,
+					"guid": "a4034d004dca93969214c988568f549a",
+					"class": "K2Node_VariableSet",
+					"title": "Set SkipOnLineComplete",
+					"x": 2560,
+					"y": 978,
 					"comment": null,
 					"pins": [
 						{
-							"id": "a46940d04a78ddc10f9a21a5586d4e3a:o:Text",
-							"name": "Text",
-							"direction": "output",
-							"type": "text",
-							"defaultValue": null,
-							"links": [
-								"d4896d5d4be6d4464fc6aa85e21d6ca1:i:InText"
-							]
-						},
-						{
-							"id": "a46940d04a78ddc10f9a21a5586d4e3a:i:self",
-							"name": "self",
+							"id": "a4034d004dca93969214c988568f549a:i:execute",
+							"name": "execute",
 							"direction": "input",
-							"type": "object:/Script/UMG.MultiLineEditableTextBox",
+							"type": "exec",
 							"defaultValue": null,
 							"links": [
-								"be1a868a43475ffd0d5878b4a2e10728:o:MultiLineEditableTextBox_110"
-							]
-						}
-					]
-				},
-				{
-					"guid": "be1a868a43475ffd0d5878b4a2e10728",
-					"class": "K2Node_VariableGet",
-					"title": "Get MultiLineEditableTextBox_110",
-					"x": 1488,
-					"y": 480,
-					"comment": null,
-					"pins": [
-						{
-							"id": "be1a868a43475ffd0d5878b4a2e10728:o:MultiLineEditableTextBox_110",
-							"name": "MultiLineEditableTextBox_110",
-							"direction": "output",
-							"type": "object:/Script/UMG.MultiLineEditableTextBox",
-							"defaultValue": null,
-							"links": [
-								"a46940d04a78ddc10f9a21a5586d4e3a:i:self"
+								"9f04e5244c025196e0b4aa9ea9107135:o:then"
 							]
 						},
 						{
-							"id": "be1a868a43475ffd0d5878b4a2e10728:i:self",
+							"id": "a4034d004dca93969214c988568f549a:o:then",
+							"name": "then",
+							"direction": "output",
+							"type": "exec",
+							"defaultValue": null,
+							"links": []
+						},
+						{
+							"id": "a4034d004dca93969214c988568f549a:i:SkipOnLineComplete",
+							"name": "SkipOnLineComplete",
+							"direction": "input",
+							"type": "struct:/Script/Engine.TimerHandle",
+							"defaultValue": null,
+							"links": [
+								"9f04e5244c025196e0b4aa9ea9107135:o:ReturnValue"
+							]
+						},
+						{
+							"id": "a4034d004dca93969214c988568f549a:o:Output_Get",
+							"name": "Output_Get",
+							"direction": "output",
+							"type": "struct:/Script/Engine.TimerHandle",
+							"defaultValue": null,
+							"links": []
+						},
+						{
+							"id": "a4034d004dca93969214c988568f549a:i:self",
 							"name": "self",
 							"direction": "input",
 							"type": "object:/Game/ProjectAtlantis/UI/WBP_DialogueBox.WBP_DialogueBox_C",
@@ -3615,77 +1401,199 @@
 					]
 				},
 				{
-					"guid": "d13f555541ff5f7a249d5190f6aad9c4",
-					"class": "K2Node_CallFunction",
-					"title": "To Text (String)",
-					"x": 2384,
-					"y": 720,
+					"guid": "a639420046b0bb435c4b0aa6d26573ac",
+					"class": "K2Node_VariableGet",
+					"title": "Get Story",
+					"x": 1568,
+					"y": 1442,
 					"comment": null,
 					"pins": [
 						{
-							"id": "d13f555541ff5f7a249d5190f6aad9c4:i:self",
+							"id": "a639420046b0bb435c4b0aa6d26573ac:o:Story",
+							"name": "Story",
+							"direction": "output",
+							"type": "object:/Script/Inkpot.InkpotStory",
+							"defaultValue": null,
+							"links": [
+								"259b77ad42dccde6ca599db42def059f:i:self"
+							]
+						},
+						{
+							"id": "a639420046b0bb435c4b0aa6d26573ac:i:self",
 							"name": "self",
 							"direction": "input",
-							"type": "object:/Script/Engine.KismetTextLibrary",
-							"defaultValue": "/Script/Engine.Default__KismetTextLibrary",
+							"type": "object:/Script/ProjectAtlantis.DialogueUserWidget",
+							"defaultValue": null,
+							"links": []
+						}
+					]
+				},
+				{
+					"guid": "b1a4f97940872e8b3cd75db73bb36604",
+					"class": "K2Node_VariableGet",
+					"title": "Get Story",
+					"x": 1280,
+					"y": 1134,
+					"comment": null,
+					"pins": [
+						{
+							"id": "b1a4f97940872e8b3cd75db73bb36604:o:Story",
+							"name": "Story",
+							"direction": "output",
+							"type": "object:/Script/Inkpot.InkpotStory",
+							"defaultValue": null,
+							"links": [
+								"70b376c44cc375a7dca2dc9974ed1f56:i:Story"
+							]
+						},
+						{
+							"id": "b1a4f97940872e8b3cd75db73bb36604:i:self",
+							"name": "self",
+							"direction": "input",
+							"type": "object:/Script/ProjectAtlantis.DialogueUserWidget",
+							"defaultValue": null,
+							"links": []
+						}
+					]
+				},
+				{
+					"guid": "b3eb8a1d4b2c7b014e1f1ab9e4447ccb",
+					"class": "K2Node_CallFunction",
+					"title": "String To Float",
+					"x": 1776,
+					"y": 1134,
+					"comment": null,
+					"pins": [
+						{
+							"id": "b3eb8a1d4b2c7b014e1f1ab9e4447ccb:i:self",
+							"name": "self",
+							"direction": "input",
+							"type": "object:/Script/Engine.KismetStringLibrary",
+							"defaultValue": "/Script/Engine.Default__KismetStringLibrary",
 							"links": []
 						},
 						{
-							"id": "d13f555541ff5f7a249d5190f6aad9c4:i:InString",
+							"id": "b3eb8a1d4b2c7b014e1f1ab9e4447ccb:i:InString",
 							"name": "InString",
 							"direction": "input",
 							"type": "string",
 							"defaultValue": null,
 							"links": [
-								"1d8932534744f09e9961a18d29a0d1ea:o:ReturnValue"
+								"70b376c44cc375a7dca2dc9974ed1f56:o:ReturnValue"
 							]
 						},
 						{
-							"id": "d13f555541ff5f7a249d5190f6aad9c4:o:ReturnValue",
+							"id": "b3eb8a1d4b2c7b014e1f1ab9e4447ccb:o:ReturnValue",
 							"name": "ReturnValue",
 							"direction": "output",
-							"type": "text",
+							"type": "real:double",
 							"defaultValue": null,
 							"links": [
-								"f52277d14fb7b00352f297bda58173f2:i:Text"
+								"34b2a45a4a9643234d67149eab1b9eb5:i:A"
 							]
 						}
 					]
 				},
 				{
-					"guid": "d4896d5d4be6d4464fc6aa85e21d6ca1",
-					"class": "K2Node_CallFunction",
-					"title": "To String (Text)",
-					"x": 1968,
-					"y": 480,
+					"guid": "b70f48a64d727a6699a4d5b1a6088b75",
+					"class": "K2Node_VariableGet",
+					"title": "Get SkipOnLineComplete",
+					"x": 1648,
+					"y": 930,
 					"comment": null,
 					"pins": [
 						{
-							"id": "d4896d5d4be6d4464fc6aa85e21d6ca1:i:self",
-							"name": "self",
-							"direction": "input",
-							"type": "object:/Script/Engine.KismetTextLibrary",
-							"defaultValue": "/Script/Engine.Default__KismetTextLibrary",
-							"links": []
-						},
-						{
-							"id": "d4896d5d4be6d4464fc6aa85e21d6ca1:i:InText",
-							"name": "InText",
-							"direction": "input",
-							"type": "text",
+							"id": "b70f48a64d727a6699a4d5b1a6088b75:o:SkipOnLineComplete",
+							"name": "SkipOnLineComplete",
+							"direction": "output",
+							"type": "struct:/Script/Engine.TimerHandle",
 							"defaultValue": null,
 							"links": [
-								"a46940d04a78ddc10f9a21a5586d4e3a:o:Text"
+								"fd2c68e44a4fb52e05aa10a2aa36669e:i:Handle"
 							]
 						},
 						{
-							"id": "d4896d5d4be6d4464fc6aa85e21d6ca1:o:ReturnValue",
-							"name": "ReturnValue",
-							"direction": "output",
-							"type": "string",
+							"id": "b70f48a64d727a6699a4d5b1a6088b75:i:self",
+							"name": "self",
+							"direction": "input",
+							"type": "object:/Game/ProjectAtlantis/UI/WBP_DialogueBox.WBP_DialogueBox_C",
+							"defaultValue": null,
+							"links": []
+						}
+					]
+				},
+				{
+					"guid": "b81dfc1b4ce29c6df1cf59b82d505011",
+					"class": "K2Node_IfThenElse",
+					"title": "Branch",
+					"x": 2208,
+					"y": 1298,
+					"comment": null,
+					"pins": [
+						{
+							"id": "b81dfc1b4ce29c6df1cf59b82d505011:i:execute",
+							"name": "execute",
+							"direction": "input",
+							"type": "exec",
 							"defaultValue": null,
 							"links": [
-								"1d8932534744f09e9961a18d29a0d1ea:i:A"
+								"7873f1304f4d355db06a70938d18bcce:o:then"
+							]
+						},
+						{
+							"id": "b81dfc1b4ce29c6df1cf59b82d505011:i:Condition",
+							"name": "Condition",
+							"direction": "input",
+							"type": "bool",
+							"defaultValue": null,
+							"links": [
+								"5eb1a2bb4edb6945d18308995927c161:o:ReturnValue"
+							]
+						},
+						{
+							"id": "b81dfc1b4ce29c6df1cf59b82d505011:o:then",
+							"name": "then",
+							"direction": "output",
+							"type": "exec",
+							"defaultValue": null,
+							"links": [
+								"1f28aa6342f0bf40a06a4ea45fc21432:i:execute"
+							]
+						},
+						{
+							"id": "b81dfc1b4ce29c6df1cf59b82d505011:o:else",
+							"name": "else",
+							"direction": "output",
+							"type": "exec",
+							"defaultValue": null,
+							"links": []
+						}
+					]
+				},
+				{
+					"guid": "df07f8d441ce4a48f737c4975b4e7c23",
+					"class": "K2Node_Event",
+					"title": "Event OnDialogueLineCompleted",
+					"x": 0,
+					"y": 960,
+					"comment": null,
+					"pins": [
+						{
+							"id": "df07f8d441ce4a48f737c4975b4e7c23:o:OutputDelegate",
+							"name": "OutputDelegate",
+							"direction": "output",
+							"type": "delegate",
+							"defaultValue": null,
+							"links": []
+						},
+						{
+							"id": "df07f8d441ce4a48f737c4975b4e7c23:o:then",
+							"name": "then",
+							"direction": "output",
+							"type": "exec",
+							"defaultValue": null,
+							"links": [
+								"11fd372348b19f7611d4e2aee607794d:i:execute"
 							]
 						}
 					]
@@ -3696,7 +1604,7 @@
 					"title": "Event Construct",
 					"x": 0,
 					"y": 208,
-					"comment": "This node is disabled and will not be called.\nDrag off pins to build functionality.",
+					"comment": "This node is disabled and will not be called.\r\nDrag off pins to build functionality.",
 					"pins": [
 						{
 							"id": "e7e3ce214d5830b8cb85e79ea022497c:o:OutputDelegate",
@@ -3717,25 +1625,25 @@
 					]
 				},
 				{
-					"guid": "f52277d14fb7b00352f297bda58173f2",
+					"guid": "f4122f894e0d8ce54fb67b820e30d14b",
 					"class": "K2Node_CallFunction",
-					"title": "SetText",
-					"x": 2624,
-					"y": 560,
+					"title": "HandleDialogueTypeWriterEffect",
+					"x": 624,
+					"y": 609,
 					"comment": null,
 					"pins": [
 						{
-							"id": "f52277d14fb7b00352f297bda58173f2:i:execute",
+							"id": "f4122f894e0d8ce54fb67b820e30d14b:i:execute",
 							"name": "execute",
 							"direction": "input",
 							"type": "exec",
 							"defaultValue": null,
 							"links": [
-								"83df2a8142c42612df78a383f1254e80:o:Loop Body"
+								"8eeb4af0427e0e4169bc778c5e06508c:o:then"
 							]
 						},
 						{
-							"id": "f52277d14fb7b00352f297bda58173f2:o:then",
+							"id": "f4122f894e0d8ce54fb67b820e30d14b:o:then",
 							"name": "then",
 							"direction": "output",
 							"type": "exec",
@@ -3743,74 +1651,98 @@
 							"links": []
 						},
 						{
-							"id": "f52277d14fb7b00352f297bda58173f2:i:self",
+							"id": "f4122f894e0d8ce54fb67b820e30d14b:i:self",
 							"name": "self",
 							"direction": "input",
-							"type": "object:self",
+							"type": "object:/Script/ProjectAtlantis.DialogueUserWidget",
 							"defaultValue": null,
 							"links": []
 						},
 						{
-							"id": "f52277d14fb7b00352f297bda58173f2:i:Text",
-							"name": "Text",
+							"id": "f4122f894e0d8ce54fb67b820e30d14b:i:InHtmlText",
+							"name": "InHtmlText",
 							"direction": "input",
-							"type": "text",
+							"type": "string",
 							"defaultValue": null,
 							"links": [
-								"d13f555541ff5f7a249d5190f6aad9c4:o:ReturnValue"
+								"0157ae3c4c0a23e23c4bf2afc448c45e:o:ReturnValue"
 							]
 						},
 						{
-							"id": "f52277d14fb7b00352f297bda58173f2:i:Bold",
-							"name": "Bold",
+							"id": "f4122f894e0d8ce54fb67b820e30d14b:i:TextContainer",
+							"name": "TextContainer",
 							"direction": "input",
-							"type": "bool",
-							"defaultValue": "false",
-							"links": []
+							"type": "object:/Script/UMG.RichTextBlock",
+							"defaultValue": null,
+							"links": [
+								"9268618a47a76386b9873a8d5cc71155:o:DialogueRichTextBlock"
+							]
 						},
 						{
-							"id": "f52277d14fb7b00352f297bda58173f2:i:Italic",
-							"name": "Italic",
+							"id": "f4122f894e0d8ce54fb67b820e30d14b:i:DialogueSpeed",
+							"name": "DialogueSpeed",
 							"direction": "input",
-							"type": "bool",
-							"defaultValue": "false",
-							"links": []
-						},
-						{
-							"id": "f52277d14fb7b00352f297bda58173f2:i:IgnoreAboveVariables",
-							"name": "IgnoreAboveVariables",
-							"direction": "input",
-							"type": "bool",
-							"defaultValue": "true",
-							"links": []
+							"type": "real:float",
+							"defaultValue": null,
+							"links": [
+								"19461ba248dc8aea8c530cb503d1c1d5:o:OutputPin"
+							]
 						}
 					]
 				},
 				{
-					"guid": "fbfc883044ed661ecc5875923e6c9280",
-					"class": "K2Node_VariableGet",
-					"title": "Get Dialogue Sentence",
-					"x": 1680,
-					"y": 1028,
+					"guid": "fd2c68e44a4fb52e05aa10a2aa36669e",
+					"class": "K2Node_CallFunction",
+					"title": "Clear and Invalidate Timer by Handle",
+					"x": 1840,
+					"y": 962,
 					"comment": null,
 					"pins": [
 						{
-							"id": "fbfc883044ed661ecc5875923e6c9280:o:Dialogue Sentence",
-							"name": "Dialogue Sentence",
-							"direction": "output",
-							"type": "text",
+							"id": "fd2c68e44a4fb52e05aa10a2aa36669e:i:execute",
+							"name": "execute",
+							"direction": "input",
+							"type": "exec",
 							"defaultValue": null,
 							"links": [
-								"47c0c1f245ef96aad6cda79ba101d57c:i:Text"
+								"1baee81c4d25ed19be09b88edd4be92a:o:then"
 							]
 						},
 						{
-							"id": "fbfc883044ed661ecc5875923e6c9280:i:self",
+							"id": "fd2c68e44a4fb52e05aa10a2aa36669e:o:then",
+							"name": "then",
+							"direction": "output",
+							"type": "exec",
+							"defaultValue": null,
+							"links": [
+								"9f04e5244c025196e0b4aa9ea9107135:i:execute"
+							]
+						},
+						{
+							"id": "fd2c68e44a4fb52e05aa10a2aa36669e:i:self",
 							"name": "self",
 							"direction": "input",
-							"type": "object:/Game/ProjectAtlantis/UI/WBP_DialogueBox.WBP_DialogueBox_C",
+							"type": "object:/Script/Engine.KismetSystemLibrary",
+							"defaultValue": "/Script/Engine.Default__KismetSystemLibrary",
+							"links": []
+						},
+						{
+							"id": "fd2c68e44a4fb52e05aa10a2aa36669e:i:WorldContextObject",
+							"name": "WorldContextObject",
+							"direction": "input",
+							"type": "object:/Script/CoreUObject.Object",
 							"defaultValue": null,
 							"links": []
+						},
+						{
+							"id": "fd2c68e44a4fb52e05aa10a2aa36669e:i:Handle",
+							"name": "Handle",
+							"direction": "input",
+							"type": "struct:/Script/Engine.TimerHandle",
+							"defaultValue": null,
+							"links": [
+								"b70f48a64d727a6699a4d5b1a6088b75:o:SkipOnLineComplete"
+							]
 						}
 					]
 				}
@@ -3829,17 +1761,10 @@
 				"defaultValue": "",
 				"instanceEditable": true
 			},
-			"Type Writer Delay Duration":
-			{
-				"type": "real:float",
-				"category": "Dialogue",
-				"defaultValue": "",
-				"instanceEditable": true
-			},
 			"Type Writer Finished":
 			{
 				"type": "bool",
-				"category": "Default",
+				"category": "Dialogue",
 				"defaultValue": "",
 				"instanceEditable": false
 			},
@@ -3850,12 +1775,12 @@
 				"defaultValue": "",
 				"instanceEditable": false
 			},
-			"Story":
+			"SkipOnLineComplete":
 			{
-				"type": "object:/Script/Inkpot.InkpotStory",
-				"category": "Default",
+				"type": "struct:/Script/Engine.TimerHandle",
+				"category": "Dialogue",
 				"defaultValue": "",
-				"instanceEditable": false
+				"instanceEditable": true
 			}
 		},
 		"components":
@@ -3863,12 +1788,16 @@
 		},
 		"defaults":
 		{
-			"MultiLineEditableTextBox_110": null,
 			"Dialogue Sentence": "Lorem ipsum dolor sit amet, consectetur adipiscing elit, sed do eiusmod tempor incididunt ut labore et dolore magna aliqua. Ut enim ad minim veniam, quis nostrud exercitation ullamco laboris nisi ut aliquip ex ea commodo consequat. Duis aute irure dolor in reprehenderit in voluptate velit esse cillum dolore eu fugiat nulla pariatur. Excepteur sint occaecat cupidatat non proident, sunt in culpa qui officia deserunt mollit anim id est laborum.",
-			"Type Writer Delay Duration": 3,
 			"Type Writer Finished": false,
 			"DisplayWidget": null,
+			"SkipOnLineComplete":
+			{
+			},
+			"DialogueRichTextBlock": null,
 			"Story": null,
+			"StableText": "",
+			"SubStableText": "",
 			"ColorAndOpacity":
 			{
 				"R": 1,
