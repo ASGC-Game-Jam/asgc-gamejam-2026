@@ -1,12 +1,12 @@
 // Copyright (c) 2026 ASGC
 
-#include "Investigation/InspectStage.h"
+#include "Discoveries/Inspection/InspectStage.h"
 
 #include "Camera/PlayerCameraManager.h"
 #include "Components/PrimitiveComponent.h"
 #include "GameFramework/PlayerController.h"
 #include "Interaction/AtlantisInteractorComponent.h"
-#include "Investigation/AtlantisInspectableComponent.h"
+#include "Discoveries/Inspection/InspectableComponent.h"
 
 // Lifecycle
 

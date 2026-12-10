@@ -4,7 +4,7 @@
 
 #include "CoreMinimal.h"
 #include "Components/ActorComponent.h"
-#include "AtlantisInspectPartFocusComponent.generated.h"
+#include "InspectPartFocusComponent.generated.h"
 
 class UAtlantisInspectableComponent;
 class UAtlantisInspectorComponent;
@@ -25,36 +25,36 @@ public:
 	 * A part gets focus when, seen from the object's center, the angle between the part and the camera is below this.
 	 * Smaller = the player has to face the part more squarely
 	 */
-	UPROPERTY(EditAnywhere, BlueprintReadOnly, Category = "Atlantis|Inspection|Parts",
+	UPROPERTY(EditAnywhere, BlueprintReadOnly, Category = "Atlantis|Discoveries|Inspection|Parts",
 		meta = (ClampMin = "0", ClampMax = "180", Units = "Degrees"))
 	float PartFocusAngle = 0.f;
 
 	/** Extra degrees a focused part keeps its focus for, so it doesn't flicker on and off right at the edge */
-	UPROPERTY(EditAnywhere, BlueprintReadOnly, Category = "Atlantis|Inspection|Parts",
+	UPROPERTY(EditAnywhere, BlueprintReadOnly, Category = "Atlantis|Discoveries|Inspection|Parts",
 		meta = (ClampMin = "0", ClampMax = "180", Units = "Degrees"))
 	float PartFocusHysteresis = 0.f;
 
 	/** Draws every part while inspecting: green = focused, yellow = focusable, grey = disabled or discovered. Not in shipping builds */
-	UPROPERTY(EditAnywhere, BlueprintReadOnly, Category = "Atlantis|Inspection|Debug")
+	UPROPERTY(EditAnywhere, BlueprintReadOnly, Category = "Atlantis|Discoveries|Inspection|Debug")
 	bool bDrawPartDebug = false;
 
-	UPROPERTY(EditAnywhere, BlueprintReadOnly, Category = "Atlantis|Inspection|Debug",
+	UPROPERTY(EditAnywhere, BlueprintReadOnly, Category = "Atlantis|Discoveries|Inspection|Debug",
 		meta = (ClampMin = "0", Units = "Centimeters", EditCondition = "bDrawPartDebug"))
 	float PartDebugRadius = 0.f;
 
 	/** The part facing the camera right now, or null */
-	UFUNCTION(BlueprintPure, Category = "Atlantis|Inspection")
+	UFUNCTION(BlueprintPure, Category = "Atlantis|Discoveries|Inspection")
 	UAtlantisInspectPartComponent* GetFocusedPart() const { return FocusedPart.Get(); }
 
 	/**
 	 * Where the focused part is on screen, in widget units (ready for a Canvas slot's position).
 	 * False when no part is focused. Changes while rotating and zooming, so read it every frame
 	 */
-	UFUNCTION(BlueprintPure, Category = "Atlantis|Inspection")
+	UFUNCTION(BlueprintPure, Category = "Atlantis|Discoveries|Inspection")
 	bool GetFocusedPartScreenPosition(FVector2D& ScreenPosition) const;
 
 	/** Focus moved to a part, between parts, or away (NewPart null, also when inspecting ends) */
-	UPROPERTY(BlueprintAssignable, Category = "Atlantis|Inspection")
+	UPROPERTY(BlueprintAssignable, Category = "Atlantis|Discoveries|Inspection")
 	FOnAtlantisPartFocusChanged OnPartFocusChanged;
 
 	/** Only ticks while inspecting with bDrawPartDebug on (never in shipping), to draw the parts */

@@ -6,7 +6,7 @@
 #include "Components/ActorComponent.h"
 #include "Components/SlateWrapperTypes.h"
 #include "UI/HiddenWidgets.h"
-#include "AtlantisInspectPresentationComponent.generated.h"
+#include "InspectPresentationComponent.generated.h"
 
 class UAtlantisInspectableComponent;
 class UAtlantisInspectorComponent;
@@ -28,64 +28,64 @@ public:
 	UAtlantisInspectPresentationComponent();
 
 	/** Adds a point light near the camera while inspecting, Objects can opt out */
-	UPROPERTY(EditAnywhere, BlueprintReadOnly, Category = "Atlantis|Inspection|Light")
+	UPROPERTY(EditAnywhere, BlueprintReadOnly, Category = "Atlantis|Discoveries|Inspection|Light")
 	bool bEnableInspectLight = false;
 	
-	UPROPERTY(EditAnywhere, BlueprintReadOnly, Category = "Atlantis|Inspection|Light",
+	UPROPERTY(EditAnywhere, BlueprintReadOnly, Category = "Atlantis|Discoveries|Inspection|Light",
 		meta = (ClampMin = "0", EditCondition = "bEnableInspectLight"))
 	float LightIntensity = 0.f;
 
-	UPROPERTY(EditAnywhere, BlueprintReadOnly, Category = "Atlantis|Inspection|Light",
+	UPROPERTY(EditAnywhere, BlueprintReadOnly, Category = "Atlantis|Discoveries|Inspection|Light",
 		meta = (EditCondition = "bEnableInspectLight"))
 	FLinearColor LightColor = FLinearColor::White;
 
 	/** How far the light reaches */
-	UPROPERTY(EditAnywhere, BlueprintReadOnly, Category = "Atlantis|Inspection|Light",
+	UPROPERTY(EditAnywhere, BlueprintReadOnly, Category = "Atlantis|Discoveries|Inspection|Light",
 		meta = (ClampMin = "0", EditCondition = "bEnableInspectLight"))
 	float LightAttenuationRadius = 0.f;
 
 	/** Where the light sits relative to the camera */
-	UPROPERTY(EditAnywhere, BlueprintReadOnly, Category = "Atlantis|Inspection|Light",
+	UPROPERTY(EditAnywhere, BlueprintReadOnly, Category = "Atlantis|Discoveries|Inspection|Light",
 		meta = (EditCondition = "bEnableInspectLight"))
 	FVector LightOffset = FVector::ZeroVector;
 
-	UPROPERTY(EditAnywhere, BlueprintReadOnly, Category = "Atlantis|Inspection|Light",
+	UPROPERTY(EditAnywhere, BlueprintReadOnly, Category = "Atlantis|Discoveries|Inspection|Light",
 		meta = (EditCondition = "bEnableInspectLight"))
 	bool bLightCastsShadows = false;
 
 	/** Blurs everything in front of and behind the object */
-	UPROPERTY(EditAnywhere, BlueprintReadOnly, Category = "Atlantis|Inspection|Background")
+	UPROPERTY(EditAnywhere, BlueprintReadOnly, Category = "Atlantis|Discoveries|Inspection|Background")
 	bool bEnableBackgroundBlur = false;
 
 	/** Camera aperture for the blur: lower = blurrier background */
-	UPROPERTY(EditAnywhere, BlueprintReadOnly, Category = "Atlantis|Inspection|Background",
+	UPROPERTY(EditAnywhere, BlueprintReadOnly, Category = "Atlantis|Discoveries|Inspection|Background",
 		meta = (ClampMin = "0.01", EditCondition = "bEnableBackgroundBlur"))
 	float BlurFstop = 0.f;
 
 	/** Darkens everything except the object */
-	UPROPERTY(EditAnywhere, BlueprintReadOnly, Category = "Atlantis|Inspection|Background")
+	UPROPERTY(EditAnywhere, BlueprintReadOnly, Category = "Atlantis|Discoveries|Inspection|Background")
 	bool bEnableBackgroundDim = false;
 
 	/** Post process material that does the dimming */
-	UPROPERTY(EditAnywhere, BlueprintReadOnly, Category = "Atlantis|Inspection|Background",
+	UPROPERTY(EditAnywhere, BlueprintReadOnly, Category = "Atlantis|Discoveries|Inspection|Background",
 		meta = (EditCondition = "bEnableBackgroundDim"))
 	TObjectPtr<UMaterialInterface> DimMaterial;
 
 	/** How dark the background gets*/
-	UPROPERTY(EditAnywhere, BlueprintReadOnly, Category = "Atlantis|Inspection|Background",
+	UPROPERTY(EditAnywhere, BlueprintReadOnly, Category = "Atlantis|Discoveries|Inspection|Background",
 		meta = (ClampMin = "0", ClampMax = "1", EditCondition = "bEnableBackgroundDim"))
 	float DimAmount = 0.f;
 
 	/** Widget shown while inspecting */
-	UPROPERTY(EditAnywhere, BlueprintReadOnly, Category = "Atlantis|Inspection|Widget")
+	UPROPERTY(EditAnywhere, BlueprintReadOnly, Category = "Atlantis|Discoveries|Inspection|Widget")
 	TSubclassOf<UAtlantisInspectWidget> InspectWidgetClass;
 
 	/** Hides every other widget on screen (HUD, hints...) while inspecting so nothing overlaps, and restores them after */
-	UPROPERTY(EditAnywhere, BlueprintReadOnly, Category = "Atlantis|Inspection|Widget")
+	UPROPERTY(EditAnywhere, BlueprintReadOnly, Category = "Atlantis|Discoveries|Inspection|Widget")
 	bool bHideOtherWidgets = false;
 
 	/** Widgets that stay on screen even when Hide Other Widgets is on (children of these classes too) */
-	UPROPERTY(EditAnywhere, BlueprintReadOnly, Category = "Atlantis|Inspection|Widget",
+	UPROPERTY(EditAnywhere, BlueprintReadOnly, Category = "Atlantis|Discoveries|Inspection|Widget",
 		meta = (EditCondition = "bHideOtherWidgets"))
 	TArray<TSubclassOf<UUserWidget>> WidgetsKeptVisible;
 

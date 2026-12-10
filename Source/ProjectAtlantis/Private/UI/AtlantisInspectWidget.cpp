@@ -1,9 +1,9 @@
 // Copyright (c) 2026 ASGC
 
 #include "UI/AtlantisInspectWidget.h"
-#include "Investigation/AtlantisInspectorComponent.h"
-#include "Investigation/AtlantisInspectPartFocusComponent.h"
-#include "Investigation/AtlantisInspectDiscoveryComponent.h"
+#include "Discoveries/Inspection/InspectorComponent.h"
+#include "Discoveries/Inspection/InspectPartFocusComponent.h"
+#include "Discoveries/Inspection/InspectDiscoveryComponent.h"
 #include "GameFramework/Actor.h"
 
 void UAtlantisInspectWidget::StartInspect(UAtlantisInspectorComponent* InInspector, UAtlantisInspectableComponent* Inspectable)

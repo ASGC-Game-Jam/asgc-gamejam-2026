@@ -4,7 +4,7 @@
 
 #include "CoreMinimal.h"
 #include "Components/ActorComponent.h"
-#include "AtlantisInspectDiscoveryComponent.generated.h"
+#include "InspectDiscoveryComponent.generated.h"
 
 class UAtlantisInspectableComponent;
 class UAtlantisInspectorComponent;
@@ -25,33 +25,33 @@ public:
 	UAtlantisInspectDiscoveryComponent();
 
 	/** Held to discover the focused part */
-	UPROPERTY(EditAnywhere, BlueprintReadOnly, Category = "Atlantis|Inspection|Input")
+	UPROPERTY(EditAnywhere, BlueprintReadOnly, Category = "Atlantis|Discoveries|Inspection|Input")
 	TObjectPtr<UInputAction> UnderstandAction;
 
 	/** How long the player has to hold to discover the part */
-	UPROPERTY(EditAnywhere, BlueprintReadOnly, Category = "Atlantis|Inspection|Discovery",
+	UPROPERTY(EditAnywhere, BlueprintReadOnly, Category = "Atlantis|Discoveries|Inspection|Discovery",
 		meta = (ClampMin = "0", Units = "Seconds"))
 	float HoldDuration = 0.f;
 
 	/** How long it takes to go back to where the player had it */
-	UPROPERTY(EditAnywhere, BlueprintReadOnly, Category = "Atlantis|Inspection|Discovery",
+	UPROPERTY(EditAnywhere, BlueprintReadOnly, Category = "Atlantis|Discoveries|Inspection|Discovery",
 		meta = (ClampMin = "0", Units = "Seconds"))
 	float EaseOutDuration = 0.f;
 
 	/** How close the object comes while discovering */
-	UPROPERTY(EditAnywhere, BlueprintReadOnly, Category = "Atlantis|Inspection|Discovery",
+	UPROPERTY(EditAnywhere, BlueprintReadOnly, Category = "Atlantis|Discoveries|Inspection|Discovery",
 		meta = (ClampMin = "0.01", ClampMax = "1"))
 	float DiscoveryZoomScale = 1.f;
 	
-	UFUNCTION(BlueprintPure, Category = "Atlantis|Inspection")
+	UFUNCTION(BlueprintPure, Category = "Atlantis|Discoveries|Inspection")
 	float GetDiscoveryProgress() const;
 
 	/** True from the press until the object is back where the player had it */
-	UFUNCTION(BlueprintPure, Category = "Atlantis|Inspection")
+	UFUNCTION(BlueprintPure, Category = "Atlantis|Discoveries|Inspection")
 	bool IsDiscovering() const { return Phase != EPhase::Idle; }
 
 	/** The player held long enough on Part */
-	UPROPERTY(BlueprintAssignable, Category = "Atlantis|Inspection")
+	UPROPERTY(BlueprintAssignable, Category = "Atlantis|Discoveries|Inspection")
 	FOnAtlantisPartDiscovered OnPartDiscovered;
 
 	/** Only ticks while easing in or out */

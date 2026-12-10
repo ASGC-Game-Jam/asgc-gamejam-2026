@@ -1,10 +1,10 @@
 // Copyright (c) 2026 ASGC
 
-#include "Investigation/AtlantisInspectDiscoveryComponent.h"
-#include "Investigation/AtlantisInspectableComponent.h"
-#include "Investigation/AtlantisInspectorComponent.h"
-#include "Investigation/AtlantisInspectPartComponent.h"
-#include "Investigation/AtlantisInspectPartFocusComponent.h"
+#include "Discoveries/Inspection/InspectDiscoveryComponent.h"
+#include "Discoveries/Inspection/InspectableComponent.h"
+#include "Discoveries/Inspection/InspectorComponent.h"
+#include "Discoveries/Inspection/InspectPartComponent.h"
+#include "Discoveries/Inspection/InspectPartFocusComponent.h"
 #include "EnhancedInputComponent.h"
 #include "GameFramework/Pawn.h"
 #include "GameFramework/PlayerController.h"

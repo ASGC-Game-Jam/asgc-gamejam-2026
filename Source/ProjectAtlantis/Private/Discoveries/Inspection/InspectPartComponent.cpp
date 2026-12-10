@@ -1,6 +1,6 @@
 // Copyright (c) 2026 ASGC
 
-#include "Investigation/AtlantisInspectPartComponent.h"
+#include "Discoveries/Inspection/InspectPartComponent.h"
 
 void UAtlantisInspectPartComponent::SetPartEnabled(bool bEnabled)
 {
