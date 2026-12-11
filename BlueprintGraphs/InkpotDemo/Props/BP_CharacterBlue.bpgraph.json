@@ -688,7 +688,7 @@
 				{
 					"guid": "226c502c45f2a29b7b09bb9342f0a518",
 					"class": "K2Node_CallFunction",
-					"title": "Get All Widgets Of Class",
+					"title": "GetAllWidgetsOfClass",
 					"x": 896,
 					"y": 272,
 					"comment": null,
@@ -808,6 +808,72 @@
 							"name": "self",
 							"direction": "input",
 							"type": "object:/Game/InkpotDemo/Props/BP_CharacterBlue.BP_CharacterBlue_C",
+							"defaultValue": null,
+							"links": []
+						}
+					]
+				},
+				{
+					"guid": "544b1a5845c5d025edfca69af01ada73",
+					"class": "K2Node_DynamicCast",
+					"title": "Cast To BP_AtlantisPlayerCharacter",
+					"x": 304,
+					"y": 608,
+					"comment": null,
+					"pins": [
+						{
+							"id": "544b1a5845c5d025edfca69af01ada73:i:execute",
+							"name": "execute",
+							"direction": "input",
+							"type": "exec",
+							"defaultValue": null,
+							"links": [
+								"9df84513436ca3e13d7a738163d5ee5a:o:then"
+							]
+						},
+						{
+							"id": "544b1a5845c5d025edfca69af01ada73:o:then",
+							"name": "then",
+							"direction": "output",
+							"type": "exec",
+							"defaultValue": null,
+							"links": [
+								"8330cd684118dbc24c68d6b1365c2ce5:i:execute"
+							]
+						},
+						{
+							"id": "544b1a5845c5d025edfca69af01ada73:o:CastFailed",
+							"name": "CastFailed",
+							"direction": "output",
+							"type": "exec",
+							"defaultValue": null,
+							"links": []
+						},
+						{
+							"id": "544b1a5845c5d025edfca69af01ada73:i:Object",
+							"name": "Object",
+							"direction": "input",
+							"type": "object:/Script/CoreUObject.Object",
+							"defaultValue": null,
+							"links": [
+								"9df84513436ca3e13d7a738163d5ee5a:o:Interactor"
+							]
+						},
+						{
+							"id": "544b1a5845c5d025edfca69af01ada73:o:AsBP Atlantis Player Character",
+							"name": "AsBP Atlantis Player Character",
+							"direction": "output",
+							"type": "object:/Game/ProjectAtlantis/Core/Characters/BP_AtlantisPlayerCharacter.BP_AtlantisPlayerCharacter_C",
+							"defaultValue": null,
+							"links": [
+								"8330cd684118dbc24c68d6b1365c2ce5:i:PlayerCharacter"
+							]
+						},
+						{
+							"id": "544b1a5845c5d025edfca69af01ada73:o:bSuccess",
+							"name": "bSuccess",
+							"direction": "output",
+							"type": "bool",
 							"defaultValue": null,
 							"links": []
 						}
@@ -961,6 +1027,120 @@
 					]
 				},
 				{
+					"guid": "8330cd684118dbc24c68d6b1365c2ce5",
+					"class": "K2Node_Message",
+					"title": "Talk",
+					"x": 672,
+					"y": 608,
+					"comment": null,
+					"pins": [
+						{
+							"id": "8330cd684118dbc24c68d6b1365c2ce5:i:execute",
+							"name": "execute",
+							"direction": "input",
+							"type": "exec",
+							"defaultValue": null,
+							"links": [
+								"544b1a5845c5d025edfca69af01ada73:o:then"
+							]
+						},
+						{
+							"id": "8330cd684118dbc24c68d6b1365c2ce5:o:then",
+							"name": "then",
+							"direction": "output",
+							"type": "exec",
+							"defaultValue": null,
+							"links": []
+						},
+						{
+							"id": "8330cd684118dbc24c68d6b1365c2ce5:i:self",
+							"name": "self",
+							"direction": "input",
+							"type": "object:/Script/CoreUObject.Object",
+							"defaultValue": null,
+							"links": [
+								"ac451a2a4bce796de6f750acbee592b4:o:self"
+							]
+						},
+						{
+							"id": "8330cd684118dbc24c68d6b1365c2ce5:i:PlayerCharacter",
+							"name": "PlayerCharacter",
+							"direction": "input",
+							"type": "object:/Game/ProjectAtlantis/Core/Characters/BP_AtlantisPlayerCharacter.BP_AtlantisPlayerCharacter_C",
+							"defaultValue": null,
+							"links": [
+								"544b1a5845c5d025edfca69af01ada73:o:AsBP Atlantis Player Character"
+							]
+						},
+						{
+							"id": "8330cd684118dbc24c68d6b1365c2ce5:o:Interaction Occured",
+							"name": "Interaction Occured",
+							"direction": "output",
+							"type": "bool",
+							"defaultValue": "false",
+							"links": []
+						}
+					]
+				},
+				{
+					"guid": "9df84513436ca3e13d7a738163d5ee5a",
+					"class": "K2Node_ComponentBoundEvent",
+					"title": "On Interacted (Interactable)",
+					"x": 32,
+					"y": 608,
+					"comment": null,
+					"pins": [
+						{
+							"id": "9df84513436ca3e13d7a738163d5ee5a:o:OutputDelegate",
+							"name": "OutputDelegate",
+							"direction": "output",
+							"type": "delegate",
+							"defaultValue": null,
+							"links": []
+						},
+						{
+							"id": "9df84513436ca3e13d7a738163d5ee5a:o:then",
+							"name": "then",
+							"direction": "output",
+							"type": "exec",
+							"defaultValue": null,
+							"links": [
+								"544b1a5845c5d025edfca69af01ada73:i:execute"
+							]
+						},
+						{
+							"id": "9df84513436ca3e13d7a738163d5ee5a:o:Interactor",
+							"name": "Interactor",
+							"direction": "output",
+							"type": "object:/Script/Engine.Actor",
+							"defaultValue": null,
+							"links": [
+								"544b1a5845c5d025edfca69af01ada73:i:Object"
+							]
+						}
+					]
+				},
+				{
+					"guid": "ac451a2a4bce796de6f750acbee592b4",
+					"class": "K2Node_Self",
+					"title": "Self-Reference",
+					"x": 480,
+					"y": 752,
+					"comment": null,
+					"pins": [
+						{
+							"id": "ac451a2a4bce796de6f750acbee592b4:o:self",
+							"name": "self",
+							"direction": "output",
+							"type": "object:self",
+							"defaultValue": null,
+							"links": [
+								"8330cd684118dbc24c68d6b1365c2ce5:i:self"
+							]
+						}
+					]
+				},
+				{
 					"guid": "b3deb35542362542b60ebf8717bd4e36",
 					"class": "K2Node_AssignDelegate",
 					"title": "Assign On Story Begin",
@@ -1000,7 +1180,7 @@
 							"id": "b3deb35542362542b60ebf8717bd4e36:i:Delegate",
 							"name": "Delegate",
 							"direction": "input",
-							"type": "Delegate",
+							"type": "delegate",
 							"defaultValue": null,
 							"links": [
 								"ede356b840f46011d70bf68896a23488:o:OutputDelegate"
@@ -1246,9 +1426,47 @@
 		},
 		"components":
 		{
+			"Interactable":
+			{
+				"class": "AC_Interactable_C",
+				"parent": null,
+				"properties":
+				{
+					"PromptText": "Talk",
+					"bSingleUse": false,
+					"bHighlightWhenFocused": true,
+					"HighlightMaterial": "/Game/ProjectAtlantis/MaterialLibrary/Interactable/MI_Interactable_Outline.MI_Interactable_Outline",
+					"bEnabled": true,
+					"PrimaryComponentTick":
+					{
+						"TickGroup": "TG_DuringPhysics",
+						"EndTickGroup": "TG_PrePhysics",
+						"bTickEvenWhenPaused": false,
+						"bCanEverTick": false,
+						"bStartWithTickEnabled": true,
+						"bAllowTickOnDedicatedServer": true,
+						"TickInterval": 0
+					},
+					"ComponentTags": [],
+					"AssetUserData": [],
+					"AssetUserDataEditorOnly": [],
+					"UCSSerializationIndex": -1,
+					"bNetAddressable": false,
+					"bReplicateUsingRegisteredSubObjectList": false,
+					"bReplicates": false,
+					"bAutoActivate": false,
+					"bEditableWhenInherited": true,
+					"bCanEverAffectNavigation": false,
+					"bIsEditorOnly": false,
+					"bIsVisualizationComponent": false,
+					"bNeedsUCSSerializationIndexEvaluted": false,
+					"CreationMethod": "Native"
+				}
+			}
 		},
 		"defaults":
 		{
+			"Interactable": null,
 			"DialogueStarted": false,
 			"Story": null,
 			"Display Widget": null,
@@ -1286,6 +1504,7 @@
 				"bAllowClothActors": true,
 				"bDisableClothSimulation": false,
 				"bDisableRigidBodyAnimNode": false,
+				"bDisableAnimDynamicsAnimNode": false,
 				"bAllowAnimCurveEvaluation": true,
 				"bCollideWithEnvironment": false,
 				"bCollideWithAttachedChildren": false,
@@ -1305,6 +1524,7 @@
 				"bPropagateCurvesToFollowers": false,
 				"bSkipKinematicUpdateWhenInterpolating": false,
 				"bSkipBoundsUpdateWhenInterpolating": false,
+				"bSuppressNotifyEventDispatch": false,
 				"bOverrideDefaultAnimatingRig": false,
 				"ClothBlendWeight": 1,
 				"bWaitForParallelClothTask": false,
@@ -1328,7 +1548,12 @@
 				"MinLodModel": 0,
 				"StreamingDistanceMultiplier": 1,
 				"NanitePixelProgrammableDistance": 0,
+				"WorldPositionOffsetDisableDistance": 0,
+				"bEvaluateWorldPositionOffset": true,
+				"bDisallowNanite": false,
+				"bForceDisableNanite": false,
 				"VisibilityBasedAnimTickOption": "AlwaysTickPose",
+				"bSkinWeightProfileOnRenderThread": false,
 				"bOverrideMinLod": false,
 				"bUseBoundsFromLeaderPoseComponent": false,
 				"bIncludeComponentLocationIntoBounds": false,
@@ -1379,6 +1604,7 @@
 				"bVisibleInReflectionCaptures": true,
 				"bVisibleInRealTimeSkyCaptures": true,
 				"bVisibleInRayTracing": true,
+				"bVisibleInReflections": true,
 				"bRenderInMainPass": true,
 				"bRenderInDepthPass": true,
 				"bReceivesDecals": true,
@@ -1592,6 +1818,7 @@
 					"bVisibleInReflectionCaptures": true,
 					"bVisibleInRealTimeSkyCaptures": true,
 					"bVisibleInRayTracing": true,
+					"bVisibleInReflections": true,
 					"bRenderInMainPass": true,
 					"bRenderInDepthPass": true,
 					"bReceivesDecals": true,
@@ -1895,8 +2122,20 @@
 			},
 			"CharacterMovement":
 			{
-				"_class": "CharacterMovementComponent",
+				"_class": "AtlantisMovementComponent",
 				"_name": "CharMoveComp",
+				"SwimFacingInterpolationSpeed": 8,
+				"MinSwimFacingSpeed": 1,
+				"DescendBuoyancy": 0.5,
+				"AscendBuoyancy": 1.5,
+				"SurfaceAttachDistance": 8,
+				"SurfaceDetachDistance": 20,
+				"SurfaceContactOffset": 2,
+				"MaxSurfaceNormalChangeDegrees": 60,
+				"MinSurfaceVerticalNormal": 0.10000000000000001,
+				"BlockedSurfaceReattachDelay": 0.20000000000000001,
+				"MaxSwimAcceleration": 2000,
+				"MaxVerticalSwimSpeed": 150,
 				"GravityScale": 1,
 				"MaxStepHeight": 45,
 				"JumpZVelocity": 420,
@@ -1939,7 +2178,7 @@
 				"BrakingSubStepTime": 0.030303030000000002,
 				"BrakingDecelerationWalking": 2048,
 				"BrakingDecelerationFalling": 0,
-				"BrakingDecelerationSwimming": 0,
+				"BrakingDecelerationSwimming": 250,
 				"BrakingDecelerationFlying": 0,
 				"AirControl": 0.050000000000000003,
 				"AirControlBoostMultiplier": 2,
@@ -2121,6 +2360,7 @@
 				"bImpartBaseVelocityZ": true,
 				"bImpartBaseAngularVelocity": true,
 				"bIgnoreClientMovementErrorChecksAndCorrection": false,
+				"bClientIgnoreMovementCorrections": false,
 				"bServerAcceptClientAuthoritativePosition": false,
 				"bNotifyApex": false,
 				"bCheatFlying": false,
@@ -2398,6 +2638,7 @@
 				"bVisibleInReflectionCaptures": true,
 				"bVisibleInRealTimeSkyCaptures": true,
 				"bVisibleInRayTracing": true,
+				"bVisibleInReflections": true,
 				"bRenderInMainPass": true,
 				"bRenderInDepthPass": true,
 				"bReceivesDecals": true,
@@ -2681,6 +2922,7 @@
 				"bVisibleInReflectionCaptures": true,
 				"bVisibleInRealTimeSkyCaptures": true,
 				"bVisibleInRayTracing": true,
+				"bVisibleInReflections": true,
 				"bRenderInMainPass": true,
 				"bRenderInDepthPass": true,
 				"bReceivesDecals": true,
@@ -2894,6 +3136,7 @@
 					"bVisibleInReflectionCaptures": true,
 					"bVisibleInRealTimeSkyCaptures": true,
 					"bVisibleInRayTracing": true,
+					"bVisibleInReflections": true,
 					"bRenderInMainPass": true,
 					"bRenderInDepthPass": true,
 					"bReceivesDecals": true,
@@ -3214,6 +3457,10 @@
 					"Pitch": 0,
 					"Yaw": 0,
 					"Roll": 0
+				},
+				"MovementBaseInterfaceData":
+				{
+					"PhysicsObjectOwner": null
 				}
 			},
 			"ReplicatedBasedMovement":
@@ -3235,6 +3482,10 @@
 					"Pitch": 0,
 					"Yaw": 0,
 					"Roll": 0
+				},
+				"MovementBaseInterfaceData":
+				{
+					"PhysicsObjectOwner": null
 				}
 			},
 			"ReplicatedServerLastTransformUpdateTimeStamp": 0,
@@ -3289,6 +3540,7 @@
 					"Roll": 0
 				},
 				"MovementBase": null,
+				"PhysicsObjectOwner": null,
 				"MovementBaseBoneName": "None",
 				"AuthoritativeRootMotion":
 				{
@@ -3443,6 +3695,7 @@
 				"bVisibleInReflectionCaptures": true,
 				"bVisibleInRealTimeSkyCaptures": true,
 				"bVisibleInRayTracing": true,
+				"bVisibleInReflections": true,
 				"bRenderInMainPass": true,
 				"bRenderInDepthPass": true,
 				"bReceivesDecals": true,

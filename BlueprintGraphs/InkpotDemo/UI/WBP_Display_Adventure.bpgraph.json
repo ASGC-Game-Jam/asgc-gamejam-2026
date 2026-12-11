@@ -650,8 +650,8 @@
 					"guid": "028638f8444d2322cd24eb967212bbb9",
 					"class": "K2Node_FunctionResult",
 					"title": "Return Node",
-					"x": 1760,
-					"y": -33,
+					"x": 2176,
+					"y": -32,
 					"comment": null,
 					"pins": [
 						{
@@ -661,8 +661,7 @@
 							"type": "exec",
 							"defaultValue": null,
 							"links": [
-								"1727bc184a835120c501c2b9f349d81e:o:then",
-								"19ee6e4c40a9d7b746d8bb9d5e51a462:o:OutputPin"
+								"d01c41ba4bea424cc7b848bdc9e834ed:o:then"
 							]
 						},
 						{
@@ -673,6 +672,36 @@
 							"defaultValue": null,
 							"links": [
 								"24a7f63746a712f31b95849a03d2fe50:o:OutputPin"
+							]
+						}
+					]
+				},
+				{
+					"guid": "0551e0314e77592464853a84ce169d0a",
+					"class": "K2Node_VariableGet",
+					"title": "Get SkipOnLineComplete",
+					"x": -640,
+					"y": 55,
+					"comment": null,
+					"pins": [
+						{
+							"id": "0551e0314e77592464853a84ce169d0a:o:SkipOnLineComplete",
+							"name": "SkipOnLineComplete",
+							"direction": "output",
+							"type": "struct:/Script/Engine.TimerHandle",
+							"defaultValue": null,
+							"links": [
+								"393bed23429a835d8c28a085aaad6083:i:Handle"
+							]
+						},
+						{
+							"id": "0551e0314e77592464853a84ce169d0a:i:self",
+							"name": "self",
+							"direction": "input",
+							"type": "object:/Game/ProjectAtlantis/UI/WBP_DialogueBox.WBP_DialogueBox_C",
+							"defaultValue": null,
+							"links": [
+								"cabc830c4cb0fdfa52b217b5a8c0732d:o:DialogueTextBox"
 							]
 						}
 					]
@@ -706,6 +735,34 @@
 					]
 				},
 				{
+					"guid": "12ba1ab9483fc68f15d8358c00eccd6a",
+					"class": "K2Node_VariableGet",
+					"title": "Get DialogueTextBox",
+					"x": 1664,
+					"y": 160,
+					"comment": null,
+					"pins": [
+						{
+							"id": "12ba1ab9483fc68f15d8358c00eccd6a:o:DialogueTextBox",
+							"name": "DialogueTextBox",
+							"direction": "output",
+							"type": "object:/Game/ProjectAtlantis/UI/WBP_DialogueBox.WBP_DialogueBox_C",
+							"defaultValue": null,
+							"links": [
+								"d01c41ba4bea424cc7b848bdc9e834ed:i:self"
+							]
+						},
+						{
+							"id": "12ba1ab9483fc68f15d8358c00eccd6a:i:self",
+							"name": "self",
+							"direction": "input",
+							"type": "object:/Game/InkpotDemo/UI/WBP_Display_Adventure.WBP_Display_Adventure_C",
+							"defaultValue": null,
+							"links": []
+						}
+					]
+				},
+				{
 					"guid": "1727bc184a835120c501c2b9f349d81e",
 					"class": "K2Node_CallFunction",
 					"title": "Set Visibility",
@@ -730,7 +787,7 @@
 							"type": "exec",
 							"defaultValue": null,
 							"links": [
-								"028638f8444d2322cd24eb967212bbb9:i:execute"
+								"d01c41ba4bea424cc7b848bdc9e834ed:i:execute"
 							]
 						},
 						{
@@ -778,7 +835,7 @@
 							"type": "exec",
 							"defaultValue": null,
 							"links": [
-								"028638f8444d2322cd24eb967212bbb9:i:execute"
+								"d01c41ba4bea424cc7b848bdc9e834ed:i:execute"
 							]
 						}
 					]
@@ -874,8 +931,8 @@
 					"guid": "24a7f63746a712f31b95849a03d2fe50",
 					"class": "K2Node_Knot",
 					"title": "Reroute Node",
-					"x": 1696,
-					"y": -16,
+					"x": 2112,
+					"y": -15,
 					"comment": null,
 					"pins": [
 						{
@@ -915,7 +972,7 @@
 							"type": "exec",
 							"defaultValue": null,
 							"links": [
-								"ddcf36e243ef43a30ca5c78f8b4c31dd:o:then"
+								"393bed23429a835d8c28a085aaad6083:o:then"
 							]
 						},
 						{
@@ -952,6 +1009,62 @@
 							"defaultValue": null,
 							"links": [
 								"101c0a7f4605a7eb669f9597012749b4:o:Timer"
+							]
+						}
+					]
+				},
+				{
+					"guid": "393bed23429a835d8c28a085aaad6083",
+					"class": "K2Node_CallFunction",
+					"title": "Clear and Invalidate Timer by Handle",
+					"x": -368,
+					"y": 0,
+					"comment": null,
+					"pins": [
+						{
+							"id": "393bed23429a835d8c28a085aaad6083:i:execute",
+							"name": "execute",
+							"direction": "input",
+							"type": "exec",
+							"defaultValue": null,
+							"links": [
+								"ddcf36e243ef43a30ca5c78f8b4c31dd:o:then"
+							]
+						},
+						{
+							"id": "393bed23429a835d8c28a085aaad6083:o:then",
+							"name": "then",
+							"direction": "output",
+							"type": "exec",
+							"defaultValue": null,
+							"links": [
+								"327d33e640e46ad128746a8431333dc4:i:execute"
+							]
+						},
+						{
+							"id": "393bed23429a835d8c28a085aaad6083:i:self",
+							"name": "self",
+							"direction": "input",
+							"type": "object:/Script/Engine.KismetSystemLibrary",
+							"defaultValue": "/Script/Engine.Default__KismetSystemLibrary",
+							"links": []
+						},
+						{
+							"id": "393bed23429a835d8c28a085aaad6083:i:WorldContextObject",
+							"name": "WorldContextObject",
+							"direction": "input",
+							"type": "object:/Script/CoreUObject.Object",
+							"defaultValue": null,
+							"links": []
+						},
+						{
+							"id": "393bed23429a835d8c28a085aaad6083:i:Handle",
+							"name": "Handle",
+							"direction": "input",
+							"type": "struct:/Script/Engine.TimerHandle",
+							"defaultValue": null,
+							"links": [
+								"0551e0314e77592464853a84ce169d0a:o:SkipOnLineComplete"
 							]
 						}
 					]
@@ -1000,30 +1113,6 @@
 							"direction": "input",
 							"type": "text",
 							"defaultValue": null,
-							"links": []
-						},
-						{
-							"id": "58485ecd413e691fce526483bd47c8d4:i:Bold",
-							"name": "Bold",
-							"direction": "input",
-							"type": "bool",
-							"defaultValue": "false",
-							"links": []
-						},
-						{
-							"id": "58485ecd413e691fce526483bd47c8d4:i:Italic",
-							"name": "Italic",
-							"direction": "input",
-							"type": "bool",
-							"defaultValue": "false",
-							"links": []
-						},
-						{
-							"id": "58485ecd413e691fce526483bd47c8d4:i:IgnoreAboveVariables",
-							"name": "IgnoreAboveVariables",
-							"direction": "input",
-							"type": "bool",
-							"defaultValue": "true",
 							"links": []
 						}
 					]
@@ -1115,10 +1204,95 @@
 					]
 				},
 				{
+					"guid": "cabc830c4cb0fdfa52b217b5a8c0732d",
+					"class": "K2Node_VariableGet",
+					"title": "Get DialogueTextBox",
+					"x": -816,
+					"y": 55,
+					"comment": null,
+					"pins": [
+						{
+							"id": "cabc830c4cb0fdfa52b217b5a8c0732d:o:DialogueTextBox",
+							"name": "DialogueTextBox",
+							"direction": "output",
+							"type": "object:/Game/ProjectAtlantis/UI/WBP_DialogueBox.WBP_DialogueBox_C",
+							"defaultValue": null,
+							"links": [
+								"0551e0314e77592464853a84ce169d0a:i:self"
+							]
+						},
+						{
+							"id": "cabc830c4cb0fdfa52b217b5a8c0732d:i:self",
+							"name": "self",
+							"direction": "input",
+							"type": "object:/Game/InkpotDemo/UI/WBP_Display_Adventure.WBP_Display_Adventure_C",
+							"defaultValue": null,
+							"links": []
+						}
+					]
+				},
+				{
+					"guid": "d01c41ba4bea424cc7b848bdc9e834ed",
+					"class": "K2Node_VariableSet",
+					"title": "Set Type Writer Finished",
+					"x": 1840,
+					"y": -16,
+					"comment": null,
+					"pins": [
+						{
+							"id": "d01c41ba4bea424cc7b848bdc9e834ed:i:execute",
+							"name": "execute",
+							"direction": "input",
+							"type": "exec",
+							"defaultValue": null,
+							"links": [
+								"1727bc184a835120c501c2b9f349d81e:o:then",
+								"19ee6e4c40a9d7b746d8bb9d5e51a462:o:OutputPin"
+							]
+						},
+						{
+							"id": "d01c41ba4bea424cc7b848bdc9e834ed:o:then",
+							"name": "then",
+							"direction": "output",
+							"type": "exec",
+							"defaultValue": null,
+							"links": [
+								"028638f8444d2322cd24eb967212bbb9:i:execute"
+							]
+						},
+						{
+							"id": "d01c41ba4bea424cc7b848bdc9e834ed:i:Type Writer Finished",
+							"name": "Type Writer Finished",
+							"direction": "input",
+							"type": "bool",
+							"defaultValue": "false",
+							"links": []
+						},
+						{
+							"id": "d01c41ba4bea424cc7b848bdc9e834ed:o:Output_Get",
+							"name": "Output_Get",
+							"direction": "output",
+							"type": "bool",
+							"defaultValue": "false",
+							"links": []
+						},
+						{
+							"id": "d01c41ba4bea424cc7b848bdc9e834ed:i:self",
+							"name": "self",
+							"direction": "input",
+							"type": "object:/Game/ProjectAtlantis/UI/WBP_DialogueBox.WBP_DialogueBox_C",
+							"defaultValue": null,
+							"links": [
+								"12ba1ab9483fc68f15d8358c00eccd6a:o:DialogueTextBox"
+							]
+						}
+					]
+				},
+				{
 					"guid": "ddcf36e243ef43a30ca5c78f8b4c31dd",
 					"class": "K2Node_FunctionEntry",
 					"title": "SkipToNextLine",
-					"x": -256,
+					"x": -1008,
 					"y": 0,
 					"comment": null,
 					"pins": [
@@ -1129,7 +1303,7 @@
 							"type": "exec",
 							"defaultValue": null,
 							"links": [
-								"327d33e640e46ad128746a8431333dc4:i:execute"
+								"393bed23429a835d8c28a085aaad6083:i:execute"
 							]
 						}
 					]
@@ -2255,7 +2429,8 @@
 							"type": "exec",
 							"defaultValue": null,
 							"links": [
-								"385800fe492800199f23bfbfe9cde1d1:o:then"
+								"385800fe492800199f23bfbfe9cde1d1:o:then",
+								"3cd68c0c443bf8826a646aa7390a754f:o:then"
 							]
 						},
 						{
@@ -2285,6 +2460,14 @@
 							"links": [
 								"650feea04d6a2ba4ec6f78aacef81af2:o:ReturnValue"
 							]
+						},
+						{
+							"id": "0e6b3fd248c8ca50729fc78ff3df0258:i:ManualMode",
+							"name": "ManualMode",
+							"direction": "input",
+							"type": "bool",
+							"defaultValue": "true",
+							"links": []
 						}
 					]
 				},
@@ -2406,9 +2589,7 @@
 							"direction": "input",
 							"type": "exec",
 							"defaultValue": null,
-							"links": [
-								"3cd68c0c443bf8826a646aa7390a754f:o:then"
-							]
+							"links": []
 						},
 						{
 							"id": "385800fe492800199f23bfbfe9cde1d1:o:then",
@@ -2441,14 +2622,12 @@
 							]
 						},
 						{
-							"id": "385800fe492800199f23bfbfe9cde1d1:i:Bold",
-							"name": "Bold",
+							"id": "385800fe492800199f23bfbfe9cde1d1:i:IgnoreAboveVariables",
+							"name": "IgnoreAboveVariables",
 							"direction": "input",
 							"type": "bool",
-							"defaultValue": null,
-							"links": [
-								"715da32341c66853447c24924f4d6c48:o:ReturnValue"
-							]
+							"defaultValue": "false",
+							"links": []
 						},
 						{
 							"id": "385800fe492800199f23bfbfe9cde1d1:i:Italic",
@@ -2461,12 +2640,14 @@
 							]
 						},
 						{
-							"id": "385800fe492800199f23bfbfe9cde1d1:i:IgnoreAboveVariables",
-							"name": "IgnoreAboveVariables",
+							"id": "385800fe492800199f23bfbfe9cde1d1:i:Bold",
+							"name": "Bold",
 							"direction": "input",
 							"type": "bool",
-							"defaultValue": "false",
-							"links": []
+							"defaultValue": null,
+							"links": [
+								"715da32341c66853447c24924f4d6c48:o:ReturnValue"
+							]
 						}
 					]
 				},
@@ -2495,7 +2676,7 @@
 							"type": "exec",
 							"defaultValue": null,
 							"links": [
-								"385800fe492800199f23bfbfe9cde1d1:i:execute"
+								"0e6b3fd248c8ca50729fc78ff3df0258:i:execute"
 							]
 						},
 						{
@@ -3121,7 +3302,7 @@
 					"guid": "00043b5b4f2f348b5660ada120a046f6",
 					"class": "K2Node_CallFunction",
 					"title": "Set Visibility",
-					"x": 2704,
+					"x": 3200,
 					"y": -16,
 					"comment": null,
 					"pins": [
@@ -3167,7 +3348,7 @@
 					"guid": "066e96954f31f90250de35a3f39b78df",
 					"class": "K2Node_IfThenElse",
 					"title": "Branch",
-					"x": 2192,
+					"x": 2688,
 					"y": -32,
 					"comment": null,
 					"pins": [
@@ -3243,7 +3424,7 @@
 					"guid": "0c5716c74df8ea049e188e93f621ba4f",
 					"class": "K2Node_VariableGet",
 					"title": "Get MainStoryBox",
-					"x": 2528,
+					"x": 3024,
 					"y": 160,
 					"comment": null,
 					"pins": [
@@ -3472,7 +3653,7 @@
 					"guid": "2797f9f04bf9ea52683e44b2bf1cd748",
 					"class": "K2Node_CallFunction",
 					"title": "SetText",
-					"x": 2432,
+					"x": 2928,
 					"y": -16,
 					"comment": null,
 					"pins": [
@@ -3513,30 +3694,6 @@
 							"type": "text",
 							"defaultValue": null,
 							"links": []
-						},
-						{
-							"id": "2797f9f04bf9ea52683e44b2bf1cd748:i:Bold",
-							"name": "Bold",
-							"direction": "input",
-							"type": "bool",
-							"defaultValue": "false",
-							"links": []
-						},
-						{
-							"id": "2797f9f04bf9ea52683e44b2bf1cd748:i:Italic",
-							"name": "Italic",
-							"direction": "input",
-							"type": "bool",
-							"defaultValue": "false",
-							"links": []
-						},
-						{
-							"id": "2797f9f04bf9ea52683e44b2bf1cd748:i:IgnoreAboveVariables",
-							"name": "IgnoreAboveVariables",
-							"direction": "input",
-							"type": "bool",
-							"defaultValue": "true",
-							"links": []
 						}
 					]
 				},
@@ -3544,7 +3701,7 @@
 					"guid": "2816e9b8403e6e3b563718b715723a17",
 					"class": "K2Node_VariableGet",
 					"title": "Get Story",
-					"x": 800,
+					"x": 1296,
 					"y": -275,
 					"comment": null,
 					"pins": [
@@ -3613,7 +3770,6 @@
 							"type": "exec",
 							"defaultValue": null,
 							"links": [
-								"7a5941d94a000e2554ec888c21d11f59:o:then",
 								"7a716cd4468554e54af05eb2d82ada99:o:then"
 							]
 						},
@@ -3623,7 +3779,9 @@
 							"direction": "output",
 							"type": "exec",
 							"defaultValue": null,
-							"links": []
+							"links": [
+								"c677698d4fa08fe1f120d689bc7c6f29:i:execute"
+							]
 						},
 						{
 							"id": "2c1ab04f497df3083ce29683577b99ae:i:self",
@@ -3861,7 +4019,7 @@
 					"guid": "33842be44aa022e0b9ad09b080dbe486",
 					"class": "K2Node_CallFunction",
 					"title": "GetTagWithPrefixAndStrip",
-					"x": 976,
+					"x": 1472,
 					"y": -299,
 					"comment": null,
 					"pins": [
@@ -3935,7 +4093,7 @@
 					"guid": "3c411d494e21583d4380ab8622c89225",
 					"class": "K2Node_CallFunction",
 					"title": "String To Float",
-					"x": 1296,
+					"x": 1792,
 					"y": -275,
 					"comment": null,
 					"pins": [
@@ -4238,7 +4396,7 @@
 					"guid": "537f1156471e3366994ce68cabb67419",
 					"class": "K2Node_VariableSet",
 					"title": "Set Timer",
-					"x": 2416,
+					"x": 2912,
 					"y": -384,
 					"comment": null,
 					"pins": [
@@ -4318,6 +4476,34 @@
 					]
 				},
 				{
+					"guid": "55581c404d23ff5adb0d8c8ef56dca1c",
+					"class": "K2Node_VariableGet",
+					"title": "Get DialogueTextBox",
+					"x": 560,
+					"y": -160,
+					"comment": null,
+					"pins": [
+						{
+							"id": "55581c404d23ff5adb0d8c8ef56dca1c:o:DialogueTextBox",
+							"name": "DialogueTextBox",
+							"direction": "output",
+							"type": "object:/Game/ProjectAtlantis/UI/WBP_DialogueBox.WBP_DialogueBox_C",
+							"defaultValue": null,
+							"links": [
+								"c677698d4fa08fe1f120d689bc7c6f29:i:self"
+							]
+						},
+						{
+							"id": "55581c404d23ff5adb0d8c8ef56dca1c:i:self",
+							"name": "self",
+							"direction": "input",
+							"type": "object:/Game/InkpotDemo/UI/WBP_Display_Adventure.WBP_Display_Adventure_C",
+							"defaultValue": null,
+							"links": []
+						}
+					]
+				},
+				{
 					"guid": "56de826947dcba839a4cba86174a38e0",
 					"class": "K2Node_CallFunction",
 					"title": "Clear and Invalidate Timer by Handle",
@@ -4377,7 +4563,7 @@
 					"guid": "57218924451f5323107fbbb2798e8095",
 					"class": "K2Node_VariableGet",
 					"title": "Get Story",
-					"x": 1744,
+					"x": 2240,
 					"y": 112,
 					"comment": null,
 					"pins": [
@@ -4791,9 +4977,7 @@
 							"direction": "output",
 							"type": "exec",
 							"defaultValue": null,
-							"links": [
-								"b0fdae36435a944ec8b23f84d33c598a:i:execute"
-							]
+							"links": []
 						},
 						{
 							"id": "631e62a44134d4ae56875f830266ea9b:i:self",
@@ -4988,7 +5172,7 @@
 					"guid": "6a7de109431d4ea0b4c962a9061eb421",
 					"class": "K2Node_VariableGet",
 					"title": "Get DialogueTextBox",
-					"x": 2208,
+					"x": 2704,
 					"y": 144,
 					"comment": null,
 					"pins": [
@@ -5193,7 +5377,7 @@
 							"type": "exec",
 							"defaultValue": null,
 							"links": [
-								"2c1ab04f497df3083ce29683577b99ae:i:execute"
+								"7a716cd4468554e54af05eb2d82ada99:i:execute"
 							]
 						},
 						{
@@ -5240,7 +5424,9 @@
 							"direction": "input",
 							"type": "exec",
 							"defaultValue": null,
-							"links": []
+							"links": [
+								"7a5941d94a000e2554ec888c21d11f59:o:then"
+							]
 						},
 						{
 							"id": "7a716cd4468554e54af05eb2d82ada99:i:Condition",
@@ -5980,7 +6166,7 @@
 					"guid": "a9ea30ab420b69bc8d8f6280c1c36ddb",
 					"class": "K2Node_CallFunction",
 					"title": "Set Timer by Event",
-					"x": 1920,
+					"x": 2416,
 					"y": -400,
 					"comment": null,
 					"pins": [
@@ -5991,8 +6177,7 @@
 							"type": "exec",
 							"defaultValue": null,
 							"links": [
-								"7a716cd4468554e54af05eb2d82ada99:o:else",
-								"b0fdae36435a944ec8b23f84d33c598a:o:else"
+								"7a716cd4468554e54af05eb2d82ada99:o:else"
 							]
 						},
 						{
@@ -6078,58 +6263,10 @@
 					]
 				},
 				{
-					"guid": "b0fdae36435a944ec8b23f84d33c598a",
-					"class": "K2Node_IfThenElse",
-					"title": "Branch",
-					"x": 816,
-					"y": -944,
-					"comment": null,
-					"pins": [
-						{
-							"id": "b0fdae36435a944ec8b23f84d33c598a:i:execute",
-							"name": "execute",
-							"direction": "input",
-							"type": "exec",
-							"defaultValue": null,
-							"links": [
-								"631e62a44134d4ae56875f830266ea9b:o:then"
-							]
-						},
-						{
-							"id": "b0fdae36435a944ec8b23f84d33c598a:i:Condition",
-							"name": "Condition",
-							"direction": "input",
-							"type": "bool",
-							"defaultValue": null,
-							"links": [
-								"e256845c49c1cf67a923e49a11e3675f:o:ReturnValue"
-							]
-						},
-						{
-							"id": "b0fdae36435a944ec8b23f84d33c598a:o:then",
-							"name": "then",
-							"direction": "output",
-							"type": "exec",
-							"defaultValue": null,
-							"links": []
-						},
-						{
-							"id": "b0fdae36435a944ec8b23f84d33c598a:o:else",
-							"name": "else",
-							"direction": "output",
-							"type": "exec",
-							"defaultValue": null,
-							"links": [
-								"a9ea30ab420b69bc8d8f6280c1c36ddb:i:execute"
-							]
-						}
-					]
-				},
-				{
 					"guid": "b251238a4294ff97142f9ab2495a6657",
 					"class": "K2Node_CallFunction",
 					"title": "Custom Continue If You Can",
-					"x": 1888,
+					"x": 2384,
 					"y": -48,
 					"comment": null,
 					"pins": [
@@ -6431,6 +6568,60 @@
 					]
 				},
 				{
+					"guid": "c677698d4fa08fe1f120d689bc7c6f29",
+					"class": "K2Node_VariableSet",
+					"title": "Set Type Writer Finished",
+					"x": 736,
+					"y": -336,
+					"comment": null,
+					"pins": [
+						{
+							"id": "c677698d4fa08fe1f120d689bc7c6f29:i:execute",
+							"name": "execute",
+							"direction": "input",
+							"type": "exec",
+							"defaultValue": null,
+							"links": [
+								"2c1ab04f497df3083ce29683577b99ae:o:then"
+							]
+						},
+						{
+							"id": "c677698d4fa08fe1f120d689bc7c6f29:o:then",
+							"name": "then",
+							"direction": "output",
+							"type": "exec",
+							"defaultValue": null,
+							"links": []
+						},
+						{
+							"id": "c677698d4fa08fe1f120d689bc7c6f29:i:Type Writer Finished",
+							"name": "Type Writer Finished",
+							"direction": "input",
+							"type": "bool",
+							"defaultValue": "false",
+							"links": []
+						},
+						{
+							"id": "c677698d4fa08fe1f120d689bc7c6f29:o:Output_Get",
+							"name": "Output_Get",
+							"direction": "output",
+							"type": "bool",
+							"defaultValue": "false",
+							"links": []
+						},
+						{
+							"id": "c677698d4fa08fe1f120d689bc7c6f29:i:self",
+							"name": "self",
+							"direction": "input",
+							"type": "object:/Game/ProjectAtlantis/UI/WBP_DialogueBox.WBP_DialogueBox_C",
+							"defaultValue": null,
+							"links": [
+								"55581c404d23ff5adb0d8c8ef56dca1c:o:DialogueTextBox"
+							]
+						}
+					]
+				},
+				{
 					"guid": "cf5845b74813279adac59bab467d8f26",
 					"class": "K2Node_VariableGet",
 					"title": "Get TrustDisplay",
@@ -6583,40 +6774,10 @@
 					]
 				},
 				{
-					"guid": "e256845c49c1cf67a923e49a11e3675f",
-					"class": "K2Node_CallFunction",
-					"title": "HasChoices",
-					"x": 528,
-					"y": -928,
-					"comment": null,
-					"pins": [
-						{
-							"id": "e256845c49c1cf67a923e49a11e3675f:i:self",
-							"name": "self",
-							"direction": "input",
-							"type": "object:/Script/Inkpot.InkpotStory",
-							"defaultValue": null,
-							"links": [
-								"f8f71b3745105bbbec95edb4ce4b2e1a:o:Story"
-							]
-						},
-						{
-							"id": "e256845c49c1cf67a923e49a11e3675f:o:ReturnValue",
-							"name": "ReturnValue",
-							"direction": "output",
-							"type": "bool",
-							"defaultValue": null,
-							"links": [
-								"b0fdae36435a944ec8b23f84d33c598a:i:Condition"
-							]
-						}
-					]
-				},
-				{
 					"guid": "e58d6473406a7e6009992c9d26cd9cfe",
 					"class": "K2Node_CustomEvent",
 					"title": "OnTimerExprired",
-					"x": 1680,
+					"x": 2176,
 					"y": -160,
 					"comment": null,
 					"pins": [
@@ -6646,7 +6807,7 @@
 					"guid": "e72789374432021fd16d8687036afc2a",
 					"class": "K2Node_CommutativeAssociativeBinaryOperator",
 					"title": "Max (Float)",
-					"x": 1440,
+					"x": 1936,
 					"y": -272,
 					"comment": "Sets a min line length for lines with no tag",
 					"pins": [
@@ -6673,7 +6834,7 @@
 							"name": "B",
 							"direction": "input",
 							"type": "real:double",
-							"defaultValue": "4.000000",
+							"defaultValue": "2.000000",
 							"links": []
 						},
 						{
@@ -6975,8 +7136,7 @@
 							"type": "object:/Script/Inkpot.InkpotStory",
 							"defaultValue": null,
 							"links": [
-								"631e62a44134d4ae56875f830266ea9b:i:Story",
-								"e256845c49c1cf67a923e49a11e3675f:i:self"
+								"631e62a44134d4ae56875f830266ea9b:i:Story"
 							]
 						}
 					]
@@ -7058,7 +7218,7 @@
 				{
 					"guid": "3ec479494671ec3fa9a7e3ac786cfde8",
 					"text": "Wait some time, then continue the story",
-					"x": 704,
+					"x": 1200,
 					"y": -448,
 					"width": 2320,
 					"height": 688
@@ -7082,7 +7242,7 @@
 				{
 					"guid": "752cbd16443540737cddbda6979e44c2",
 					"text": "If the ink line has a \"Linetime: X.X\" tag, pull it in and use it for the timer",
-					"x": 784,
+					"x": 1280,
 					"y": -384,
 					"width": 896,
 					"height": 224
@@ -7100,7 +7260,7 @@
 					"text": "Choice made, continue the story",
 					"x": -327,
 					"y": -427,
-					"width": 944,
+					"width": 1328,
 					"height": 240
 				},
 				{
@@ -7138,7 +7298,7 @@
 				{
 					"guid": "ee6137c8426c2f1713b2d1bc6dce4c96",
 					"text": "If we're out of lines to show, blank the text box and collapse it",
-					"x": 2160,
+					"x": 2656,
 					"y": -96,
 					"width": 848,
 					"height": 320
