@@ -276,6 +276,55 @@ bool UDiscoverySubsystem::HasInformation(
 		State->AcquiredInformationIds.Contains(InformationId);
 }
 
+bool UDiscoverySubsystem::HasAcquiredFromSource(
+	const FDiscoveryReference& Reference,
+	EDiscoverySourceType SourceType,
+	FName SourceId) const
+{
+	if (!DiscoveryTable ||
+		Reference.Discovery.DataTable != DiscoveryTable ||
+		Reference.Discovery.RowName.IsNone() ||
+		SourceId.IsNone())
+	{
+		return false;
+	}
+
+	const FDiscoveryState* State =
+		AcquiredDiscoveries.Find(Reference.Discovery.RowName);
+
+	if (!State)
+	{
+		return false;
+	}
+
+	for (const FDiscoveryAcquisition& Acquisition : State->Acquisitions)
+	{
+		if (Acquisition.SourceType != SourceType ||
+			Acquisition.SourceId != SourceId)
+		{
+			continue;
+		}
+
+		bool bHasAllInformation = true;
+
+		for (const FName InformationId : Reference.InformationIds)
+		{
+			if (!Acquisition.InformationIds.Contains(InformationId))
+			{
+				bHasAllInformation = false;
+				break;
+			}
+		}
+
+		if (bHasAllInformation)
+		{
+			return true;
+		}
+	}
+
+	return false;
+}
+
 bool UDiscoverySubsystem::GetDiscoveryState(
 	FName DiscoveryId,
 	FDiscoveryState& OutState) const

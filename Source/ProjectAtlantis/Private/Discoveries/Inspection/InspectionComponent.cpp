@@ -1,6 +1,6 @@
 // Copyright (c) 2026 ASGC
 
-#include "Discoveries/Inspection/InspectDiscoveryComponent.h"
+#include "Discoveries/Inspection/InspectionComponent.h"
 #include "Discoveries/Inspection/InspectableComponent.h"
 #include "Discoveries/Inspection/InspectorComponent.h"
 #include "Discoveries/Inspection/InspectPartComponent.h"
@@ -9,16 +9,16 @@
 #include "GameFramework/Pawn.h"
 #include "GameFramework/PlayerController.h"
 
-DEFINE_LOG_CATEGORY_STATIC(LogAtlantisInspectDiscovery, Log, All);
+DEFINE_LOG_CATEGORY_STATIC(LogAtlantisInspection, Log, All);
 
-UAtlantisInspectDiscoveryComponent::UAtlantisInspectDiscoveryComponent()
+UAtlantisInspectionComponent::UAtlantisInspectionComponent()
 {
 	// Only switched on while easing
 	PrimaryComponentTick.bCanEverTick = true;
 	PrimaryComponentTick.bStartWithTickEnabled = false;
 }
 
-void UAtlantisInspectDiscoveryComponent::BeginPlay()
+void UAtlantisInspectionComponent::BeginPlay()
 {
 	Super::BeginPlay();
 
@@ -26,24 +26,24 @@ void UAtlantisInspectDiscoveryComponent::BeginPlay()
 	UAtlantisInspectPartFocusComponent* Focus = GetOwner()->FindComponentByClass<UAtlantisInspectPartFocusComponent>();
 	if (!Inspector || !Focus)
 	{
-		UE_LOG(LogAtlantisInspectDiscovery, Warning,
-			TEXT("%s on %s: needs an Atlantis Inspector and an Atlantis Inspect Part Focus on this actor, so nothing can be discovered."),
+		UE_LOG(LogAtlantisInspection, Warning,
+			TEXT("%s on %s: needs an Atlantis Inspector and an Atlantis Inspect Part Focus on this actor, which are required for inspection"),
 			*GetName(), *GetNameSafe(GetOwner()));
 		return;
 	}
 
-	Inspector->OnInspectStarted.AddDynamic(this, &UAtlantisInspectDiscoveryComponent::HandleInspectStarted);
-	Inspector->OnInspectEnded.AddDynamic(this, &UAtlantisInspectDiscoveryComponent::HandleInspectEnded);
+	Inspector->OnInspectStarted.AddDynamic(this, &UAtlantisInspectionComponent::HandleInspectStarted);
+	Inspector->OnInspectEnded.AddDynamic(this, &UAtlantisInspectionComponent::HandleInspectEnded);
 	BoundInspector = Inspector;
 	PartFocus = Focus;
 }
 
-void UAtlantisInspectDiscoveryComponent::EndPlay(const EEndPlayReason::Type EndPlayReason)
+void UAtlantisInspectionComponent::EndPlay(const EEndPlayReason::Type EndPlayReason)
 {
 	if (UAtlantisInspectorComponent* Inspector = BoundInspector.Get())
 	{
-		Inspector->OnInspectStarted.RemoveDynamic(this, &UAtlantisInspectDiscoveryComponent::HandleInspectStarted);
-		Inspector->OnInspectEnded.RemoveDynamic(this, &UAtlantisInspectDiscoveryComponent::HandleInspectEnded);
+		Inspector->OnInspectStarted.RemoveDynamic(this, &UAtlantisInspectionComponent::HandleInspectStarted);
+		Inspector->OnInspectEnded.RemoveDynamic(this, &UAtlantisInspectionComponent::HandleInspectEnded);
 	}
 	HandleInspectEnded(nullptr);
 	BoundInspector.Reset();
@@ -52,25 +52,25 @@ void UAtlantisInspectDiscoveryComponent::EndPlay(const EEndPlayReason::Type EndP
 	Super::EndPlay(EndPlayReason);
 }
 
-void UAtlantisInspectDiscoveryComponent::HandleInspectStarted(UAtlantisInspectableComponent* Inspectable)
+void UAtlantisInspectionComponent::HandleInspectStarted(UAtlantisInspectableComponent* Inspectable)
 {
 	if (!UnderstandAction)
 	{
-		UE_LOG(LogAtlantisInspectDiscovery, Warning, TEXT("%s on %s: UnderstandAction not set, parts can't be discovered."),
+		UE_LOG(LogAtlantisInspection, Warning, TEXT("%s on %s: UnderstandAction not set, inspection cannot start"),
 			*GetName(), *GetNameSafe(GetOwner()));
 		return;
 	}
-	PushDiscoveryInput();
+	PushInspectionInput();
 }
 
-void UAtlantisInspectDiscoveryComponent::HandleInspectEnded(UAtlantisInspectableComponent* Inspectable)
+void UAtlantisInspectionComponent::HandleInspectEnded(UAtlantisInspectableComponent* Inspectable)
 {
 	// No easing back: the Inspector is putting the object away anyway
 	Finish();
-	PopDiscoveryInput();
+	PopInspectionInput();
 }
 
-void UAtlantisInspectDiscoveryComponent::PushDiscoveryInput()
+void UAtlantisInspectionComponent::PushInspectionInput()
 {
 	const APawn* Pawn = Cast<APawn>(GetOwner());
 	APlayerController* PlayerController = Pawn ? Pawn->GetController<APlayerController>() : nullptr;
@@ -79,28 +79,28 @@ void UAtlantisInspectDiscoveryComponent::PushDiscoveryInput()
 		return;
 	}
 
-	DiscoveryInputComponent = NewObject<UEnhancedInputComponent>(PlayerController, UEnhancedInputComponent::StaticClass(), NAME_None, RF_Transient);
-	DiscoveryInputComponent->BindAction(UnderstandAction, ETriggerEvent::Started, this, &UAtlantisInspectDiscoveryComponent::HandleUnderstandStarted);
-	DiscoveryInputComponent->BindAction(UnderstandAction, ETriggerEvent::Completed, this, &UAtlantisInspectDiscoveryComponent::HandleUnderstandReleased);
-	DiscoveryInputComponent->BindAction(UnderstandAction, ETriggerEvent::Canceled, this, &UAtlantisInspectDiscoveryComponent::HandleUnderstandReleased);
-	PlayerController->PushInputComponent(DiscoveryInputComponent);
+	InspectionInputComponent = NewObject<UEnhancedInputComponent>(PlayerController, UEnhancedInputComponent::StaticClass(), NAME_None, RF_Transient);
+	InspectionInputComponent->BindAction(UnderstandAction, ETriggerEvent::Started, this, &UAtlantisInspectionComponent::HandleUnderstandStarted);
+	InspectionInputComponent->BindAction(UnderstandAction, ETriggerEvent::Completed, this, &UAtlantisInspectionComponent::HandleUnderstandReleased);
+	InspectionInputComponent->BindAction(UnderstandAction, ETriggerEvent::Canceled, this, &UAtlantisInspectionComponent::HandleUnderstandReleased);
+	PlayerController->PushInputComponent(InspectionInputComponent);
 	InputPlayerController = PlayerController;
 }
 
-void UAtlantisInspectDiscoveryComponent::PopDiscoveryInput()
+void UAtlantisInspectionComponent::PopInspectionInput()
 {
 	if (APlayerController* PlayerController = InputPlayerController.Get())
 	{
-		if (DiscoveryInputComponent)
+		if (InspectionInputComponent)
 		{
-			PlayerController->PopInputComponent(DiscoveryInputComponent);
+			PlayerController->PopInputComponent(InspectionInputComponent);
 		}
 	}
-	DiscoveryInputComponent = nullptr;
+	InspectionInputComponent = nullptr;
 	InputPlayerController.Reset();
 }
 
-void UAtlantisInspectDiscoveryComponent::HandleUnderstandStarted()
+void UAtlantisInspectionComponent::HandleUnderstandStarted()
 {
 	UAtlantisInspectorComponent* Inspector = BoundInspector.Get();
 	const UAtlantisInspectPartFocusComponent* Focus = PartFocus.Get();
@@ -112,7 +112,7 @@ void UAtlantisInspectDiscoveryComponent::HandleUnderstandStarted()
 
 	if (HoldDuration <= 0.f || EaseOutDuration <= 0.f)
 	{
-		UE_LOG(LogAtlantisInspectDiscovery, Warning, TEXT("%s on %s: HoldDuration or EaseOutDuration not set, can't discover."),
+		UE_LOG(LogAtlantisInspection, Warning, TEXT("%s on %s: HoldDuration or EaseOutDuration not set, inspection cannot start"),
 			*GetName(), *GetNameSafe(GetOwner()));
 		return;
 	}
@@ -125,7 +125,7 @@ void UAtlantisInspectDiscoveryComponent::HandleUnderstandStarted()
 	const FVector ToPart = (Focused->GetComponentLocation() - Center).GetSafeNormal();
 	const FVector ToCamera = (Inspector->GetInspectView().GetLocation() - Center).GetSafeNormal();
 	ToRotation = FQuat::FindBetweenNormals(ToPart, ToCamera) * FromRotation;
-	ToZoomScale = FMath::Max(DiscoveryZoomScale, Inspector->MinZoomScale);
+	ToZoomScale = FMath::Max(InspectionZoomScale, Inspector->MinZoomScale);
 
 	Part = Focused;
 	Phase = EPhase::EasingIn;
@@ -134,7 +134,7 @@ void UAtlantisInspectDiscoveryComponent::HandleUnderstandStarted()
 	SetComponentTickEnabled(true);
 }
 
-void UAtlantisInspectDiscoveryComponent::HandleUnderstandReleased()
+void UAtlantisInspectionComponent::HandleUnderstandReleased()
 {
 	if (Phase == EPhase::EasingIn)
 	{
@@ -142,7 +142,7 @@ void UAtlantisInspectDiscoveryComponent::HandleUnderstandReleased()
 	}
 }
 
-void UAtlantisInspectDiscoveryComponent::TickComponent(float DeltaTime, ELevelTick TickType, FActorComponentTickFunction* ThisTickFunction)
+void UAtlantisInspectionComponent::TickComponent(float DeltaTime, ELevelTick TickType, FActorComponentTickFunction* ThisTickFunction)
 {
 	Super::TickComponent(DeltaTime, TickType, ThisTickFunction);
 
@@ -151,13 +151,13 @@ void UAtlantisInspectDiscoveryComponent::TickComponent(float DeltaTime, ELevelTi
 
 	if (Phase == EPhase::EasingIn)
 	{
-		// The close-up follows the hold, so it lands exactly when the part is discovered
+		// The close-up follows the hold, so it lands exactly when inspection completes
 		HoldTime += RealDeltaTime;
 		EaseAlpha = FMath::Min(HoldTime / HoldDuration, 1.f);
 		ApplyEasedPose();
 		if (HoldTime >= HoldDuration)
 		{
-			Discover();
+			CompleteFocusedInspection();
 		}
 	}
 	else if (Phase == EPhase::EasingOut)
@@ -171,31 +171,31 @@ void UAtlantisInspectDiscoveryComponent::TickComponent(float DeltaTime, ELevelTi
 	}
 }
 
-void UAtlantisInspectDiscoveryComponent::ApplyEasedPose() const
+void UAtlantisInspectionComponent::ApplyEasedPose() const
 {
 	if (UAtlantisInspectorComponent* Inspector = BoundInspector.Get())
 	{
-		const float Alpha = GetDiscoveryProgress();
+		const float Alpha = GetInspectionProgress();
 		Inspector->SetPoseOverride(FQuat::Slerp(FromRotation, ToRotation, Alpha), FMath::Lerp(FromZoomScale, ToZoomScale, Alpha));
 	}
 }
 
-void UAtlantisInspectDiscoveryComponent::Discover()
+void UAtlantisInspectionComponent::CompleteFocusedInspection()
 {
 	Phase = EPhase::EasingOut;
-	UAtlantisInspectPartComponent* Discovered = Part.Get();
-	if (!Discovered)
+	UAtlantisInspectPartComponent* InspectedPart = Part.Get();
+	if (!InspectedPart)
 	{
 		return;
 	}
 
-	UE_LOG(LogAtlantisInspectDiscovery, Log, TEXT("Discovered part: %s on %s"),
-		*GetNameSafe(Discovered), *GetNameSafe(Discovered->GetOwner()));
-	Discovered->MarkDiscovered();
-	OnPartDiscovered.Broadcast(Discovered);
+	UE_LOG(LogAtlantisInspection, Log, TEXT("Completed inspection of %s on %s"),
+		*GetNameSafe(InspectedPart), *GetNameSafe(InspectedPart->GetOwner()));
+	InspectedPart->CompleteInspection();
+	OnPartInspectionCompleted.Broadcast(InspectedPart);
 }
 
-void UAtlantisInspectDiscoveryComponent::Finish()
+void UAtlantisInspectionComponent::Finish()
 {
 	if (Phase == EPhase::Idle)
 	{
@@ -213,7 +213,7 @@ void UAtlantisInspectDiscoveryComponent::Finish()
 	}
 }
 
-float UAtlantisInspectDiscoveryComponent::GetDiscoveryProgress() const
+float UAtlantisInspectionComponent::GetInspectionProgress() const
 {
 	return FMath::SmoothStep(0.f, 1.f, EaseAlpha);
 }

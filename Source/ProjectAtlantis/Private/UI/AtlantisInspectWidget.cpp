@@ -3,7 +3,7 @@
 #include "UI/AtlantisInspectWidget.h"
 #include "Discoveries/Inspection/InspectorComponent.h"
 #include "Discoveries/Inspection/InspectPartFocusComponent.h"
-#include "Discoveries/Inspection/InspectDiscoveryComponent.h"
+#include "Discoveries/Inspection/InspectionComponent.h"
 #include "GameFramework/Actor.h"
 
 void UAtlantisInspectWidget::StartInspect(UAtlantisInspectorComponent* InInspector, UAtlantisInspectableComponent* Inspectable)
@@ -12,7 +12,7 @@ void UAtlantisInspectWidget::StartInspect(UAtlantisInspectorComponent* InInspect
 	OnInspectStarted(Inspectable);
 
 	const AActor* Player = InInspector ? InInspector->GetOwner() : nullptr;
-	Discovery = Player ? Player->FindComponentByClass<UAtlantisInspectDiscoveryComponent>() : nullptr;
+	InspectionComponent = Player ? Player->FindComponentByClass<UAtlantisInspectionComponent>() : nullptr;
 
 	UAtlantisInspectPartFocusComponent* Focus = Player ? Player->FindComponentByClass<UAtlantisInspectPartFocusComponent>() : nullptr;
 	if (Focus)
@@ -35,7 +35,7 @@ void UAtlantisInspectWidget::EndInspect(UAtlantisInspectableComponent* Inspectab
 		Focus->OnPartFocusChanged.RemoveDynamic(this, &UAtlantisInspectWidget::HandlePartFocusChanged);
 	}
 	PartFocus.Reset();
-	Discovery.Reset();
+	InspectionComponent.Reset();
 
 	OnInspectEnded(Inspectable);
 	Inspector.Reset();
@@ -47,10 +47,10 @@ bool UAtlantisInspectWidget::GetFocusedPartScreenPosition(FVector2D& ScreenPosit
 	return Focus && Focus->GetFocusedPartScreenPosition(ScreenPosition);
 }
 
-float UAtlantisInspectWidget::GetDiscoveryProgress() const
+float UAtlantisInspectWidget::GetInspectionProgress() const
 {
-	const UAtlantisInspectDiscoveryComponent* Found = Discovery.Get();
-	return Found ? Found->GetDiscoveryProgress() : 0.f;
+	const UAtlantisInspectionComponent* Inspection = InspectionComponent.Get();
+	return Inspection ? Inspection->GetInspectionProgress() : 0.f;
 }
 
 void UAtlantisInspectWidget::HandlePartFocusChanged(UAtlantisInspectPartComponent* NewPart, UAtlantisInspectPartComponent* OldPart)

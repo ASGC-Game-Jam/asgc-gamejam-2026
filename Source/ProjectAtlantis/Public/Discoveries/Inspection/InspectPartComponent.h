@@ -4,6 +4,7 @@
 
 #include "CoreMinimal.h"
 #include "Components/SceneComponent.h"
+#include "Discoveries/DiscoveryTypes.h"
 #include "InspectPartComponent.generated.h"
 
 class UAtlantisInspectPartComponent;
@@ -16,36 +17,45 @@ class PROJECTATLANTIS_API UAtlantisInspectPartComponent : public USceneComponent
 	GENERATED_BODY()
 
 public:
-	UFUNCTION(BlueprintPure, Category = "Atlantis|Discoveries|Inspection")
+	UFUNCTION(BlueprintPure, Category = "Atlantis|Inspection")
 	bool IsPartEnabled() const { return bPartEnabled; }
-	
-	UFUNCTION(BlueprintCallable, Category = "Atlantis|Discoveries|Inspection")
+
+	UFUNCTION(BlueprintCallable, Category = "Atlantis|Inspection")
 	void SetPartEnabled(bool bEnabled);
 
-	UFUNCTION(BlueprintPure, Category = "Atlantis|Discoveries|Inspection")
-	bool IsDiscovered() const { return bDiscovered; }
+	/// Whether inspection of this part is complete
+	UFUNCTION(BlueprintPure, Category = "Atlantis|Inspection")
+	bool IsInspectionComplete() const;
 
-	/** Enabled and not discovered yet */
-	UFUNCTION(BlueprintPure, Category = "Atlantis|Discoveries|Inspection")
-	bool CanBeFocused() const { return bPartEnabled && !bDiscovered; }
+	/// Whether the part is enabled and its inspection is incomplete
+	UFUNCTION(BlueprintPure, Category = "Atlantis|Inspection")
+	bool CanBeFocused() const { return bPartEnabled && !IsInspectionComplete(); }
 
-	/** Called by the Atlantis Inspect Discovery when the player finishes the discovery*/
-	void MarkDiscovered();
+	/// Called when the player completes inspection of the part
+	void CompleteInspection();
 
-	/** The player found this part */
-	UPROPERTY(BlueprintAssignable, Category = "Atlantis|Discoveries|Inspection")
-	FOnAtlantisInspectPartEvent OnDiscovered;
+	/// Broadcast when inspection of this part completes
+	UPROPERTY(BlueprintAssignable, Category = "Atlantis|Inspection")
+	FOnAtlantisInspectPartEvent OnInspectionCompleted;
 
-	/** Enabled or discovered changed, so whether it can be focused may have too */
-	UPROPERTY(BlueprintAssignable, Category = "Atlantis|Discoveries|Inspection")
+	/// Broadcast when the enabled state changes or inspection completes
+	UPROPERTY(BlueprintAssignable, Category = "Atlantis|Inspection")
 	FOnAtlantisInspectPartEvent OnFocusableChanged;
 
 protected:
-	/** Whether the part starts focusable. Can be changed at runtime with SetPartEnabled */
-	UPROPERTY(EditAnywhere, Category = "Atlantis|Discoveries|Inspection", meta = (DisplayName = "Enabled"))
+	/// Whether the part starts focusable. Can be changed at runtime with SetPartEnabled
+	UPROPERTY(EditAnywhere, Category = "Atlantis|Inspection", meta = (DisplayName = "Enabled"))
 	bool bPartEnabled = true;
 
+	/// Knowledge acquired by inspecting this part
+	UPROPERTY(EditAnywhere, BlueprintReadOnly, Category = "Atlantis|Inspection")
+	FDiscoveryReference DiscoveryReference;
+
+	/// Stable identifier for this inspection source
+	UPROPERTY(EditAnywhere, BlueprintReadOnly, Category = "Atlantis|Inspection")
+	FName DiscoverySourceId = NAME_None;
+
 private:
-	/** TEMP */
-	bool bDiscovered = false;
+	/// Local completion state used by unconfigured parts
+	bool bInspectionComplete = false;
 };
