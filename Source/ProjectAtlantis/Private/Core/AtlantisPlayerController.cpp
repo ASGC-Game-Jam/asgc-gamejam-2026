@@ -141,7 +141,7 @@ void AAtlantisPlayerController::EndPlay(const EEndPlayReason::Type EndPlayReason
 // separately, that often only surfaces on a clean or CI build. Keep names here file-specific.
 namespace
 {
-	/** Every context is applied at the same priority, matching the Blueprint this replaced. */
+	/** Priority for contexts added without one, matching the Blueprint this replaced. */
 	constexpr int32 ControlMappingPriority = 0;
 
 	/**
@@ -336,7 +336,7 @@ bool AAtlantisPlayerController::ShouldUseTouchControls() const
 	return bIsMobilePlatform || bForceTouchControls;
 }
 
-void AAtlantisPlayerController::AddControls(UInputMappingContext* NewControlMappingContext)
+void AAtlantisPlayerController::AddControls(UInputMappingContext* NewControlMappingContext, int32 Priority)
 {
 	if (!NewControlMappingContext)
 	{
@@ -344,6 +344,7 @@ void AAtlantisPlayerController::AddControls(UInputMappingContext* NewControlMapp
 	}
 
 	CurrentMappingContexts.Add(NewControlMappingContext);
+	ControlPriorities.Add(NewControlMappingContext, Priority);
 	OnControlsChanged.Broadcast();
 
 	if (!bControlsEnabled)
@@ -353,7 +354,7 @@ void AAtlantisPlayerController::AddControls(UInputMappingContext* NewControlMapp
 
 	if (UEnhancedInputLocalPlayerSubsystem* Subsystem = GetEnhancedInputSubsystem())
 	{
-		Subsystem->AddMappingContext(NewControlMappingContext, ControlMappingPriority, MakeControlOptions());
+		Subsystem->AddMappingContext(NewControlMappingContext, Priority, MakeControlOptions());
 	}
 }
 
@@ -420,7 +421,8 @@ void AAtlantisPlayerController::EstablishMappingContexts()
 	{
 		if (MappingContext)
 		{
-			Subsystem->AddMappingContext(MappingContext, ControlMappingPriority, Options);
+			const int32* Priority = ControlPriorities.Find(MappingContext);
+			Subsystem->AddMappingContext(MappingContext, Priority ? *Priority : ControlMappingPriority, Options);
 		}
 	}
 }
@@ -478,7 +480,8 @@ void AAtlantisPlayerController::UnrestrictControls(FName Requester, UInputMappin
 
 	if (Restrictions->IsEmpty())
 	{
-		AddControls(MappingContext);
+		const int32* Priority = ControlPriorities.Find(MappingContext);
+		AddControls(MappingContext, Priority ? *Priority : ControlMappingPriority);
 		InputRestrictions.Remove(MappingContext);
 	}
 }

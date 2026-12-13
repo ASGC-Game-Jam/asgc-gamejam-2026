@@ -39,13 +39,15 @@ struct FAtlantisDetectionTuning
 };
 
 /**
- * Everything that changes how fast a player is detected. Only distance today; light, movement, noise etc. become
- * extra fields here (seam S5) without touching the callers.
+ * Everything that changes how fast a player is detected. Distance and stance today; light, movement, noise etc.
+ * become extra fields here (seam S5) without touching the callers.
  */
 struct FAtlantisDetectionFactors
 {
 	/** 3D distance between enemy and player, in cm. */
 	float Distance = 0.f;
+	/** Scales the fill rate for the player's stance (1 = standing; the detection component sets the crouched value). */
+	float StanceMultiplier = 1.f;
 };
 
 /** Memory for one search: where it started and which sweep points were already checked. */

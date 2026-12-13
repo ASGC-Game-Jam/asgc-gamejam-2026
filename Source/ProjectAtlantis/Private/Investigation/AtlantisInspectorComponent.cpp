@@ -2,16 +2,10 @@
 
 #include "Investigation/AtlantisInspectorComponent.h"
 #include "Investigation/AtlantisInspectableComponent.h"
-#include "Interaction/AtlantisInteractorComponent.h"
-#include "Camera/PlayerCameraManager.h"
-#include "Components/PrimitiveComponent.h"
-#include "EnhancedInputComponent.h"
-#include "InputActionValue.h"
-#include "EnhancedInputSubsystems.h"
+#include "Investigation/InspectStage.h"
+#include "Controls/ViewControls.h"
 #include "GameFramework/Pawn.h"
 #include "GameFramework/PlayerController.h"
-#include "GameFramework/WorldSettings.h"
-#include "Kismet/GameplayStatics.h"
 
 DEFINE_LOG_CATEGORY_STATIC(LogAtlantisInspector, Log, All);
 
@@ -58,12 +52,21 @@ bool UAtlantisInspectorComponent::BeginInspect(UAtlantisInspectableComponent* In
 		return false;
 	}
 
+	// Move the object into view
+
 	InspectedObject = Inspectable;
 	bInspecting = true;
 
-	MoveObjectIntoView(Object, *Inspectable, *PlayerController);
-	PushInspectInput(PlayerController);
-	FreezeWorld();
+	Stage = NewObject<UAtlantisInspectStage>(this);
+	Stage->Place(*Object, *Inspectable, *PlayerController, ScreenFillFraction, ScreenOffset);
+
+	// Take over input and freeze the world, then route the player's turning and zooming to the object
+
+	Controls = NewObject<UAtlantisViewControls>(this);
+	Controls->OnCloseRequested.AddUObject(this, &UAtlantisInspectorComponent::HandleCloseRequested);
+	Controls->OnRotated.AddUObject(this, &UAtlantisInspectorComponent::HandleRotated);
+	Controls->OnZoomed.AddUObject(this, &UAtlantisInspectorComponent::HandleZoomed);
+	Controls->Open(*PlayerController, MakeControlSettings());
 
 	UE_LOG(LogAtlantisInspector, Log, TEXT("Inspecting %s (\"%s\")"),
 		*GetNameSafe(Inspectable->GetOwner()), *Inspectable->DisplayName.ToString());
@@ -79,16 +82,24 @@ void UAtlantisInspectorComponent::EndInspect()
 	}
 
 	// First, while everything is still in place, so listeners can clean up what they added
+
 	OnInspectEnded.Broadcast(InspectedObject.Get());
 
-	PopInspectInput();
-	RestoreObject();
-	UnfreezeWorld();
+	if (Controls)
+	{
+		Controls->Close();
+		Controls = nullptr;
+	}
+
+	if (Stage)
+	{
+		Stage->Restore();
+		Stage = nullptr;
+	}
 
 	UE_LOG(LogAtlantisInspector, Log, TEXT("Stopped inspecting %s"), *GetNameSafe(InspectedObject.IsValid() ? InspectedObject->GetOwner() : nullptr));
 	InspectedObject.Reset();
 	bInspecting = false;
-	bHasPoseOverride = false;
 }
 
 void UAtlantisInspectorComponent::EndPlay(const EEndPlayReason::Type EndPlayReason)
@@ -97,224 +108,110 @@ void UAtlantisInspectorComponent::EndPlay(const EEndPlayReason::Type EndPlayReas
 	Super::EndPlay(EndPlayReason);
 }
 
-APlayerController* UAtlantisInspectorComponent::GetPlayerController() const
+// Queries
+
+FTransform UAtlantisInspectorComponent::GetInspectView() const
 {
-	const APawn* Pawn = Cast<APawn>(GetOwner());
-	return Pawn ? Cast<APlayerController>(Pawn->GetController()) : nullptr;
+	return Stage ? Stage->GetView() : FTransform::Identity;
 }
 
-void UAtlantisInspectorComponent::PushInspectInput(APlayerController* PlayerController)
+float UAtlantisInspectorComponent::GetInspectedObjectDistance() const
 {
-	InspectInputComponent = NewObject<UEnhancedInputComponent>(PlayerController, UEnhancedInputComponent::StaticClass(), NAME_None, RF_Transient);
-	InspectInputComponent->bBlockInput = true;
-	InspectInputComponent->BindAction(CloseAction, ETriggerEvent::Started, this, &UAtlantisInspectorComponent::HandleCloseInput);
-	if (RotateHoldAction && RotateAction)
-	{
-		InspectInputComponent->BindAction(RotateHoldAction, ETriggerEvent::Started, this, &UAtlantisInspectorComponent::HandleRotateHoldStarted);
-		InspectInputComponent->BindAction(RotateHoldAction, ETriggerEvent::Completed, this, &UAtlantisInspectorComponent::HandleRotateHoldCompleted);
-		InspectInputComponent->BindAction(RotateAction, ETriggerEvent::Triggered, this, &UAtlantisInspectorComponent::HandleRotate);
-	}
-	if (ZoomAction)
-	{
-		InspectInputComponent->BindAction(ZoomAction, ETriggerEvent::Triggered, this, &UAtlantisInspectorComponent::HandleZoom);
-	}
-	PlayerController->PushInputComponent(InspectInputComponent);
-	InputPlayerController = PlayerController;
-	bRotateHeld = false;
-
-	if (UEnhancedInputLocalPlayerSubsystem* Subsystem = ULocalPlayer::GetSubsystem<UEnhancedInputLocalPlayerSubsystem>(PlayerController->GetLocalPlayer()))
-	{
-		Subsystem->AddMappingContext(InspectMappingContext, InspectMappingPriority);
-	}
+	return Stage ? Stage->GetObjectDistance() : 0.f;
 }
 
-void UAtlantisInspectorComponent::PopInspectInput()
+FVector UAtlantisInspectorComponent::GetInspectedObjectCenter() const
 {
-	APlayerController* PlayerController = InputPlayerController.Get();
-	if (PlayerController)
-	{
-		if (UEnhancedInputLocalPlayerSubsystem* Subsystem = ULocalPlayer::GetSubsystem<UEnhancedInputLocalPlayerSubsystem>(PlayerController->GetLocalPlayer()))
-		{
-			Subsystem->RemoveMappingContext(InspectMappingContext);
-		}
-
-		if (InspectInputComponent)
-		{
-			PlayerController->PopInputComponent(InspectInputComponent);
-		}
-	}
-
-	InspectInputComponent = nullptr;
-	InputPlayerController.Reset();
-	bRotateHeld = false;
+	return Stage ? Stage->GetObjectCenter() : FVector::ZeroVector;
 }
 
-void UAtlantisInspectorComponent::HandleRotate(const FInputActionValue& Value)
+FQuat UAtlantisInspectorComponent::GetPlayerObjectRotation() const
 {
-	if (!bRotateHeld || bHasPoseOverride)
-	{
-		return;
-	}
-
-	// Turn around the camera's axes, not the object
-	const FVector2D Delta = Value.Get<FVector2D>();
-	const FQuat Yaw(ViewRotation.GetUpVector(), FMath::DegreesToRadians(-Delta.X * RotationSpeed));
-	const FQuat Pitch(ViewRotation.GetRightVector(), FMath::DegreesToRadians(Delta.Y * RotationSpeed));
-	ObjectRotation = (Yaw * Pitch * ObjectRotation).GetNormalized();
-	ApplyObjectTransform();
-	OnInspectRotated.Broadcast();
+	return Stage ? Stage->GetPlayerRotation() : FQuat::Identity;
 }
 
-void UAtlantisInspectorComponent::HandleZoom(const FInputActionValue& Value)
+float UAtlantisInspectorComponent::GetPlayerZoomScale() const
 {
-	if (bHasPoseOverride)
-	{
-		return;
-	}
-
-	ZoomScale = FMath::Clamp(ZoomScale - Value.Get<float>() * ZoomSpeed, MinZoomScale, MaxZoomScale);
-	ApplyObjectTransform();
-	OnInspectZoomChanged.Broadcast();
+	return Stage ? Stage->GetPlayerZoomScale() : 1.f;
 }
+
+// Pose Override
 
 void UAtlantisInspectorComponent::SetPoseOverride(const FQuat& Rotation, float Zoom)
 {
-	if (!IsInspecting())
+	if (!IsInspecting() || !Stage)
 	{
 		return;
 	}
 
-	bHasPoseOverride = true;
-	OverrideRotation = Rotation;
-	OverrideZoomScale = Zoom;
-	ApplyObjectTransform();
+	// The game drives the pose, so the player's turning and zooming are ignored until cleared
+
+	Stage->SetPoseOverride(Rotation, Zoom);
+	if (Controls)
+	{
+		Controls->SetRotateAndZoomEnabled(false);
+	}
+
 	OnInspectRotated.Broadcast();
 	OnInspectZoomChanged.Broadcast();
 }
 
 void UAtlantisInspectorComponent::ClearPoseOverride()
 {
-	if (!bHasPoseOverride)
+	if (!Stage || !Stage->HasPoseOverride())
 	{
 		return;
 	}
 
-	bHasPoseOverride = false;
-	ApplyObjectTransform();
+	Stage->ClearPoseOverride();
+	if (Controls)
+	{
+		Controls->SetRotateAndZoomEnabled(true);
+	}
+
 	OnInspectRotated.Broadcast();
 	OnInspectZoomChanged.Broadcast();
 }
 
-void UAtlantisInspectorComponent::MoveObjectIntoView(AActor* Object, const UAtlantisInspectableComponent& Inspectable, const APlayerController& PlayerController)
-{
-	MovedObject = Object;
-	OriginalTransform = Object->GetActorTransform();
-	bOriginalCollisionEnabled = Object->GetActorEnableCollision();
+// Setup
 
-	// We disable physics bc we don't need them and collision would push the player around
-	Object->SetActorEnableCollision(false);
-	PausedPhysicsComponents.Reset();
-	TArray<UPrimitiveComponent*> Primitives;
-	Object->GetComponents<UPrimitiveComponent>(Primitives);
-	for (UPrimitiveComponent* Primitive : Primitives)
+APlayerController* UAtlantisInspectorComponent::GetPlayerController() const
+{
+	const APawn* Pawn = Cast<APawn>(GetOwner());
+	return Pawn ? Cast<APlayerController>(Pawn->GetController()) : nullptr;
+}
+
+FAtlantisViewControlSettings UAtlantisInspectorComponent::MakeControlSettings() const
+{
+	FAtlantisViewControlSettings Settings;
+	Settings.MappingContext = InspectMappingContext;
+	Settings.RestrictedMappingContexts = RestrictedMappingContexts;
+	Settings.CloseAction = CloseAction;
+	Settings.RotateHoldAction = RotateHoldAction;
+	Settings.RotateAction = RotateAction;
+	Settings.ZoomAction = ZoomAction;
+	Settings.RotationSpeed = RotationSpeed;
+	Settings.ZoomSpeed = ZoomSpeed;
+	Settings.MinZoomScale = MinZoomScale;
+	Settings.MaxZoomScale = MaxZoomScale;
+	return Settings;
+}
+
+// Control Handlers
+
+void UAtlantisInspectorComponent::HandleRotated(FVector2D DegreesDelta)
+{
+	if (Stage && Stage->Rotate(DegreesDelta))
 	{
-		if (Primitive->IsSimulatingPhysics())
-		{
-			Primitive->SetSimulatePhysics(false);
-			PausedPhysicsComponents.Add(Primitive);
-		}
+		OnInspectRotated.Broadcast();
 	}
-	RefreshInteractorFocus();
-
-	// Size: the object's bounding sphere, centered on its bounds (not its pivot, which artists often put at the bottom)
-	FVector BoundsCenter;
-	FVector BoundsExtent;
-	Object->GetActorBounds(false, BoundsCenter, BoundsExtent);
-	const float ObjectRadius = BoundsExtent.Size();
-
-	// Camera
-	const APlayerCameraManager* Camera = PlayerController.PlayerCameraManager;
-	ViewLocation = Camera->GetCameraLocation();
-	ViewRotation = Camera->GetCameraRotation().Quaternion();
-	int32 ViewportWidth = 0;
-	int32 ViewportHeight = 0;
-	PlayerController.GetViewportSize(ViewportWidth, ViewportHeight);
-	const float AspectRatio = ViewportHeight > 0 ? static_cast<float>(ViewportWidth) / ViewportHeight : 1.f;
-	TanHalfHorizontalFOV = FMath::Tan(FMath::DegreesToRadians(Camera->GetFOVAngle() * 0.5f));
-	TanHalfVerticalFOV = TanHalfHorizontalFOV / AspectRatio;
-
-	// Distance at which the sphere's diameter covers ScreenFillFraction of the screen height
-	FramedDistance = ObjectRadius / (ScreenFillFraction * TanHalfVerticalFOV) * Inspectable.DistanceMultiplier;
-	FramedScreenOffset = ScreenOffset + Inspectable.ScreenOffsetNudge;
-
-	// Facing the camera = turned half a circle from the camera's direction, then the object's own start rotation
-	const FQuat FacingCamera = ViewRotation * FRotator(0.f, 180.f, 0.f).Quaternion();
-	ObjectRotation = FacingCamera * Inspectable.StartRotation.Quaternion();
-	ZoomScale = 1.f;
-	bHasPoseOverride = false;
-
-	ScaledLocalBoundsCenter = OriginalTransform.InverseTransformPosition(BoundsCenter) * OriginalTransform.GetScale3D();
-	ApplyObjectTransform();
 }
 
-void UAtlantisInspectorComponent::ApplyObjectTransform()
+void UAtlantisInspectorComponent::HandleZoomed(float NewZoomScale)
 {
-	AActor* Object = MovedObject.Get();
-	if (!Object)
+	if (Stage)
 	{
-		return;
-	}
-
-	const FQuat AppliedRotation = GetAppliedRotation();
-	const FVector Location = GetInspectedObjectCenter() - AppliedRotation.RotateVector(ScaledLocalBoundsCenter);
-	Object->SetActorLocationAndRotation(Location, AppliedRotation, false, nullptr, ETeleportType::TeleportPhysics);
-}
-
-FVector UAtlantisInspectorComponent::GetInspectedObjectCenter() const
-{
-	// The screen offset is recomputed at the zoomed distance, so zooming keeps the object at the same spot on screen
-	const float Distance = FramedDistance * GetAppliedZoomScale();
-	return ViewLocation
-		+ ViewRotation.GetForwardVector() * Distance
-		+ ViewRotation.GetRightVector() * (FramedScreenOffset.X * Distance * TanHalfHorizontalFOV)
-		+ ViewRotation.GetUpVector() * (FramedScreenOffset.Y * Distance * TanHalfVerticalFOV);
-}
-
-void UAtlantisInspectorComponent::RestoreObject()
-{
-	if (AActor* Object = MovedObject.Get())
-	{
-		Object->SetActorTransform(OriginalTransform, false, nullptr, ETeleportType::TeleportPhysics);
-		Object->SetActorEnableCollision(bOriginalCollisionEnabled);
-		for (const TWeakObjectPtr<UPrimitiveComponent>& Primitive : PausedPhysicsComponents)
-		{
-			if (Primitive.IsValid())
-			{
-				Primitive->SetSimulatePhysics(true);
-			}
-		}
-	}
-
-	MovedObject.Reset();
-	PausedPhysicsComponents.Reset();
-}
-
-void UAtlantisInspectorComponent::FreezeWorld()
-{
-	SavedTimeDilation = UGameplayStatics::GetGlobalTimeDilation(this);
-	// The slowest the engine allows for this world
-	UGameplayStatics::SetGlobalTimeDilation(this, GetWorld()->GetWorldSettings()->MinGlobalTimeDilation);
-}
-
-void UAtlantisInspectorComponent::UnfreezeWorld()
-{
-	UGameplayStatics::SetGlobalTimeDilation(this, SavedTimeDilation);
-}
-
-void UAtlantisInspectorComponent::RefreshInteractorFocus() const
-{
-	if (UAtlantisInteractorComponent* Interactor = GetOwner()->FindComponentByClass<UAtlantisInteractorComponent>())
-	{
-		Interactor->RefreshFocus();
+		Stage->SetZoomScale(NewZoomScale);
+		OnInspectZoomChanged.Broadcast();
 	}
 }

@@ -8,7 +8,6 @@
 #include "Components/PostProcessComponent.h"
 #include "Components/PrimitiveComponent.h"
 #include "Materials/MaterialInstanceDynamic.h"
-#include "Blueprint/WidgetBlueprintLibrary.h"
 #include "GameFramework/Pawn.h"
 #include "GameFramework/PlayerController.h"
 
@@ -118,46 +117,15 @@ void UAtlantisInspectPresentationComponent::HideInspectWidget(UAtlantisInspectab
 
 void UAtlantisInspectPresentationComponent::HideOtherWidgets()
 {
-	if (!bHideOtherWidgets)
+	if (bHideOtherWidgets)
 	{
-		return;
-	}
-
-	// Top level only: hiding a parent (like the HUD root) already hides everything inside it
-	TArray<UUserWidget*> OnScreenWidgets;
-	UWidgetBlueprintLibrary::GetAllWidgetsOfClass(this, OnScreenWidgets, UUserWidget::StaticClass(), true);
-
-	for (UUserWidget* Widget : OnScreenWidgets)
-	{
-		if (!Widget || Widget == InspectWidget || !Widget->IsVisible())
-		{
-			continue;
-		}
-
-		const bool bKept = WidgetsKeptVisible.ContainsByPredicate([Widget](const TSubclassOf<UUserWidget>& KeptClass)
-		{
-			return KeptClass && Widget->IsA(KeptClass);
-		});
-		if (bKept)
-		{
-			continue;
-		}
-
-		HiddenWidgets.Add(Widget, Widget->GetVisibility());
-		Widget->SetVisibility(ESlateVisibility::Collapsed);
+		HiddenWidgets.Hide(this, InspectWidget, WidgetsKeptVisible);
 	}
 }
 
 void UAtlantisInspectPresentationComponent::RestoreOtherWidgets()
 {
-	for (const TPair<TWeakObjectPtr<UUserWidget>, ESlateVisibility>& Hidden : HiddenWidgets)
-	{
-		if (UUserWidget* Widget = Hidden.Key.Get())
-		{
-			Widget->SetVisibility(Hidden.Value);
-		}
-	}
-	HiddenWidgets.Reset();
+	HiddenWidgets.Restore();
 }
 
 void UAtlantisInspectPresentationComponent::AddInspectLight(const UAtlantisInspectableComponent& Inspectable, const FTransform& View)

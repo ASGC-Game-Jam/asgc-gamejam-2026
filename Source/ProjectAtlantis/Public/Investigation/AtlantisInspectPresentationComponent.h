@@ -5,6 +5,7 @@
 #include "CoreMinimal.h"
 #include "Components/ActorComponent.h"
 #include "Components/SlateWrapperTypes.h"
+#include "UI/HiddenWidgets.h"
 #include "AtlantisInspectPresentationComponent.generated.h"
 
 class UAtlantisInspectableComponent;
@@ -164,6 +165,6 @@ private:
 	UPROPERTY(Transient)
 	TObjectPtr<UAtlantisInspectWidget> InspectWidget;
 
-	/** Widgets HideOtherWidgets collapsed, with the visibility each had. Weak so a widget removed mid-inspect is just skipped */
-	TMap<TWeakObjectPtr<UUserWidget>, ESlateVisibility> HiddenWidgets;
+	/** Widgets HideOtherWidgets collapsed, so RestoreOtherWidgets can bring them back */
+	FAtlantisHiddenWidgets HiddenWidgets;
 };
