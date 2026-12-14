@@ -4,7 +4,7 @@
 
 #include "CoreMinimal.h"
 #include "Components/ActorComponent.h"
-#include "AtlantisInspectorComponent.generated.h"
+#include "InspectorComponent.generated.h"
 
 class UAtlantisInspectableComponent;
 class UAtlantisInspectStage;

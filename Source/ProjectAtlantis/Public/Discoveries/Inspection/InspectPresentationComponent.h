@@ -6,7 +6,7 @@
 #include "Components/ActorComponent.h"
 #include "Components/SlateWrapperTypes.h"
 #include "UI/HiddenWidgets.h"
-#include "AtlantisInspectPresentationComponent.generated.h"
+#include "InspectPresentationComponent.generated.h"
 
 class UAtlantisInspectableComponent;
 class UAtlantisInspectorComponent;

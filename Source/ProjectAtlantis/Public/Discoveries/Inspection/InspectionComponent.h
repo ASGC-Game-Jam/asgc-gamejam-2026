@@ -4,7 +4,7 @@
 
 #include "CoreMinimal.h"
 #include "Components/ActorComponent.h"
-#include "AtlantisInspectDiscoveryComponent.generated.h"
+#include "InspectionComponent.generated.h"
 
 class UAtlantisInspectableComponent;
 class UAtlantisInspectorComponent;
@@ -14,47 +14,47 @@ class UEnhancedInputComponent;
 class UInputAction;
 class APlayerController;
 
-DECLARE_DYNAMIC_MULTICAST_DELEGATE_OneParam(FOnAtlantisPartDiscovered, UAtlantisInspectPartComponent*, Part);
+DECLARE_DYNAMIC_MULTICAST_DELEGATE_OneParam(FOnAtlantisPartInspectionCompleted, UAtlantisInspectPartComponent*, Part);
 
-UCLASS(Blueprintable, ClassGroup=(Atlantis), meta=(DisplayName="Atlantis Inspect Discovery"))
-class PROJECTATLANTIS_API UAtlantisInspectDiscoveryComponent : public UActorComponent
+UCLASS(Blueprintable, ClassGroup=(Atlantis), meta=(DisplayName="Atlantis Inspection"))
+class PROJECTATLANTIS_API UAtlantisInspectionComponent : public UActorComponent
 {
 	GENERATED_BODY()
 
 public:
-	UAtlantisInspectDiscoveryComponent();
+	UAtlantisInspectionComponent();
 
-	/** Held to discover the focused part */
+	/// Input action held to inspect the focused part
 	UPROPERTY(EditAnywhere, BlueprintReadOnly, Category = "Atlantis|Inspection|Input")
 	TObjectPtr<UInputAction> UnderstandAction;
 
-	/** How long the player has to hold to discover the part */
-	UPROPERTY(EditAnywhere, BlueprintReadOnly, Category = "Atlantis|Inspection|Discovery",
+	/// Time required to complete inspection of the focused part
+	UPROPERTY(EditAnywhere, BlueprintReadOnly, Category = "Atlantis|Inspection|Close-up",
 		meta = (ClampMin = "0", Units = "Seconds"))
 	float HoldDuration = 0.f;
 
-	/** How long it takes to go back to where the player had it */
-	UPROPERTY(EditAnywhere, BlueprintReadOnly, Category = "Atlantis|Inspection|Discovery",
+	/// How long it takes to go back to where the player had it
+	UPROPERTY(EditAnywhere, BlueprintReadOnly, Category = "Atlantis|Inspection|Close-up",
 		meta = (ClampMin = "0", Units = "Seconds"))
 	float EaseOutDuration = 0.f;
 
-	/** How close the object comes while discovering */
-	UPROPERTY(EditAnywhere, BlueprintReadOnly, Category = "Atlantis|Inspection|Discovery",
+	/// Zoom scale reached when inspection completes
+	UPROPERTY(EditAnywhere, BlueprintReadOnly, Category = "Atlantis|Inspection|Close-up",
 		meta = (ClampMin = "0.01", ClampMax = "1"))
-	float DiscoveryZoomScale = 1.f;
-	
-	UFUNCTION(BlueprintPure, Category = "Atlantis|Inspection")
-	float GetDiscoveryProgress() const;
+	float InspectionZoomScale = 1.f;
 
-	/** True from the press until the object is back where the player had it */
 	UFUNCTION(BlueprintPure, Category = "Atlantis|Inspection")
-	bool IsDiscovering() const { return Phase != EPhase::Idle; }
+	float GetInspectionProgress() const;
 
-	/** The player held long enough on Part */
+	/// True from the press until the object is back where the player had it
+	UFUNCTION(BlueprintPure, Category = "Atlantis|Inspection")
+	bool IsInspectingPart() const { return Phase != EPhase::Idle; }
+
+	/// Broadcast when the focused part completes inspection
 	UPROPERTY(BlueprintAssignable, Category = "Atlantis|Inspection")
-	FOnAtlantisPartDiscovered OnPartDiscovered;
+	FOnAtlantisPartInspectionCompleted OnPartInspectionCompleted;
 
-	/** Only ticks while easing in or out */
+	/// Only ticks while easing in or out
 	virtual void TickComponent(float DeltaTime, ELevelTick TickType, FActorComponentTickFunction* ThisTickFunction) override;
 
 protected:
@@ -79,30 +79,30 @@ private:
 	void HandleUnderstandStarted();
 	void HandleUnderstandReleased();
 
-	/** Our own input component on top of the Inspector's. Doesn't block, so the Inspector's input still works */
-	void PushDiscoveryInput();
-	void PopDiscoveryInput();
+	/// Our own input component on top of the Inspector's. Doesn't block, so the Inspector's input still works
+	void PushInspectionInput();
+	void PopInspectionInput();
 
-	/** Places the object between the player's pose and the part's close-up, by EaseAlpha */
+	/// Places the object between the player's pose and the part's close-up, by EaseAlpha
 	void ApplyEasedPose() const;
 
-	void Discover();
+	void CompleteFocusedInspection();
 
-	/** Hands the object back to the player and goes idle */
+	/// Hands the object back to the player and goes idle
 	void Finish();
 
 	EPhase Phase = EPhase::Idle;
 
-	/** 0 = the player's pose, 1 = the part's close-up. Eased (smoothstep) when applied */
+	/// 0 = the player's pose, 1 = the part's close-up. Eased (smoothstep) when applied
 	float EaseAlpha = 0.f;
 
-	/** Seconds held, real time (the world is frozen while inspecting) */
+	/// Seconds held, real time (the world is frozen while inspecting)
 	float HoldTime = 0.f;
 
-	/** The part being discovered */
+	/// The part being inspected
 	TWeakObjectPtr<UAtlantisInspectPartComponent> Part;
 
-	/** Where the player had the object when they pressed, and the close-up on the part */
+	/// Where the player had the object when they pressed, and the close-up on the part
 	FQuat FromRotation = FQuat::Identity;
 	float FromZoomScale = 1.f;
 	FQuat ToRotation = FQuat::Identity;
@@ -112,7 +112,7 @@ private:
 	TWeakObjectPtr<UAtlantisInspectPartFocusComponent> PartFocus;
 
 	UPROPERTY(Transient)
-	TObjectPtr<UEnhancedInputComponent> DiscoveryInputComponent;
+	TObjectPtr<UEnhancedInputComponent> InspectionInputComponent;
 
 	TWeakObjectPtr<APlayerController> InputPlayerController;
 };

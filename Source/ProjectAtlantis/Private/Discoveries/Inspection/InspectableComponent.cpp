@@ -1,7 +1,7 @@
 // Copyright (c) 2026 ASGC
 
-#include "Investigation/AtlantisInspectableComponent.h"
-#include "Investigation/AtlantisInspectorComponent.h"
+#include "Discoveries/Inspection/InspectableComponent.h"
+#include "Discoveries/Inspection/InspectorComponent.h"
 #include "Interaction/AtlantisInteractableComponent.h"
 #include "GameFramework/Actor.h"
 

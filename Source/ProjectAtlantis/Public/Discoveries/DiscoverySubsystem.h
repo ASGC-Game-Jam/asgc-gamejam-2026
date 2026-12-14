@@ -30,7 +30,9 @@ class PROJECTATLANTIS_API UDiscoverySubsystem : public UGameInstanceSubsystem
 	GENERATED_BODY()
 
 public:
-	// Lifecycle
+	/////////////////
+	/// Lifecycle ///
+	/////////////////
 
 	/// Loads authored Discovery definitions
 	virtual void Initialize(FSubsystemCollectionBase& Collection) override;
@@ -38,20 +40,24 @@ public:
 	/// Clears acquired Discovery state and releases authored data
 	virtual void Deinitialize() override;
 
-	// Definitions
+	///////////////////
+	/// Definitions ///
+	///////////////////
 
 	/// Retrieves the authored definition of a Discovery
 	///
 	/// @param DiscoveryId Authored Discovery row name
 	/// @param OutDefinition Retrieved definition or default value if not found
 	/// @return True if the Discovery definition exists
-	UFUNCTION(BlueprintPure, Category = "Discoveries|Definitions")
+	UFUNCTION(BlueprintPure, Category = "Atlantis|Discoveries|Definitions")
 	bool GetDiscoveryDefinition(
 		FName DiscoveryId,
 		FDiscoveryDefinition& OutDefinition
 	) const;
 
-	// Acquisition
+	///////////////////
+	/// Acquisition ///
+	///////////////////
 
 	/// Acquires a Discovery or updates existing knowledge
 	/// while preserving acquisition history
@@ -62,7 +68,7 @@ public:
 	/// @param SourceId Stable identifier for the acquisition source
 	/// @param InputDiscoveryIds Eureka inputs, empty otherwise
 	/// @return Outcome of the acquisition attempt
-	UFUNCTION(BlueprintCallable, Category = "Discoveries|Acquisition",
+	UFUNCTION(BlueprintCallable, Category = "Atlantis|Discoveries|Acquisition",
 		meta = (AutoCreateRefTerm = "InformationIds,InputDiscoveryIds"))
 	EDiscoveryOutcome AcquireDiscovery(
 		FName DiscoveryId,
@@ -88,10 +94,12 @@ public:
 		const TArray<FName>& InputDiscoveryIds
 	);
 
-	// Queries
+	///////////////
+	/// Queries ///
+	///////////////
 
 	/// Returns true if the player has acquired a Discovery
-	UFUNCTION(BlueprintPure, Category = "Discoveries|Queries")
+	UFUNCTION(BlueprintPure, Category = "Atlantis|Discoveries|Queries")
 	bool HasDiscovery(FName DiscoveryId) const;
 
 	/// Checks if the player has acquired specific information about a Discovery
@@ -99,10 +107,23 @@ public:
 	/// @param DiscoveryId Discovery containing the information
 	/// @param InformationId Identifier of the information to check
 	/// @return True if the information has been acquired
-	UFUNCTION(BlueprintPure, Category = "Discoveries|Queries")
+	UFUNCTION(BlueprintPure, Category = "Atlantis|Discoveries|Queries")
 	bool HasInformation(
 		FName DiscoveryId,
 		FName InformationId
+	) const;
+
+	/// Checks if a source has contributed the referenced knowledge
+	///
+	/// @param Reference Discovery and information to check
+	/// @param SourceType Method of acquisition
+	/// @param SourceId Stable identifier for the acquisition source
+	/// @return True if the source has contributed all referenced information
+	UFUNCTION(BlueprintPure, Category = "Atlantis|Discoveries|Queries")
+	bool HasAcquiredFromSource(
+		const FDiscoveryReference& Reference,
+		EDiscoverySourceType SourceType,
+		FName SourceId
 	) const;
 
 	/// Retrieves the player's acquired state for a Discovery
@@ -110,38 +131,66 @@ public:
 	/// @param DiscoveryId Discovery to retrieve
 	/// @param OutState Retrieved state or default value if not acquired
 	/// @return True if the Discovery has been acquired
-	UFUNCTION(BlueprintPure, Category = "Discoveries|Queries")
+	UFUNCTION(BlueprintPure, Category = "Atlantis|Discoveries|Queries")
 	bool GetDiscoveryState(
 		FName DiscoveryId,
 		FDiscoveryState& OutState
 	) const;
 
 	/// Returns a copy of all acquired Discovery states sorted by Discovery ID
-	UFUNCTION(BlueprintPure, Category = "Discoveries|Queries")
+	UFUNCTION(BlueprintPure, Category = "Atlantis|Discoveries|Queries")
 	TArray<FDiscoveryState> GetAcquiredDiscoveries() const;
 
-	// Events
+	//////////////
+	/// Events ///
+	//////////////
 
 	/// Broadcast when a Discovery is acquired for the first time
-	UPROPERTY(BlueprintAssignable, Category = "Discoveries|Events")
+	UPROPERTY(BlueprintAssignable, Category = "Atlantis|Discoveries|Events")
 	FOnDiscoveryAcquired OnDiscoveryAcquired;
 
 	/// Broadcast for each newly unlocked piece of information
-	UPROPERTY(BlueprintAssignable, Category = "Discoveries|Events")
+	UPROPERTY(BlueprintAssignable, Category = "Atlantis|Discoveries|Events")
 	FOnInformationUnlocked OnInformationUnlocked;
 
 	/// Broadcast when acquired knowledge or acquisition history changes
-	UPROPERTY(BlueprintAssignable, Category = "Discoveries|Events")
+	UPROPERTY(BlueprintAssignable, Category = "Atlantis|Discoveries|Events")
 	FOnDiscoveryStateChanged OnDiscoveryStateChanged;
 
 private:
-	// Authored Data
+	///////////////////
+	/// Diagnostics ///
+	///////////////////
+
+	/// Logs the outcome of one acquisition attempt
+	///
+	/// @param DiscoveryId Discovery requested by the attempt
+	/// @param SourceType Method of acquisition
+	/// @param SourceId Stable identifier for the acquisition source
+	/// @param Outcome Result of the attempt
+	void LogAcquisition(
+		FName DiscoveryId,
+		EDiscoverySourceType SourceType,
+		FName SourceId,
+		EDiscoveryOutcome Outcome
+	) const;
+
+	/// Logs acquired knowledge and its acquisition history
+	///
+	/// @param State Discovery state to log
+	void LogDiscoveryState(const FDiscoveryState& State) const;
+
+	/////////////////////
+	/// Authored Data ///
+	/////////////////////
 
 	/// Data table containing all authored Discovery definitions
 	UPROPERTY()
 	TObjectPtr<UDataTable> DiscoveryTable;
 
-	// Runtime State
+	/////////////////////
+	/// Runtime State ///
+	/////////////////////
 
 	/// Acquired Discovery states indexed by Discovery ID
 	UPROPERTY()
