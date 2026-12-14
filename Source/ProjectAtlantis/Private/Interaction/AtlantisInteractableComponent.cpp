@@ -37,6 +37,7 @@ bool UAtlantisInteractableComponent::TryInteract(AActor* Interactor)
 	}
 
 	OnInteracted.Broadcast(Interactor);
+	OnInteractedNative.Broadcast(this, Interactor);
 	return true;
 }
 
