@@ -8,8 +8,12 @@
 #include "InspectPartComponent.generated.h"
 
 class UAtlantisInspectPartComponent;
+class UDiscoverySubsystem;
 
-DECLARE_DYNAMIC_MULTICAST_DELEGATE_OneParam(FOnAtlantisInspectPartEvent, UAtlantisInspectPartComponent*, Part);
+DECLARE_DYNAMIC_MULTICAST_DELEGATE_OneParam(
+	FOnAtlantisInspectPartEvent,
+	UAtlantisInspectPartComponent*, Part
+);
 
 UCLASS(ClassGroup=(Atlantis), meta=(BlueprintSpawnableComponent, DisplayName="Atlantis Inspect Part"))
 class PROJECTATLANTIS_API UAtlantisInspectPartComponent : public USceneComponent
@@ -17,22 +21,46 @@ class PROJECTATLANTIS_API UAtlantisInspectPartComponent : public USceneComponent
 	GENERATED_BODY()
 
 public:
-	UFUNCTION(BlueprintPure, Category = "Atlantis|Inspection")
-	bool IsPartEnabled() const { return bPartEnabled; }
+	//////////////////
+	/// Inspection ///
+	//////////////////
 
+	/// Enables or disables inspection of this part
+	///
+	/// @param bEnabled If the part should be enabled
 	UFUNCTION(BlueprintCallable, Category = "Atlantis|Inspection")
 	void SetPartEnabled(bool bEnabled);
 
-	/// Whether inspection of this part is complete
+	/// Completes inspection and registers associated knowledge
+	///
+	/// @return True if the inspection newly completed successfully
+	bool CompleteInspection();
+
+	///////////////
+	/// Queries ///
+	///////////////
+
+	/// Checks the enabled state of this part
+	///
+	/// @return True if the part is enabled
+	UFUNCTION(BlueprintPure, Category = "Atlantis|Inspection")
+	bool IsPartEnabled() const { return bPartEnabled; }
+
+	/// Checks if inspection of this part is complete
+	///
+	/// @return True if the inspection has been completed
 	UFUNCTION(BlueprintPure, Category = "Atlantis|Inspection")
 	bool IsInspectionComplete() const;
 
-	/// Whether the part is enabled and its inspection is incomplete
+	/// Checks if this part can receive inspection focus
+	///
+	/// @return True if the part is enabled and inspection is incomplete
 	UFUNCTION(BlueprintPure, Category = "Atlantis|Inspection")
 	bool CanBeFocused() const { return bPartEnabled && !IsInspectionComplete(); }
 
-	/// Called when the player completes inspection of the part
-	void CompleteInspection();
+	//////////////
+	/// Events ///
+	//////////////
 
 	/// Broadcast when inspection of this part completes
 	UPROPERTY(BlueprintAssignable, Category = "Atlantis|Inspection")
@@ -43,7 +71,11 @@ public:
 	FOnAtlantisInspectPartEvent OnFocusableChanged;
 
 protected:
-	/// Whether the part starts focusable. Can be changed at runtime with SetPartEnabled
+	/////////////////////
+	/// Configuration ///
+	/////////////////////
+
+	/// If the part starts enabled
 	UPROPERTY(EditAnywhere, Category = "Atlantis|Inspection", meta = (DisplayName = "Enabled"))
 	bool bPartEnabled = true;
 
@@ -56,6 +88,24 @@ protected:
 	FName DiscoverySourceId = NAME_None;
 
 private:
-	/// Local completion state used by unconfigured parts
+	///////////////
+	/// Queries ///
+	///////////////
+
+	/// Checks if this part has any Discovery acquisition configuration
+	///
+	/// @return True if any acquisition configuration is assigned
+	bool HasDiscoveryConfiguration() const;
+
+	/// Retrieves the Discovery subsystem for the current game instance
+	///
+	/// @return Discovery subsystem or nullptr if unavailable
+	UDiscoverySubsystem* GetDiscoverySubsystem() const;
+
+	/////////////////////
+	/// Runtime State ///
+	/////////////////////
+
+	/// Temporary completion state for unconfigured inspection parts
 	bool bInspectionComplete = false;
 };

@@ -93,11 +93,11 @@ public:
 		FName SourceId,
 		const TArray<FName>& InputDiscoveryIds
 	);
-	
+
 	///////////////
 	/// Queries ///
 	///////////////
-	
+
 	/// Returns true if the player has acquired a Discovery
 	UFUNCTION(BlueprintPure, Category = "Atlantis|Discoveries|Queries")
 	bool HasDiscovery(FName DiscoveryId) const;
@@ -125,7 +125,7 @@ public:
 		EDiscoverySourceType SourceType,
 		FName SourceId
 	) const;
-	
+
 	/// Retrieves the player's acquired state for a Discovery
 	///
 	/// @param DiscoveryId Discovery to retrieve
@@ -158,18 +158,40 @@ public:
 	FOnDiscoveryStateChanged OnDiscoveryStateChanged;
 
 private:
+	///////////////////
+	/// Diagnostics ///
+	///////////////////
+
+	/// Logs the outcome of one acquisition attempt
+	///
+	/// @param DiscoveryId Discovery requested by the attempt
+	/// @param SourceType Method of acquisition
+	/// @param SourceId Stable identifier for the acquisition source
+	/// @param Outcome Result of the attempt
+	void LogAcquisition(
+		FName DiscoveryId,
+		EDiscoverySourceType SourceType,
+		FName SourceId,
+		EDiscoveryOutcome Outcome
+	) const;
+
+	/// Logs acquired knowledge and its acquisition history
+	///
+	/// @param State Discovery state to log
+	void LogDiscoveryState(const FDiscoveryState& State) const;
+
 	/////////////////////
 	/// Authored Data ///
 	/////////////////////
-	
+
 	/// Data table containing all authored Discovery definitions
 	UPROPERTY()
 	TObjectPtr<UDataTable> DiscoveryTable;
-	
+
 	/////////////////////
 	/// Runtime State ///
 	/////////////////////
-	
+
 	/// Acquired Discovery states indexed by Discovery ID
 	UPROPERTY()
 	TMap<FName, FDiscoveryState> AcquiredDiscoveries;

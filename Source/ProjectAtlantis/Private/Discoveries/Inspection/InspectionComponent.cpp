@@ -183,16 +183,31 @@ void UAtlantisInspectionComponent::ApplyEasedPose() const
 void UAtlantisInspectionComponent::CompleteFocusedInspection()
 {
 	Phase = EPhase::EasingOut;
-	UAtlantisInspectPartComponent* InspectedPart = Part.Get();
-	if (!InspectedPart)
-	{
-		return;
-	}
 
-	UE_LOG(LogAtlantisInspection, Log, TEXT("Completed inspection of %s on %s"),
-		*GetNameSafe(InspectedPart), *GetNameSafe(InspectedPart->GetOwner()));
-	InspectedPart->CompleteInspection();
+	// Preserve the original part in case completion events change the active part
+	const TWeakObjectPtr<UAtlantisInspectPartComponent> CompletedPart = Part;
+
+	UAtlantisInspectPartComponent* InspectedPart = CompletedPart.Get();
+
+	// Only continue if the inspection completes successfully
+	if (!InspectedPart || !InspectedPart->CompleteInspection()) return;
+
+	// Completion events may invalidate the inspected part
+	InspectedPart = CompletedPart.Get();
+
+	if (!InspectedPart) return;
+
+	UE_LOG(
+		LogAtlantisInspection,
+		Log,
+		TEXT("Completed inspection of %s on %s"),
+		*GetNameSafe(InspectedPart),
+		*GetNameSafe(InspectedPart->GetOwner())
+	);
+
+	// Notify listeners after successful completion
 	OnPartInspectionCompleted.Broadcast(InspectedPart);
+
 }
 
 void UAtlantisInspectionComponent::Finish()
