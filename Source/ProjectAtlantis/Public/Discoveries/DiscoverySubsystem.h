@@ -158,6 +158,10 @@ public:
 	FOnDiscoveryStateChanged OnDiscoveryStateChanged;
 
 private:
+#if WITH_DEV_AUTOMATION_TESTS
+	friend struct FDiscoverySubsystemFixture;
+#endif
+
 	///////////////////
 	/// Diagnostics ///
 	///////////////////
