@@ -420,7 +420,7 @@ void FAtlantisDiscoverySubsystemSpec::Define()
 
 			TestEqual(TEXT("Acquisition rejected"), Outcome, EDiscoveryOutcome::Failed);
 			TestTrue(TEXT("Original information retained"), Subsystem->HasInformation(
-				         TEXT("TestDevice"), TEXT("Appearance")));
+						 TEXT("TestDevice"), TEXT("Appearance")));
 			TestFalse(
 				TEXT("Additional information remains locked"),
 				Subsystem->HasInformation(TEXT("TestDevice"), TEXT("Function")));
@@ -440,7 +440,7 @@ void FAtlantisDiscoverySubsystemSpec::Define()
 			}
 
 			TestEqual(TEXT("Original source retained"), State.Acquisitions[0].SourceId,
-			          FName(TEXT("Test.Device.Front")));
+					  FName(TEXT("Test.Device.Front")));
 			TestEqual(TEXT("Original contribution count retained"), State.Acquisitions[0].InformationIds.Num(), 1);
 		});
 
@@ -481,16 +481,16 @@ void FAtlantisDiscoverySubsystemSpec::Define()
 			FDiscoveryDefinition Definition;
 
 			TestTrue(TEXT("Definition exists"),
-			         Subsystem->GetDiscoveryDefinition(TEXT("TestDevice"), Definition));
+					 Subsystem->GetDiscoveryDefinition(TEXT("TestDevice"), Definition));
 
 			TestEqual(TEXT("Correct category"),
-			          Definition.Category, EDiscoveryCategory::Thing);
+					  Definition.Category, EDiscoveryCategory::Thing);
 
 			TestEqual(TEXT("Two authored information entries"),
-			          Definition.Information.Num(), 2);
+					  Definition.Information.Num(), 2);
 
 			TestFalse(TEXT("Authored Discovery remains unacquired"),
-			          Subsystem->HasDiscovery(TEXT("TestDevice")));
+					  Subsystem->HasDiscovery(TEXT("TestDevice")));
 		});
 
 		It(TEXT("should acquire knowledge through a canonical reference"), [this]()
@@ -510,10 +510,10 @@ void FAtlantisDiscoverySubsystemSpec::Define()
 			);
 
 			TestEqual(TEXT("Reference acquisition succeeds"),
-			          Outcome, EDiscoveryOutcome::Updated);
+					  Outcome, EDiscoveryOutcome::Updated);
 
 			TestTrue(TEXT("Referenced information acquired"),
-			         Subsystem->HasInformation(TEXT("TestDevice"), TEXT("Appearance")));
+					 Subsystem->HasInformation(TEXT("TestDevice"), TEXT("Appearance")));
 		});
 
 		It(TEXT("should identify information contributed by a specific source"), [this]()
@@ -534,34 +534,34 @@ void FAtlantisDiscoverySubsystemSpec::Define()
 			Reference.InformationIds = {TEXT("Appearance")};
 
 			TestTrue(TEXT("Correct source recognized"),
-			         Subsystem->HasAcquiredFromSource(
-				         Reference,
-				         EDiscoverySourceType::Inspection,
-				         TEXT("Test.Device.Front")
-			         ));
+					 Subsystem->HasAcquiredFromSource(
+						 Reference,
+						 EDiscoverySourceType::Inspection,
+						 TEXT("Test.Device.Front")
+					 ));
 
 			TestFalse(TEXT("Different source rejected"),
-			          Subsystem->HasAcquiredFromSource(
-				          Reference,
-				          EDiscoverySourceType::Inspection,
-				          TEXT("Test.Device.Back")
-			          ));
+					  Subsystem->HasAcquiredFromSource(
+						  Reference,
+						  EDiscoverySourceType::Inspection,
+						  TEXT("Test.Device.Back")
+					  ));
 
 			TestFalse(TEXT("Different source type rejected"),
-			          Subsystem->HasAcquiredFromSource(
-				          Reference,
-				          EDiscoverySourceType::Dialogue,
-				          TEXT("Test.Device.Front")
-			          ));
+					  Subsystem->HasAcquiredFromSource(
+						  Reference,
+						  EDiscoverySourceType::Dialogue,
+						  TEXT("Test.Device.Front")
+					  ));
 
 			Reference.InformationIds.Add(TEXT("Function"));
 
 			TestFalse(TEXT("Source must contribute all requested information"),
-			          Subsystem->HasAcquiredFromSource(
-				          Reference,
-				          EDiscoverySourceType::Inspection,
-				          TEXT("Test.Device.Front")
-			          ));
+					  Subsystem->HasAcquiredFromSource(
+						  Reference,
+						  EDiscoverySourceType::Inspection,
+						  TEXT("Test.Device.Front")
+					  ));
 		});
 
 		It(TEXT("should reject source queries without information IDs"), [this]()
@@ -581,11 +581,11 @@ void FAtlantisDiscoverySubsystemSpec::Define()
 			Reference.Discovery.RowName = TEXT("TestDevice");
 
 			TestFalse(TEXT("Empty information query rejected"),
-			          Subsystem->HasAcquiredFromSource(
-				          Reference,
-				          EDiscoverySourceType::Inspection,
-				          TEXT("Test.Device.Front")
-			          ));
+					  Subsystem->HasAcquiredFromSource(
+						  Reference,
+						  EDiscoverySourceType::Inspection,
+						  TEXT("Test.Device.Front")
+					  ));
 		});
 
 		It(TEXT("should return acquired Discoveries in deterministic order"), [this]()
@@ -617,10 +617,10 @@ void FAtlantisDiscoverySubsystemSpec::Define()
 			}
 
 			TestEqual(TEXT("First Discovery"),
-			          States[0].DiscoveryId, FName(TEXT("TestDevice")));
+					  States[0].DiscoveryId, FName(TEXT("TestDevice")));
 
 			TestEqual(TEXT("Second Discovery"),
-			          States[1].DiscoveryId, FName(TEXT("TestLocation")));
+					  States[1].DiscoveryId, FName(TEXT("TestLocation")));
 		});
 
 		It(TEXT("should return independent copies of acquired state"), [this]()
@@ -638,7 +638,7 @@ void FAtlantisDiscoverySubsystemSpec::Define()
 			FDiscoveryState State;
 
 			if (!TestTrue(TEXT("State exists"),
-			              Subsystem->GetDiscoveryState(TEXT("TestDevice"), State)))
+						  Subsystem->GetDiscoveryState(TEXT("TestDevice"), State)))
 			{
 				return;
 			}
@@ -647,16 +647,16 @@ void FAtlantisDiscoverySubsystemSpec::Define()
 			State.Acquisitions.Reset();
 
 			TestTrue(TEXT("Stored knowledge remains unchanged"),
-			         Subsystem->HasInformation(TEXT("TestDevice"), TEXT("Appearance")));
+					 Subsystem->HasInformation(TEXT("TestDevice"), TEXT("Appearance")));
 
 			if (!TestTrue(TEXT("Stored state exists"),
-			              Subsystem->GetDiscoveryState(TEXT("TestDevice"), State)))
+						  Subsystem->GetDiscoveryState(TEXT("TestDevice"), State)))
 			{
 				return;
 			}
 
 			TestEqual(TEXT("Stored acquisition history retained"),
-			          State.Acquisitions.Num(), 1);
+					  State.Acquisitions.Num(), 1);
 		});
 	});
 
@@ -676,19 +676,19 @@ void FAtlantisDiscoverySubsystemSpec::Define()
 			);
 
 			TestEqual(TEXT("One Discovery acquired event"),
-			          Listener->AcquiredDiscoveryIds.Num(), 1);
+					  Listener->AcquiredDiscoveryIds.Num(), 1);
 
 			TestEqual(TEXT("Two information unlocked events"),
-			          Listener->UnlockedInformationIds.Num(), 2);
+					  Listener->UnlockedInformationIds.Num(), 2);
 
 			TestEqual(TEXT("One state changed event"),
-			          Listener->ChangedDiscoveryIds.Num(), 1);
+					  Listener->ChangedDiscoveryIds.Num(), 1);
 
 			TestTrue(TEXT("Correct acquired Discovery"),
-			         Listener->AcquiredDiscoveryIds.Contains(TEXT("TestDevice")));
+					 Listener->AcquiredDiscoveryIds.Contains(TEXT("TestDevice")));
 
 			TestTrue(TEXT("Correct changed Discovery"),
-			         Listener->ChangedDiscoveryIds.Contains(TEXT("TestDevice")));
+					 Listener->ChangedDiscoveryIds.Contains(TEXT("TestDevice")));
 
 			if (Listener->UnlockedInformationIds.Num() != 2 ||
 				Listener->UnlockedDiscoveryIds.Num() != 2 ||
@@ -698,22 +698,22 @@ void FAtlantisDiscoverySubsystemSpec::Define()
 			}
 
 			TestEqual(TEXT("First information ID"),
-			          Listener->UnlockedInformationIds[0], FName(TEXT("Appearance")));
+					  Listener->UnlockedInformationIds[0], FName(TEXT("Appearance")));
 
 			TestEqual(TEXT("Second information ID"),
-			          Listener->UnlockedInformationIds[1], FName(TEXT("Function")));
+					  Listener->UnlockedInformationIds[1], FName(TEXT("Function")));
 
 			TestEqual(TEXT("First information owner"),
-			          Listener->UnlockedDiscoveryIds[0], FName(TEXT("TestDevice")));
+					  Listener->UnlockedDiscoveryIds[0], FName(TEXT("TestDevice")));
 
 			TestEqual(TEXT("Second information owner"),
-			          Listener->UnlockedDiscoveryIds[1], FName(TEXT("TestDevice")));
+					  Listener->UnlockedDiscoveryIds[1], FName(TEXT("TestDevice")));
 
 			TestFalse(TEXT("Appearance is not notable"),
-			          Listener->NotableFlags[0]);
+					  Listener->NotableFlags[0]);
 
 			TestTrue(TEXT("Function is notable"),
-			         Listener->NotableFlags[1]);
+					 Listener->NotableFlags[1]);
 		});
 
 		It(TEXT("should broadcast only new information for an acquired Discovery"), [this]()
@@ -738,13 +738,13 @@ void FAtlantisDiscoverySubsystemSpec::Define()
 			);
 
 			TestEqual(TEXT("Discovery acquired only once"),
-			          Listener->AcquiredDiscoveryIds.Num(), 1);
+					  Listener->AcquiredDiscoveryIds.Num(), 1);
 
 			TestEqual(TEXT("Each information entry unlocked once"),
-			          Listener->UnlockedInformationIds.Num(), 2);
+					  Listener->UnlockedInformationIds.Num(), 2);
 
 			TestEqual(TEXT("Two state changes"),
-			          Listener->ChangedDiscoveryIds.Num(), 2);
+					  Listener->ChangedDiscoveryIds.Num(), 2);
 		});
 
 		It(TEXT("should broadcast only a state change for a new source of known information"), [this]()
@@ -769,13 +769,13 @@ void FAtlantisDiscoverySubsystemSpec::Define()
 			);
 
 			TestEqual(TEXT("Discovery acquired only once"),
-			          Listener->AcquiredDiscoveryIds.Num(), 1);
+					  Listener->AcquiredDiscoveryIds.Num(), 1);
 
 			TestEqual(TEXT("Information unlocked only once"),
-			          Listener->UnlockedInformationIds.Num(), 1);
+					  Listener->UnlockedInformationIds.Num(), 1);
 
 			TestEqual(TEXT("Both state changes reported"),
-			          Listener->ChangedDiscoveryIds.Num(), 2);
+					  Listener->ChangedDiscoveryIds.Num(), 2);
 		});
 
 		It(TEXT("should not broadcast events for repeated acquisitions"), [this]()
@@ -795,13 +795,13 @@ void FAtlantisDiscoverySubsystemSpec::Define()
 			}
 
 			TestEqual(TEXT("One Discovery acquired event"),
-			          Listener->AcquiredDiscoveryIds.Num(), 1);
+					  Listener->AcquiredDiscoveryIds.Num(), 1);
 
 			TestEqual(TEXT("One information unlocked event"),
-			          Listener->UnlockedInformationIds.Num(), 1);
+					  Listener->UnlockedInformationIds.Num(), 1);
 
 			TestEqual(TEXT("One state changed event"),
-			          Listener->ChangedDiscoveryIds.Num(), 1);
+					  Listener->ChangedDiscoveryIds.Num(), 1);
 		});
 
 		It(TEXT("should not broadcast events for failed acquisitions"), [this]()
@@ -818,13 +818,13 @@ void FAtlantisDiscoverySubsystemSpec::Define()
 			);
 
 			TestTrue(TEXT("No Discovery acquired events"),
-			         Listener->AcquiredDiscoveryIds.IsEmpty());
+					 Listener->AcquiredDiscoveryIds.IsEmpty());
 
 			TestTrue(TEXT("No information unlocked events"),
-			         Listener->UnlockedInformationIds.IsEmpty());
+					 Listener->UnlockedInformationIds.IsEmpty());
 
 			TestTrue(TEXT("No state changed events"),
-			         Listener->ChangedDiscoveryIds.IsEmpty());
+					 Listener->ChangedDiscoveryIds.IsEmpty());
 		});
 
 		It(TEXT("should commit acquisition state before broadcasting events"), [this]()
@@ -841,19 +841,19 @@ void FAtlantisDiscoverySubsystemSpec::Define()
 				FDiscoveryState State;
 
 				if (!TestTrue(TEXT("State accessible during callback"),
-				              Subsystem->GetDiscoveryState(DiscoveryId, State)))
+							  Subsystem->GetDiscoveryState(DiscoveryId, State)))
 				{
 					return;
 				}
 
 				TestTrue(TEXT("Appearance already acquired"),
-				         State.AcquiredInformationIds.Contains(TEXT("Appearance")));
+						 State.AcquiredInformationIds.Contains(TEXT("Appearance")));
 
 				TestTrue(TEXT("Function already acquired"),
-				         State.AcquiredInformationIds.Contains(TEXT("Function")));
+						 State.AcquiredInformationIds.Contains(TEXT("Function")));
 
 				TestEqual(TEXT("Acquisition history already recorded"),
-				          State.Acquisitions.Num(), 1);
+						  State.Acquisitions.Num(), 1);
 
 				if (State.Acquisitions.Num() != 1)
 				{
@@ -861,7 +861,7 @@ void FAtlantisDiscoverySubsystemSpec::Define()
 				}
 
 				TestEqual(TEXT("Source information already recorded"),
-				          State.Acquisitions[0].InformationIds.Num(), 2);
+						  State.Acquisitions[0].InformationIds.Num(), 2);
 			};
 
 			Subsystem->AcquireDiscovery(
@@ -896,17 +896,17 @@ void FAtlantisDiscoverySubsystemSpec::Define()
 
 			TestEqual(TEXT("Eureka succeeds"), Outcome, EDiscoveryOutcome::Updated);
 			TestTrue(TEXT("Conclusion acquired"),
-			         Subsystem->HasInformation(TEXT("TestConnection"), TEXT("Conclusion")));
+					 Subsystem->HasInformation(TEXT("TestConnection"), TEXT("Conclusion")));
 
 			TestTrue(TEXT("First input retained"),
-			         Subsystem->HasInformation(TEXT("TestDevice"), TEXT("Appearance")));
+					 Subsystem->HasInformation(TEXT("TestDevice"), TEXT("Appearance")));
 
 			TestTrue(TEXT("Second input retained"),
-			         Subsystem->HasInformation(TEXT("TestLocation"), TEXT("Location")));
+					 Subsystem->HasInformation(TEXT("TestLocation"), TEXT("Location")));
 
 			FDiscoveryState State;
 			if (!TestTrue(TEXT("State exists"),
-			              Subsystem->GetDiscoveryState(TEXT("TestConnection"), State)))
+						  Subsystem->GetDiscoveryState(TEXT("TestConnection"), State)))
 			{
 				return;
 			}
@@ -919,13 +919,13 @@ void FAtlantisDiscoverySubsystemSpec::Define()
 			const FDiscoveryAcquisition& Acquisition = State.Acquisitions[0];
 
 			TestEqual(TEXT("Eureka source recorded"),
-			          Acquisition.SourceType, EDiscoverySourceType::Eureka);
+					  Acquisition.SourceType, EDiscoverySourceType::Eureka);
 
 			TestEqual(TEXT("Recipe source ID retained"),
-			          Acquisition.SourceId, FName(TEXT("Test.Recipe")));
+					  Acquisition.SourceId, FName(TEXT("Test.Recipe")));
 
 			TestEqual(TEXT("Two input Discoveries recorded"),
-			          Acquisition.InputDiscoveryIds.Num(), 2);
+					  Acquisition.InputDiscoveryIds.Num(), 2);
 		});
 
 		It(TEXT("should normalize reversed Eureka inputs"), [this]()
@@ -955,7 +955,7 @@ void FAtlantisDiscoverySubsystemSpec::Define()
 
 			FDiscoveryState State;
 			if (!TestTrue(TEXT("State exists"),
-			              Subsystem->GetDiscoveryState(TEXT("TestConnection"), State)))
+						  Subsystem->GetDiscoveryState(TEXT("TestConnection"), State)))
 			{
 				return;
 			}
@@ -992,7 +992,7 @@ void FAtlantisDiscoverySubsystemSpec::Define()
 
 			TestEqual(TEXT("Combination rejected"), Outcome, EDiscoveryOutcome::Failed);
 			TestFalse(TEXT("Conclusion remains unacquired"),
-			          Subsystem->HasDiscovery(TEXT("TestConnection")));
+					  Subsystem->HasDiscovery(TEXT("TestConnection")));
 		});
 
 		It(TEXT("should reject unacquired Eureka inputs"), [this]()
@@ -1017,7 +1017,7 @@ void FAtlantisDiscoverySubsystemSpec::Define()
 
 			TestEqual(TEXT("Combination rejected"), Outcome, EDiscoveryOutcome::Failed);
 			TestFalse(TEXT("Conclusion remains unacquired"),
-			          Subsystem->HasDiscovery(TEXT("TestConnection")));
+					  Subsystem->HasDiscovery(TEXT("TestConnection")));
 		});
 
 		It(TEXT("should require exactly two Eureka inputs"), [this]()
@@ -1047,7 +1047,7 @@ void FAtlantisDiscoverySubsystemSpec::Define()
 			}
 
 			TestFalse(TEXT("Conclusion remains unacquired"),
-			          Subsystem->HasDiscovery(TEXT("TestConnection")));
+					  Subsystem->HasDiscovery(TEXT("TestConnection")));
 		});
 
 		It(TEXT("should reject Eureka inputs for other acquisition methods"), [this]()
@@ -1066,7 +1066,7 @@ void FAtlantisDiscoverySubsystemSpec::Define()
 
 			TestEqual(TEXT("Acquisition rejected"), Outcome, EDiscoveryOutcome::Failed);
 			TestFalse(TEXT("Conclusion remains unacquired"),
-			          Subsystem->HasDiscovery(TEXT("TestConnection")));
+					  Subsystem->HasDiscovery(TEXT("TestConnection")));
 		});
 	});
 }
