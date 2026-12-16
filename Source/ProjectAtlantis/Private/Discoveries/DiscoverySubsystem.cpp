@@ -77,7 +77,7 @@ EDiscoveryOutcome UDiscoverySubsystem::AcquireDiscovery(
 	const TArray<FName>& InputDiscoveryIds)
 {
 	FDiscoveryDefinition Definition;
-	
+
 	// Validate the Discovery, information and acquisition source
 	if (!GetDiscoveryDefinition(DiscoveryId, Definition) ||
 		InformationIds.IsEmpty() ||
@@ -205,7 +205,10 @@ EDiscoveryOutcome UDiscoverySubsystem::AcquireDiscovery(
 
 	// Broadcast events after all acquisition state has been committed
 
-	if (bNewDiscovery) OnDiscoveryAcquired.Broadcast(DiscoveryId);
+	if (bNewDiscovery)
+	{
+		OnDiscoveryAcquired.Broadcast(DiscoveryId);
+	}
 
 	for (const FName InformationId : NewlyUnlockedInformationIds)
 	{
@@ -285,6 +288,7 @@ bool UDiscoverySubsystem::HasAcquiredFromSource(
 	if (!DiscoveryTable ||
 		Reference.Discovery.DataTable != DiscoveryTable ||
 		Reference.Discovery.RowName.IsNone() ||
+		Reference.InformationIds.IsEmpty() ||
 		SourceId.IsNone())
 	{
 		return false;
