@@ -4,7 +4,7 @@
 
 #include "CoreMinimal.h"
 #include "Components/ActorComponent.h"
-#include "AtlantisInspectPartFocusComponent.generated.h"
+#include "InspectPartFocusComponent.generated.h"
 
 class UAtlantisInspectableComponent;
 class UAtlantisInspectorComponent;
@@ -34,7 +34,7 @@ public:
 		meta = (ClampMin = "0", ClampMax = "180", Units = "Degrees"))
 	float PartFocusHysteresis = 0.f;
 
-	/** Draws every part while inspecting: green = focused, yellow = focusable, grey = disabled or discovered. Not in shipping builds */
+	/// In development builds, draws focused parts green, focusable parts yellow and disabled or fully inspected parts grey
 	UPROPERTY(EditAnywhere, BlueprintReadOnly, Category = "Atlantis|Inspection|Debug")
 	bool bDrawPartDebug = false;
 
@@ -75,7 +75,7 @@ private:
 	UFUNCTION()
 	void HandleInspectRotated() { UpdatePartFocus(); }
 
-	/** A part was enabled, disabled or discovered: re-check right away instead of waiting for the next turn */
+	/// Rechecks focus when a part changes its enabled state or completes inspection
 	UFUNCTION()
 	void HandlePartFocusableChanged(UAtlantisInspectPartComponent* Part) { UpdatePartFocus(); }
 
