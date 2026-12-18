@@ -1,6 +1,9 @@
 ﻿// Copyright (c) 2026 ASGC
 
 #include "Core/AtlantisOxygenComponent.h"
+#include "Analytics/GameplayAnalyticsSubsystem.h"
+#include "Engine/GameInstance.h"
+#include "Misc/GuardValue.h"
 #include "Engine/World.h"
 #include "TimerManager.h"
 #include "Net/UnrealNetwork.h"
@@ -38,6 +41,24 @@ void UAtlantisOxygenComponent::BeginPlay()
 			StartOxygenRefill();
 		}
 	}
+
+	if (UGameplayAnalyticsSubsystem* Analytics = GetAnalytics())
+	{
+		GameplayAnalytics = Analytics;
+		for (const TCHAR* Metric : { TEXT("Oxygen:Consumed"), TEXT("Oxygen:Recovered"),
+			TEXT("Oxygen:RequestedAmountFailed"), TEXT("Oxygen:RequestShortfall"),
+			TEXT("Oxygen:CriticalDuration") })
+		{
+			Analytics->RegisterMetric(Metric, EGameplayAnalyticsAggregation::Sum);
+		}
+		for (const TCHAR* Metric : { TEXT("Oxygen:RequestFailed"), TEXT("Oxygen:RequestFailedBallast"),
+			TEXT("Oxygen:CriticalEntered"), TEXT("Oxygen:CriticalRecovered") })
+		{
+			Analytics->RegisterMetric(Metric, EGameplayAnalyticsAggregation::Count);
+		}
+		ActiveAnalyticsTickHandle = Analytics->GetOnActiveGameplayTick().AddUObject(
+			this, &UAtlantisOxygenComponent::OnActiveAnalyticsTick);
+	}
 }
 
 void UAtlantisOxygenComponent::EndPlay(const EEndPlayReason::Type EndPlayReason)
@@ -47,6 +68,16 @@ void UAtlantisOxygenComponent::EndPlay(const EEndPlayReason::Type EndPlayReason)
 		World->GetTimerManager().ClearTimer(OxygenConsumptionTimerHandle);
 		World->GetTimerManager().ClearTimer(OxygenRefillTimerHandle);
 	}
+
+	if (UGameplayAnalyticsSubsystem* Analytics = GameplayAnalytics.Get())
+	{
+		if (ActiveAnalyticsTickHandle.IsValid())
+		{
+			Analytics->GetOnActiveGameplayTick().Remove(ActiveAnalyticsTickHandle);
+			ActiveAnalyticsTickHandle.Reset();
+		}
+	}
+	GameplayAnalytics.Reset();
 
 	Super::EndPlay(EndPlayReason);
 }
@@ -95,6 +126,7 @@ bool UAtlantisOxygenComponent::RequestDecreaseOxygenCapacity(const float O2Capac
 	if (NewOxygenCapacity < CurrentOxygen)
 	{
 		const float O2Delta = CurrentOxygen - NewOxygenCapacity;
+		TGuardValue<bool> SuppressAnalytics(bSuppressRequestAnalytics, true);
 		RequestOxygen(O2Delta); // utilize this function to perform the decrease and notify the listeners
 	}
 
@@ -128,6 +160,7 @@ bool UAtlantisOxygenComponent::SetCurrentOxygen(const float NewCurrentOxygen)
 	{
 		const float OldCurrentOxygen = CurrentOxygen;
 		CurrentOxygen = ClampedOxygen;
+		RecordOxygenDelta(OldCurrentOxygen, ClampedOxygen);
 		OnRep_CurrentOxygen(OldCurrentOxygen);
 		UpdateOxygenThresholds();
 		status = true;
@@ -143,6 +176,11 @@ void UAtlantisOxygenComponent::SetCriticalOxygen(bool bNewCriticalOxygen)
 	}
 
 	bCriticalOxygen = bNewCriticalOxygen;
+	if (UGameplayAnalyticsSubsystem* Analytics = GetAnalytics())
+	{
+		Analytics->RecordEvent(bNewCriticalOxygen
+			? TEXT("Oxygen:CriticalEntered") : TEXT("Oxygen:CriticalRecovered"));
+	}
 	OnRep_CriticalOxygen();
 }
 
@@ -261,6 +299,10 @@ bool UAtlantisOxygenComponent::RequestOxygen(const float RequestedOxygen)
 	{
 		SetCurrentOxygen(CurrentOxygen - RequestedOxygen);
 	}
+	else
+	{
+		RecordFailedOxygenRequest(RequestedOxygen, GetAvailableOxygen(), false, true);
+	}
 
 	return bRequestAccepted;
 }
@@ -295,6 +337,10 @@ bool UAtlantisOxygenComponent::RequestOxygenAllocation(const float RequestedOxyg
 	{
 		SetAllocatedOxygen(AllocatedOxygen + RequestedOxygen);
 	}
+	else
+	{
+		RecordFailedOxygenRequest(RequestedOxygen, GetAvailableOxygen(), false, true);
+	}
 
 	return bRequestAccepted;
 }
@@ -317,8 +363,22 @@ bool UAtlantisOxygenComponent::ReleaseOxygen(const float ReleasedOxygen)
 
 bool UAtlantisOxygenComponent::ReallocateOxygen(float NewRequestedOxygen)
 {
+	return ReallocateOxygenInternal(NewRequestedOxygen, false);
+}
+
+bool UAtlantisOxygenComponent::ReallocateOxygenForBallast(float NewRequestedOxygen)
+{
+	return ReallocateOxygenInternal(NewRequestedOxygen, true);
+}
+
+bool UAtlantisOxygenComponent::ReallocateOxygenInternal(float NewRequestedOxygen, bool bBallast)
+{
 	if (!HasOwnerAuthority() || NewRequestedOxygen < 0.f || NewRequestedOxygen > CurrentOxygen)
 	{
+		if (HasOwnerAuthority() && NewRequestedOxygen > CurrentOxygen && NewRequestedOxygen >= 0.f)
+		{
+			RecordFailedOxygenRequest(NewRequestedOxygen, CurrentOxygen, bBallast, true);
+		}
 		return false;
 	}
 
@@ -329,4 +389,81 @@ bool UAtlantisOxygenComponent::ReallocateOxygen(float NewRequestedOxygen)
 bool UAtlantisOxygenComponent::HasOwnerAuthority() const
 {
 	return GetOwnerRole() == ROLE_Authority;
+}
+
+UGameplayAnalyticsSubsystem* UAtlantisOxygenComponent::GetAnalytics() const
+{
+	if (!HasOwnerAuthority())
+	{
+		return nullptr;
+	}
+	if (UWorld* World = GetWorld())
+	{
+		if (UGameInstance* GameInstance = World->GetGameInstance())
+		{
+			return GameInstance->GetSubsystem<UGameplayAnalyticsSubsystem>();
+		}
+	}
+	return nullptr;
+}
+
+void UAtlantisOxygenComponent::RecordOxygenDelta(float OldOxygen, float NewOxygen) const
+{
+	if (bSuppressRequestAnalytics)
+	{
+		return;
+	}
+	if (UGameplayAnalyticsSubsystem* Analytics = GetAnalytics())
+	{
+		if (NewOxygen < OldOxygen)
+		{
+			Analytics->RecordValue(TEXT("Oxygen:Consumed"), OldOxygen - NewOxygen);
+		}
+		else if (NewOxygen > OldOxygen)
+		{
+			Analytics->RecordValue(TEXT("Oxygen:Recovered"), NewOxygen - OldOxygen);
+		}
+	}
+}
+
+void UAtlantisOxygenComponent::RecordFailedOxygenRequest(
+	float Requested, float Available, bool bBallast, bool bInsufficient) const
+{
+	if (bSuppressRequestAnalytics)
+	{
+		return;
+	}
+	if (UGameplayAnalyticsSubsystem* Analytics = GetAnalytics())
+	{
+		Analytics->RecordEvent(TEXT("Oxygen:RequestFailed"));
+		Analytics->RecordValue(TEXT("Oxygen:RequestedAmountFailed"), Requested);
+		if (bInsufficient)
+		{
+			Analytics->RecordValue(TEXT("Oxygen:RequestShortfall"), FMath::Max(Requested - Available, 0.f));
+		}
+		if (bBallast)
+		{
+			Analytics->RecordEvent(TEXT("Oxygen:RequestFailedBallast"));
+		}
+	}
+}
+
+void UAtlantisOxygenComponent::RecordRejectedBallastAllocation(float RequestedOxygen)
+{
+	if (HasOwnerAuthority() && RequestedOxygen >= 0.f)
+	{
+		RecordFailedOxygenRequest(RequestedOxygen, CurrentOxygen, true, RequestedOxygen > CurrentOxygen);
+	}
+}
+
+void UAtlantisOxygenComponent::OnActiveAnalyticsTick(UWorld* World, double ActiveSeconds)
+{
+	if (World == GetWorld() && HasOwnerAuthority() && bCriticalOxygen &&
+		ActiveSeconds > 0.0 && FMath::IsFinite(ActiveSeconds))
+	{
+		if (UGameplayAnalyticsSubsystem* Analytics = GameplayAnalytics.Get())
+		{
+			Analytics->RecordValue(TEXT("Oxygen:CriticalDuration"), static_cast<float>(ActiveSeconds));
+		}
+	}
 }
