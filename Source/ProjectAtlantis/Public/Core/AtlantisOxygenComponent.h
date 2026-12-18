@@ -6,6 +6,8 @@
 #include "Engine/TimerHandle.h"
 #include "AtlantisOxygenComponent.generated.h"
 
+class UGameplayAnalyticsSubsystem;
+
 
 /** Oxygen supply changed. Carries the previous value so listeners can compute a delta. */
 DECLARE_DYNAMIC_MULTICAST_DELEGATE_TwoParams(FOnOxygenCapacityChanged, float, OldOxygenCapacity, float,
@@ -125,6 +127,12 @@ public:
 	UFUNCTION(BlueprintCallable, BlueprintAuthorityOnly, Category = "Atlantis|PlayerState|Oxygen")
 	bool ReallocateOxygen(float RequestedOxygen);
 
+	/** Reallocate for a Ballast transition, preserving the origin of a rejection. */
+	bool ReallocateOxygenForBallast(float RequestedOxygen);
+
+	/** Record a Ballast allocation rejected by the state transition before reallocation. */
+	void RecordRejectedBallastAllocation(float RequestedOxygen);
+
 private:
 	/** Maximum oxygen the player can hold. */
 	UPROPERTY(ReplicatedUsing = OnRep_OxygenCapacity, EditDefaultsOnly, BlueprintReadOnly,
@@ -199,6 +207,16 @@ private:
 
 	/** Spends one interval's worth of oxygen */
 	void ConsumeOxygen();
+
+	UGameplayAnalyticsSubsystem* GetAnalytics() const;
+	void RecordOxygenDelta(float OldOxygen, float NewOxygen) const;
+	void RecordFailedOxygenRequest(float Requested, float Available, bool bBallast, bool bInsufficient) const;
+	bool ReallocateOxygenInternal(float RequestedOxygen, bool bBallast);
+	void OnActiveAnalyticsTick(UWorld* World, double ActiveSeconds);
+
+	TWeakObjectPtr<UGameplayAnalyticsSubsystem> GameplayAnalytics;
+	FDelegateHandle ActiveAnalyticsTickHandle;
+	bool bSuppressRequestAnalytics = false;
 
 	/** Timer callback: restores OxygenRefillRate x OxygenConsumptionInterval oxygen. SetCurrentOxygen keeps it within capacity. */
 	void RefillOxygen();
