@@ -152,6 +152,7 @@ void AAtlantisPlayerState::SetBallastState(const EAtlantisBallastState NewBallas
 	{
 		if (NewBallastState != EAtlantisBallastState::Ascend)
 		{
+			OxygenComponent->RecordRejectedBallastAllocation(RequiredAllocation);
 			return;
 		}
 
@@ -159,7 +160,7 @@ void AAtlantisPlayerState::SetBallastState(const EAtlantisBallastState NewBallas
 		Allocation = 0.f;
 	}
 
-	if (!OxygenComponent->ReallocateOxygen(Allocation))
+	if (!OxygenComponent->ReallocateOxygenForBallast(Allocation))
 	{
 		return;
 	}
