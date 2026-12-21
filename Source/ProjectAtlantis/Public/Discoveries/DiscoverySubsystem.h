@@ -113,6 +113,22 @@ public:
 		FName InformationId
 	) const;
 
+	/// Evaluates a Discovery requirement against acquired player knowledge
+	///
+	/// @param Requirement Authored Discovery requirement to evaluate
+	/// @return True if the required knowledge has been acquired
+	bool IsRequirementSatisfied(
+		const FDiscoveryRequirement& Requirement
+	) const;
+
+	/// Evaluates a group of Discovery requirements against acquired player knowledge
+	///
+	/// @param Group Authored requirement group to evaluate
+	/// @return True if the requirements satisfy the group's evaluation mode
+	bool IsRequirementGroupSatisfied(
+		const FDiscoveryRequirementGroup& Group
+	) const;
+
 	/// Checks if a source has contributed the referenced knowledge
 	///
 	/// @param Reference Discovery and information to check

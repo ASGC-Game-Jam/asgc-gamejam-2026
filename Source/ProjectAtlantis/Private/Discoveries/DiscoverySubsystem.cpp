@@ -204,7 +204,6 @@ EDiscoveryOutcome UDiscoverySubsystem::AcquireDiscovery(
 	LogDiscoveryState(State);
 
 	// Broadcast events after all acquisition state has been committed
-
 	if (bNewDiscovery)
 	{
 		OnDiscoveryAcquired.Broadcast(DiscoveryId);
@@ -273,11 +272,68 @@ bool UDiscoverySubsystem::HasInformation(
 	FName DiscoveryId,
 	FName InformationId) const
 {
-	const FDiscoveryState* State =
-		AcquiredDiscoveries.Find(DiscoveryId);
+	const FDiscoveryState* State = AcquiredDiscoveries.Find(DiscoveryId);
 
-	return State &&
-		State->AcquiredInformationIds.Contains(InformationId);
+	return State && State->AcquiredInformationIds.Contains(InformationId);
+}
+
+bool UDiscoverySubsystem::IsRequirementSatisfied(
+	const FDiscoveryRequirement& Requirement) const
+{
+	// Reject references outside the canonical Discovery table
+	if (!DiscoveryTable ||
+		Requirement.Discovery.DataTable != DiscoveryTable.Get() ||
+		Requirement.Discovery.RowName.IsNone())
+	{
+		return false;
+	}
+
+	const FName DiscoveryId = Requirement.Discovery.RowName;
+
+	// An unspecified information ID requires only general awareness
+	if (Requirement.InformationId.IsNone())
+	{
+		return HasDiscovery(DiscoveryId);
+	}
+
+	return HasInformation(
+		DiscoveryId,
+		Requirement.InformationId
+	);
+}
+
+bool UDiscoverySubsystem::IsRequirementGroupSatisfied(
+	const FDiscoveryRequirementGroup& Group) const
+{
+	switch (Group.Mode)
+	{
+	case EDiscoveryRequirementMode::All:
+
+		// Reject the group as soon as a requirement fails
+		for (const FDiscoveryRequirement& Requirement : Group.Requirements)
+		{
+			if (!IsRequirementSatisfied(Requirement)) return false;
+		}
+
+		// Allow empty groups to represent unrestricted gameplay
+		return true;
+
+	case EDiscoveryRequirementMode::Any:
+
+		// Accept the group as soon as a requirement succeeds
+		for (const FDiscoveryRequirement& Requirement : Group.Requirements)
+		{
+			if (IsRequirementSatisfied(Requirement)) return true;
+		}
+
+		// No satisfied alternatives exist, including empty groups
+		return false;
+
+	default:
+
+		// Reject unsupported evaluation modes
+		return false;
+	}
 }
 
 bool UDiscoverySubsystem::HasAcquiredFromSource(
@@ -354,7 +410,6 @@ TArray<FDiscoveryState> UDiscoverySubsystem::GetAcquiredDiscoveries() const
 	AcquiredDiscoveries.GenerateValueArray(States);
 
 	// Return states in a deterministic order
-
 	States.Sort(
 		[](const FDiscoveryState& A, const FDiscoveryState& B)
 		{
