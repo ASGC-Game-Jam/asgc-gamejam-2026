@@ -3439,7 +3439,7 @@
 							"name": "Key",
 							"direction": "output",
 							"type": "struct:/Script/InputCore.Key",
-							"defaultValue": "None",
+							"defaultValue": null,
 							"links": []
 						}
 					]
@@ -6011,6 +6011,11 @@
 				"properties":
 				{
 					"InspectMappingContext": "/Game/ProjectAtlantis/Core/Engine/Input/IMC_Inspect.IMC_Inspect",
+					"RestrictedMappingContexts": [
+						"/Game/ProjectAtlantis/Core/Engine/Input/IMC_Default.IMC_Default",
+						"/Game/ProjectAtlantis/Core/Engine/Input/IMC_Swim.IMC_Swim",
+						"/Game/ProjectAtlantis/Core/Engine/Input/IMC_Ballast.IMC_Ballast"
+					],
 					"CloseAction": "/Game/ProjectAtlantis/Core/Engine/Input/Actions/IA_InspectClose.IA_InspectClose",
 					"RotateHoldAction": "/Game/ProjectAtlantis/Core/Engine/Input/Actions/IA_InspectRotateHold.IA_InspectRotateHold",
 					"RotateAction": "/Game/ProjectAtlantis/Core/Engine/Input/Actions/IA_InspectRotate.IA_InspectRotate",
@@ -6153,7 +6158,7 @@
 					"UnderstandAction": "/Game/ProjectAtlantis/Core/Engine/Input/Actions/IA_InspectUnderstand.IA_InspectUnderstand",
 					"HoldDuration": 1.5,
 					"EaseOutDuration": 0.29999999999999999,
-					"DiscoveryZoomScale": 0.59999999999999998,
+					"InspectionZoomScale": 1,
 					"PrimaryComponentTick":
 					{
 						"TickGroup": "TG_DuringPhysics",
@@ -6179,10 +6184,61 @@
 					"bNeedsUCSSerializationIndexEvaluted": false,
 					"CreationMethod": "Native"
 				}
+			},
+			"BPC_Map":
+			{
+				"class": "BPC_Map_C",
+				"parent": null,
+				"properties":
+				{
+					"FreeSpaceSettings":
+					{
+						"CubeSize": 800,
+						"SafetyMarginCubes": 2,
+						"MaxCells": 1000000,
+						"FrameBudgetMs": 2,
+						"ClimbHeight": 100,
+						"ShownAirHeight": 300,
+						"SolidComponentClasses": [
+							"/Script/Engine.StaticMeshComponent",
+							"/Script/Engine.BrushComponent"
+						],
+						"PassThroughActorClasses": [
+							"/Game/ProjectAtlantis/Placeables/Door/BP_DoorFrame.BP_DoorFrame_C"
+						],
+						"PassThroughActorTag": "None",
+						"DebugDrawRadius": 4000
+					},
+					"PrimaryComponentTick":
+					{
+						"TickGroup": "TG_DuringPhysics",
+						"EndTickGroup": "TG_PrePhysics",
+						"bTickEvenWhenPaused": false,
+						"bCanEverTick": false,
+						"bStartWithTickEnabled": true,
+						"bAllowTickOnDedicatedServer": true,
+						"TickInterval": 0
+					},
+					"ComponentTags": [],
+					"AssetUserData": [],
+					"AssetUserDataEditorOnly": [],
+					"UCSSerializationIndex": -1,
+					"bNetAddressable": false,
+					"bReplicateUsingRegisteredSubObjectList": false,
+					"bReplicates": false,
+					"bAutoActivate": false,
+					"bEditableWhenInherited": true,
+					"bCanEverAffectNavigation": false,
+					"bIsEditorOnly": false,
+					"bIsVisualizationComponent": false,
+					"bNeedsUCSSerializationIndexEvaluted": false,
+					"CreationMethod": "Native"
+				}
 			}
 		},
 		"defaults":
 		{
+			"BPC_Map": null,
 			"AC_InspectDiscovery": null,
 			"AC_InspectPartFocus": null,
 			"AC_InspectPresentation": null,
