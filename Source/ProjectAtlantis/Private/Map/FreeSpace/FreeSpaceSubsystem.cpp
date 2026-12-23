@@ -41,12 +41,11 @@ void UFreeSpaceSubsystem::Tick(float DeltaTime)
 		return;
 	}
 
-	// Streaming changed: ask about every chunk again, pick up new water and let the fill continue
+	// Streaming changed: pick up new water and let the fill continue
 
 	if (bLevelsChanged)
 	{
 		bLevelsChanged = false;
-		Streaming.Forget();
 		Water.Gather(*GetWorld());
 		Fill.Resume();
 	}

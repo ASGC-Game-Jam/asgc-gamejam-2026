@@ -70,7 +70,7 @@ public:
 private:
 	// Setup
 
-	/// Something streamed in or out: streaming answers are asked again and the fill resumes
+	/// Something streamed in or out: the fill resumes
 	///
 	/// @param Level Level added or removed
 	/// @param World World it belongs to

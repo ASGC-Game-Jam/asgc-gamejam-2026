@@ -7,24 +7,22 @@
 class FFreeSpaceGrid;
 class UWorld;
 class UWorldPartition;
+class UWorldPartitionRuntimeCell;
 
 /// Tells whether the part of a streamed level around a grid cube has streamed in
 ///
-/// A chunk of the grid counts as loaded when every World Partition cell with content inside it
-/// is active. Answers are kept per chunk until streaming changes. Worlds without streaming are
-/// always loaded
+/// A cube counts as loaded when every World Partition cell with content inside it is active.
+/// The cells that touch each grid chunk are looked up once; their states are read live.
+/// Worlds without streaming are always loaded
 class PROJECTATLANTIS_API FFreeSpaceStreaming
 {
 public:
 	// Lifecycle
 
-	/// Forgets every answer and reads the world's streaming setup
+	/// Forgets every lookup and reads the world's streaming setup
 	///
 	/// @param World World whose streaming is asked about
 	void Reset(const UWorld& World);
-
-	/// Forgets every answer, for when something streamed in or out
-	void Forget();
 
 	// Queries
 
@@ -51,14 +49,35 @@ public:
 	);
 
 private:
+	// Streaming
+
+	/// True if every streaming cell of the chunk whose content touches the box is active
+	///
+	/// @param Grid Grid the chunk belongs to
+	/// @param Chunk Chunk holding the box
+	/// @param Box World box to check
+	/// @return True if loaded
+	bool IsBoxLoaded(
+		const FFreeSpaceGrid& Grid,
+		const FIntVector& Chunk,
+		const FBox& Box
+	);
+
+	/// Streaming cells whose content touches the chunk, looked up on first use
+	///
+	/// @param Grid Grid the chunk belongs to
+	/// @param Chunk Chunk to look up
+	/// @return The chunk's streaming cells
+	const TArray<TWeakObjectPtr<const UWorldPartitionRuntimeCell>>& GetChunkCells(
+		const FFreeSpaceGrid& Grid,
+		const FIntVector& Chunk
+	);
+
 	// Runtime State
 
 	/// World Partition of a streamed world, null when nothing streams
 	TWeakObjectPtr<const UWorldPartition> Partition;
 
-	/// Chunks known to be loaded
-	TSet<FIntVector> LoadedChunks;
-
-	/// Chunks found not loaded
-	TSet<FIntVector> UnloadedChunks;
+	/// Streaming cells whose content touches each chunk
+	TMap<FIntVector, TArray<TWeakObjectPtr<const UWorldPartitionRuntimeCell>>> ChunkCells;
 };
