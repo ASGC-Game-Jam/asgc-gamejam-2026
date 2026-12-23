@@ -12,7 +12,7 @@
 #include "Core/AtlantisPlayerState.h"
 #include "Engine/World.h"
 #include "GameFramework/CharacterMovementComponent.h"
-#include "Investigation/AtlantisInspectorComponent.h"
+#include "Discoveries/Inspection/InspectorComponent.h"
 #include "TimerManager.h"
 
 DEFINE_LOG_CATEGORY_STATIC(LogAtlantisCaught, Log, All);

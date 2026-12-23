@@ -8,9 +8,13 @@
 
 class UMaterialInterface;
 class UMeshComponent;
+class UAtlantisInteractableComponent;
 
 /** Fired on the interactable when an interactor (the player) uses it */
 DECLARE_DYNAMIC_MULTICAST_DELEGATE_OneParam(FAtlantisOnInteracted, AActor*, Interactor);
+
+/** C++ version of OnInteracted that also says which interactable fired, so one listener can watch many (e.g. puzzle groups) */
+DECLARE_MULTICAST_DELEGATE_TwoParams(FAtlantisOnInteractedNative, UAtlantisInteractableComponent* /*Interactable*/, AActor* /*Interactor*/);
 
 /** Fired when an interactor starts or stops looking at this interactable*/
 DECLARE_DYNAMIC_MULTICAST_DELEGATE_OneParam(FAtlantisOnInteractableFocusChanged, AActor*, Interactor);
@@ -47,6 +51,9 @@ public:
 	/** Called when an interactor uses this interactable. Put the object-specific behavior here */
 	UPROPERTY(BlueprintAssignable, Category = "Atlantis|Interaction")
 	FAtlantisOnInteracted OnInteracted;
+
+	/** Fired right after OnInteracted. C++ only */
+	FAtlantisOnInteractedNative OnInteractedNative;
 
 	/** Called when an interactor starts looking at this interactable */
 	UPROPERTY(BlueprintAssignable, Category = "Atlantis|Interaction")

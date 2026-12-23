@@ -78,7 +78,32 @@ Set on the Blueprint; the C++ has no defaults.
 | **Trace Radius** | 15 | Radius of the sweep. Bigger is more forgiving on small objects. 0 = a line trace. |
 | **Trace Channel** | Interact | Must be the project's **Interact** trace channel. |
 | **Interact Action** | `IA_Interact` | The input that triggers an interaction. Empty = the button does nothing (a warning is logged). |
-| **Draw Debug** | off | Draws the sweep: green up to what it hit, red when it hit nothing. |
+| **Draw Debug** | off | Draws the sweep: green up to what it hit, with a green sphere at the hit point (drawn on top, so the character doesn't hide it); red when it hit nothing. |
+
+
+## Puzzle groups (`Atlantis Puzzle Group`)
+
+A puzzle group is a set of interactables that must all be used to solve a puzzle (for example, three pipes that open a door).
+
+1. Place an **Atlantis Puzzle Group** actor in the level (Place Actors → search "Atlantis Puzzle Group").
+2. Add the puzzle's actors to **Members**. Any actor with `AC_Interactable` works: no special parent class, and nothing to wire in the member. The group listens to them itself. The `AC_Interactable` must already be on the actor when the level starts (not added at runtime).
+3. Pick an **Order**: **Any Order**, or **In Order** (the order of the Members list; using one out of turn doesn't count).
+4. In the Level Blueprint (or wherever), bind **On Group Completed** to what should happen, like opening a door.
+
+The members still run their own **On Interacted** logic (sounds, animations); the group just counts them.
+
+Only the player's uses count. Uses by AI don't. When a use doesn't count (out of turn, by AI, or after the puzzle is solved), a **Single Use** member gets its use back, so it can't lock the puzzle.
+
+| Name | What it does |
+|---|---|
+| **On Step Completed** (Group, Member, Completed Count) | Fired each time a member counts. Use it for progress feedback. |
+| **On Group Completed** (Group) | Fired when every member has been used. Fires again if the puzzle is reset and solved again. |
+| **Is Complete** / **Get Completed Count** | Current progress. |
+| **Reset Puzzle** | Clears progress and re-enables **Single Use** members. |
+
+Problems (empty Members, an empty slot, a member listed twice, a member without `AC_Interactable`) are logged as warnings on Begin Play. Bad entries are skipped, and the group completes once every usable member has been used.
+
+In C++, `UAtlantisInteractableComponent::OnInteractedNative` is the same event as **On Interacted** but also passes which interactable fired; that's what the group listens to.
 
 
 ## Collision
