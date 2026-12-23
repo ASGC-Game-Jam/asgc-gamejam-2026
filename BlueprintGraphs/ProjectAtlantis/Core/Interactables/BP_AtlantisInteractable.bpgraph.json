@@ -40,8 +40,8 @@
 					"guid": "1cb3f9204c8fcabe330b8a8dc7a8250b",
 					"class": "K2Node_Event",
 					"title": "Event Hightlight",
-					"x": 0,
-					"y": 928,
+					"x": -16,
+					"y": 976,
 					"comment": null,
 					"pins": [
 						{
@@ -78,8 +78,8 @@
 					"guid": "20719b014fe2fbaba96bc49d0f55b5f6",
 					"class": "K2Node_VariableGet",
 					"title": "Get StaticMesh",
-					"x": 256,
-					"y": 1104,
+					"x": 240,
+					"y": 1152,
 					"comment": null,
 					"pins": [
 						{
@@ -106,9 +106,9 @@
 				{
 					"guid": "221d3a8b4c2d1fbfbc87ee8097c7be64",
 					"class": "K2Node_CallFunction",
-					"title": "Set Overlay Material",
-					"x": 544,
-					"y": 1168,
+					"title": "SetOverlayMaterial",
+					"x": 528,
+					"y": 1216,
 					"comment": null,
 					"pins": [
 						{
@@ -145,6 +145,22 @@
 							"direction": "input",
 							"type": "object:/Script/Engine.MaterialInterface",
 							"defaultValue": null,
+							"links": []
+						},
+						{
+							"id": "221d3a8b4c2d1fbfbc87ee8097c7be64:i:bSetMaterialSlot",
+							"name": "bSetMaterialSlot",
+							"direction": "input",
+							"type": "bool",
+							"defaultValue": "false",
+							"links": []
+						},
+						{
+							"id": "221d3a8b4c2d1fbfbc87ee8097c7be64:i:SlotIndex",
+							"name": "SlotIndex",
+							"direction": "input",
+							"type": "int",
+							"defaultValue": "0",
 							"links": []
 						}
 					]
@@ -186,8 +202,8 @@
 				{
 					"guid": "4ccbeec14a923ecfed22e78d9ecc7d55",
 					"class": "K2Node_CallFunction",
-					"title": "Print String",
-					"x": 1280,
+					"title": "PrintString",
+					"x": 944,
 					"y": 704,
 					"comment": null,
 					"pins": [
@@ -198,7 +214,7 @@
 							"type": "exec",
 							"defaultValue": null,
 							"links": [
-								"7bccc6eb4fd33682f82f03ae1ceeec45:o:then"
+								"813d359a4510bed2ab753ab93f97f3a2:o:then"
 							]
 						},
 						{
@@ -262,7 +278,7 @@
 							"name": "Duration",
 							"direction": "input",
 							"type": "real:float",
-							"defaultValue": "2.000000",
+							"defaultValue": "30.000000",
 							"links": []
 						},
 						{
@@ -276,39 +292,11 @@
 					]
 				},
 				{
-					"guid": "4ddcb90a4ffa6358b218cda3a53d582e",
-					"class": "K2Node_CustomEvent",
-					"title": "OnInteract",
-					"x": 16,
-					"y": 688,
-					"comment": null,
-					"pins": [
-						{
-							"id": "4ddcb90a4ffa6358b218cda3a53d582e:o:OutputDelegate",
-							"name": "OutputDelegate",
-							"direction": "output",
-							"type": "delegate",
-							"defaultValue": null,
-							"links": []
-						},
-						{
-							"id": "4ddcb90a4ffa6358b218cda3a53d582e:o:then",
-							"name": "then",
-							"direction": "output",
-							"type": "exec",
-							"defaultValue": null,
-							"links": [
-								"a2b2a31b40c60decd34d0d957488e3ab:i:exec"
-							]
-						}
-					]
-				},
-				{
 					"guid": "53345b754812c62bdad191bcef3800a1",
 					"class": "K2Node_VariableGet",
 					"title": "Get Outline Material",
-					"x": 256,
-					"y": 1040,
+					"x": 240,
+					"y": 1088,
 					"comment": null,
 					"pins": [
 						{
@@ -335,8 +323,8 @@
 					"guid": "5728d5594afb46b8f294f090ac99e4d0",
 					"class": "K2Node_IfThenElse",
 					"title": "Branch",
-					"x": 224,
-					"y": 944,
+					"x": 208,
+					"y": 992,
 					"comment": null,
 					"pins": [
 						{
@@ -384,9 +372,9 @@
 				{
 					"guid": "6d71777946c094b57db8108d8834d03c",
 					"class": "K2Node_CallFunction",
-					"title": "Set Overlay Material",
-					"x": 544,
-					"y": 928,
+					"title": "SetOverlayMaterial",
+					"x": 528,
+					"y": 976,
 					"comment": null,
 					"pins": [
 						{
@@ -426,59 +414,21 @@
 							"links": [
 								"53345b754812c62bdad191bcef3800a1:o:Outline Material"
 							]
-						}
-					]
-				},
-				{
-					"guid": "7bccc6eb4fd33682f82f03ae1ceeec45",
-					"class": "K2Node_CallFunction",
-					"title": "Interact",
-					"x": 912,
-					"y": 688,
-					"comment": null,
-					"pins": [
+						},
 						{
-							"id": "7bccc6eb4fd33682f82f03ae1ceeec45:i:execute",
-							"name": "execute",
+							"id": "6d71777946c094b57db8108d8834d03c:i:bSetMaterialSlot",
+							"name": "bSetMaterialSlot",
 							"direction": "input",
-							"type": "exec",
-							"defaultValue": null,
-							"links": [
-								"813d359a4510bed2ab753ab93f97f3a2:o:then"
-							]
-						},
-						{
-							"id": "7bccc6eb4fd33682f82f03ae1ceeec45:o:then",
-							"name": "then",
-							"direction": "output",
-							"type": "exec",
-							"defaultValue": null,
-							"links": [
-								"4ccbeec14a923ecfed22e78d9ecc7d55:i:execute"
-							]
-						},
-						{
-							"id": "7bccc6eb4fd33682f82f03ae1ceeec45:i:self",
-							"name": "self",
-							"direction": "input",
-							"type": "object:self",
-							"defaultValue": null,
-							"links": []
-						},
-						{
-							"id": "7bccc6eb4fd33682f82f03ae1ceeec45:i:PlayerCharacter",
-							"name": "PlayerCharacter",
-							"direction": "input",
-							"type": "object:/Game/ProjectAtlantis/Core/Characters/BP_AtlantisPlayerCharacter.BP_AtlantisPlayerCharacter_C",
-							"defaultValue": null,
-							"links": []
-						},
-						{
-							"id": "7bccc6eb4fd33682f82f03ae1ceeec45:o:InteractionOccurred",
-							"name": "InteractionOccurred",
-							"direction": "output",
 							"type": "bool",
 							"defaultValue": "false",
+							"links": []
+						},
+						{
+							"id": "6d71777946c094b57db8108d8834d03c:i:SlotIndex",
+							"name": "SlotIndex",
+							"direction": "input",
+							"type": "int",
+							"defaultValue": "0",
 							"links": []
 						}
 					]
@@ -568,7 +518,7 @@
 							"type": "exec",
 							"defaultValue": null,
 							"links": [
-								"7bccc6eb4fd33682f82f03ae1ceeec45:i:execute"
+								"4ccbeec14a923ecfed22e78d9ecc7d55:i:execute"
 							]
 						},
 						{
@@ -587,7 +537,9 @@
 							"direction": "input",
 							"type": "object:/Script/Engine.Actor",
 							"defaultValue": null,
-							"links": []
+							"links": [
+								"da909c364b722a85e6eb2a93273df408:o:self"
+							]
 						}
 					]
 				},
@@ -606,7 +558,7 @@
 							"type": "exec",
 							"defaultValue": null,
 							"links": [
-								"4ddcb90a4ffa6358b218cda3a53d582e:o:then"
+								"ec05ba1542e2632cb3a9eb810e5a291a:o:then"
 							]
 						},
 						{
@@ -669,26 +621,56 @@
 					]
 				},
 				{
-					"guid": "be82d49e4db0d8d86002ddbbade7b558",
-					"class": "K2Node_VariableGet",
-					"title": "Get ParnetPuzzleGroup",
-					"x": 544,
-					"y": 1104,
+					"guid": "da909c364b722a85e6eb2a93273df408",
+					"class": "K2Node_Self",
+					"title": "Self-Reference",
+					"x": 576,
+					"y": 848,
 					"comment": null,
 					"pins": [
 						{
-							"id": "be82d49e4db0d8d86002ddbbade7b558:o:ParnetPuzzleGroup",
-							"name": "ParnetPuzzleGroup",
+							"id": "da909c364b722a85e6eb2a93273df408:o:self",
+							"name": "self",
 							"direction": "output",
-							"type": "object:/Game/ProjectAtlantis/Core/Interactables/BP_PuzzleGroup.BP_PuzzleGroup_C",
+							"type": "object:self",
+							"defaultValue": null,
+							"links": [
+								"813d359a4510bed2ab753ab93f97f3a2:i:InteractedActor"
+							]
+						}
+					]
+				},
+				{
+					"guid": "ec05ba1542e2632cb3a9eb810e5a291a",
+					"class": "K2Node_ComponentBoundEvent",
+					"title": "On Interacted (AC_Interactable)",
+					"x": -256,
+					"y": 704,
+					"comment": null,
+					"pins": [
+						{
+							"id": "ec05ba1542e2632cb3a9eb810e5a291a:o:OutputDelegate",
+							"name": "OutputDelegate",
+							"direction": "output",
+							"type": "delegate",
 							"defaultValue": null,
 							"links": []
 						},
 						{
-							"id": "be82d49e4db0d8d86002ddbbade7b558:i:self",
-							"name": "self",
-							"direction": "input",
-							"type": "object:/Game/ProjectAtlantis/Core/Interactables/BP_AtlantisInteractable.BP_AtlantisInteractable_C",
+							"id": "ec05ba1542e2632cb3a9eb810e5a291a:o:then",
+							"name": "then",
+							"direction": "output",
+							"type": "exec",
+							"defaultValue": null,
+							"links": [
+								"a2b2a31b40c60decd34d0d957488e3ab:i:exec"
+							]
+						},
+						{
+							"id": "ec05ba1542e2632cb3a9eb810e5a291a:o:Interactor",
+							"name": "Interactor",
+							"direction": "output",
+							"type": "object:/Script/Engine.Actor",
 							"defaultValue": null,
 							"links": []
 						}
@@ -831,6 +813,7 @@
 					"bReverseCulling": false,
 					"bEnableVertexColorMeshPainting": true,
 					"bEnableTextureColorMeshPainting": true,
+					"bWritesToMaterialCache": false,
 					"bOverrideMeshPaintTextureCoordinateIndex": false,
 					"bOverrideMeshPaintTextureResolution": false,
 					"OverriddenMeshPaintTextureCoordinateIndex": 0,
@@ -843,6 +826,22 @@
 						"X": 8,
 						"Y": 8
 					},
+					"MaterialCacheUVRegion":
+					{
+						"Min":
+						{
+							"X": 0,
+							"Y": 0
+						},
+						"Max":
+						{
+							"X": 1,
+							"Y": 1
+						},
+						"bIsValid": true
+					},
+					"MaterialCacheUVCoordinateIndex": 0,
+					"MaterialCacheTextures": [],
 					"DistanceFieldIndirectShadowMinVisibility": 0.10000000000000001,
 					"DistanceFieldSelfShadowBias": 0,
 					"StreamingDistanceMultiplier": 1,
@@ -890,6 +889,7 @@
 					"bVisibleInReflectionCaptures": true,
 					"bVisibleInRealTimeSkyCaptures": true,
 					"bVisibleInRayTracing": true,
+					"bVisibleInReflections": true,
 					"bRenderInMainPass": true,
 					"bRenderInDepthPass": true,
 					"bReceivesDecals": true,
@@ -1146,10 +1146,48 @@
 					"bNeedsUCSSerializationIndexEvaluted": false,
 					"CreationMethod": "Native"
 				}
+			},
+			"AC_Interactable":
+			{
+				"class": "AC_Interactable_C",
+				"parent": null,
+				"properties":
+				{
+					"PromptText": "Interact",
+					"bSingleUse": false,
+					"bHighlightWhenFocused": true,
+					"HighlightMaterial": "/Game/ProjectAtlantis/MaterialLibrary/Interactable/MI_Interactable_Outline.MI_Interactable_Outline",
+					"bEnabled": true,
+					"PrimaryComponentTick":
+					{
+						"TickGroup": "TG_DuringPhysics",
+						"EndTickGroup": "TG_PrePhysics",
+						"bTickEvenWhenPaused": false,
+						"bCanEverTick": false,
+						"bStartWithTickEnabled": true,
+						"bAllowTickOnDedicatedServer": true,
+						"TickInterval": 0
+					},
+					"ComponentTags": [],
+					"AssetUserData": [],
+					"AssetUserDataEditorOnly": [],
+					"UCSSerializationIndex": -1,
+					"bNetAddressable": false,
+					"bReplicateUsingRegisteredSubObjectList": false,
+					"bReplicates": false,
+					"bAutoActivate": false,
+					"bEditableWhenInherited": true,
+					"bCanEverAffectNavigation": false,
+					"bIsEditorOnly": false,
+					"bIsVisualizationComponent": false,
+					"bNeedsUCSSerializationIndexEvaluted": false,
+					"CreationMethod": "Native"
+				}
 			}
 		},
 		"defaults":
 		{
+			"AC_Interactable": null,
 			"StaticMesh": null,
 			"DefaultSceneRoot": null,
 			"Outline Material": "/Game/ProjectAtlantis/MaterialLibrary/Interactable/MI_Interactable_Outline.MI_Interactable_Outline",

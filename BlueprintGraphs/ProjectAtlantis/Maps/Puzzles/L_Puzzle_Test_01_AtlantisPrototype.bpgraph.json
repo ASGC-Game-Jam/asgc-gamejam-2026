@@ -4,9 +4,293 @@
 	"package": "/Game/ProjectAtlantis/Maps/Puzzles/L_Puzzle_Test_01_AtlantisPrototype",
 	"asset": "L_Puzzle_Test_01_AtlantisPrototype",
 	"assetClass": "World",
-	"parentClass": null,
-	"blueprintType": null,
-	"graphs": [],
+	"parentClass": "LevelScriptActor",
+	"blueprintType": "BPTYPE_LevelScript",
+	"graphs": [
+		{
+			"name": "EventGraph",
+			"type": "Ubergraph",
+			"nodes": [
+				{
+					"guid": "072833fa470c4254a5f37499c82bd6bc",
+					"class": "K2Node_AddDelegate",
+					"title": "Bind Event to On Group Completed",
+					"x": 256,
+					"y": 400,
+					"comment": null,
+					"pins": [
+						{
+							"id": "072833fa470c4254a5f37499c82bd6bc:i:execute",
+							"name": "execute",
+							"direction": "input",
+							"type": "exec",
+							"defaultValue": null,
+							"links": [
+								"b175e5f348a8b0da4b8cd79e6c62164a:o:then"
+							]
+						},
+						{
+							"id": "072833fa470c4254a5f37499c82bd6bc:o:then",
+							"name": "then",
+							"direction": "output",
+							"type": "exec",
+							"defaultValue": null,
+							"links": []
+						},
+						{
+							"id": "072833fa470c4254a5f37499c82bd6bc:i:self",
+							"name": "self",
+							"direction": "input",
+							"type": "object:/Game/ProjectAtlantis/Core/Interactables/BP_PuzzleGroup.BP_PuzzleGroup_C",
+							"defaultValue": null,
+							"links": [
+								"bfdad83d46cd1906ac20ef82e4344699:o:BP_PuzzleGroup"
+							]
+						},
+						{
+							"id": "072833fa470c4254a5f37499c82bd6bc:i:Delegate",
+							"name": "Delegate",
+							"direction": "input",
+							"type": "delegate",
+							"defaultValue": null,
+							"links": [
+								"e87d251a4e5b40392d840da2adfa67b7:o:OutputDelegate"
+							]
+						}
+					]
+				},
+				{
+					"guid": "4a0e10174a86ba28509e54bf4402b01a",
+					"class": "K2Node_CallFunction",
+					"title": "Unlock",
+					"x": 256,
+					"y": 576,
+					"comment": null,
+					"pins": [
+						{
+							"id": "4a0e10174a86ba28509e54bf4402b01a:i:execute",
+							"name": "execute",
+							"direction": "input",
+							"type": "exec",
+							"defaultValue": null,
+							"links": [
+								"e87d251a4e5b40392d840da2adfa67b7:o:then"
+							]
+						},
+						{
+							"id": "4a0e10174a86ba28509e54bf4402b01a:o:then",
+							"name": "then",
+							"direction": "output",
+							"type": "exec",
+							"defaultValue": null,
+							"links": [
+								"4e8364eb46e175e9cb7caca7908fa776:i:execute"
+							]
+						},
+						{
+							"id": "4a0e10174a86ba28509e54bf4402b01a:i:self",
+							"name": "self",
+							"direction": "input",
+							"type": "object:/Game/Developers/ramiro/BP_PuzzleDoor.BP_PuzzleDoor_C",
+							"defaultValue": null,
+							"links": [
+								"cab49aa14f679e64b6fe16ad5ea124e0:o:BP_PuzzleDoor"
+							]
+						}
+					]
+				},
+				{
+					"guid": "4e8364eb46e175e9cb7caca7908fa776",
+					"class": "K2Node_CallFunction",
+					"title": "Open Door",
+					"x": 512,
+					"y": 576,
+					"comment": null,
+					"pins": [
+						{
+							"id": "4e8364eb46e175e9cb7caca7908fa776:i:execute",
+							"name": "execute",
+							"direction": "input",
+							"type": "exec",
+							"defaultValue": null,
+							"links": [
+								"4a0e10174a86ba28509e54bf4402b01a:o:then"
+							]
+						},
+						{
+							"id": "4e8364eb46e175e9cb7caca7908fa776:o:then",
+							"name": "then",
+							"direction": "output",
+							"type": "exec",
+							"defaultValue": null,
+							"links": []
+						},
+						{
+							"id": "4e8364eb46e175e9cb7caca7908fa776:i:self",
+							"name": "self",
+							"direction": "input",
+							"type": "object:/Game/ProjectAtlantis/Placeables/Door/BP_DoorFrame.BP_DoorFrame_C",
+							"defaultValue": null,
+							"links": [
+								"cab49aa14f679e64b6fe16ad5ea124e0:o:BP_PuzzleDoor"
+							]
+						}
+					]
+				},
+				{
+					"guid": "b175e5f348a8b0da4b8cd79e6c62164a",
+					"class": "K2Node_Event",
+					"title": "Event BeginPlay",
+					"x": -208,
+					"y": 400,
+					"comment": null,
+					"pins": [
+						{
+							"id": "b175e5f348a8b0da4b8cd79e6c62164a:o:OutputDelegate",
+							"name": "OutputDelegate",
+							"direction": "output",
+							"type": "delegate",
+							"defaultValue": null,
+							"links": []
+						},
+						{
+							"id": "b175e5f348a8b0da4b8cd79e6c62164a:o:then",
+							"name": "then",
+							"direction": "output",
+							"type": "exec",
+							"defaultValue": null,
+							"links": [
+								"072833fa470c4254a5f37499c82bd6bc:i:execute"
+							]
+						}
+					]
+				},
+				{
+					"guid": "bfdad83d46cd1906ac20ef82e4344699",
+					"class": "K2Node_Literal",
+					"title": "BP_PuzzleGroup",
+					"x": 16,
+					"y": 496,
+					"comment": null,
+					"pins": [
+						{
+							"id": "bfdad83d46cd1906ac20ef82e4344699:o:BP_PuzzleGroup",
+							"name": "BP_PuzzleGroup",
+							"direction": "output",
+							"type": "object:/Game/ProjectAtlantis/Core/Interactables/BP_PuzzleGroup.BP_PuzzleGroup_C",
+							"defaultValue": null,
+							"links": [
+								"072833fa470c4254a5f37499c82bd6bc:i:self"
+							]
+						}
+					]
+				},
+				{
+					"guid": "cab49aa14f679e64b6fe16ad5ea124e0",
+					"class": "K2Node_Literal",
+					"title": "BP_PuzzleDoor",
+					"x": 48,
+					"y": 736,
+					"comment": null,
+					"pins": [
+						{
+							"id": "cab49aa14f679e64b6fe16ad5ea124e0:o:BP_PuzzleDoor",
+							"name": "BP_PuzzleDoor",
+							"direction": "output",
+							"type": "object:/Game/Developers/ramiro/BP_PuzzleDoor.BP_PuzzleDoor_C",
+							"defaultValue": null,
+							"links": [
+								"4a0e10174a86ba28509e54bf4402b01a:i:self",
+								"4e8364eb46e175e9cb7caca7908fa776:i:self"
+							]
+						}
+					]
+				},
+				{
+					"guid": "d5e6db0343ce4a1f0369528e2d60206a",
+					"class": "K2Node_Event",
+					"title": "Event Tick",
+					"x": 0,
+					"y": 208,
+					"comment": "This node is disabled and will not be called.\nDrag off pins to build functionality.",
+					"pins": [
+						{
+							"id": "d5e6db0343ce4a1f0369528e2d60206a:o:OutputDelegate",
+							"name": "OutputDelegate",
+							"direction": "output",
+							"type": "delegate",
+							"defaultValue": null,
+							"links": []
+						},
+						{
+							"id": "d5e6db0343ce4a1f0369528e2d60206a:o:then",
+							"name": "then",
+							"direction": "output",
+							"type": "exec",
+							"defaultValue": null,
+							"links": []
+						},
+						{
+							"id": "d5e6db0343ce4a1f0369528e2d60206a:o:DeltaSeconds",
+							"name": "DeltaSeconds",
+							"direction": "output",
+							"type": "real:float",
+							"defaultValue": "0.0",
+							"links": []
+						}
+					]
+				},
+				{
+					"guid": "e87d251a4e5b40392d840da2adfa67b7",
+					"class": "K2Node_CustomEvent",
+					"title": "OnPipesSolved",
+					"x": 48,
+					"y": 576,
+					"comment": null,
+					"pins": [
+						{
+							"id": "e87d251a4e5b40392d840da2adfa67b7:o:OutputDelegate",
+							"name": "OutputDelegate",
+							"direction": "output",
+							"type": "delegate",
+							"defaultValue": null,
+							"links": [
+								"072833fa470c4254a5f37499c82bd6bc:i:Delegate"
+							]
+						},
+						{
+							"id": "e87d251a4e5b40392d840da2adfa67b7:o:then",
+							"name": "then",
+							"direction": "output",
+							"type": "exec",
+							"defaultValue": null,
+							"links": [
+								"4a0e10174a86ba28509e54bf4402b01a:i:execute"
+							]
+						},
+						{
+							"id": "e87d251a4e5b40392d840da2adfa67b7:o:GroupReference",
+							"name": "GroupReference",
+							"direction": "output",
+							"type": "object:/Game/ProjectAtlantis/Core/Interactables/BP_PuzzleGroup.BP_PuzzleGroup_C",
+							"defaultValue": null,
+							"links": []
+						}
+					]
+				}
+			],
+			"comments": [
+				{
+					"guid": "ea92ab2e4a7747d51ffc9c8b86b9e0b3",
+					"text": "Control Puzzle Group",
+					"x": -16,
+					"y": 336,
+					"width": 759,
+					"height": 459
+				}
+			]
+		}
+	],
 	"properties":
 	{
 		"worldSettings":
@@ -18,6 +302,7 @@
 			"bEnableWorldBoundsChecks": true,
 			"bEnableNavigationSystem": true,
 			"bEnableAISystem": true,
+			"bUseAutomaticUGCNavigation": false,
 			"bEnableWorldComposition": false,
 			"bUseClientSideLevelStreamingVolumes": false,
 			"bEnableWorldOriginRebasing": false,
@@ -29,6 +314,13 @@
 			"bHighPriorityLoadingLocal": false,
 			"bOverrideDefaultBroadphaseSettings": false,
 			"bGenerateSingleClusterForLevel": false,
+			"DynamicLoadingRangeScaling":
+			{
+				"bEnabled": false,
+				"InitialDynamicLoadingRangeScaling": 100,
+				"DynamicLoadingRangeScalingDelay": 0,
+				"DynamicLoadingRangeScalingDuration": 10
+			},
 			"bHideEnableStreamingWarning": false,
 			"bIncludeGridSizeInNameForFoliageActors": false,
 			"bIncludeGridSizeInNameForPartitionedActors": false,
@@ -44,6 +336,7 @@
 			{
 				"_class": "NavigationSystemModuleConfig",
 				"_name": "NavigationSystemModuleConfig_0",
+				"bDirtyNavDataPackageOnNavigationGenerationFinished": false,
 				"bStrictlyStatic": false,
 				"bCreateOnClient": false,
 				"bAutoSpawnMissingNavData": true,
@@ -66,7 +359,22 @@
 					"bSupportsAgent12": true,
 					"bSupportsAgent13": true,
 					"bSupportsAgent14": true,
-					"bSupportsAgent15": true
+					"bSupportsAgent15": true,
+					"bSupportsAgent16": true,
+					"bSupportsAgent17": true,
+					"bSupportsAgent18": true,
+					"bSupportsAgent19": true,
+					"bSupportsAgent20": true,
+					"bSupportsAgent21": true,
+					"bSupportsAgent22": true,
+					"bSupportsAgent23": true,
+					"bSupportsAgent24": true,
+					"bSupportsAgent25": true,
+					"bSupportsAgent26": true,
+					"bSupportsAgent27": true,
+					"bSupportsAgent28": true,
+					"bSupportsAgent29": true,
+					"bSupportsAgent30": true
 				},
 				"DefaultAgentName": "None",
 				"bIsOverriden": false
@@ -236,7 +544,8 @@
 				"LoadedEditorRegions": [],
 				"LoadedEditorLocationVolumes": [],
 				"NotLoadedDataLayers": [],
-				"LoadedDataLayers": []
+				"LoadedDataLayers": [],
+				"bForceDisableDynamicLoadingRangeScaling": false
 			},
 			"MaxNumberOfBookmarks": 10,
 			"DefaultBookmarkClass": "/Script/Engine.BookMark",
