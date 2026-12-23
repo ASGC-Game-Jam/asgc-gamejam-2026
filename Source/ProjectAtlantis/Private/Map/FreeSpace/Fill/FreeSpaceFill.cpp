@@ -4,19 +4,13 @@
 
 #include "Map/FreeSpace/FreeSpaceGrid.h"
 #include "Map/FreeSpace/FreeSpaceLog.h"
+#include "Map/FreeSpace/FreeSpaceNeighbours.h"
 #include "Map/FreeSpace/Sensing/FreeSpaceProbe.h"
 #include "Map/FreeSpace/Sensing/FreeSpaceStreaming.h"
 #include "Map/FreeSpace/Sensing/FreeSpaceWater.h"
 
 namespace FreeSpaceFill
 {
-	/// The six face neighbours of a cube
-	const FIntVector NeighbourOffsets[] = {
-		FIntVector(1, 0, 0), FIntVector(-1, 0, 0),
-		FIntVector(0, 1, 0), FIntVector(0, -1, 0),
-		FIntVector(0, 0, 1), FIntVector(0, 0, -1)
-	};
-
 	/// Straight down
 	const FIntVector Down(0, 0, -1);
 }
@@ -68,25 +62,10 @@ void FFreeSpaceFill::AddSeed(const FVector& WorldLocation)
 
 	// The seeker's own cube can be blocked by nearby rock, so try its neighbours too, closest first
 
-	TArray<FIntVector> Candidates;
-	for (int32 X = -1; X <= 1; ++X)
-	{
-		for (int32 Y = -1; Y <= 1; ++Y)
-		{
-			for (int32 Z = -1; Z <= 1; ++Z)
-			{
-				Candidates.Add(Start + FIntVector(X, Y, Z));
-			}
-		}
-	}
-	Candidates.Sort([&Start](const FIntVector& A, const FIntVector& B)
-	{
-		return (A - Start).Size() < (B - Start).Size();
-	});
-
 	bool bAnyNotLoaded = false;
-	for (const FIntVector& Cell : Candidates)
+	for (const FIntVector& Offset : FreeSpaceNeighbours::NearestFirst)
 	{
+		const FIntVector Cell = Start + Offset;
 		const EFreeSpaceCell State = Grid->GetCell(Cell);
 		if (State == EFreeSpaceCell::FreeAir || State == EFreeSpaceCell::FreeWater)
 		{
@@ -147,18 +126,7 @@ void FFreeSpaceFill::Step(double BudgetSeconds)
 
 		// Spread the oldest queued cube, so the fill grows outward from the seed
 
-		const FQueuedCell From = Queue[QueueHead++];
-		if (From.Spread == ESpread::DownOnly)
-		{
-			VisitNeighbour(From, FreeSpaceFill::Down);
-		}
-		else
-		{
-			for (const FIntVector& Offset : FreeSpaceFill::NeighbourOffsets)
-			{
-				VisitNeighbour(From, Offset);
-			}
-		}
+		SpreadFrom(Queue[QueueHead++]);
 
 		if (BudgetSeconds >= 0.0 && FPlatformTime::Seconds() - StartTime > BudgetSeconds)
 		{
@@ -197,6 +165,20 @@ void FFreeSpaceFill::Resume()
 }
 
 // Fill
+
+void FFreeSpaceFill::SpreadFrom(const FQueuedCell& From)
+{
+	if (From.Spread == ESpread::DownOnly)
+	{
+		VisitNeighbour(From, FreeSpaceFill::Down);
+		return;
+	}
+
+	for (const FIntVector& Offset : FreeSpaceNeighbours::Faces)
+	{
+		VisitNeighbour(From, Offset);
+	}
+}
 
 void FFreeSpaceFill::VisitNeighbour(
 	const FQueuedCell& From,

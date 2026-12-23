@@ -2,6 +2,8 @@
 
 #include "Map/FreeSpace/FreeSpaceGrid.h"
 
+#include "Map/FreeSpace/FreeSpaceNeighbours.h"
+
 // Lifecycle
 
 void FFreeSpaceGrid::Reset(
@@ -40,6 +42,21 @@ bool FFreeSpaceGrid::IsFree(const FIntVector& Cell) const
 {
 	const EFreeSpaceCell State = GetCell(Cell);
 	return State == EFreeSpaceCell::FreeWater || State == EFreeSpaceCell::FreeAir;
+}
+
+bool FFreeSpaceGrid::FindFreeNear(
+	const FIntVector& Cell,
+	FIntVector& OutCell) const
+{
+	for (const FIntVector& Offset : FreeSpaceNeighbours::NearestFirst)
+	{
+		if (IsFree(Cell + Offset))
+		{
+			OutCell = Cell + Offset;
+			return true;
+		}
+	}
+	return false;
 }
 
 void FFreeSpaceGrid::ForEachCell(TFunctionRef<void(const FIntVector&, EFreeSpaceCell)> Visitor) const

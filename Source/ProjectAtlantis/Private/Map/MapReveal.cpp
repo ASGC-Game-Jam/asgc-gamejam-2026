@@ -3,16 +3,7 @@
 #include "Map/MapReveal.h"
 
 #include "Map/FreeSpace/FreeSpaceGrid.h"
-
-namespace MapReveal
-{
-	/// The six face neighbours of a cube
-	const FIntVector FaceOffsets[] = {
-		FIntVector(1, 0, 0), FIntVector(-1, 0, 0),
-		FIntVector(0, 1, 0), FIntVector(0, -1, 0),
-		FIntVector(0, 0, 1), FIntVector(0, 0, -1)
-	};
-}
+#include "Map/FreeSpace/FreeSpaceNeighbours.h"
 
 // Lifecycle
 
@@ -32,54 +23,27 @@ bool FMapReveal::RevealAround(
 {
 	OutNewCount = 0;
 
+	// The player's cube can be a wall when they stand close to rock, so the walk may start next to it
+
 	FIntVector Start;
-	if (!FindStart(Grid, WorldLocation, Start))
+	if (!Grid.FindFreeNear(Grid.WorldToCell(WorldLocation), Start))
 	{
 		return false;
 	}
 
-	// Breadth-first walk through free cubes, each queue entry remembers how far it is from the start
+	// Breadth-first walk through free cubes, so every cube is reached by its shortest path
 
-	TArray<TPair<FIntVector, int32>> Queue;
-	TSet<FIntVector> Visited;
-	Queue.Emplace(Start, 0);
-	Visited.Add(Start);
-	Add(Start, OutNewCount);
+	FWalk Walk{Grid, MaxSteps};
+	Walk.Queue.Emplace(Start, 0);
+	Walk.Visited.Add(Start);
+	Add(Start, Walk.NewCount);
 
-	for (int32 Head = 0; Head < Queue.Num(); ++Head)
+	for (int32 Head = 0; Head < Walk.Queue.Num(); ++Head)
 	{
-		const FIntVector Cell = Queue[Head].Key;
-		const int32 Steps = Queue[Head].Value;
-
-		for (const FIntVector& Offset : MapReveal::FaceOffsets)
-		{
-			const FIntVector Neighbour = Cell + Offset;
-			if (Visited.Contains(Neighbour))
-			{
-				continue;
-			}
-
-			// Walls are revealed but never walked through, even from the last ring of the walk
-
-			const EFreeSpaceCell State = Grid.GetCell(Neighbour);
-			if (State == EFreeSpaceCell::Wall)
-			{
-				Visited.Add(Neighbour);
-				Add(Neighbour, OutNewCount);
-				continue;
-			}
-
-			// Free cubes spread the walk until it runs out of steps; anything else stops it
-
-			if (Grid.IsFree(Neighbour) && Steps < MaxSteps)
-			{
-				Visited.Add(Neighbour);
-				Add(Neighbour, OutNewCount);
-				Queue.Emplace(Neighbour, Steps + 1);
-			}
-		}
+		SpreadFrom(Walk, Walk.Queue[Head].Key, Walk.Queue[Head].Value);
 	}
 
+	OutNewCount = Walk.NewCount;
 	if (OutNewCount > 0)
 	{
 		++Version;
@@ -99,45 +63,44 @@ void FMapReveal::ForEachRevealed(TFunctionRef<void(const FIntVector&)> Visitor) 
 
 // Reveal
 
-bool FMapReveal::FindStart(
-	const FFreeSpaceGrid& Grid,
-	const FVector& WorldLocation,
-	FIntVector& OutCell)
+void FMapReveal::SpreadFrom(
+	FWalk& Walk,
+	FIntVector Cell,
+	int32 Steps)
 {
-	const FIntVector Centre = Grid.WorldToCell(WorldLocation);
-	if (Grid.IsFree(Centre))
+	for (const FIntVector& Offset : FreeSpaceNeighbours::Faces)
 	{
-		OutCell = Centre;
-		return true;
+		VisitNeighbour(Walk, Cell + Offset, Steps);
+	}
+}
+
+void FMapReveal::VisitNeighbour(
+	FWalk& Walk,
+	const FIntVector& Neighbour,
+	int32 Steps)
+{
+	if (Walk.Visited.Contains(Neighbour))
+	{
+		return;
 	}
 
-	// The player's cube can be a wall when they stand close to rock, so try its neighbours, closest first
+	// Walls are revealed but never walked through, even from the last ring of the walk
 
-	TArray<FIntVector> Candidates;
-	for (int32 X = -1; X <= 1; ++X)
+	if (Walk.Grid.GetCell(Neighbour) == EFreeSpaceCell::Wall)
 	{
-		for (int32 Y = -1; Y <= 1; ++Y)
-		{
-			for (int32 Z = -1; Z <= 1; ++Z)
-			{
-				Candidates.Add(Centre + FIntVector(X, Y, Z));
-			}
-		}
+		Walk.Visited.Add(Neighbour);
+		Add(Neighbour, Walk.NewCount);
+		return;
 	}
-	Candidates.Sort([&Centre](const FIntVector& A, const FIntVector& B)
-	{
-		return (A - Centre).Size() < (B - Centre).Size();
-	});
 
-	for (const FIntVector& Cell : Candidates)
+	// Free cubes carry the walk on until it runs out of steps; anything else stops it
+
+	if (Walk.Grid.IsFree(Neighbour) && Steps < Walk.MaxSteps)
 	{
-		if (Grid.IsFree(Cell))
-		{
-			OutCell = Cell;
-			return true;
-		}
+		Walk.Visited.Add(Neighbour);
+		Add(Neighbour, Walk.NewCount);
+		Walk.Queue.Emplace(Neighbour, Steps + 1);
 	}
-	return false;
 }
 
 void FMapReveal::Add(

@@ -104,6 +104,11 @@ private:
 		ESpread Spread;
 	};
 
+	/// Classifies the neighbours a queued cube spreads to: all six faces, or only the one below when falling
+	///
+	/// @param From Cube being spread from
+	void SpreadFrom(const FQueuedCell& From);
+
 	/// Classifies one neighbour of a queued cube and queues it if it spreads further
 	///
 	/// @param From Cube being spread from

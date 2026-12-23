@@ -53,16 +53,46 @@ public:
 private:
 	// Reveal
 
-	/// Free cube the walk starts from: the cube holding the point, or the closest free neighbour
+	/// One walk out from the player
+	struct FWalk
+	{
+		/// Grid walked through
+		const FFreeSpaceGrid& Grid;
+
+		/// How many cubes away from the start the walk goes
+		int32 MaxSteps = 0;
+
+		/// Free cubes still to spread from, each with its distance from the start in cubes
+		TArray<TPair<FIntVector, int32>> Queue;
+
+		/// Cubes already looked at
+		TSet<FIntVector> Visited;
+
+		/// Cubes revealed by this walk that weren't revealed before
+		int32 NewCount = 0;
+	};
+
+	/// Looks at the six cubes around a free cube of the walk
 	///
-	/// @param Grid Free-space grid to look in
-	/// @param WorldLocation Where the player stands
-	/// @param OutCell Cube found
-	/// @return False if neither the cube nor any of its neighbours is free
-	static bool FindStart(
-		const FFreeSpaceGrid& Grid,
-		const FVector& WorldLocation,
-		FIntVector& OutCell
+	/// @param Walk Walk in progress
+	/// @param Cell Free cube to spread from
+	/// @param Steps Its distance from the start in cubes
+	void SpreadFrom(
+		FWalk& Walk,
+		FIntVector Cell,
+		int32 Steps
+	);
+
+	/// Reveals a cube next to the walk: walls are revealed, free cubes are revealed and queued
+	/// while the walk has steps left, anything else stops the walk there
+	///
+	/// @param Walk Walk in progress
+	/// @param Neighbour Cube to look at
+	/// @param Steps Distance from the start of the cube it was reached from
+	void VisitNeighbour(
+		FWalk& Walk,
+		const FIntVector& Neighbour,
+		int32 Steps
 	);
 
 	/// Adds a cube to the revealed set

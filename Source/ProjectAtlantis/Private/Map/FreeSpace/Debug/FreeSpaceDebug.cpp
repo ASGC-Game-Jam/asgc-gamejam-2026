@@ -62,30 +62,23 @@ void FFreeSpaceDebug::Draw(
 	const FBox SafetyBox(Grid.CellToWorld(Fill.GetSafetyMin()) - Half, Grid.CellToWorld(Fill.GetSafetyMax()) + Half);
 	DrawDebugBox(&World, SafetyBox.GetCenter(), SafetyBox.GetExtent(), FColor::White);
 
-	// Cubes around the player, read straight from the grid
+	// Classified cubes within the radius of the player
 
-	const FIntVector Centre = Grid.WorldToCell(Pawn->GetActorLocation());
-	const int32 Reach = FMath::CeilToInt(Radius / Grid.GetCubeSize());
+	const FVector Centre = Pawn->GetActorLocation();
+	const float RadiusSquared = FMath::Square(Radius);
 	const FVector BoxExtent(Grid.GetCubeSize() * FreeSpaceDebug::BoxScale);
 
-	for (int32 X = -Reach; X <= Reach; ++X)
+	Grid.ForEachCell([&](const FIntVector& Cell, EFreeSpaceCell State)
 	{
-		for (int32 Y = -Reach; Y <= Reach; ++Y)
+		const bool bFree = State == EFreeSpaceCell::FreeWater || State == EFreeSpaceCell::FreeAir;
+		const FVector Location = Grid.CellToWorld(Cell);
+		if ((!bFree && Mode < 2) || FVector::DistSquared(Location, Centre) > RadiusSquared)
 		{
-			for (int32 Z = -Reach; Z <= Reach; ++Z)
-			{
-				const FIntVector Cell = Centre + FIntVector(X, Y, Z);
-				const EFreeSpaceCell State = Grid.GetCell(Cell);
-				const bool bFree = State == EFreeSpaceCell::FreeWater || State == EFreeSpaceCell::FreeAir;
-				if (State == EFreeSpaceCell::Unknown || (!bFree && Mode < 2))
-				{
-					continue;
-				}
-
-				DrawDebugBox(&World, Grid.CellToWorld(Cell), BoxExtent, FreeSpaceDebug::StateColour(State));
-			}
+			return;
 		}
-	}
+
+		DrawDebugBox(&World, Location, BoxExtent, FreeSpaceDebug::StateColour(State));
+	});
 #endif
 }
 

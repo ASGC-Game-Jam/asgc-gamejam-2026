@@ -53,6 +53,16 @@ public:
 	/// True if the cube is reachable open space (water or air)
 	bool IsFree(const FIntVector& Cell) const;
 
+	/// Closest free cube to a cube: the cube itself or one of the 26 cubes touching it
+	///
+	/// @param Cell Cube to search around
+	/// @param OutCell Free cube found
+	/// @return False if neither the cube nor any cube touching it is free
+	bool FindFreeNear(
+		const FIntVector& Cell,
+		FIntVector& OutCell
+	) const;
+
 	/// Calls the visitor for every classified cube
 	void ForEachCell(TFunctionRef<void(const FIntVector&, EFreeSpaceCell)> Visitor) const;
 
