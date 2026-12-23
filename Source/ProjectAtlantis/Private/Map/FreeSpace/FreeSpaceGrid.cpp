@@ -83,9 +83,7 @@ FVector FFreeSpaceGrid::ChunkToWorld(const FIntVector& Chunk) const
 
 // Control
 
-void FFreeSpaceGrid::SetCell(
-	const FIntVector& Cell,
-	EFreeSpaceCell State)
+void FFreeSpaceGrid::SetCell(const FIntVector& Cell, EFreeSpaceCell State)
 {
 	// Chunks are created on first write
 
