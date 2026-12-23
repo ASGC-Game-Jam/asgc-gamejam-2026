@@ -70,4 +70,10 @@ struct PROJECTATLANTIS_API FFreeSpaceSettings
 	{
 		return CubeSize > 0.f && MaxCells > 0 && FrameBudgetMs > 0.f && !SolidComponentClasses.IsEmpty();
 	}
+
+	/// True if the component is one of the solid component types
+	bool IsSolidClass(const UPrimitiveComponent& Component) const;
+
+	/// True if the fill passes through the actor, by class or by tag
+	bool IsPassThrough(const AActor& Actor) const;
 };
