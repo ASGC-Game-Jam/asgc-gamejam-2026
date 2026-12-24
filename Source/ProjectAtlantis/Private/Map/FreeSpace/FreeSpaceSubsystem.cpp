@@ -7,7 +7,7 @@
 #include "GameFramework/Pawn.h"
 #include "Map/FreeSpace/Debug/FreeSpaceDebug.h"
 #include "Map/FreeSpace/Fill/FreeSpaceBounds.h"
-#include "Map/FreeSpace/FreeSpaceLog.h"
+#include "Map/FreeSpace/Fill/FreeSpaceLog.h"
 
 DEFINE_LOG_CATEGORY(LogFreeSpace);
 

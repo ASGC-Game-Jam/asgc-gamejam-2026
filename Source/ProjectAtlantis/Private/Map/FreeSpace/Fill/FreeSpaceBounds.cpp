@@ -5,7 +5,7 @@
 #include "Components/PrimitiveComponent.h"
 #include "Engine/World.h"
 #include "EngineUtils.h"
-#include "Map/FreeSpace/FreeSpaceLog.h"
+#include "Map/FreeSpace/Fill/FreeSpaceLog.h"
 #include "Map/FreeSpace/FreeSpaceSettings.h"
 #include "WorldPartition/WorldPartition.h"
 #include "WorldPartition/WorldPartitionRuntimeCell.h"

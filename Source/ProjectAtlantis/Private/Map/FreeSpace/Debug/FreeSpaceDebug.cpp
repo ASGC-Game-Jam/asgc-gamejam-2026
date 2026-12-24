@@ -9,7 +9,7 @@
 #include "HAL/IConsoleManager.h"
 #include "Map/FreeSpace/Fill/FreeSpaceFill.h"
 #include "Map/FreeSpace/FreeSpaceGrid.h"
-#include "Map/FreeSpace/FreeSpaceLog.h"
+#include "Map/FreeSpace/Fill/FreeSpaceLog.h"
 #include "Map/FreeSpace/Sensing/FreeSpaceProbe.h"
 
 namespace FreeSpaceDebug
@@ -17,10 +17,16 @@ namespace FreeSpaceDebug
 	/// Debug boxes are drawn at this fraction of a cube so neighbours stay apart
 	constexpr float BoxScale = 0.45f;
 
+	/// Value of Atlantis.Map.DrawFreeSpace that hides the grid
+	constexpr int32 ModeOff = 0;
+
+	/// Value of Atlantis.Map.DrawFreeSpace that draws every cube state
+	constexpr int32 ModeAll = 2;
+
 	/// 0 off, 1 free cubes, 2 free cubes plus walls, out-of-reach air, space outside the level and cubes waiting for streaming
 	TAutoConsoleVariable<int32> CVarDrawFreeSpace(
 		TEXT("Atlantis.Map.DrawFreeSpace"),
-		0,
+		ModeOff,
 		TEXT("Draws the map's free-space grid around the player. 0 off, 1 free cubes (blue water, green air), 2 also walls (grey), out-of-reach air (orange), space outside the level (magenta) and cubes waiting for streaming (red)"),
 		ECVF_Cheat);
 
@@ -50,11 +56,17 @@ namespace FreeSpaceDebug
 		FColor& OutColour)
 	{
 		OutColour = StateColour(State);
-		return Mode >= 2 || FFreeSpaceGrid::IsFreeState(State);
+		return Mode >= ModeAll || FFreeSpaceGrid::IsFreeState(State);
 	}
 }
 
 // Debug
+
+void FFreeSpaceDebug::Toggle()
+{
+	const bool bIsOn = FreeSpaceDebug::CVarDrawFreeSpace.GetValueOnGameThread() > FreeSpaceDebug::ModeOff;
+	FreeSpaceDebug::CVarDrawFreeSpace->Set(bIsOn ? FreeSpaceDebug::ModeOff : FreeSpaceDebug::ModeAll, ECVF_SetByConsole);
+}
 
 void FFreeSpaceDebug::Draw(
 	const UWorld& World,
@@ -64,7 +76,7 @@ void FFreeSpaceDebug::Draw(
 {
 #if ENABLE_DRAW_DEBUG
 	const int32 Mode = FreeSpaceDebug::CVarDrawFreeSpace.GetValueOnGameThread();
-	if (Mode <= 0)
+	if (Mode <= FreeSpaceDebug::ModeOff)
 	{
 		return;
 	}

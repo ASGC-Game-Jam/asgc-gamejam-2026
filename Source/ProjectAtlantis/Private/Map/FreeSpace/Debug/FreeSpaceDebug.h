@@ -14,6 +14,9 @@ struct FFreeSpaceDebug
 {
 	// Debug
 
+	/// Turns the grid view on with every cube state, or off if it is on in any mode
+	static void Toggle();
+
 	/// Draws the grid around the player when Atlantis.Map.DrawFreeSpace is on
 	///
 	/// @param World World to draw in

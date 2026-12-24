@@ -3,7 +3,7 @@
 #include "Map/FreeSpace/Fill/FreeSpaceFill.h"
 
 #include "Map/FreeSpace/FreeSpaceGrid.h"
-#include "Map/FreeSpace/FreeSpaceLog.h"
+#include "Map/FreeSpace/Fill/FreeSpaceLog.h"
 #include "Map/FreeSpace/FreeSpaceNeighbours.h"
 
 namespace FreeSpaceFill
@@ -193,9 +193,7 @@ bool FFreeSpaceFill::VisitNeighbour(
 	}
 }
 
-void FFreeSpaceFill::Seed(
-	const FIntVector& Cell,
-	bool bInWater)
+void FFreeSpaceFill::Seed(const FIntVector& Cell,bool bInWater)
 {
 	Grid->SetCell(Cell, bInWater ? EFreeSpaceCell::FreeWater : EFreeSpaceCell::FreeAir);
 	Queue.Add({ Cell, ESpread::All });

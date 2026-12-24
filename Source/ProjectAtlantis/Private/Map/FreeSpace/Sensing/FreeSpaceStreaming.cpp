@@ -4,7 +4,7 @@
 
 #include "Engine/World.h"
 #include "Map/FreeSpace/FreeSpaceGrid.h"
-#include "Map/FreeSpace/FreeSpaceLog.h"
+#include "Map/FreeSpace/Fill/FreeSpaceLog.h"
 #include "WorldPartition/WorldPartition.h"
 #include "WorldPartition/WorldPartitionRuntimeCell.h"
 #include "WorldPartition/WorldPartitionRuntimeHash.h"
