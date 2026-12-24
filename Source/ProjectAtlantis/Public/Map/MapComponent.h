@@ -4,15 +4,15 @@
 
 #include "CoreMinimal.h"
 #include "Components/ActorComponent.h"
+#include "DynamicMesh/DynamicMesh3.h"
 #include "Map/FreeSpace/FreeSpaceSettings.h"
 #include "Map/MapReveal.h"
 #include "MapComponent.generated.h"
 
+class ADynamicMeshActor;
+class FFreeSpaceGrid;
+
 /// The player's holographic map
-///
-/// Lives on the player. Starts building the free-space grid the map is drawn from as soon as
-/// the player enters the level, and keeps revealing the space around the player as they travel,
-/// also while the map is closed. All tuning is set in a Blueprint child
 UCLASS(Abstract, Blueprintable, ClassGroup = (Atlantis), meta = (DisplayName = "Map"))
 class PROJECTATLANTIS_API UMapComponent : public UActorComponent
 {
@@ -46,6 +46,16 @@ public:
 	/// What the map has revealed so far
 	const FMapReveal& GetReveal() const { return Reveal; }
 
+	// Surface
+
+	/// Rebuilds the map's surface from what is revealed, if the grid or the reveal changed since the last build
+	///
+	/// @return True if the surface was rebuilt
+	bool UpdateSurface();
+
+	/// The map's surface from the last UpdateSurface, in world space
+	const UE::Geometry::FDynamicMesh3& GetSurface() const { return Surface; }
+
 protected:
 	// Lifecycle
 
@@ -55,8 +65,13 @@ protected:
 private:
 	// Reveal
 
-	/// Timer tick: reveals around the player and draws the debug view
+	/// Timer tick: reveals around the player and draws the debug views
 	void HandleRevealTimer();
+
+	// Queries
+
+	/// The free-space grid of this level, null until a build started
+	const FFreeSpaceGrid* FindGrid() const;
 
 	// Runtime State
 
@@ -74,4 +89,20 @@ private:
 
 	/// A reveal ran at least once
 	bool bHasRevealed = false;
+
+	/// The map's surface around what is revealed
+	UE::Geometry::FDynamicMesh3 Surface;
+
+	/// Grid version of the last surface build
+	uint32 SurfaceGridVersion = 0;
+
+	/// Reveal version of the last surface build
+	uint32 SurfaceRevealVersion = 0;
+
+	/// A surface build ran at least once
+	bool bHasSurface = false;
+
+	/// Shows the surface in the game view while Atlantis.Map.DrawSurface is on
+	UPROPERTY(Transient)
+	TObjectPtr<ADynamicMeshActor> SurfaceDebugActor;
 };

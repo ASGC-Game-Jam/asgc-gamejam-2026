@@ -48,7 +48,10 @@ public class ProjectAtlantis : ModuleRules
 				// Swimming AI builds FNavigationPath for the engine's path following.
 				"NavigationSystem",
 				// State Tree property references (TStateTreePropertyRef) resolve through this module.
-				"PropertyBindingUtils"
+				"PropertyBindingUtils",
+				// The map's surface is a dynamic mesh built with marching cubes.
+				"GeometryCore",
+				"GeometryFramework"
 			});
 
 		if (Target.ProjectDefinitions.Contains("WITH_SCREENSHOT_CAPTURE=1"))
