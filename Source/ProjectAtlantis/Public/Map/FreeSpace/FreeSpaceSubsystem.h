@@ -29,10 +29,19 @@ class PROJECTATLANTIS_API UFreeSpaceSubsystem : public UTickableWorldSubsystem
 public:
 	// Lifecycle
 
+	/// Hooks into levels streaming in and out
 	virtual void Initialize(FSubsystemCollectionBase& Collection) override;
+
+	/// Unhooks from level streaming
 	virtual void Deinitialize() override;
+
+	/// Exists only in game and PIE worlds
 	virtual bool DoesSupportWorldType(const EWorldType::Type WorldType) const override;
+
+	/// Fills a little of the grid within the frame budget and draws the debug view
 	virtual void Tick(float DeltaTime) override;
+
+	/// Stat the tick is counted under
 	virtual TStatId GetStatId() const override;
 
 	// Build
@@ -68,6 +77,19 @@ public:
 	bool IsBuildComplete() const { return bHasGrid && Fill.IsComplete(); }
 
 private:
+	// Build
+
+	/// Resets the grid and the helpers and starts the fill inside the level bounds plus the safety margin
+	///
+	/// @param World World to build in
+	/// @param Channel Collision channel of the seeker
+	/// @param Bounds Level bounds the fill stays inside
+	void StartBuild(
+		const UWorld& World,
+		ECollisionChannel Channel,
+		const FBox& Bounds
+	);
+
 	// Setup
 
 	/// Something streamed in or out: the fill resumes
@@ -85,6 +107,7 @@ private:
 	FFreeSpaceGrid Grid;
 
 	/// Settings of the current build
+	UPROPERTY()
 	FFreeSpaceSettings Settings;
 
 	/// Tells solid cubes from empty ones

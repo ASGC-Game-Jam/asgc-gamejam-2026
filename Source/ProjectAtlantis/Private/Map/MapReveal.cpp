@@ -34,13 +34,12 @@ bool FMapReveal::RevealAround(
 	// Breadth-first walk through free cubes, so every cube is reached by its shortest path
 
 	FWalk Walk{Grid, MaxSteps};
-	Walk.Queue.Emplace(Start, 0);
-	Walk.Visited.Add(Start);
-	Add(Start, Walk.NewCount);
+	Walk.Queue.Add({ Start, 0 });
+	MarkVisited(Walk, Start);
 
 	for (int32 Head = 0; Head < Walk.Queue.Num(); ++Head)
 	{
-		SpreadFrom(Walk, Walk.Queue[Head].Key, Walk.Queue[Head].Value);
+		SpreadFrom(Walk, Walk.Queue[Head]);
 	}
 
 	OutNewCount = Walk.NewCount;
@@ -65,12 +64,11 @@ void FMapReveal::ForEachRevealed(TFunctionRef<void(const FIntVector&)> Visitor) 
 
 void FMapReveal::SpreadFrom(
 	FWalk& Walk,
-	FIntVector Cell,
-	int32 Steps)
+	FWalkStep From)
 {
 	for (const FIntVector& Offset : FreeSpaceNeighbours::Faces)
 	{
-		VisitNeighbour(Walk, Cell + Offset, Steps);
+		VisitNeighbour(Walk, From.Cell + Offset, From.Steps);
 	}
 }
 
@@ -88,8 +86,7 @@ void FMapReveal::VisitNeighbour(
 
 	if (Walk.Grid.GetCell(Neighbour) == EFreeSpaceCell::Wall)
 	{
-		Walk.Visited.Add(Neighbour);
-		Add(Neighbour, Walk.NewCount);
+		MarkVisited(Walk, Neighbour);
 		return;
 	}
 
@@ -97,17 +94,18 @@ void FMapReveal::VisitNeighbour(
 
 	if (Walk.Grid.IsFree(Neighbour) && Steps < Walk.MaxSteps)
 	{
-		Walk.Visited.Add(Neighbour);
-		Add(Neighbour, Walk.NewCount);
-		Walk.Queue.Emplace(Neighbour, Steps + 1);
+		MarkVisited(Walk, Neighbour);
+		Walk.Queue.Add({ Neighbour, Steps + 1 });
 	}
 }
 
-void FMapReveal::Add(
-	const FIntVector& Cell,
-	int32& OutNewCount)
+void FMapReveal::MarkVisited(
+	FWalk& Walk,
+	const FIntVector& Cell)
 {
+	Walk.Visited.Add(Cell);
+
 	bool bAlreadyRevealed = false;
 	Revealed.Add(Cell, &bAlreadyRevealed);
-	OutNewCount += bAlreadyRevealed ? 0 : 1;
+	Walk.NewCount += bAlreadyRevealed ? 0 : 1;
 }

@@ -5,9 +5,6 @@
 #include "Map/FreeSpace/FreeSpaceGrid.h"
 #include "Map/FreeSpace/FreeSpaceLog.h"
 #include "Map/FreeSpace/FreeSpaceNeighbours.h"
-#include "Map/FreeSpace/Sensing/FreeSpaceProbe.h"
-#include "Map/FreeSpace/Sensing/FreeSpaceStreaming.h"
-#include "Map/FreeSpace/Sensing/FreeSpaceWater.h"
 
 namespace FreeSpaceFill
 {
@@ -27,12 +24,8 @@ void FFreeSpaceFill::Start(
 	const FIntVector& InSafetyMax)
 {
 	Grid = &InGrid;
-	Probe = &InProbe;
-	Streaming = &InStreaming;
-	Water = &InWater;
-	Settings = InSettings;
-	SafetyMin = InSafetyMin;
-	SafetyMax = InSafetyMax;
+	Rules.Start(InGrid, InProbe, InStreaming, InWater, InSettings, InSafetyMin, InSafetyMax);
+	MaxCells = InSettings.MaxCells;
 
 	Queue.Reset();
 	QueueHead = 0;
@@ -52,43 +45,32 @@ void FFreeSpaceFill::AddSeed(const FVector& WorldLocation)
 		return;
 	}
 
-	// Nothing to do when the spot is already known free space
+	// The seeker's own cube can be blocked by nearby rock, so try its neighbours too, closest first.
+	// Known free space next to the spot means the fill already covers it
 
 	const FIntVector Start = Grid->WorldToCell(WorldLocation);
-	if (Grid->IsFree(Start))
-	{
-		return;
-	}
-
-	// The seeker's own cube can be blocked by nearby rock, so try its neighbours too, closest first
-
 	bool bAnyNotLoaded = false;
 	for (const FIntVector& Offset : FreeSpaceNeighbours::NearestFirst)
 	{
 		const FIntVector Cell = Start + Offset;
-		const EFreeSpaceCell State = Grid->GetCell(Cell);
-		if (State == EFreeSpaceCell::FreeAir || State == EFreeSpaceCell::FreeWater)
+		const EFreeSpaceSeed Found = Rules.ClassifySeed(Cell);
+		if (Found == EFreeSpaceSeed::AlreadyFree)
 		{
 			return;
 		}
 
-		if (State == EFreeSpaceCell::Wall || !IsInsideSafetyBox(Cell))
-		{
-			continue;
-		}
-
-		if (!Streaming->IsLoaded(*Grid, Cell))
+		if (Found == EFreeSpaceSeed::NotLoaded)
 		{
 			bAnyNotLoaded = true;
 			continue;
 		}
 
-		if (Probe->IsBlocked(*Grid, Cell))
+		if (Found == EFreeSpaceSeed::Unusable)
 		{
 			continue;
 		}
 
-		Seed(Cell, Water->IsInWater(Grid->CellToWorld(Cell)));
+		Seed(Cell, Found == EFreeSpaceSeed::Water);
 		return;
 	}
 
@@ -117,9 +99,9 @@ void FFreeSpaceFill::Step(double BudgetSeconds)
 	{
 		// Runaway guard
 
-		if (Grid->GetClassifiedCount() >= Settings.MaxCells)
+		if (Grid->GetClassifiedCount() >= MaxCells)
 		{
-			UE_LOG(LogFreeSpace, Warning, TEXT("Free-space fill stopped at Max Cells (%d)"), Settings.MaxCells);
+			UE_LOG(LogFreeSpace, Warning, TEXT("Free-space fill stopped at Max Cells (%d)"), MaxCells);
 			QueueHead = Queue.Num();
 			break;
 		}
@@ -134,18 +116,7 @@ void FFreeSpaceFill::Step(double BudgetSeconds)
 		}
 	}
 
-	// Drop processed entries so the queue doesn't grow forever
-
-	if (QueueHead >= Queue.Num())
-	{
-		Queue.Reset();
-		QueueHead = 0;
-	}
-	else if (QueueHead > Queue.Num() / 2)
-	{
-		Queue.RemoveAt(0, QueueHead, EAllowShrinking::No);
-		QueueHead = 0;
-	}
+	CompactQueue();
 
 	FillSeconds += FPlatformTime::Seconds() - StartTime;
 	++FillSteps;
@@ -153,11 +124,14 @@ void FFreeSpaceFill::Step(double BudgetSeconds)
 
 void FFreeSpaceFill::Resume()
 {
+	// Cubes that waited spread again
+
 	Queue.Append(Waiting);
 	Waiting.Reset();
 
+	// Seeds that waited are tried again; one that still waits goes back on the list
+
 	const TArray<FVector> Seeds = MoveTemp(PendingSeeds);
-	PendingSeeds.Reset();
 	for (const FVector& SeedLocation : Seeds)
 	{
 		AddSeed(SeedLocation);
@@ -166,104 +140,56 @@ void FFreeSpaceFill::Resume()
 
 // Fill
 
-void FFreeSpaceFill::SpreadFrom(const FQueuedCell& From)
+void FFreeSpaceFill::SpreadFrom(FQueuedCell From)
 {
+	// Falling cubes only look down, the rest look at all six faces
+
+	bool bWaits = false;
 	if (From.Spread == ESpread::DownOnly)
 	{
-		VisitNeighbour(From, FreeSpaceFill::Down);
-		return;
+		bWaits = VisitNeighbour(From.Cell, FreeSpaceFill::Down);
+	}
+	else
+	{
+		for (const FIntVector& Offset : FreeSpaceNeighbours::Faces)
+		{
+			bWaits |= VisitNeighbour(From.Cell, Offset);
+		}
 	}
 
-	for (const FIntVector& Offset : FreeSpaceNeighbours::Faces)
+	// Spread again once streaming changes, however many of its neighbours wait
+
+	if (bWaits)
 	{
-		VisitNeighbour(From, Offset);
+		Waiting.Add(From);
 	}
 }
 
-void FFreeSpaceFill::VisitNeighbour(
-	const FQueuedCell& From,
+bool FFreeSpaceFill::VisitNeighbour(
+	const FIntVector& FromCell,
 	const FIntVector& Offset)
 {
-	const FIntVector Cell = From.Cell + Offset;
+	const FIntVector Cell = FromCell + Offset;
 
-	// Classified cubes are final, only waiting ones get another look
-
-	const EFreeSpaceCell State = Grid->GetCell(Cell);
-	if (State != EFreeSpaceCell::Unknown && State != EFreeSpaceCell::NotLoaded)
+	switch (Rules.Classify(Cell, Offset))
 	{
-		return;
-	}
-
-	// Stop rule 1: never leave the level
-
-	if (!IsInsideSafetyBox(Cell))
-	{
+	case EFreeSpaceVisit::SafetyBoxHit:
 		++SafetyBoxHits;
-		return;
-	}
+		return false;
 
-	// Space that hasn't streamed in waits; the cube spreads again when something loads
+	case EFreeSpaceVisit::Wait:
+		return true;
 
-	if (!Streaming->IsLoaded(*Grid, Cell))
-	{
-		WaitForStreaming(Cell, From);
-		return;
-	}
-
-	if (Probe->IsBlocked(*Grid, Cell))
-	{
-		Grid->SetCell(Cell, EFreeSpaceCell::Wall);
-		return;
-	}
-
-	// Empty space with nothing below it is open space around the level, never part of it.
-	// A floor that hasn't streamed in yet can't be seen, so the cube waits for it
-
-	const double BottomZ = Grid->CellToWorld(SafetyMin).Z - Grid->GetCubeSize() * 0.5f;
-	if (!Probe->HasFloorBelow(Grid->CellToWorld(Cell), BottomZ))
-	{
-		if (Streaming->IsColumnLoaded(*Grid, Cell, SafetyMin.Z))
-		{
-			Grid->SetCell(Cell, EFreeSpaceCell::Outside);
-		}
-		else
-		{
-			WaitForStreaming(Cell, From);
-		}
-		return;
-	}
-
-	// Stop rule 2: water is reachable everywhere
-
-	if (Water->IsInWater(Grid->CellToWorld(Cell)))
-	{
-		Grid->SetCell(Cell, EFreeSpaceCell::FreeWater);
+	case EFreeSpaceVisit::SpreadAll:
 		Queue.Add({ Cell, ESpread::All });
-		return;
-	}
+		return false;
 
-	// Stop rule 3: air counts only close above ground or a water surface
-
-	float SupportHeight = 0.f;
-	if (!MeasureSupportHeight(Cell, SupportHeight))
-	{
-		WaitForStreaming(Cell, From);
-		return;
-	}
-
-	const bool bReachable = SupportHeight <= Settings.ClimbHeight;
-	const bool bShown = bReachable || SupportHeight <= Settings.ShownAirHeight;
-	Grid->SetCell(Cell, bShown ? EFreeSpaceCell::FreeAir : EFreeSpaceCell::OutOfReach);
-
-	if (bReachable)
-	{
-		Queue.Add({ Cell, ESpread::All });
-	}
-	else if (Offset.Z <= 0)
-	{
-		// Walking off a ledge or falling: keep dropping until something holds the player
-
+	case EFreeSpaceVisit::SpreadDown:
 		Queue.Add({ Cell, ESpread::DownOnly });
+		return false;
+
+	default:
+		return false;
 	}
 }
 
@@ -275,55 +201,22 @@ void FFreeSpaceFill::Seed(
 	Queue.Add({ Cell, ESpread::All });
 }
 
-void FFreeSpaceFill::WaitForStreaming(
-	const FIntVector& Cell,
-	const FQueuedCell& From)
+void FFreeSpaceFill::CompactQueue()
 {
-	Grid->SetCell(Cell, EFreeSpaceCell::NotLoaded);
-	Waiting.Add(From);
-}
+	// Everything processed: start over at the front, keeping the memory
 
-bool FFreeSpaceFill::MeasureSupportHeight(
-	const FIntVector& Cell,
-	float& OutHeight)
-{
-	// Look down only as far as the reach settings care about
-
-	const float ReachHeight = FMath::Max(Settings.ClimbHeight, Settings.ShownAirHeight);
-	const int32 MaxSteps = FMath::CeilToInt(ReachHeight / Settings.CubeSize) + 1;
-
-	for (int32 StepDown = 1; StepDown <= MaxSteps; ++StepDown)
+	if (QueueHead >= Queue.Num())
 	{
-		const FIntVector Below = Cell - FIntVector(0, 0, StepDown);
-		const EFreeSpaceCell Known = Grid->GetCell(Below);
-		const bool bUnclassified = Known == EFreeSpaceCell::Unknown || Known == EFreeSpaceCell::NotLoaded;
-
-		// Ground below that hasn't streamed in can't be measured yet
-
-		if (bUnclassified && !Streaming->IsLoaded(*Grid, Below))
-		{
-			return false;
-		}
-
-		// Ground or a water surface holds the player
-
-		const bool bSupport = Known == EFreeSpaceCell::Wall
-			|| Known == EFreeSpaceCell::FreeWater
-			|| (bUnclassified && (Probe->IsBlocked(*Grid, Below) || Water->IsInWater(Grid->CellToWorld(Below))));
-
-		if (bSupport)
-		{
-			OutHeight = (StepDown - 1) * Settings.CubeSize;
-			return true;
-		}
+		Queue.Reset();
+		QueueHead = 0;
+		return;
 	}
 
-	OutHeight = TNumericLimits<float>::Max();
-	return true;
-}
+	// More than half processed: move the rest to the front
 
-bool FFreeSpaceFill::IsInsideSafetyBox(const FIntVector& Cell) const
-{
-	return Cell.X >= SafetyMin.X && Cell.Y >= SafetyMin.Y && Cell.Z >= SafetyMin.Z
-		&& Cell.X <= SafetyMax.X && Cell.Y <= SafetyMax.Y && Cell.Z <= SafetyMax.Z;
+	if (QueueHead > Queue.Num() / 2)
+	{
+		Queue.RemoveAt(0, QueueHead, EAllowShrinking::No);
+		QueueHead = 0;
+	}
 }

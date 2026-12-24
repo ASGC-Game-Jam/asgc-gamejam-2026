@@ -3,22 +3,19 @@
 #pragma once
 
 #include "CoreMinimal.h"
-#include "Map/FreeSpace/FreeSpaceSettings.h"
+#include "Map/FreeSpace/Fill/FreeSpaceRules.h"
 
 class FFreeSpaceGrid;
 class FFreeSpaceProbe;
 class FFreeSpaceStreaming;
 class FFreeSpaceWater;
+struct FFreeSpaceSettings;
 
 /// Flood fill that finds the open space the player can reach and writes it into the grid
 ///
 /// The fill grows outward from seed points, one cube at a time, and only spreads through
-/// empty cubes the player can reach:
-/// - it never leaves the safety box around the level
-/// - empty space with nothing solid below it is outside the level
-/// - water is reachable everywhere
-/// - air is reachable up to the climb height above ground or water, and shown up to the shown height
-/// Cubes in parts of the level that haven't streamed in wait until something streams in
+/// the cubes its rules (FFreeSpaceRules) let it reach. Cubes in parts of the level that
+/// haven't streamed in wait until something streams in
 class PROJECTATLANTIS_API FFreeSpaceFill
 {
 public:
@@ -45,6 +42,9 @@ public:
 
 	// Control
 
+	/// Step budget that lets the fill run until it is complete
+	static constexpr double NoTimeLimit = -1.0;
+
 	/// Starts the fill again from a world point the grid doesn't know yet. A point whose part of
 	/// the level hasn't streamed in is tried again on Resume
 	///
@@ -53,7 +53,7 @@ public:
 
 	/// Classifies queued cubes until the time budget runs out
 	///
-	/// @param BudgetSeconds Wall-clock time allowed, negative for no limit
+	/// @param BudgetSeconds Wall-clock time allowed, negative (NoTimeLimit) for no limit
 	void Step(double BudgetSeconds);
 
 	/// Something streamed in or out: waiting cubes and seeds get another try
@@ -65,10 +65,10 @@ public:
 	bool IsComplete() const { return QueueHead >= Queue.Num(); }
 
 	/// Lowest cube the fill may classify
-	const FIntVector& GetSafetyMin() const { return SafetyMin; }
+	const FIntVector& GetSafetyMin() const { return Rules.GetSafetyMin(); }
 
 	/// Highest cube the fill may classify
-	const FIntVector& GetSafetyMax() const { return SafetyMax; }
+	const FIntVector& GetSafetyMax() const { return Rules.GetSafetyMax(); }
 
 	// Stats
 
@@ -104,17 +104,19 @@ private:
 		ESpread Spread;
 	};
 
-	/// Classifies the neighbours a queued cube spreads to: all six faces, or only the one below when falling
+	/// Classifies the neighbours a queued cube spreads to: all six faces, or only the one below when
+	/// falling. A cube with neighbours waiting for streaming is kept to spread again on Resume
 	///
-	/// @param From Cube being spread from
-	void SpreadFrom(const FQueuedCell& From);
+	/// @param From Cube being spread from, a copy because spreading adds to the queue
+	void SpreadFrom(FQueuedCell From);
 
 	/// Classifies one neighbour of a queued cube and queues it if it spreads further
 	///
-	/// @param From Cube being spread from
+	/// @param FromCell Cube being spread from
 	/// @param Offset Direction to the neighbour
-	void VisitNeighbour(
-		const FQueuedCell& From,
+	/// @return True if the neighbour waits for streaming
+	bool VisitNeighbour(
+		const FIntVector& FromCell,
 		const FIntVector& Offset
 	);
 
@@ -127,48 +129,19 @@ private:
 		bool bInWater
 	);
 
-	/// Marks a cube as waiting for its part of the level and keeps the cube it was reached from
-	///
-	/// @param Cell Cube that can't be classified yet
-	/// @param From Queued cube that reached it, spread again on Resume
-	void WaitForStreaming(
-		const FIntVector& Cell,
-		const FQueuedCell& From
-	);
-
-	/// Height of open air below a cube down to ground or a water surface
-	///
-	/// @param Cell Air cube to measure from
-	/// @param OutHeight Distance from the cube's bottom to the support, or a huge value if none is close
-	/// @return False if the search reached space that hasn't streamed in before finding support
-	bool MeasureSupportHeight(
-		const FIntVector& Cell,
-		float& OutHeight
-	);
-
-	/// True if the cube is inside the safety box
-	bool IsInsideSafetyBox(const FIntVector& Cell) const;
+	/// Drops processed entries from the front of the queue so it doesn't grow forever
+	void CompactQueue();
 
 	// Runtime State
 
 	/// Grid the fill writes
 	FFreeSpaceGrid* Grid = nullptr;
 
-	/// Tells solid cubes from empty ones
-	FFreeSpaceProbe* Probe = nullptr;
+	/// Decides what each reached cube is
+	FFreeSpaceRules Rules;
 
-	/// Tells which parts of the level have streamed in
-	FFreeSpaceStreaming* Streaming = nullptr;
-
-	/// Tells water from air
-	const FFreeSpaceWater* Water = nullptr;
-
-	/// Reach and limits
-	FFreeSpaceSettings Settings;
-
-	/// Lowest and highest cube the fill may classify
-	FIntVector SafetyMin = FIntVector::ZeroValue;
-	FIntVector SafetyMax = FIntVector::ZeroValue;
+	/// The fill stops after classifying this many cubes
+	int32 MaxCells = 0;
 
 	/// Free cubes waiting to spread, read from QueueHead
 	TArray<FQueuedCell> Queue;
@@ -176,7 +149,7 @@ private:
 	/// Next queue entry to process
 	int32 QueueHead = 0;
 
-	/// Cubes that hit not-yet-loaded space, spread again on Resume
+	/// Cubes with neighbours in not-yet-loaded space, spread again on Resume
 	TArray<FQueuedCell> Waiting;
 
 	/// Seed points whose part of the level hadn't streamed in yet

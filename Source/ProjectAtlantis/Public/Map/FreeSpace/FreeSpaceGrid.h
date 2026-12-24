@@ -53,6 +53,12 @@ public:
 	/// True if the cube is reachable open space (water or air)
 	bool IsFree(const FIntVector& Cell) const;
 
+	/// True if the state is reachable open space (water or air)
+	static bool IsFreeState(EFreeSpaceCell State)
+	{
+		return State == EFreeSpaceCell::FreeWater || State == EFreeSpaceCell::FreeAir;
+	}
+
 	/// Closest free cube to a cube: the cube itself or one of the 26 cubes touching it
 	///
 	/// @param Cell Cube to search around
@@ -69,7 +75,11 @@ public:
 	/// Number of classified cubes
 	int32 GetClassifiedCount() const { return ClassifiedCount; }
 
-	/// Lowest and highest cube Z (in cubes) that hold free space, or false when there is none
+	/// Lowest and highest cube Z (in cubes) that hold free space
+	///
+	/// @param OutMinZ Lowest cube Z holding free space
+	/// @param OutMaxZ Highest cube Z holding free space
+	/// @return False when the grid holds no free space yet
 	bool GetFreeHeightRange(
 		int32& OutMinZ,
 		int32& OutMaxZ
@@ -110,6 +120,9 @@ private:
 		/// Cube states, indexed by LocalIndex
 		TArray<uint8> Cells;
 	};
+
+	/// Cubes in one chunk
+	static constexpr int32 CellsPerChunk = ChunkSize * ChunkSize * ChunkSize;
 
 	/// Index of a cube inside its chunk
 	static int32 LocalIndex(const FIntVector& Cell);

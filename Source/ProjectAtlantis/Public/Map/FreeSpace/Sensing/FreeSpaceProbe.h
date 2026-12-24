@@ -3,7 +3,9 @@
 #pragma once
 
 #include "CoreMinimal.h"
+#include "CollisionQueryParams.h"
 #include "Engine/EngineTypes.h"
+#include "Engine/OverlapResult.h"
 #include "Map/FreeSpace/FreeSpaceSettings.h"
 
 class FFreeSpaceGrid;
@@ -52,9 +54,6 @@ public:
 		double BottomZ
 	) const;
 
-	/// True if the component is level geometry: a solid type on an actor the fill doesn't pass through
-	bool IsSolid(const UPrimitiveComponent& Component) const;
-
 	// Stats
 
 	/// Probes run since the last reset
@@ -64,6 +63,11 @@ public:
 	double GetProbeSeconds() const { return ProbeSeconds; }
 
 private:
+	// Queries
+
+	/// True if the component is level geometry: a solid type on an actor the fill doesn't pass through
+	bool IsSolid(const UPrimitiveComponent& Component) const;
+
 	// Runtime State
 
 	/// World the probes run in
@@ -74,6 +78,12 @@ private:
 
 	/// Collision channel of the seeker
 	ECollisionChannel Channel = ECC_Pawn;
+
+	/// Collision responses of every probe: characters never block
+	FCollisionResponseParams Responses;
+
+	/// Overlaps of the latest box probe, reused by every probe
+	TArray<FOverlapResult> Overlaps;
 
 	/// Probe result per probed cube, true if blocked
 	TMap<FIntVector, bool> Results;

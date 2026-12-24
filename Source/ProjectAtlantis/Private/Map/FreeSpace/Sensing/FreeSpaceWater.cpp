@@ -27,7 +27,7 @@ void FFreeSpaceWater::Gather(const UWorld& World)
 
 bool FFreeSpaceWater::IsInWater(const FVector& WorldLocation) const
 {
-	return Volumes.ContainsByPredicate([&WorldLocation](const TWeakObjectPtr<APhysicsVolume>& Volume)
+	return Volumes.ContainsByPredicate([&WorldLocation](const TWeakObjectPtr<const APhysicsVolume>& Volume)
 	{
 		return Volume.IsValid() && Volume->EncompassesPoint(WorldLocation);
 	});

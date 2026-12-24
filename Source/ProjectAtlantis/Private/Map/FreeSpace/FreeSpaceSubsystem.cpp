@@ -11,6 +11,16 @@
 
 DEFINE_LOG_CATEGORY(LogFreeSpace);
 
+namespace FreeSpaceSubsystem
+{
+	/// Collision type of the seeker's root, which decides what blocks it
+	ECollisionChannel GetSeekerChannel(const APawn& Seeker)
+	{
+		const UPrimitiveComponent* Root = Cast<UPrimitiveComponent>(Seeker.GetRootComponent());
+		return Root ? Root->GetCollisionObjectType() : ECC_Pawn;
+	}
+}
+
 // Lifecycle
 
 void UFreeSpaceSubsystem::Initialize(FSubsystemCollectionBase& Collection)
@@ -96,11 +106,7 @@ bool UFreeSpaceSubsystem::RequestBuild(
 	// Solid means "blocks the seeker", so the seeker's collision type is the probe channel
 
 	Settings = InSettings;
-	ECollisionChannel Channel = ECC_Pawn;
-	if (const UPrimitiveComponent* Root = Cast<UPrimitiveComponent>(Seeker.GetRootComponent()))
-	{
-		Channel = Root->GetCollisionObjectType();
-	}
+	const ECollisionChannel Channel = FreeSpaceSubsystem::GetSeekerChannel(Seeker);
 
 	// The fill never leaves the level bounds plus a margin
 
@@ -112,12 +118,24 @@ bool UFreeSpaceSubsystem::RequestBuild(
 		return false;
 	}
 
+	StartBuild(World, Channel, Bounds);
+	Fill.AddSeed(SeekerLocation);
+	return true;
+}
+
+void UFreeSpaceSubsystem::StartBuild(
+	const UWorld& World,
+	ECollisionChannel Channel,
+	const FBox& Bounds)
+{
 	// Fresh grid aligned to the world origin, and fresh helpers
 
 	Grid.Reset(FVector::ZeroVector, Settings.CubeSize);
 	Probe.Reset(World, Settings, Channel);
 	Streaming.Reset(World);
 	Water.Gather(World);
+
+	// The fill stays inside the bounds plus the safety margin
 
 	const FVector Margin(Settings.SafetyMarginCubes * Settings.CubeSize);
 	const FIntVector SafetyMin = Grid.WorldToCell(Bounds.Min - Margin);
@@ -127,8 +145,6 @@ bool UFreeSpaceSubsystem::RequestBuild(
 		*Bounds.ToString(), *(SafetyMax - SafetyMin + FIntVector(1)).ToString());
 
 	bHasGrid = true;
-	Fill.AddSeed(SeekerLocation);
-	return true;
 }
 
 void UFreeSpaceSubsystem::AddSeed(const FVector& WorldLocation)
@@ -143,7 +159,7 @@ void UFreeSpaceSubsystem::FinishBuild()
 {
 	if (bHasGrid && !Fill.IsComplete())
 	{
-		Fill.Step(-1.0);
+		Fill.Step(FFreeSpaceFill::NoTimeLimit);
 	}
 }
 

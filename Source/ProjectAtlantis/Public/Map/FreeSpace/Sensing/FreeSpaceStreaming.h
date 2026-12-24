@@ -51,6 +51,9 @@ public:
 private:
 	// Streaming
 
+	/// Streaming cells of one chunk
+	using FRuntimeCellList = TArray<TWeakObjectPtr<const UWorldPartitionRuntimeCell>>;
+
 	/// True if every streaming cell of the chunk whose content touches the box is active
 	///
 	/// @param Grid Grid the chunk belongs to
@@ -68,7 +71,7 @@ private:
 	/// @param Grid Grid the chunk belongs to
 	/// @param Chunk Chunk to look up
 	/// @return The chunk's streaming cells
-	const TArray<TWeakObjectPtr<const UWorldPartitionRuntimeCell>>& GetChunkCells(
+	const FRuntimeCellList& GetChunkCells(
 		const FFreeSpaceGrid& Grid,
 		const FIntVector& Chunk
 	);
@@ -79,5 +82,5 @@ private:
 	TWeakObjectPtr<const UWorldPartition> Partition;
 
 	/// Streaming cells whose content touches each chunk
-	TMap<FIntVector, TArray<TWeakObjectPtr<const UWorldPartitionRuntimeCell>>> ChunkCells;
+	TMap<FIntVector, FRuntimeCellList> ChunkCells;
 };

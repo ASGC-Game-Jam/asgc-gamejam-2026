@@ -40,8 +40,7 @@ EFreeSpaceCell FFreeSpaceGrid::GetCell(const FIntVector& Cell) const
 
 bool FFreeSpaceGrid::IsFree(const FIntVector& Cell) const
 {
-	const EFreeSpaceCell State = GetCell(Cell);
-	return State == EFreeSpaceCell::FreeWater || State == EFreeSpaceCell::FreeAir;
+	return IsFreeState(GetCell(Cell));
 }
 
 bool FFreeSpaceGrid::FindFreeNear(
@@ -64,7 +63,7 @@ void FFreeSpaceGrid::ForEachCell(TFunctionRef<void(const FIntVector&, EFreeSpace
 	for (const TPair<FIntVector, FChunk>& Pair : Chunks)
 	{
 		const FIntVector Base = Pair.Key * ChunkSize;
-		for (int32 Index = 0; Index < ChunkSize * ChunkSize * ChunkSize; ++Index)
+		for (int32 Index = 0; Index < CellsPerChunk; ++Index)
 		{
 			const EFreeSpaceCell State = static_cast<EFreeSpaceCell>(Pair.Value.Cells[Index]);
 			if (State != EFreeSpaceCell::Unknown)
@@ -107,7 +106,7 @@ void FFreeSpaceGrid::SetCell(const FIntVector& Cell, EFreeSpaceCell State)
 	FChunk& Chunk = Chunks.FindOrAdd(CellToChunk(Cell));
 	if (Chunk.Cells.IsEmpty())
 	{
-		Chunk.Cells.SetNumZeroed(ChunkSize * ChunkSize * ChunkSize);
+		Chunk.Cells.SetNumZeroed(CellsPerChunk);
 	}
 
 	uint8& Stored = Chunk.Cells[LocalIndex(Cell)];
@@ -120,7 +119,7 @@ void FFreeSpaceGrid::SetCell(const FIntVector& Cell, EFreeSpaceCell State)
 	// Keep the counters in step with the change
 
 	ClassifiedCount += (Previous == EFreeSpaceCell::Unknown ? 1 : 0) - (State == EFreeSpaceCell::Unknown ? 1 : 0);
-	if (State == EFreeSpaceCell::FreeWater || State == EFreeSpaceCell::FreeAir)
+	if (IsFreeState(State))
 	{
 		FreeMinZ = FMath::Min(FreeMinZ, Cell.Z);
 		FreeMaxZ = FMath::Max(FreeMaxZ, Cell.Z);

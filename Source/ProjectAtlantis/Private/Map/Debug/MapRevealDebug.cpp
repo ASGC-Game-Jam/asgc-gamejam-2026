@@ -19,6 +19,25 @@ namespace MapRevealDebug
 		0,
 		TEXT("Draws what the map has revealed around the player. 0 off, 1 revealed free cubes (cyan water, yellow air), 2 also revealed walls (white)"),
 		ECVF_Cheat);
+
+	/// Debug colour of a revealed cube, false when the debug mode doesn't draw its state
+	///
+	/// @param State What the grid says the cube is
+	/// @param Mode Value of Atlantis.Map.DrawReveal
+	/// @param OutColour Colour to draw the cube in
+	/// @return True if the cube is drawn
+	bool CubeColour(
+		EFreeSpaceCell State,
+		int32 Mode,
+		FColor& OutColour)
+	{
+		switch (State)
+		{
+		case EFreeSpaceCell::FreeWater: OutColour = FColor::Cyan; return true;
+		case EFreeSpaceCell::FreeAir: OutColour = FColor::Yellow; return true;
+		default: OutColour = FColor::White; return Mode >= 2;
+		}
+	}
 }
 
 // Debug
@@ -43,29 +62,12 @@ void FMapRevealDebug::Draw(
 
 	Reveal.ForEachRevealed([&](const FIntVector& Cell)
 	{
-		const FVector Location = Grid.CellToWorld(Cell);
-		if (FVector::DistSquared(Location, Centre) > RadiusSquared)
-		{
-			return;
-		}
-
 		// Colour by what the grid says the cube is
 
-		const EFreeSpaceCell State = Grid.GetCell(Cell);
+		const FVector Location = Grid.CellToWorld(Cell);
 		FColor Colour;
-		if (State == EFreeSpaceCell::FreeWater)
-		{
-			Colour = FColor::Cyan;
-		}
-		else if (State == EFreeSpaceCell::FreeAir)
-		{
-			Colour = FColor::Yellow;
-		}
-		else if (Mode >= 2)
-		{
-			Colour = FColor::White;
-		}
-		else
+		if (FVector::DistSquared(Location, Centre) > RadiusSquared
+			|| !MapRevealDebug::CubeColour(Grid.GetCell(Cell), Mode, Colour))
 		{
 			return;
 		}

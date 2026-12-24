@@ -23,6 +23,12 @@ void FFreeSpaceProbe::Reset(
 	World = &InWorld;
 	Settings = InSettings;
 	Channel = InChannel;
+
+	// Characters never count as solid
+
+	Responses = FCollisionResponseParams();
+	Responses.CollisionResponse.SetResponse(ECC_Pawn, ECR_Ignore);
+
 	Results.Reset();
 	ProbeCount = 0;
 	ProbeSeconds = 0.0;
@@ -34,6 +40,8 @@ bool FFreeSpaceProbe::IsBlocked(
 	const FFreeSpaceGrid& Grid,
 	const FIntVector& Cell)
 {
+	// Each cube is probed once
+
 	if (const bool* Known = Results.Find(Cell))
 	{
 		return *Known;
@@ -47,14 +55,11 @@ bool FFreeSpaceProbe::IsBlocked(
 
 	const double StartTime = FPlatformTime::Seconds();
 
-	// Box the size of the cube on the seeker's channel; characters never count
+	// Box the size of the cube on the seeker's channel
 
-	FCollisionQueryParams Params(SCENE_QUERY_STAT(FreeSpaceProbe), false);
-	FCollisionResponseParams Responses;
-	Responses.CollisionResponse.SetResponse(ECC_Pawn, ECR_Ignore);
-
+	const FCollisionQueryParams Params(SCENE_QUERY_STAT(FreeSpaceProbe), false);
 	const FVector HalfExtent(Grid.GetCubeSize() * 0.5f - FreeSpaceProbe::Inset);
-	TArray<FOverlapResult> Overlaps;
+	Overlaps.Reset();
 	ProbeWorld->OverlapMultiByChannel(Overlaps, Grid.CellToWorld(Cell), FQuat::Identity, Channel,
 		FCollisionShape::MakeBox(HalfExtent), Params, Responses);
 
@@ -85,8 +90,6 @@ bool FFreeSpaceProbe::HasFloorBelow(
 	const FVector End(Start.X, Start.Y, BottomZ);
 
 	FCollisionQueryParams Params(SCENE_QUERY_STAT(FreeSpaceFloor), false);
-	FCollisionResponseParams Responses;
-	Responses.CollisionResponse.SetResponse(ECC_Pawn, ECR_Ignore);
 
 	// Blockers that aren't level geometry are skipped and the trace runs again past them
 

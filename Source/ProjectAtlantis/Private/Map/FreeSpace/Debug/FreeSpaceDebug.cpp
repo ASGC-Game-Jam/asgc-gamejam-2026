@@ -37,6 +37,21 @@ namespace FreeSpaceDebug
 		default: return FColor::Red;
 		}
 	}
+
+	/// Debug colour of a cube, false when the debug mode doesn't draw its state
+	///
+	/// @param State State of the cube
+	/// @param Mode Value of Atlantis.Map.DrawFreeSpace
+	/// @param OutColour Colour to draw the cube in
+	/// @return True if the cube is drawn
+	bool CubeColour(
+		EFreeSpaceCell State,
+		int32 Mode,
+		FColor& OutColour)
+	{
+		OutColour = StateColour(State);
+		return Mode >= 2 || FFreeSpaceGrid::IsFreeState(State);
+	}
 }
 
 // Debug
@@ -49,9 +64,14 @@ void FFreeSpaceDebug::Draw(
 {
 #if ENABLE_DRAW_DEBUG
 	const int32 Mode = FreeSpaceDebug::CVarDrawFreeSpace.GetValueOnGameThread();
+	if (Mode <= 0)
+	{
+		return;
+	}
+
 	const APlayerController* Player = World.GetFirstPlayerController();
 	const APawn* Pawn = Player ? Player->GetPawn() : nullptr;
-	if (Mode <= 0 || !Pawn)
+	if (!Pawn)
 	{
 		return;
 	}
@@ -70,14 +90,14 @@ void FFreeSpaceDebug::Draw(
 
 	Grid.ForEachCell([&](const FIntVector& Cell, EFreeSpaceCell State)
 	{
-		const bool bFree = State == EFreeSpaceCell::FreeWater || State == EFreeSpaceCell::FreeAir;
 		const FVector Location = Grid.CellToWorld(Cell);
-		if ((!bFree && Mode < 2) || FVector::DistSquared(Location, Centre) > RadiusSquared)
+		FColor Colour;
+		if (FVector::DistSquared(Location, Centre) > RadiusSquared || !FreeSpaceDebug::CubeColour(State, Mode, Colour))
 		{
 			return;
 		}
 
-		DrawDebugBox(&World, Location, BoxExtent, FreeSpaceDebug::StateColour(State));
+		DrawDebugBox(&World, Location, BoxExtent, Colour);
 	});
 #endif
 }

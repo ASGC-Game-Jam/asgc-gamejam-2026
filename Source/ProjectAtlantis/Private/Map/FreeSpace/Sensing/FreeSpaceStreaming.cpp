@@ -77,15 +77,15 @@ bool FFreeSpaceStreaming::IsBoxLoaded(
 		return true;
 	}
 
-	for (const TWeakObjectPtr<const UWorldPartitionRuntimeCell>& StreamingCell : GetChunkCells(Grid, Chunk))
+	for (const TWeakObjectPtr<const UWorldPartitionRuntimeCell>& WeakCell : GetChunkCells(Grid, Chunk))
 	{
-		const UWorldPartitionRuntimeCell* Cell = StreamingCell.Get();
-		if (Cell && Cell->GetContentBounds().Intersect(Box)
-			&& Cell->GetCurrentState() != EWorldPartitionRuntimeCellState::Activated)
+		const UWorldPartitionRuntimeCell* RuntimeCell = WeakCell.Get();
+		if (RuntimeCell && RuntimeCell->GetContentBounds().Intersect(Box)
+			&& RuntimeCell->GetCurrentState() != EWorldPartitionRuntimeCellState::Activated)
 		{
 			UE_LOG(LogFreeSpace, Verbose, TEXT("Free-space box %s waits for cell %s (state %d, content %s)"),
-				*Box.GetCenter().ToString(), *Cell->GetDebugName(), static_cast<int32>(Cell->GetCurrentState()),
-				*Cell->GetContentBounds().ToString());
+				*Box.GetCenter().ToString(), *RuntimeCell->GetDebugName(), static_cast<int32>(RuntimeCell->GetCurrentState()),
+				*RuntimeCell->GetContentBounds().ToString());
 			return false;
 		}
 	}
@@ -93,20 +93,20 @@ bool FFreeSpaceStreaming::IsBoxLoaded(
 	return true;
 }
 
-const TArray<TWeakObjectPtr<const UWorldPartitionRuntimeCell>>& FFreeSpaceStreaming::GetChunkCells(
+const FFreeSpaceStreaming::FRuntimeCellList& FFreeSpaceStreaming::GetChunkCells(
 	const FFreeSpaceGrid& Grid,
 	const FIntVector& Chunk)
 {
-	if (const TArray<TWeakObjectPtr<const UWorldPartitionRuntimeCell>>* Known = ChunkCells.Find(Chunk))
+	if (const FRuntimeCellList* Known = ChunkCells.Find(Chunk))
 	{
 		return *Known;
 	}
 
-	TArray<TWeakObjectPtr<const UWorldPartitionRuntimeCell>>& Cells = ChunkCells.Add(Chunk);
+	FRuntimeCellList& RuntimeCells = ChunkCells.Add(Chunk);
 	const UWorldPartition* WorldPartition = Partition.Get();
 	if (!WorldPartition || !WorldPartition->RuntimeHash)
 	{
-		return Cells;
+		return RuntimeCells;
 	}
 
 	// Cells with content inside the chunk. HLOD cells only stand in for real cells from afar, so they never count
@@ -119,15 +119,15 @@ const TArray<TWeakObjectPtr<const UWorldPartitionRuntimeCell>>& FFreeSpaceStream
 	Query.Radius = ChunkHalf.Size();
 	Query.bUseGridLoadingRange = false;
 
-	WorldPartition->RuntimeHash->ForEachStreamingCellsQuery(Query, [&Cells, &ChunkBox](const UWorldPartitionRuntimeCell* Cell)
+	WorldPartition->RuntimeHash->ForEachStreamingCellsQuery(Query, [&RuntimeCells, &ChunkBox](const UWorldPartitionRuntimeCell* RuntimeCell)
 	{
-		if (Cell && !Cell->GetIsHLOD() && !Cell->GetIsCustomHLODPlaceholderCell()
-			&& Cell->GetContentBounds().IsValid && Cell->GetContentBounds().Intersect(ChunkBox))
+		if (RuntimeCell && !RuntimeCell->GetIsHLOD() && !RuntimeCell->GetIsCustomHLODPlaceholderCell()
+			&& RuntimeCell->GetContentBounds().IsValid && RuntimeCell->GetContentBounds().Intersect(ChunkBox))
 		{
-			Cells.Add(Cell);
+			RuntimeCells.Add(RuntimeCell);
 		}
 		return true;
 	});
 
-	return Cells;
+	return RuntimeCells;
 }

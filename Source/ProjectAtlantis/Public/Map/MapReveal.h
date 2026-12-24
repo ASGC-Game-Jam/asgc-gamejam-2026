@@ -53,6 +53,16 @@ public:
 private:
 	// Reveal
 
+	/// A free cube of the walk still to spread from
+	struct FWalkStep
+	{
+		/// Cube to spread from
+		FIntVector Cell;
+
+		/// Its distance from the start in cubes
+		int32 Steps = 0;
+	};
+
 	/// One walk out from the player
 	struct FWalk
 	{
@@ -62,8 +72,8 @@ private:
 		/// How many cubes away from the start the walk goes
 		int32 MaxSteps = 0;
 
-		/// Free cubes still to spread from, each with its distance from the start in cubes
-		TArray<TPair<FIntVector, int32>> Queue;
+		/// Free cubes still to spread from
+		TArray<FWalkStep> Queue;
 
 		/// Cubes already looked at
 		TSet<FIntVector> Visited;
@@ -75,12 +85,10 @@ private:
 	/// Looks at the six cubes around a free cube of the walk
 	///
 	/// @param Walk Walk in progress
-	/// @param Cell Free cube to spread from
-	/// @param Steps Its distance from the start in cubes
+	/// @param From Free cube to spread from, a copy because spreading adds to the queue
 	void SpreadFrom(
 		FWalk& Walk,
-		FIntVector Cell,
-		int32 Steps
+		FWalkStep From
 	);
 
 	/// Reveals a cube next to the walk: walls are revealed, free cubes are revealed and queued
@@ -95,13 +103,13 @@ private:
 		int32 Steps
 	);
 
-	/// Adds a cube to the revealed set
+	/// Marks a cube as looked at by the walk and reveals it
 	///
+	/// @param Walk Walk in progress, counts the cube if it wasn't revealed before
 	/// @param Cell Cube to reveal
-	/// @param OutNewCount Incremented when the cube wasn't revealed before
-	void Add(
-		const FIntVector& Cell,
-		int32& OutNewCount
+	void MarkVisited(
+		FWalk& Walk,
+		const FIntVector& Cell
 	);
 
 	// Runtime State

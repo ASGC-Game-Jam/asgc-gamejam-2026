@@ -29,5 +29,5 @@ private:
 	// Runtime State
 
 	/// Water volumes of the loaded levels
-	TArray<TWeakObjectPtr<APhysicsVolume>> Volumes;
+	TArray<TWeakObjectPtr<const APhysicsVolume>> Volumes;
 };
