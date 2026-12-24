@@ -12,56 +12,6 @@
 			"type": "Ubergraph",
 			"nodes": [
 				{
-					"guid": "0042142a4c941b94093ce1b9a157a17b",
-					"class": "K2Node_AddDelegate",
-					"title": "Bind Event to On Group Completed",
-					"x": 0,
-					"y": 384,
-					"comment": null,
-					"pins": [
-						{
-							"id": "0042142a4c941b94093ce1b9a157a17b:i:execute",
-							"name": "execute",
-							"direction": "input",
-							"type": "exec",
-							"defaultValue": null,
-							"links": [
-								"7d07788547b0a453c212afbf649effc1:o:then"
-							]
-						},
-						{
-							"id": "0042142a4c941b94093ce1b9a157a17b:o:then",
-							"name": "then",
-							"direction": "output",
-							"type": "exec",
-							"defaultValue": null,
-							"links": [
-								"29d27fcb45d9769beb7ddca12a1f1f90:i:execute"
-							]
-						},
-						{
-							"id": "0042142a4c941b94093ce1b9a157a17b:i:self",
-							"name": "self",
-							"direction": "input",
-							"type": "object:/Game/ProjectAtlantis/Core/Interactables/BP_PuzzleGroup.BP_PuzzleGroup_C",
-							"defaultValue": null,
-							"links": [
-								"dc88b6884d3f8ea37ca76bab35e3f533:o:PuzzleGroup"
-							]
-						},
-						{
-							"id": "0042142a4c941b94093ce1b9a157a17b:i:Delegate",
-							"name": "Delegate",
-							"direction": "input",
-							"type": "delegate",
-							"defaultValue": null,
-							"links": [
-								"e21af4904ceb3deb2d20ee846cfaccf6:o:OutputDelegate"
-							]
-						}
-					]
-				},
-				{
 					"guid": "0c6e774942690e02ae08dfb6ad6174df",
 					"class": "K2Node_Knot",
 					"title": "Reroute Node",
@@ -92,6 +42,26 @@
 					]
 				},
 				{
+					"guid": "24e48f7445d9fd940bd26daba0117c9b",
+					"class": "K2Node_Literal",
+					"title": "AtlantisPuzzleGroup",
+					"x": -256,
+					"y": 432,
+					"comment": null,
+					"pins": [
+						{
+							"id": "24e48f7445d9fd940bd26daba0117c9b:o:AtlantisPuzzleGroup",
+							"name": "AtlantisPuzzleGroup",
+							"direction": "output",
+							"type": "object:/Script/ProjectAtlantis.AtlantisPuzzleGroup",
+							"defaultValue": null,
+							"links": [
+								"a5c76b3a43dd38b91546f2840f8ebe7e:i:self"
+							]
+						}
+					]
+				},
+				{
 					"guid": "29d27fcb45d9769beb7ddca12a1f1f90",
 					"class": "K2Node_CallFunction",
 					"title": "Delay",
@@ -106,7 +76,7 @@
 							"type": "exec",
 							"defaultValue": null,
 							"links": [
-								"0042142a4c941b94093ce1b9a157a17b:o:then"
+								"a5c76b3a43dd38b91546f2840f8ebe7e:o:then"
 							]
 						},
 						{
@@ -231,6 +201,44 @@
 							"links": [
 								"c86122514197590d1bc5639f5f00488f:i:self"
 							]
+						}
+					]
+				},
+				{
+					"guid": "422b0f22492c45cd6eee88b75d60165a",
+					"class": "K2Node_CustomEvent",
+					"title": "OnGroupCompleted_Event",
+					"x": -272,
+					"y": 528,
+					"comment": null,
+					"pins": [
+						{
+							"id": "422b0f22492c45cd6eee88b75d60165a:o:OutputDelegate",
+							"name": "OutputDelegate",
+							"direction": "output",
+							"type": "delegate",
+							"defaultValue": null,
+							"links": [
+								"a5c76b3a43dd38b91546f2840f8ebe7e:i:Delegate"
+							]
+						},
+						{
+							"id": "422b0f22492c45cd6eee88b75d60165a:o:then",
+							"name": "then",
+							"direction": "output",
+							"type": "exec",
+							"defaultValue": null,
+							"links": [
+								"a5de55d840022d3e751f59977941c569:i:execute"
+							]
+						},
+						{
+							"id": "422b0f22492c45cd6eee88b75d60165a:o:Group",
+							"name": "Group",
+							"direction": "output",
+							"type": "object:/Script/ProjectAtlantis.AtlantisPuzzleGroup",
+							"defaultValue": null,
+							"links": []
 						}
 					]
 				},
@@ -452,8 +460,8 @@
 					"guid": "7d07788547b0a453c212afbf649effc1",
 					"class": "K2Node_Event",
 					"title": "Event BeginPlay",
-					"x": -560,
-					"y": 384,
+					"x": -528,
+					"y": 320,
 					"comment": null,
 					"pins": [
 						{
@@ -471,7 +479,7 @@
 							"type": "exec",
 							"defaultValue": null,
 							"links": [
-								"0042142a4c941b94093ce1b9a157a17b:i:execute"
+								"a5c76b3a43dd38b91546f2840f8ebe7e:i:execute"
 							]
 						}
 					]
@@ -578,6 +586,56 @@
 					]
 				},
 				{
+					"guid": "a5c76b3a43dd38b91546f2840f8ebe7e",
+					"class": "K2Node_AssignDelegate",
+					"title": "Assign On Group Completed",
+					"x": 0,
+					"y": 368,
+					"comment": null,
+					"pins": [
+						{
+							"id": "a5c76b3a43dd38b91546f2840f8ebe7e:i:execute",
+							"name": "execute",
+							"direction": "input",
+							"type": "exec",
+							"defaultValue": null,
+							"links": [
+								"7d07788547b0a453c212afbf649effc1:o:then"
+							]
+						},
+						{
+							"id": "a5c76b3a43dd38b91546f2840f8ebe7e:o:then",
+							"name": "then",
+							"direction": "output",
+							"type": "exec",
+							"defaultValue": null,
+							"links": [
+								"29d27fcb45d9769beb7ddca12a1f1f90:i:execute"
+							]
+						},
+						{
+							"id": "a5c76b3a43dd38b91546f2840f8ebe7e:i:self",
+							"name": "self",
+							"direction": "input",
+							"type": "object:/Script/ProjectAtlantis.AtlantisPuzzleGroup",
+							"defaultValue": null,
+							"links": [
+								"24e48f7445d9fd940bd26daba0117c9b:o:AtlantisPuzzleGroup"
+							]
+						},
+						{
+							"id": "a5c76b3a43dd38b91546f2840f8ebe7e:i:Delegate",
+							"name": "Delegate",
+							"direction": "input",
+							"type": "delegate",
+							"defaultValue": null,
+							"links": [
+								"422b0f22492c45cd6eee88b75d60165a:o:OutputDelegate"
+							]
+						}
+					]
+				},
+				{
 					"guid": "a5de55d840022d3e751f59977941c569",
 					"class": "K2Node_CallFunction",
 					"title": "Unlock",
@@ -592,7 +650,7 @@
 							"type": "exec",
 							"defaultValue": null,
 							"links": [
-								"e21af4904ceb3deb2d20ee846cfaccf6:o:then"
+								"422b0f22492c45cd6eee88b75d60165a:o:then"
 							]
 						},
 						{
@@ -690,64 +748,6 @@
 					]
 				},
 				{
-					"guid": "dc88b6884d3f8ea37ca76bab35e3f533",
-					"class": "K2Node_Literal",
-					"title": "PuzzleGroup",
-					"x": -208,
-					"y": 480,
-					"comment": null,
-					"pins": [
-						{
-							"id": "dc88b6884d3f8ea37ca76bab35e3f533:o:PuzzleGroup",
-							"name": "PuzzleGroup",
-							"direction": "output",
-							"type": "object:/Game/ProjectAtlantis/Core/Interactables/BP_PuzzleGroup.BP_PuzzleGroup_C",
-							"defaultValue": null,
-							"links": [
-								"0042142a4c941b94093ce1b9a157a17b:i:self"
-							]
-						}
-					]
-				},
-				{
-					"guid": "e21af4904ceb3deb2d20ee846cfaccf6",
-					"class": "K2Node_CustomEvent",
-					"title": "OnPipesSolved",
-					"x": -208,
-					"y": 560,
-					"comment": null,
-					"pins": [
-						{
-							"id": "e21af4904ceb3deb2d20ee846cfaccf6:o:OutputDelegate",
-							"name": "OutputDelegate",
-							"direction": "output",
-							"type": "delegate",
-							"defaultValue": null,
-							"links": [
-								"0042142a4c941b94093ce1b9a157a17b:i:Delegate"
-							]
-						},
-						{
-							"id": "e21af4904ceb3deb2d20ee846cfaccf6:o:then",
-							"name": "then",
-							"direction": "output",
-							"type": "exec",
-							"defaultValue": null,
-							"links": [
-								"a5de55d840022d3e751f59977941c569:i:execute"
-							]
-						},
-						{
-							"id": "e21af4904ceb3deb2d20ee846cfaccf6:o:GroupReference",
-							"name": "GroupReference",
-							"direction": "output",
-							"type": "object:/Game/ProjectAtlantis/Core/Interactables/BP_PuzzleGroup.BP_PuzzleGroup_C",
-							"defaultValue": null,
-							"links": []
-						}
-					]
-				},
-				{
 					"guid": "e700373f402bd082a99834a6f92f10de",
 					"class": "K2Node_GetArrayItem",
 					"title": "Get (a copy)",
@@ -790,10 +790,10 @@
 				{
 					"guid": "80c0969a40f48bd259e53185caf3053d",
 					"text": "Control Puzzle Group",
-					"x": -272,
-					"y": 320,
-					"width": 759,
-					"height": 459
+					"x": -329,
+					"y": 315,
+					"width": 816,
+					"height": 464
 				}
 			]
 		}

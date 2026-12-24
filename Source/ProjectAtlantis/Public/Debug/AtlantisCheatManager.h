@@ -32,6 +32,10 @@ public:
 	UFUNCTION(Exec, BlueprintCallable, Category = "Atlantis|Debug")
 	void RestartGame();
 
+	/** Plays the caught sequence: fade out, respawn at the active checkpoint, enemies reset, fade in. */
+	UFUNCTION(Exec, BlueprintCallable, Category = "Atlantis|Debug")
+	void RespawnAtCheckpoint();
+
 	/** Override in Blueprint to append commands, including Cheat Manager Extension commands. */
 	UFUNCTION(BlueprintNativeEvent, Category = "Atlantis|Debug")
 	TArray<FAtlantisDebugAction> GetDebugActions() const;

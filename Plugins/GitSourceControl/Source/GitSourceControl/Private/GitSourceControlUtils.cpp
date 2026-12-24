@@ -144,9 +144,8 @@ namespace GitSourceControlUtils
 
 		for (auto& FilePath : AbsoluteFilePaths)
 		{
-			// Unsaved worlds and automation fixtures use /Temp package names, not Git filenames.
-			// Filter these before walking directories; real filesystem paths still get diagnostics.
-			if (FPackageName::IsTempPackage(FilePath))
+			// Unsaved worlds and PIE instances use virtual package paths with no files on disk.
+			if (FPackageName::IsTempPackage(FilePath) || FPackageName::IsMemoryPackage(FilePath))
 			{
 				PackageNotIncludedInGit.Add(FilePath);
 				continue;

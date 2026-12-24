@@ -65,9 +65,13 @@ public:
 	UPROPERTY(BlueprintAssignable, Category = "Atlantis|Controls")
 	FOnControlsDisabled OnControlsDisabled;
 	
-	/** Adds a context to the desired set, applying it now if controls are enabled. */
+	/**
+	 * Adds a context to the desired set, applying it now if controls are enabled.
+	 * Priority decides which context gets a key first when two map it (higher wins); it is kept and
+	 * reused whenever the context is applied again.
+	 */
 	UFUNCTION(BlueprintCallable, Category = "Atlantis|Controls")
-	void AddControls(UInputMappingContext* NewControlMappingContext);
+	void AddControls(UInputMappingContext* NewControlMappingContext, int32 Priority = 0);
 
 	/** Drops a context from the desired set, withdrawing it now if controls are enabled. */
 	UFUNCTION(BlueprintCallable, Category = "Atlantis|Controls")
@@ -180,4 +184,8 @@ protected:
 	bool bControlsEnabled = true;
 
 	TMap<UInputMappingContext*, TSet<FName>> InputRestrictions;
+
+	/** The priority each context was last added at. Kept after removal so an unrestricted context comes back at it. */
+	UPROPERTY(Transient)
+	TMap<TObjectPtr<UInputMappingContext>, int32> ControlPriorities;
 };
