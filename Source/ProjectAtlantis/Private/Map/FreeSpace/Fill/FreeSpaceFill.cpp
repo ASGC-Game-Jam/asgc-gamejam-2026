@@ -45,7 +45,7 @@ void FFreeSpaceFill::AddSeed(const FVector& WorldLocation)
 		return;
 	}
 
-	// The seeker's own cube can be blocked by nearby rock, so try its neighbours too, closest first.
+	// The seeker's own cube can be blocked by nearby rock, so try its neighbors too, closest first.
 	// Known free space next to the spot means the fill already covers it
 
 	const FIntVector Start = Grid->WorldToCell(WorldLocation);
