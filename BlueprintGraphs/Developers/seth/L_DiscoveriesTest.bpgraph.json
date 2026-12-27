@@ -12,65 +12,94 @@
 			"type": "Ubergraph",
 			"nodes": [
 				{
-					"guid": "1e5a2b3643ab8757d4cc3386dd9cebe5",
-					"class": "K2Node_Knot",
-					"title": "Reroute Node",
-					"x": 1072,
-					"y": 752,
+					"guid": "1b2d0e4748c83f2864c4fa983e6682df",
+					"class": "K2Node_GetSubsystem",
+					"title": "Get DiscoverySubsystem",
+					"x": -400,
+					"y": 224,
 					"comment": null,
 					"pins": [
 						{
-							"id": "1e5a2b3643ab8757d4cc3386dd9cebe5:i:InputPin",
-							"name": "InputPin",
-							"direction": "input",
-							"type": "object:/Script/Inkpot.InkpotStory",
-							"defaultValue": null,
-							"links": [
-								"fe4c0fd0445a4f77d7e6f1ad357c047b:o:Story"
-							]
-						},
-						{
-							"id": "1e5a2b3643ab8757d4cc3386dd9cebe5:o:OutputPin",
-							"name": "OutputPin",
+							"id": "1b2d0e4748c83f2864c4fa983e6682df:o:ReturnValue",
+							"name": "ReturnValue",
 							"direction": "output",
-							"type": "object:/Script/Inkpot.InkpotStory",
+							"type": "object:/Script/ProjectAtlantis.DiscoverySubsystem",
 							"defaultValue": null,
 							"links": [
-								"b034111349a8926b565d1b9abdaf5f1b:i:InputPin"
+								"8792700a43bf24ab1f881daee1191a8c:i:self",
+								"df73fbad461c290fa915d9897de84707:i:InputPin",
+								"e8a3e12d42159f02bd59b6ae0d9b87bc:i:self"
 							]
 						}
 					]
 				},
 				{
-					"guid": "3ac56aa140cfcfe8146473be906af863",
+					"guid": "376fb4f244acd8fb5ae8e5a2cd8158e5",
 					"class": "K2Node_CallFunction",
-					"title": "Delay",
-					"x": 640,
-					"y": 368,
+					"title": "To String (Boolean)",
+					"x": 240,
+					"y": 464,
 					"comment": null,
 					"pins": [
 						{
-							"id": "3ac56aa140cfcfe8146473be906af863:i:execute",
+							"id": "376fb4f244acd8fb5ae8e5a2cd8158e5:i:self",
+							"name": "self",
+							"direction": "input",
+							"type": "object:/Script/Engine.KismetStringLibrary",
+							"defaultValue": "/Script/Engine.Default__KismetStringLibrary",
+							"links": []
+						},
+						{
+							"id": "376fb4f244acd8fb5ae8e5a2cd8158e5:i:InBool",
+							"name": "InBool",
+							"direction": "input",
+							"type": "bool",
+							"defaultValue": null,
+							"links": [
+								"e8a3e12d42159f02bd59b6ae0d9b87bc:o:ReturnValue"
+							]
+						},
+						{
+							"id": "376fb4f244acd8fb5ae8e5a2cd8158e5:o:ReturnValue",
+							"name": "ReturnValue",
+							"direction": "output",
+							"type": "string",
+							"defaultValue": null,
+							"links": [
+								"4112600d425aa5761ccf3cbcac0e839e:i:InputPin",
+								"51299a5f4543d9c1b1351aa82a0aa4a9:i:InString"
+							]
+						}
+					]
+				},
+				{
+					"guid": "40ee6f874949e1d959137080520b2b86",
+					"class": "K2Node_CallFunction",
+					"title": "PrintString",
+					"x": 2064,
+					"y": 288,
+					"comment": null,
+					"pins": [
+						{
+							"id": "40ee6f874949e1d959137080520b2b86:i:execute",
 							"name": "execute",
 							"direction": "input",
 							"type": "exec",
 							"defaultValue": null,
 							"links": [
-								"af855721420680c44ebc948c5bddc277:o:then"
+								"f2b55b5a40f94b381b6fc4af1c93fffb:o:then"
 							]
 						},
 						{
-							"id": "3ac56aa140cfcfe8146473be906af863:o:then",
+							"id": "40ee6f874949e1d959137080520b2b86:o:then",
 							"name": "then",
 							"direction": "output",
 							"type": "exec",
 							"defaultValue": null,
-							"links": [
-								"85848634472b2acddf9d9095a439b91d:i:execute"
-							]
+							"links": []
 						},
 						{
-							"id": "3ac56aa140cfcfe8146473be906af863:i:self",
+							"id": "40ee6f874949e1d959137080520b2b86:i:self",
 							"name": "self",
 							"direction": "input",
 							"type": "object:/Script/Engine.KismetSystemLibrary",
@@ -78,7 +107,7 @@
 							"links": []
 						},
 						{
-							"id": "3ac56aa140cfcfe8146473be906af863:i:WorldContextObject",
+							"id": "40ee6f874949e1d959137080520b2b86:i:WorldContextObject",
 							"name": "WorldContextObject",
 							"direction": "input",
 							"type": "object:/Script/CoreUObject.Object",
@@ -86,335 +115,97 @@
 							"links": []
 						},
 						{
-							"id": "3ac56aa140cfcfe8146473be906af863:i:Duration",
+							"id": "40ee6f874949e1d959137080520b2b86:i:InString",
+							"name": "InString",
+							"direction": "input",
+							"type": "string",
+							"defaultValue": null,
+							"links": [
+								"6d378ec04da1247b321aa985fb4aaf90:o:OutputPin"
+							]
+						},
+						{
+							"id": "40ee6f874949e1d959137080520b2b86:i:bPrintToScreen",
+							"name": "bPrintToScreen",
+							"direction": "input",
+							"type": "bool",
+							"defaultValue": "true",
+							"links": []
+						},
+						{
+							"id": "40ee6f874949e1d959137080520b2b86:i:bPrintToLog",
+							"name": "bPrintToLog",
+							"direction": "input",
+							"type": "bool",
+							"defaultValue": "true",
+							"links": []
+						},
+						{
+							"id": "40ee6f874949e1d959137080520b2b86:i:TextColor",
+							"name": "TextColor",
+							"direction": "input",
+							"type": "struct:/Script/CoreUObject.LinearColor",
+							"defaultValue": "(R=0.000000,G=0.660000,B=1.000000,A=1.000000)",
+							"links": []
+						},
+						{
+							"id": "40ee6f874949e1d959137080520b2b86:i:Duration",
 							"name": "Duration",
 							"direction": "input",
 							"type": "real:float",
-							"defaultValue": "0.2",
+							"defaultValue": "2.000000",
 							"links": []
 						},
 						{
-							"id": "3ac56aa140cfcfe8146473be906af863:i:LatentInfo",
-							"name": "LatentInfo",
+							"id": "40ee6f874949e1d959137080520b2b86:i:Key",
+							"name": "Key",
 							"direction": "input",
-							"type": "struct:/Script/Engine.LatentActionInfo",
-							"defaultValue": "(Linkage=-1,UUID=-1,ExecutionFunction=\"\",CallbackTarget=None)",
+							"type": "name",
+							"defaultValue": "None",
 							"links": []
 						}
 					]
 				},
 				{
-					"guid": "4f58fe0045ca4018368187bfe0ed49c9",
+					"guid": "4112600d425aa5761ccf3cbcac0e839e",
 					"class": "K2Node_Knot",
 					"title": "Reroute Node",
-					"x": 160,
-					"y": 713,
+					"x": 528,
+					"y": 624,
 					"comment": null,
 					"pins": [
 						{
-							"id": "4f58fe0045ca4018368187bfe0ed49c9:i:InputPin",
+							"id": "4112600d425aa5761ccf3cbcac0e839e:i:InputPin",
 							"name": "InputPin",
 							"direction": "input",
-							"type": "object:/Game/Developers/ramiro/BP_PuzzleDoor.BP_PuzzleDoor_C",
+							"type": "string",
 							"defaultValue": null,
 							"links": [
-								"90525a8249faab7c9d17e798a7fb7009:o:DoorFrame"
+								"376fb4f244acd8fb5ae8e5a2cd8158e5:o:ReturnValue"
 							]
 						},
 						{
-							"id": "4f58fe0045ca4018368187bfe0ed49c9:o:OutputPin",
+							"id": "4112600d425aa5761ccf3cbcac0e839e:o:OutputPin",
 							"name": "OutputPin",
 							"direction": "output",
-							"type": "object:/Game/Developers/ramiro/BP_PuzzleDoor.BP_PuzzleDoor_C",
+							"type": "string",
 							"defaultValue": null,
 							"links": [
-								"79e0ebf3430a88bcb765ada905f28d36:i:self"
+								"6d378ec04da1247b321aa985fb4aaf90:i:InputPin"
 							]
 						}
 					]
 				},
 				{
-					"guid": "5c214eba498e90fb5cc7fbb546d3dbe7",
-					"class": "K2Node_GetEngineSubsystem",
-					"title": "Get Inkpot",
-					"x": 768,
-					"y": 480,
-					"comment": null,
-					"pins": [
-						{
-							"id": "5c214eba498e90fb5cc7fbb546d3dbe7:o:ReturnValue",
-							"name": "ReturnValue",
-							"direction": "output",
-							"type": "object:/Script/Inkpot.Inkpot",
-							"defaultValue": null,
-							"links": [
-								"85848634472b2acddf9d9095a439b91d:i:self",
-								"958a98ef45f9324ffae2369118b67473:i:InputPin"
-							]
-						}
-					]
-				},
-				{
-					"guid": "79e0ebf3430a88bcb765ada905f28d36",
+					"guid": "51299a5f4543d9c1b1351aa82a0aa4a9",
 					"class": "K2Node_CallFunction",
-					"title": "Open Door",
-					"x": 256,
-					"y": 560,
+					"title": "PrintString",
+					"x": 512,
+					"y": 288,
 					"comment": null,
 					"pins": [
 						{
-							"id": "79e0ebf3430a88bcb765ada905f28d36:i:execute",
-							"name": "execute",
-							"direction": "input",
-							"type": "exec",
-							"defaultValue": null,
-							"links": [
-								"9fb2104b4935a0051065eb80ae8f6610:o:then"
-							]
-						},
-						{
-							"id": "79e0ebf3430a88bcb765ada905f28d36:o:then",
-							"name": "then",
-							"direction": "output",
-							"type": "exec",
-							"defaultValue": null,
-							"links": []
-						},
-						{
-							"id": "79e0ebf3430a88bcb765ada905f28d36:i:self",
-							"name": "self",
-							"direction": "input",
-							"type": "object:/Game/ProjectAtlantis/Placeables/Door/BP_DoorFrame.BP_DoorFrame_C",
-							"defaultValue": null,
-							"links": [
-								"4f58fe0045ca4018368187bfe0ed49c9:o:OutputPin"
-							]
-						}
-					]
-				},
-				{
-					"guid": "85848634472b2acddf9d9095a439b91d",
-					"class": "K2Node_AssignDelegate",
-					"title": "Assign On Story Begin",
-					"x": 1008,
-					"y": 272,
-					"comment": null,
-					"pins": [
-						{
-							"id": "85848634472b2acddf9d9095a439b91d:i:execute",
-							"name": "execute",
-							"direction": "input",
-							"type": "exec",
-							"defaultValue": null,
-							"links": [
-								"3ac56aa140cfcfe8146473be906af863:o:then"
-							]
-						},
-						{
-							"id": "85848634472b2acddf9d9095a439b91d:o:then",
-							"name": "then",
-							"direction": "output",
-							"type": "exec",
-							"defaultValue": null,
-							"links": [
-								"d8f0d5904cb565171a5949ba47faa47f:i:execute"
-							]
-						},
-						{
-							"id": "85848634472b2acddf9d9095a439b91d:i:self",
-							"name": "self",
-							"direction": "input",
-							"type": "object:/Script/Inkpot.Inkpot",
-							"defaultValue": null,
-							"links": [
-								"5c214eba498e90fb5cc7fbb546d3dbe7:o:ReturnValue"
-							]
-						},
-						{
-							"id": "85848634472b2acddf9d9095a439b91d:i:Delegate",
-							"name": "Delegate",
-							"direction": "input",
-							"type": "delegate",
-							"defaultValue": null,
-							"links": [
-								"fe4c0fd0445a4f77d7e6f1ad357c047b:o:OutputDelegate"
-							]
-						}
-					]
-				},
-				{
-					"guid": "86438e4844a4618190b616b91dae37e5",
-					"class": "K2Node_CallFunction",
-					"title": "GetAllWidgetsOfClass",
-					"x": 1056,
-					"y": 560,
-					"comment": null,
-					"pins": [
-						{
-							"id": "86438e4844a4618190b616b91dae37e5:i:execute",
-							"name": "execute",
-							"direction": "input",
-							"type": "exec",
-							"defaultValue": null,
-							"links": [
-								"fe4c0fd0445a4f77d7e6f1ad357c047b:o:then"
-							]
-						},
-						{
-							"id": "86438e4844a4618190b616b91dae37e5:o:then",
-							"name": "then",
-							"direction": "output",
-							"type": "exec",
-							"defaultValue": null,
-							"links": [
-								"cf9727774c4f95d2952ff4bd31314b5f:i:execute"
-							]
-						},
-						{
-							"id": "86438e4844a4618190b616b91dae37e5:i:self",
-							"name": "self",
-							"direction": "input",
-							"type": "object:/Script/UMG.WidgetBlueprintLibrary",
-							"defaultValue": "/Script/UMG.Default__WidgetBlueprintLibrary",
-							"links": []
-						},
-						{
-							"id": "86438e4844a4618190b616b91dae37e5:i:WorldContextObject",
-							"name": "WorldContextObject",
-							"direction": "input",
-							"type": "object:/Script/CoreUObject.Object",
-							"defaultValue": null,
-							"links": []
-						},
-						{
-							"id": "86438e4844a4618190b616b91dae37e5:o:FoundWidgets",
-							"name": "FoundWidgets",
-							"direction": "output",
-							"type": "object:/Game/InkpotDemo/UI/WBP_Display_Adventure.WBP_Display_Adventure_C[]",
-							"defaultValue": null,
-							"links": [
-								"de0f275b44d530d82942dcbffaa7bb06:i:Array"
-							]
-						},
-						{
-							"id": "86438e4844a4618190b616b91dae37e5:i:WidgetClass",
-							"name": "WidgetClass",
-							"direction": "input",
-							"type": "class:/Script/UMG.UserWidget",
-							"defaultValue": "/Game/InkpotDemo/UI/WBP_Display_Adventure.WBP_Display_Adventure_C",
-							"links": []
-						},
-						{
-							"id": "86438e4844a4618190b616b91dae37e5:i:TopLevelOnly",
-							"name": "TopLevelOnly",
-							"direction": "input",
-							"type": "bool",
-							"defaultValue": "false",
-							"links": []
-						}
-					]
-				},
-				{
-					"guid": "90525a8249faab7c9d17e798a7fb7009",
-					"class": "K2Node_Literal",
-					"title": "DoorFrame",
-					"x": -192,
-					"y": 704,
-					"comment": null,
-					"pins": [
-						{
-							"id": "90525a8249faab7c9d17e798a7fb7009:o:DoorFrame",
-							"name": "DoorFrame",
-							"direction": "output",
-							"type": "object:/Game/Developers/ramiro/BP_PuzzleDoor.BP_PuzzleDoor_C",
-							"defaultValue": null,
-							"links": [
-								"4f58fe0045ca4018368187bfe0ed49c9:i:InputPin",
-								"9fb2104b4935a0051065eb80ae8f6610:i:self"
-							]
-						}
-					]
-				},
-				{
-					"guid": "958a98ef45f9324ffae2369118b67473",
-					"class": "K2Node_Knot",
-					"title": "Reroute Node",
-					"x": 1264,
-					"y": 480,
-					"comment": null,
-					"pins": [
-						{
-							"id": "958a98ef45f9324ffae2369118b67473:i:InputPin",
-							"name": "InputPin",
-							"direction": "input",
-							"type": "object:/Script/Inkpot.Inkpot",
-							"defaultValue": null,
-							"links": [
-								"5c214eba498e90fb5cc7fbb546d3dbe7:o:ReturnValue"
-							]
-						},
-						{
-							"id": "958a98ef45f9324ffae2369118b67473:o:OutputPin",
-							"name": "OutputPin",
-							"direction": "output",
-							"type": "object:/Script/Inkpot.Inkpot",
-							"defaultValue": null,
-							"links": [
-								"d8f0d5904cb565171a5949ba47faa47f:i:self"
-							]
-						}
-					]
-				},
-				{
-					"guid": "9fb2104b4935a0051065eb80ae8f6610",
-					"class": "K2Node_CallFunction",
-					"title": "Unlock",
-					"x": 0,
-					"y": 560,
-					"comment": null,
-					"pins": [
-						{
-							"id": "9fb2104b4935a0051065eb80ae8f6610:i:execute",
-							"name": "execute",
-							"direction": "input",
-							"type": "exec",
-							"defaultValue": null,
-							"links": [
-								"d6279cb94ecacf5033a8e2a69db659de:o:then"
-							]
-						},
-						{
-							"id": "9fb2104b4935a0051065eb80ae8f6610:o:then",
-							"name": "then",
-							"direction": "output",
-							"type": "exec",
-							"defaultValue": null,
-							"links": [
-								"79e0ebf3430a88bcb765ada905f28d36:i:execute"
-							]
-						},
-						{
-							"id": "9fb2104b4935a0051065eb80ae8f6610:i:self",
-							"name": "self",
-							"direction": "input",
-							"type": "object:/Game/Developers/ramiro/BP_PuzzleDoor.BP_PuzzleDoor_C",
-							"defaultValue": null,
-							"links": [
-								"90525a8249faab7c9d17e798a7fb7009:o:DoorFrame"
-							]
-						}
-					]
-				},
-				{
-					"guid": "af855721420680c44ebc948c5bddc277",
-					"class": "K2Node_AssignDelegate",
-					"title": "Assign On Group Completed",
-					"x": 0,
-					"y": 368,
-					"comment": null,
-					"pins": [
-						{
-							"id": "af855721420680c44ebc948c5bddc277:i:execute",
+							"id": "51299a5f4543d9c1b1351aa82a0aa4a9:i:execute",
 							"name": "execute",
 							"direction": "input",
 							"type": "exec",
@@ -424,63 +215,488 @@
 							]
 						},
 						{
-							"id": "af855721420680c44ebc948c5bddc277:o:then",
+							"id": "51299a5f4543d9c1b1351aa82a0aa4a9:o:then",
 							"name": "then",
 							"direction": "output",
 							"type": "exec",
 							"defaultValue": null,
 							"links": [
-								"3ac56aa140cfcfe8146473be906af863:i:execute"
+								"53ec6edf4bdebd18c5de3f99d90cb6fa:i:execute"
 							]
 						},
 						{
-							"id": "af855721420680c44ebc948c5bddc277:i:self",
+							"id": "51299a5f4543d9c1b1351aa82a0aa4a9:i:self",
 							"name": "self",
 							"direction": "input",
-							"type": "object:/Script/ProjectAtlantis.AtlantisPuzzleGroup",
+							"type": "object:/Script/Engine.KismetSystemLibrary",
+							"defaultValue": "/Script/Engine.Default__KismetSystemLibrary",
+							"links": []
+						},
+						{
+							"id": "51299a5f4543d9c1b1351aa82a0aa4a9:i:WorldContextObject",
+							"name": "WorldContextObject",
+							"direction": "input",
+							"type": "object:/Script/CoreUObject.Object",
+							"defaultValue": null,
+							"links": []
+						},
+						{
+							"id": "51299a5f4543d9c1b1351aa82a0aa4a9:i:InString",
+							"name": "InString",
+							"direction": "input",
+							"type": "string",
 							"defaultValue": null,
 							"links": [
-								"cf2665de4abb8c5b98e9e5b2a6b58641:o:AtlantisPuzzleGroup"
+								"376fb4f244acd8fb5ae8e5a2cd8158e5:o:ReturnValue"
 							]
 						},
 						{
-							"id": "af855721420680c44ebc948c5bddc277:i:Delegate",
-							"name": "Delegate",
+							"id": "51299a5f4543d9c1b1351aa82a0aa4a9:i:bPrintToScreen",
+							"name": "bPrintToScreen",
 							"direction": "input",
-							"type": "delegate",
+							"type": "bool",
+							"defaultValue": "true",
+							"links": []
+						},
+						{
+							"id": "51299a5f4543d9c1b1351aa82a0aa4a9:i:bPrintToLog",
+							"name": "bPrintToLog",
+							"direction": "input",
+							"type": "bool",
+							"defaultValue": "true",
+							"links": []
+						},
+						{
+							"id": "51299a5f4543d9c1b1351aa82a0aa4a9:i:TextColor",
+							"name": "TextColor",
+							"direction": "input",
+							"type": "struct:/Script/CoreUObject.LinearColor",
+							"defaultValue": "(R=0.000000,G=0.660000,B=1.000000,A=1.000000)",
+							"links": []
+						},
+						{
+							"id": "51299a5f4543d9c1b1351aa82a0aa4a9:i:Duration",
+							"name": "Duration",
+							"direction": "input",
+							"type": "real:float",
+							"defaultValue": "2.000000",
+							"links": []
+						},
+						{
+							"id": "51299a5f4543d9c1b1351aa82a0aa4a9:i:Key",
+							"name": "Key",
+							"direction": "input",
+							"type": "name",
+							"defaultValue": "None",
+							"links": []
+						}
+					]
+				},
+				{
+					"guid": "53ec6edf4bdebd18c5de3f99d90cb6fa",
+					"class": "K2Node_CallFunction",
+					"title": "AcquireDiscovery",
+					"x": 1040,
+					"y": 272,
+					"comment": null,
+					"pins": [
+						{
+							"id": "53ec6edf4bdebd18c5de3f99d90cb6fa:i:execute",
+							"name": "execute",
+							"direction": "input",
+							"type": "exec",
 							"defaultValue": null,
 							"links": [
-								"d6279cb94ecacf5033a8e2a69db659de:o:OutputDelegate"
+								"51299a5f4543d9c1b1351aa82a0aa4a9:o:then"
+							]
+						},
+						{
+							"id": "53ec6edf4bdebd18c5de3f99d90cb6fa:o:then",
+							"name": "then",
+							"direction": "output",
+							"type": "exec",
+							"defaultValue": null,
+							"links": [
+								"f2b55b5a40f94b381b6fc4af1c93fffb:i:execute"
+							]
+						},
+						{
+							"id": "53ec6edf4bdebd18c5de3f99d90cb6fa:i:self",
+							"name": "self",
+							"direction": "input",
+							"type": "object:/Script/ProjectAtlantis.DiscoverySubsystem",
+							"defaultValue": null,
+							"links": [
+								"df73fbad461c290fa915d9897de84707:o:OutputPin"
+							]
+						},
+						{
+							"id": "53ec6edf4bdebd18c5de3f99d90cb6fa:i:DiscoveryId",
+							"name": "DiscoveryId",
+							"direction": "input",
+							"type": "name",
+							"defaultValue": "PowerSystem",
+							"links": []
+						},
+						{
+							"id": "53ec6edf4bdebd18c5de3f99d90cb6fa:i:InformationIds",
+							"name": "InformationIds",
+							"direction": "input",
+							"type": "name[]",
+							"defaultValue": null,
+							"links": [
+								"a07da28449b1a513116f16a322e2997c:o:Array"
+							]
+						},
+						{
+							"id": "53ec6edf4bdebd18c5de3f99d90cb6fa:i:SourceType",
+							"name": "SourceType",
+							"direction": "input",
+							"type": "byte:/Script/ProjectAtlantis.EDiscoverySourceType",
+							"defaultValue": "Inspection",
+							"links": []
+						},
+						{
+							"id": "53ec6edf4bdebd18c5de3f99d90cb6fa:i:SourceId",
+							"name": "SourceId",
+							"direction": "input",
+							"type": "name",
+							"defaultValue": "RequirementTest",
+							"links": []
+						},
+						{
+							"id": "53ec6edf4bdebd18c5de3f99d90cb6fa:i:InputDiscoveryIds",
+							"name": "InputDiscoveryIds",
+							"direction": "input",
+							"type": "name[]",
+							"defaultValue": null,
+							"links": []
+						},
+						{
+							"id": "53ec6edf4bdebd18c5de3f99d90cb6fa:o:ReturnValue",
+							"name": "ReturnValue",
+							"direction": "output",
+							"type": "byte:/Script/ProjectAtlantis.EDiscoveryOutcome",
+							"defaultValue": null,
+							"links": [
+								"b53d910844a7ce7f2ead7b9d6b27e89d:i:Enumerator"
 							]
 						}
 					]
 				},
 				{
-					"guid": "b034111349a8926b565d1b9abdaf5f1b",
+					"guid": "5aaa97de45c895290a8abea65098ff8c",
+					"class": "K2Node_MakeStruct",
+					"title": "Make Discovery Requirement Group",
+					"x": -592,
+					"y": 624,
+					"comment": null,
+					"pins": [
+						{
+							"id": "5aaa97de45c895290a8abea65098ff8c:o:DiscoveryRequirementGroup",
+							"name": "DiscoveryRequirementGroup",
+							"direction": "output",
+							"type": "struct:/Script/ProjectAtlantis.DiscoveryRequirementGroup",
+							"defaultValue": null,
+							"links": [
+								"e8a3e12d42159f02bd59b6ae0d9b87bc:i:Group"
+							]
+						},
+						{
+							"id": "5aaa97de45c895290a8abea65098ff8c:i:Mode",
+							"name": "Mode",
+							"direction": "input",
+							"type": "byte:/Script/ProjectAtlantis.EDiscoveryRequirementMode",
+							"defaultValue": "Any",
+							"links": []
+						},
+						{
+							"id": "5aaa97de45c895290a8abea65098ff8c:i:Requirements",
+							"name": "Requirements",
+							"direction": "input",
+							"type": "struct:/Script/ProjectAtlantis.DiscoveryRequirement[]",
+							"defaultValue": null,
+							"links": [
+								"79d2447a4603f5f0d19dda9fcdced82a:o:Array"
+							]
+						}
+					]
+				},
+				{
+					"guid": "6d378ec04da1247b321aa985fb4aaf90",
 					"class": "K2Node_Knot",
 					"title": "Reroute Node",
-					"x": 1696,
+					"x": 1904,
+					"y": 624,
+					"comment": null,
+					"pins": [
+						{
+							"id": "6d378ec04da1247b321aa985fb4aaf90:i:InputPin",
+							"name": "InputPin",
+							"direction": "input",
+							"type": "string",
+							"defaultValue": null,
+							"links": [
+								"4112600d425aa5761ccf3cbcac0e839e:o:OutputPin"
+							]
+						},
+						{
+							"id": "6d378ec04da1247b321aa985fb4aaf90:o:OutputPin",
+							"name": "OutputPin",
+							"direction": "output",
+							"type": "string",
+							"defaultValue": null,
+							"links": [
+								"40ee6f874949e1d959137080520b2b86:i:InString"
+							]
+						}
+					]
+				},
+				{
+					"guid": "79d2447a4603f5f0d19dda9fcdced82a",
+					"class": "K2Node_MakeArray",
+					"title": "Make Array",
+					"x": -800,
+					"y": 624,
+					"comment": null,
+					"pins": [
+						{
+							"id": "79d2447a4603f5f0d19dda9fcdced82a:o:Array",
+							"name": "Array",
+							"direction": "output",
+							"type": "struct:/Script/ProjectAtlantis.DiscoveryRequirement[]",
+							"defaultValue": null,
+							"links": [
+								"5aaa97de45c895290a8abea65098ff8c:i:Requirements"
+							]
+						},
+						{
+							"id": "79d2447a4603f5f0d19dda9fcdced82a:i:[0]",
+							"name": "[0]",
+							"direction": "input",
+							"type": "struct:/Script/ProjectAtlantis.DiscoveryRequirement",
+							"defaultValue": null,
+							"links": [
+								"a8b45205445731e238edf4a9741ba53c:o:DiscoveryRequirement"
+							]
+						},
+						{
+							"id": "79d2447a4603f5f0d19dda9fcdced82a:i:[1]",
+							"name": "[1]",
+							"direction": "input",
+							"type": "struct:/Script/ProjectAtlantis.DiscoveryRequirement",
+							"defaultValue": null,
+							"links": [
+								"7b099600409c7db771ff1483b2aef307:o:DiscoveryRequirement"
+							]
+						}
+					]
+				},
+				{
+					"guid": "7b099600409c7db771ff1483b2aef307",
+					"class": "K2Node_MakeStruct",
+					"title": "Make Discovery Requirement",
+					"x": -1248,
 					"y": 752,
 					"comment": null,
 					"pins": [
 						{
-							"id": "b034111349a8926b565d1b9abdaf5f1b:i:InputPin",
-							"name": "InputPin",
-							"direction": "input",
-							"type": "object:/Script/Inkpot.InkpotStory",
+							"id": "7b099600409c7db771ff1483b2aef307:o:DiscoveryRequirement",
+							"name": "DiscoveryRequirement",
+							"direction": "output",
+							"type": "struct:/Script/ProjectAtlantis.DiscoveryRequirement",
 							"defaultValue": null,
 							"links": [
-								"1e5a2b3643ab8757d4cc3386dd9cebe5:o:OutputPin"
+								"79d2447a4603f5f0d19dda9fcdced82a:i:[1]"
 							]
 						},
 						{
-							"id": "b034111349a8926b565d1b9abdaf5f1b:o:OutputPin",
-							"name": "OutputPin",
-							"direction": "output",
-							"type": "object:/Script/Inkpot.InkpotStory",
+							"id": "7b099600409c7db771ff1483b2aef307:i:Discovery",
+							"name": "Discovery",
+							"direction": "input",
+							"type": "struct:/Script/Engine.DataTableRowHandle",
+							"defaultValue": "(DataTable=None,RowName=\"\")",
+							"links": []
+						},
+						{
+							"id": "7b099600409c7db771ff1483b2aef307:i:Discovery_DataTable",
+							"name": "Discovery_DataTable",
+							"direction": "input",
+							"type": "object:/Script/Engine.DataTable",
+							"defaultValue": "/Game/ProjectAtlantis/Discoveries/DT_Discoveries.DT_Discoveries",
+							"links": []
+						},
+						{
+							"id": "7b099600409c7db771ff1483b2aef307:i:Discovery_RowName",
+							"name": "Discovery_RowName",
+							"direction": "input",
+							"type": "name",
+							"defaultValue": "PowerSystem",
+							"links": []
+						},
+						{
+							"id": "7b099600409c7db771ff1483b2aef307:i:InformationId",
+							"name": "InformationId",
+							"direction": "input",
+							"type": "name",
+							"defaultValue": "PowerRestored",
+							"links": []
+						}
+					]
+				},
+				{
+					"guid": "8792700a43bf24ab1f881daee1191a8c",
+					"class": "K2Node_CallFunction",
+					"title": "IsRequirementSatisfied",
+					"x": -48,
+					"y": 432,
+					"comment": null,
+					"pins": [
+						{
+							"id": "8792700a43bf24ab1f881daee1191a8c:i:self",
+							"name": "self",
+							"direction": "input",
+							"type": "object:/Script/ProjectAtlantis.DiscoverySubsystem",
 							"defaultValue": null,
 							"links": [
-								"cf9727774c4f95d2952ff4bd31314b5f:i:Story"
+								"1b2d0e4748c83f2864c4fa983e6682df:o:ReturnValue"
+							]
+						},
+						{
+							"id": "8792700a43bf24ab1f881daee1191a8c:i:Requirement",
+							"name": "Requirement",
+							"direction": "input",
+							"type": "struct:/Script/ProjectAtlantis.DiscoveryRequirement",
+							"defaultValue": null,
+							"links": [
+								"a8b45205445731e238edf4a9741ba53c:o:DiscoveryRequirement"
+							]
+						},
+						{
+							"id": "8792700a43bf24ab1f881daee1191a8c:o:ReturnValue",
+							"name": "ReturnValue",
+							"direction": "output",
+							"type": "bool",
+							"defaultValue": "false",
+							"links": []
+						}
+					]
+				},
+				{
+					"guid": "a07da28449b1a513116f16a322e2997c",
+					"class": "K2Node_MakeArray",
+					"title": "Make Array",
+					"x": 736,
+					"y": 400,
+					"comment": null,
+					"pins": [
+						{
+							"id": "a07da28449b1a513116f16a322e2997c:o:Array",
+							"name": "Array",
+							"direction": "output",
+							"type": "name[]",
+							"defaultValue": null,
+							"links": [
+								"53ec6edf4bdebd18c5de3f99d90cb6fa:i:InformationIds"
+							]
+						},
+						{
+							"id": "a07da28449b1a513116f16a322e2997c:i:[0]",
+							"name": "[0]",
+							"direction": "input",
+							"type": "name",
+							"defaultValue": "NoPower",
+							"links": []
+						},
+						{
+							"id": "a07da28449b1a513116f16a322e2997c:i:[1]",
+							"name": "[1]",
+							"direction": "input",
+							"type": "name",
+							"defaultValue": "PowerRestored",
+							"links": []
+						}
+					]
+				},
+				{
+					"guid": "a8b45205445731e238edf4a9741ba53c",
+					"class": "K2Node_MakeStruct",
+					"title": "Make Discovery Requirement",
+					"x": -1248,
+					"y": 480,
+					"comment": null,
+					"pins": [
+						{
+							"id": "a8b45205445731e238edf4a9741ba53c:o:DiscoveryRequirement",
+							"name": "DiscoveryRequirement",
+							"direction": "output",
+							"type": "struct:/Script/ProjectAtlantis.DiscoveryRequirement",
+							"defaultValue": null,
+							"links": [
+								"79d2447a4603f5f0d19dda9fcdced82a:i:[0]",
+								"8792700a43bf24ab1f881daee1191a8c:i:Requirement"
+							]
+						},
+						{
+							"id": "a8b45205445731e238edf4a9741ba53c:i:Discovery",
+							"name": "Discovery",
+							"direction": "input",
+							"type": "struct:/Script/Engine.DataTableRowHandle",
+							"defaultValue": "(DataTable=None,RowName=\"\")",
+							"links": []
+						},
+						{
+							"id": "a8b45205445731e238edf4a9741ba53c:i:Discovery_DataTable",
+							"name": "Discovery_DataTable",
+							"direction": "input",
+							"type": "object:/Script/Engine.DataTable",
+							"defaultValue": "/Game/ProjectAtlantis/Discoveries/DT_Discoveries.DT_Discoveries",
+							"links": []
+						},
+						{
+							"id": "a8b45205445731e238edf4a9741ba53c:i:Discovery_RowName",
+							"name": "Discovery_RowName",
+							"direction": "input",
+							"type": "name",
+							"defaultValue": "PowerSystem",
+							"links": []
+						},
+						{
+							"id": "a8b45205445731e238edf4a9741ba53c:i:InformationId",
+							"name": "InformationId",
+							"direction": "input",
+							"type": "name",
+							"defaultValue": "NoPower",
+							"links": []
+						}
+					]
+				},
+				{
+					"guid": "b53d910844a7ce7f2ead7b9d6b27e89d",
+					"class": "K2Node_GetEnumeratorNameAsString",
+					"title": "Enum to String",
+					"x": 1440,
+					"y": 352,
+					"comment": null,
+					"pins": [
+						{
+							"id": "b53d910844a7ce7f2ead7b9d6b27e89d:i:Enumerator",
+							"name": "Enumerator",
+							"direction": "input",
+							"type": "byte:/Script/ProjectAtlantis.EDiscoveryOutcome",
+							"defaultValue": null,
+							"links": [
+								"53ec6edf4bdebd18c5de3f99d90cb6fa:o:ReturnValue"
+							]
+						},
+						{
+							"id": "b53d910844a7ce7f2ead7b9d6b27e89d:o:ReturnValue",
+							"name": "ReturnValue",
+							"direction": "output",
+							"type": "string",
+							"defaultValue": null,
+							"links": [
+								"f2b55b5a40f94b381b6fc4af1c93fffb:i:InString"
 							]
 						}
 					]
@@ -489,8 +705,8 @@
 					"guid": "b836bfd2455f941f411c8683e65eca74",
 					"class": "K2Node_Event",
 					"title": "Event BeginPlay",
-					"x": -528,
-					"y": 320,
+					"x": 16,
+					"y": 288,
 					"comment": null,
 					"pins": [
 						{
@@ -508,205 +724,37 @@
 							"type": "exec",
 							"defaultValue": null,
 							"links": [
-								"af855721420680c44ebc948c5bddc277:i:execute"
+								"51299a5f4543d9c1b1351aa82a0aa4a9:i:execute"
 							]
 						}
 					]
 				},
 				{
-					"guid": "cf2665de4abb8c5b98e9e5b2a6b58641",
-					"class": "K2Node_Literal",
-					"title": "AtlantisPuzzleGroup",
-					"x": -256,
-					"y": 432,
+					"guid": "df73fbad461c290fa915d9897de84707",
+					"class": "K2Node_Knot",
+					"title": "Reroute Node",
+					"x": 672,
+					"y": 240,
 					"comment": null,
 					"pins": [
 						{
-							"id": "cf2665de4abb8c5b98e9e5b2a6b58641:o:AtlantisPuzzleGroup",
-							"name": "AtlantisPuzzleGroup",
-							"direction": "output",
-							"type": "object:/Script/ProjectAtlantis.AtlantisPuzzleGroup",
-							"defaultValue": null,
-							"links": [
-								"af855721420680c44ebc948c5bddc277:i:self"
-							]
-						}
-					]
-				},
-				{
-					"guid": "cf9727774c4f95d2952ff4bd31314b5f",
-					"class": "K2Node_CallFunction",
-					"title": "ShowStory",
-					"x": 1808,
-					"y": 544,
-					"comment": null,
-					"pins": [
-						{
-							"id": "cf9727774c4f95d2952ff4bd31314b5f:i:execute",
-							"name": "execute",
+							"id": "df73fbad461c290fa915d9897de84707:i:InputPin",
+							"name": "InputPin",
 							"direction": "input",
-							"type": "exec",
+							"type": "object:/Script/ProjectAtlantis.DiscoverySubsystem",
 							"defaultValue": null,
 							"links": [
-								"86438e4844a4618190b616b91dae37e5:o:then"
+								"1b2d0e4748c83f2864c4fa983e6682df:o:ReturnValue"
 							]
 						},
 						{
-							"id": "cf9727774c4f95d2952ff4bd31314b5f:o:then",
-							"name": "then",
+							"id": "df73fbad461c290fa915d9897de84707:o:OutputPin",
+							"name": "OutputPin",
 							"direction": "output",
-							"type": "exec",
-							"defaultValue": null,
-							"links": []
-						},
-						{
-							"id": "cf9727774c4f95d2952ff4bd31314b5f:i:self",
-							"name": "self",
-							"direction": "input",
-							"type": "object:/Script/ProjectAtlantis.InkpotDemoWidget",
+							"type": "object:/Script/ProjectAtlantis.DiscoverySubsystem",
 							"defaultValue": null,
 							"links": [
-								"de0f275b44d530d82942dcbffaa7bb06:o:Output"
-							]
-						},
-						{
-							"id": "cf9727774c4f95d2952ff4bd31314b5f:i:Story",
-							"name": "Story",
-							"direction": "input",
-							"type": "object:/Script/Inkpot.InkpotStory",
-							"defaultValue": null,
-							"links": [
-								"b034111349a8926b565d1b9abdaf5f1b:o:OutputPin"
-							]
-						}
-					]
-				},
-				{
-					"guid": "d6279cb94ecacf5033a8e2a69db659de",
-					"class": "K2Node_CustomEvent",
-					"title": "OnGroupCompleted_Event",
-					"x": -272,
-					"y": 528,
-					"comment": null,
-					"pins": [
-						{
-							"id": "d6279cb94ecacf5033a8e2a69db659de:o:OutputDelegate",
-							"name": "OutputDelegate",
-							"direction": "output",
-							"type": "delegate",
-							"defaultValue": null,
-							"links": [
-								"af855721420680c44ebc948c5bddc277:i:Delegate"
-							]
-						},
-						{
-							"id": "d6279cb94ecacf5033a8e2a69db659de:o:then",
-							"name": "then",
-							"direction": "output",
-							"type": "exec",
-							"defaultValue": null,
-							"links": [
-								"9fb2104b4935a0051065eb80ae8f6610:i:execute"
-							]
-						},
-						{
-							"id": "d6279cb94ecacf5033a8e2a69db659de:o:Group",
-							"name": "Group",
-							"direction": "output",
-							"type": "object:/Script/ProjectAtlantis.AtlantisPuzzleGroup",
-							"defaultValue": null,
-							"links": []
-						}
-					]
-				},
-				{
-					"guid": "d8f0d5904cb565171a5949ba47faa47f",
-					"class": "K2Node_CallFunction",
-					"title": "BeginStory",
-					"x": 1360,
-					"y": 256,
-					"comment": null,
-					"pins": [
-						{
-							"id": "d8f0d5904cb565171a5949ba47faa47f:i:execute",
-							"name": "execute",
-							"direction": "input",
-							"type": "exec",
-							"defaultValue": null,
-							"links": [
-								"85848634472b2acddf9d9095a439b91d:o:then"
-							]
-						},
-						{
-							"id": "d8f0d5904cb565171a5949ba47faa47f:o:then",
-							"name": "then",
-							"direction": "output",
-							"type": "exec",
-							"defaultValue": null,
-							"links": []
-						},
-						{
-							"id": "d8f0d5904cb565171a5949ba47faa47f:i:self",
-							"name": "self",
-							"direction": "input",
-							"type": "object:/Script/Inkpot.Inkpot",
-							"defaultValue": null,
-							"links": [
-								"958a98ef45f9324ffae2369118b67473:o:OutputPin"
-							]
-						},
-						{
-							"id": "d8f0d5904cb565171a5949ba47faa47f:i:InkpotStoryAsset",
-							"name": "InkpotStoryAsset",
-							"direction": "input",
-							"type": "object:/Script/Inkpot.InkpotStoryAsset",
-							"defaultValue": "/Game/InkpotDemo/Stories/AdventureDemo.AdventureDemo",
-							"links": []
-						},
-						{
-							"id": "d8f0d5904cb565171a5949ba47faa47f:o:ReturnValue",
-							"name": "ReturnValue",
-							"direction": "output",
-							"type": "object:/Script/Inkpot.InkpotStory",
-							"defaultValue": null,
-							"links": []
-						}
-					]
-				},
-				{
-					"guid": "de0f275b44d530d82942dcbffaa7bb06",
-					"class": "K2Node_GetArrayItem",
-					"title": "Get (a copy)",
-					"x": 1488,
-					"y": 624,
-					"comment": null,
-					"pins": [
-						{
-							"id": "de0f275b44d530d82942dcbffaa7bb06:i:Array",
-							"name": "Array",
-							"direction": "input",
-							"type": "object:/Game/InkpotDemo/UI/WBP_Display_Adventure.WBP_Display_Adventure_C[]",
-							"defaultValue": null,
-							"links": [
-								"86438e4844a4618190b616b91dae37e5:o:FoundWidgets"
-							]
-						},
-						{
-							"id": "de0f275b44d530d82942dcbffaa7bb06:i:Dimension 1",
-							"name": "Dimension 1",
-							"direction": "input",
-							"type": "int",
-							"defaultValue": "0",
-							"links": []
-						},
-						{
-							"id": "de0f275b44d530d82942dcbffaa7bb06:o:Output",
-							"name": "Output",
-							"direction": "output",
-							"type": "object:/Game/InkpotDemo/UI/WBP_Display_Adventure.WBP_Display_Adventure_C",
-							"defaultValue": null,
-							"links": [
-								"cf9727774c4f95d2952ff4bd31314b5f:i:self"
+								"53ec6edf4bdebd18c5de3f99d90cb6fa:i:self"
 							]
 						}
 					]
@@ -715,8 +763,8 @@
 					"guid": "e72f1603465169acede06bb5f5fca5e8",
 					"class": "K2Node_Event",
 					"title": "Event Tick",
-					"x": 48,
-					"y": 128,
+					"x": 0,
+					"y": 0,
 					"comment": "This node is disabled and will not be called.\nDrag off pins to build functionality.",
 					"pins": [
 						{
@@ -746,54 +794,158 @@
 					]
 				},
 				{
-					"guid": "fe4c0fd0445a4f77d7e6f1ad357c047b",
-					"class": "K2Node_CustomEvent",
-					"title": "EventOnStoryBegin_Event",
-					"x": 768,
-					"y": 544,
+					"guid": "e8a3e12d42159f02bd59b6ae0d9b87bc",
+					"class": "K2Node_CallFunction",
+					"title": "IsRequirementGroupSatisfied",
+					"x": -80,
+					"y": 576,
 					"comment": null,
 					"pins": [
 						{
-							"id": "fe4c0fd0445a4f77d7e6f1ad357c047b:o:OutputDelegate",
-							"name": "OutputDelegate",
-							"direction": "output",
-							"type": "delegate",
+							"id": "e8a3e12d42159f02bd59b6ae0d9b87bc:i:self",
+							"name": "self",
+							"direction": "input",
+							"type": "object:/Script/ProjectAtlantis.DiscoverySubsystem",
 							"defaultValue": null,
 							"links": [
-								"85848634472b2acddf9d9095a439b91d:i:Delegate"
+								"1b2d0e4748c83f2864c4fa983e6682df:o:ReturnValue"
 							]
 						},
 						{
-							"id": "fe4c0fd0445a4f77d7e6f1ad357c047b:o:then",
+							"id": "e8a3e12d42159f02bd59b6ae0d9b87bc:i:Group",
+							"name": "Group",
+							"direction": "input",
+							"type": "struct:/Script/ProjectAtlantis.DiscoveryRequirementGroup",
+							"defaultValue": null,
+							"links": [
+								"5aaa97de45c895290a8abea65098ff8c:o:DiscoveryRequirementGroup"
+							]
+						},
+						{
+							"id": "e8a3e12d42159f02bd59b6ae0d9b87bc:o:ReturnValue",
+							"name": "ReturnValue",
+							"direction": "output",
+							"type": "bool",
+							"defaultValue": null,
+							"links": [
+								"376fb4f244acd8fb5ae8e5a2cd8158e5:i:InBool"
+							]
+						}
+					]
+				},
+				{
+					"guid": "f2b55b5a40f94b381b6fc4af1c93fffb",
+					"class": "K2Node_CallFunction",
+					"title": "PrintString",
+					"x": 1760,
+					"y": 288,
+					"comment": null,
+					"pins": [
+						{
+							"id": "f2b55b5a40f94b381b6fc4af1c93fffb:i:execute",
+							"name": "execute",
+							"direction": "input",
+							"type": "exec",
+							"defaultValue": null,
+							"links": [
+								"53ec6edf4bdebd18c5de3f99d90cb6fa:o:then"
+							]
+						},
+						{
+							"id": "f2b55b5a40f94b381b6fc4af1c93fffb:o:then",
 							"name": "then",
 							"direction": "output",
 							"type": "exec",
 							"defaultValue": null,
 							"links": [
-								"86438e4844a4618190b616b91dae37e5:i:execute"
+								"40ee6f874949e1d959137080520b2b86:i:execute"
 							]
 						},
 						{
-							"id": "fe4c0fd0445a4f77d7e6f1ad357c047b:o:Story",
-							"name": "Story",
-							"direction": "output",
-							"type": "object:/Script/Inkpot.InkpotStory",
+							"id": "f2b55b5a40f94b381b6fc4af1c93fffb:i:self",
+							"name": "self",
+							"direction": "input",
+							"type": "object:/Script/Engine.KismetSystemLibrary",
+							"defaultValue": "/Script/Engine.Default__KismetSystemLibrary",
+							"links": []
+						},
+						{
+							"id": "f2b55b5a40f94b381b6fc4af1c93fffb:i:WorldContextObject",
+							"name": "WorldContextObject",
+							"direction": "input",
+							"type": "object:/Script/CoreUObject.Object",
+							"defaultValue": null,
+							"links": []
+						},
+						{
+							"id": "f2b55b5a40f94b381b6fc4af1c93fffb:i:InString",
+							"name": "InString",
+							"direction": "input",
+							"type": "string",
 							"defaultValue": null,
 							"links": [
-								"1e5a2b3643ab8757d4cc3386dd9cebe5:i:InputPin"
+								"b53d910844a7ce7f2ead7b9d6b27e89d:o:ReturnValue"
 							]
+						},
+						{
+							"id": "f2b55b5a40f94b381b6fc4af1c93fffb:i:bPrintToScreen",
+							"name": "bPrintToScreen",
+							"direction": "input",
+							"type": "bool",
+							"defaultValue": "true",
+							"links": []
+						},
+						{
+							"id": "f2b55b5a40f94b381b6fc4af1c93fffb:i:bPrintToLog",
+							"name": "bPrintToLog",
+							"direction": "input",
+							"type": "bool",
+							"defaultValue": "true",
+							"links": []
+						},
+						{
+							"id": "f2b55b5a40f94b381b6fc4af1c93fffb:i:TextColor",
+							"name": "TextColor",
+							"direction": "input",
+							"type": "struct:/Script/CoreUObject.LinearColor",
+							"defaultValue": "(R=0.000000,G=0.660000,B=1.000000,A=1.000000)",
+							"links": []
+						},
+						{
+							"id": "f2b55b5a40f94b381b6fc4af1c93fffb:i:Duration",
+							"name": "Duration",
+							"direction": "input",
+							"type": "real:float",
+							"defaultValue": "2.000000",
+							"links": []
+						},
+						{
+							"id": "f2b55b5a40f94b381b6fc4af1c93fffb:i:Key",
+							"name": "Key",
+							"direction": "input",
+							"type": "name",
+							"defaultValue": "None",
+							"links": []
 						}
 					]
 				}
 			],
 			"comments": [
 				{
-					"guid": "2e137a9542547e0bb373baa79db8e1d4",
-					"text": "Control Puzzle Group",
-					"x": -329,
-					"y": 315,
-					"width": 816,
-					"height": 464
+					"guid": "b38601514207cd05475dcdbc632aa4f1",
+					"text": "Discovery Requirements",
+					"x": -1312,
+					"y": 368,
+					"width": 1519,
+					"height": 602
+				},
+				{
+					"guid": "ddea318a444145f8aa8b089826a9a25a",
+					"text": "Acquire Discovery",
+					"x": 454,
+					"y": 188,
+					"width": 1856,
+					"height": 496
 				}
 			]
 		}
