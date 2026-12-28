@@ -1312,6 +1312,530 @@
 			"comments": []
 		},
 		{
+			"name": "Refresh Oxygen Color",
+			"type": "Function",
+			"nodes": [
+				{
+					"guid": "0d8ea8dc4985723dde549da10547b9f4",
+					"class": "K2Node_VariableGet",
+					"title": "Get Oxygen Component",
+					"x": -256,
+					"y": 336,
+					"comment": null,
+					"pins": [
+						{
+							"id": "0d8ea8dc4985723dde549da10547b9f4:o:Oxygen Component",
+							"name": "Oxygen Component",
+							"direction": "output",
+							"type": "object:/Script/ProjectAtlantis.AtlantisOxygenComponent",
+							"defaultValue": null,
+							"links": [
+								"fbd6c348407df913a6dd13a818cc7ac4:i:self"
+							]
+						},
+						{
+							"id": "0d8ea8dc4985723dde549da10547b9f4:i:self",
+							"name": "self",
+							"direction": "input",
+							"type": "object:/Game/ProjectAtlantis/UI/WBP_OxygenIndicator.WBP_OxygenIndicator_C",
+							"defaultValue": null,
+							"links": []
+						}
+					]
+				},
+				{
+					"guid": "1181da054ff2d89f959c7a841bb254e1",
+					"class": "K2Node_VariableGet",
+					"title": "Get PercentText",
+					"x": 784,
+					"y": 192,
+					"comment": null,
+					"pins": [
+						{
+							"id": "1181da054ff2d89f959c7a841bb254e1:o:PercentText",
+							"name": "PercentText",
+							"direction": "output",
+							"type": "object:/Script/UMG.TextBlock",
+							"defaultValue": null,
+							"links": [
+								"938835144b99ce35c32ecc9ca85776db:i:self"
+							]
+						},
+						{
+							"id": "1181da054ff2d89f959c7a841bb254e1:i:self",
+							"name": "self",
+							"direction": "input",
+							"type": "object:/Game/ProjectAtlantis/UI/WBP_OxygenIndicator.WBP_OxygenIndicator_C",
+							"defaultValue": null,
+							"links": []
+						}
+					]
+				},
+				{
+					"guid": "2eec2e5941c0c44f7cbaf5a2dd61f892",
+					"class": "K2Node_Knot",
+					"title": "Reroute Node",
+					"x": 960,
+					"y": 320,
+					"comment": null,
+					"pins": [
+						{
+							"id": "2eec2e5941c0c44f7cbaf5a2dd61f892:i:InputPin",
+							"name": "InputPin",
+							"direction": "input",
+							"type": "struct:/Script/CoreUObject.LinearColor",
+							"defaultValue": null,
+							"links": [
+								"5035d6f14fbaf389a2f88987e1919866:o:OutputPin"
+							]
+						},
+						{
+							"id": "2eec2e5941c0c44f7cbaf5a2dd61f892:o:OutputPin",
+							"name": "OutputPin",
+							"direction": "output",
+							"type": "struct:/Script/CoreUObject.LinearColor",
+							"defaultValue": null,
+							"links": [
+								"e3a06eed43dc25691d0656beb31f9155:i:InputPin"
+							]
+						}
+					]
+				},
+				{
+					"guid": "387f60f94415caf156408a94e88cb4ec",
+					"class": "K2Node_CallMaterialParameterCollectionFunction",
+					"title": "GetVectorParameterValue",
+					"x": 592,
+					"y": 16,
+					"comment": null,
+					"pins": [
+						{
+							"id": "387f60f94415caf156408a94e88cb4ec:i:execute",
+							"name": "execute",
+							"direction": "input",
+							"type": "exec",
+							"defaultValue": null,
+							"links": [
+								"b36752d14515f340af0f9b9f49dd431e:o:then"
+							]
+						},
+						{
+							"id": "387f60f94415caf156408a94e88cb4ec:o:then",
+							"name": "then",
+							"direction": "output",
+							"type": "exec",
+							"defaultValue": null,
+							"links": [
+								"938835144b99ce35c32ecc9ca85776db:i:execute"
+							]
+						},
+						{
+							"id": "387f60f94415caf156408a94e88cb4ec:i:self",
+							"name": "self",
+							"direction": "input",
+							"type": "object:/Script/Engine.KismetMaterialLibrary",
+							"defaultValue": "/Script/Engine.Default__KismetMaterialLibrary",
+							"links": []
+						},
+						{
+							"id": "387f60f94415caf156408a94e88cb4ec:i:WorldContextObject",
+							"name": "WorldContextObject",
+							"direction": "input",
+							"type": "object:/Script/CoreUObject.Object",
+							"defaultValue": null,
+							"links": []
+						},
+						{
+							"id": "387f60f94415caf156408a94e88cb4ec:i:Collection",
+							"name": "Collection",
+							"direction": "input",
+							"type": "object:/Script/Engine.MaterialParameterCollection",
+							"defaultValue": "/Game/ProjectAtlantis/UI/Style/MPC_UI_Palette.MPC_UI_Palette",
+							"links": []
+						},
+						{
+							"id": "387f60f94415caf156408a94e88cb4ec:i:ParameterName",
+							"name": "ParameterName",
+							"direction": "input",
+							"type": "name",
+							"defaultValue": null,
+							"links": [
+								"50394d044afd7b93a9ad948a898add8a:o:ReturnValue"
+							]
+						},
+						{
+							"id": "387f60f94415caf156408a94e88cb4ec:o:ReturnValue",
+							"name": "ReturnValue",
+							"direction": "output",
+							"type": "struct:/Script/CoreUObject.LinearColor",
+							"defaultValue": null,
+							"links": [
+								"5035d6f14fbaf389a2f88987e1919866:i:InputPin"
+							]
+						}
+					]
+				},
+				{
+					"guid": "5035d6f14fbaf389a2f88987e1919866",
+					"class": "K2Node_Knot",
+					"title": "Reroute Node",
+					"x": 912,
+					"y": 80,
+					"comment": null,
+					"pins": [
+						{
+							"id": "5035d6f14fbaf389a2f88987e1919866:i:InputPin",
+							"name": "InputPin",
+							"direction": "input",
+							"type": "struct:/Script/CoreUObject.LinearColor",
+							"defaultValue": null,
+							"links": [
+								"387f60f94415caf156408a94e88cb4ec:o:ReturnValue"
+							]
+						},
+						{
+							"id": "5035d6f14fbaf389a2f88987e1919866:o:OutputPin",
+							"name": "OutputPin",
+							"direction": "output",
+							"type": "struct:/Script/CoreUObject.LinearColor",
+							"defaultValue": null,
+							"links": [
+								"2eec2e5941c0c44f7cbaf5a2dd61f892:i:InputPin",
+								"938835144b99ce35c32ecc9ca85776db:i:InColorAndOpacity_SpecifiedColor"
+							]
+						}
+					]
+				},
+				{
+					"guid": "50394d044afd7b93a9ad948a898add8a",
+					"class": "K2Node_Select",
+					"title": "Select",
+					"x": 288,
+					"y": 240,
+					"comment": null,
+					"pins": [
+						{
+							"id": "50394d044afd7b93a9ad948a898add8a:i:Option 0",
+							"name": "Option 0",
+							"direction": "input",
+							"type": "name",
+							"defaultValue": "White",
+							"links": []
+						},
+						{
+							"id": "50394d044afd7b93a9ad948a898add8a:i:Option 1",
+							"name": "Option 1",
+							"direction": "input",
+							"type": "name",
+							"defaultValue": "Status_Red",
+							"links": []
+						},
+						{
+							"id": "50394d044afd7b93a9ad948a898add8a:i:Index",
+							"name": "Index",
+							"direction": "input",
+							"type": "bool",
+							"defaultValue": null,
+							"links": [
+								"fbd6c348407df913a6dd13a818cc7ac4:o:ReturnValue"
+							]
+						},
+						{
+							"id": "50394d044afd7b93a9ad948a898add8a:o:ReturnValue",
+							"name": "ReturnValue",
+							"direction": "output",
+							"type": "name",
+							"defaultValue": null,
+							"links": [
+								"387f60f94415caf156408a94e88cb4ec:i:ParameterName"
+							]
+						}
+					]
+				},
+				{
+					"guid": "8aff523e49d8ec99f7d8ce802d8b5b7c",
+					"class": "K2Node_CallFunction",
+					"title": "GetDynamicMaterial",
+					"x": 1360,
+					"y": 0,
+					"comment": null,
+					"pins": [
+						{
+							"id": "8aff523e49d8ec99f7d8ce802d8b5b7c:i:execute",
+							"name": "execute",
+							"direction": "input",
+							"type": "exec",
+							"defaultValue": null,
+							"links": [
+								"938835144b99ce35c32ecc9ca85776db:o:then"
+							]
+						},
+						{
+							"id": "8aff523e49d8ec99f7d8ce802d8b5b7c:o:then",
+							"name": "then",
+							"direction": "output",
+							"type": "exec",
+							"defaultValue": null,
+							"links": [
+								"febfc98443a9b416fdb43d921519267f:i:execute"
+							]
+						},
+						{
+							"id": "8aff523e49d8ec99f7d8ce802d8b5b7c:i:self",
+							"name": "self",
+							"direction": "input",
+							"type": "object:/Script/UMG.Image",
+							"defaultValue": null,
+							"links": [
+								"be18e3b649a40920be7417b4c657c6de:o:CellsImage"
+							]
+						},
+						{
+							"id": "8aff523e49d8ec99f7d8ce802d8b5b7c:o:ReturnValue",
+							"name": "ReturnValue",
+							"direction": "output",
+							"type": "object:/Script/Engine.MaterialInstanceDynamic",
+							"defaultValue": null,
+							"links": [
+								"febfc98443a9b416fdb43d921519267f:i:self"
+							]
+						}
+					]
+				},
+				{
+					"guid": "938835144b99ce35c32ecc9ca85776db",
+					"class": "K2Node_CallFunction",
+					"title": "SetColorAndOpacity",
+					"x": 1008,
+					"y": 0,
+					"comment": null,
+					"pins": [
+						{
+							"id": "938835144b99ce35c32ecc9ca85776db:i:execute",
+							"name": "execute",
+							"direction": "input",
+							"type": "exec",
+							"defaultValue": null,
+							"links": [
+								"387f60f94415caf156408a94e88cb4ec:o:then"
+							]
+						},
+						{
+							"id": "938835144b99ce35c32ecc9ca85776db:o:then",
+							"name": "then",
+							"direction": "output",
+							"type": "exec",
+							"defaultValue": null,
+							"links": [
+								"8aff523e49d8ec99f7d8ce802d8b5b7c:i:execute"
+							]
+						},
+						{
+							"id": "938835144b99ce35c32ecc9ca85776db:i:self",
+							"name": "self",
+							"direction": "input",
+							"type": "object:/Script/UMG.TextBlock",
+							"defaultValue": null,
+							"links": [
+								"1181da054ff2d89f959c7a841bb254e1:o:PercentText"
+							]
+						},
+						{
+							"id": "938835144b99ce35c32ecc9ca85776db:i:InColorAndOpacity",
+							"name": "InColorAndOpacity",
+							"direction": "input",
+							"type": "struct:/Script/SlateCore.SlateColor",
+							"defaultValue": null,
+							"links": []
+						},
+						{
+							"id": "938835144b99ce35c32ecc9ca85776db:i:InColorAndOpacity_SpecifiedColor",
+							"name": "InColorAndOpacity_SpecifiedColor",
+							"direction": "input",
+							"type": "struct:/Script/CoreUObject.LinearColor",
+							"defaultValue": null,
+							"links": [
+								"5035d6f14fbaf389a2f88987e1919866:o:OutputPin"
+							]
+						},
+						{
+							"id": "938835144b99ce35c32ecc9ca85776db:i:InColorAndOpacity_ColorUseRule",
+							"name": "InColorAndOpacity_ColorUseRule",
+							"direction": "input",
+							"type": "byte:/Script/SlateCore.ESlateColorStylingMode",
+							"defaultValue": "UseColor_Specified",
+							"links": []
+						}
+					]
+				},
+				{
+					"guid": "b36752d14515f340af0f9b9f49dd431e",
+					"class": "K2Node_FunctionEntry",
+					"title": "Refresh Oxygen Color",
+					"x": 320,
+					"y": 16,
+					"comment": null,
+					"pins": [
+						{
+							"id": "b36752d14515f340af0f9b9f49dd431e:o:then",
+							"name": "then",
+							"direction": "output",
+							"type": "exec",
+							"defaultValue": null,
+							"links": [
+								"387f60f94415caf156408a94e88cb4ec:i:execute"
+							]
+						}
+					]
+				},
+				{
+					"guid": "be18e3b649a40920be7417b4c657c6de",
+					"class": "K2Node_VariableGet",
+					"title": "Get CellsImage",
+					"x": 1200,
+					"y": 224,
+					"comment": null,
+					"pins": [
+						{
+							"id": "be18e3b649a40920be7417b4c657c6de:o:CellsImage",
+							"name": "CellsImage",
+							"direction": "output",
+							"type": "object:/Script/UMG.Image",
+							"defaultValue": null,
+							"links": [
+								"8aff523e49d8ec99f7d8ce802d8b5b7c:i:self"
+							]
+						},
+						{
+							"id": "be18e3b649a40920be7417b4c657c6de:i:self",
+							"name": "self",
+							"direction": "input",
+							"type": "object:/Game/ProjectAtlantis/UI/WBP_OxygenIndicator.WBP_OxygenIndicator_C",
+							"defaultValue": null,
+							"links": []
+						}
+					]
+				},
+				{
+					"guid": "e3a06eed43dc25691d0656beb31f9155",
+					"class": "K2Node_Knot",
+					"title": "Reroute Node",
+					"x": 1312,
+					"y": 320,
+					"comment": null,
+					"pins": [
+						{
+							"id": "e3a06eed43dc25691d0656beb31f9155:i:InputPin",
+							"name": "InputPin",
+							"direction": "input",
+							"type": "struct:/Script/CoreUObject.LinearColor",
+							"defaultValue": null,
+							"links": [
+								"2eec2e5941c0c44f7cbaf5a2dd61f892:o:OutputPin"
+							]
+						},
+						{
+							"id": "e3a06eed43dc25691d0656beb31f9155:o:OutputPin",
+							"name": "OutputPin",
+							"direction": "output",
+							"type": "struct:/Script/CoreUObject.LinearColor",
+							"defaultValue": null,
+							"links": [
+								"febfc98443a9b416fdb43d921519267f:i:Value"
+							]
+						}
+					]
+				},
+				{
+					"guid": "fbd6c348407df913a6dd13a818cc7ac4",
+					"class": "K2Node_CallFunction",
+					"title": "IsCriticalOxygen",
+					"x": -48,
+					"y": 304,
+					"comment": null,
+					"pins": [
+						{
+							"id": "fbd6c348407df913a6dd13a818cc7ac4:i:self",
+							"name": "self",
+							"direction": "input",
+							"type": "object:/Script/ProjectAtlantis.AtlantisOxygenComponent",
+							"defaultValue": null,
+							"links": [
+								"0d8ea8dc4985723dde549da10547b9f4:o:Oxygen Component"
+							]
+						},
+						{
+							"id": "fbd6c348407df913a6dd13a818cc7ac4:o:ReturnValue",
+							"name": "ReturnValue",
+							"direction": "output",
+							"type": "bool",
+							"defaultValue": null,
+							"links": [
+								"50394d044afd7b93a9ad948a898add8a:i:Index"
+							]
+						}
+					]
+				},
+				{
+					"guid": "febfc98443a9b416fdb43d921519267f",
+					"class": "K2Node_CallFunction",
+					"title": "SetVectorParameterValue",
+					"x": 1616,
+					"y": 0,
+					"comment": null,
+					"pins": [
+						{
+							"id": "febfc98443a9b416fdb43d921519267f:i:execute",
+							"name": "execute",
+							"direction": "input",
+							"type": "exec",
+							"defaultValue": null,
+							"links": [
+								"8aff523e49d8ec99f7d8ce802d8b5b7c:o:then"
+							]
+						},
+						{
+							"id": "febfc98443a9b416fdb43d921519267f:o:then",
+							"name": "then",
+							"direction": "output",
+							"type": "exec",
+							"defaultValue": null,
+							"links": []
+						},
+						{
+							"id": "febfc98443a9b416fdb43d921519267f:i:self",
+							"name": "self",
+							"direction": "input",
+							"type": "object:/Script/Engine.MaterialInstanceDynamic",
+							"defaultValue": null,
+							"links": [
+								"8aff523e49d8ec99f7d8ce802d8b5b7c:o:ReturnValue"
+							]
+						},
+						{
+							"id": "febfc98443a9b416fdb43d921519267f:i:ParameterName",
+							"name": "ParameterName",
+							"direction": "input",
+							"type": "name",
+							"defaultValue": "FillColor",
+							"links": []
+						},
+						{
+							"id": "febfc98443a9b416fdb43d921519267f:i:Value",
+							"name": "Value",
+							"direction": "input",
+							"type": "struct:/Script/CoreUObject.LinearColor",
+							"defaultValue": null,
+							"links": [
+								"e3a06eed43dc25691d0656beb31f9155:o:OutputPin"
+							]
+						}
+					]
+				}
+			],
+			"comments": []
+		},
+		{
 			"name": "Refresh Oxygen Display",
 			"type": "Function",
 			"nodes": [
