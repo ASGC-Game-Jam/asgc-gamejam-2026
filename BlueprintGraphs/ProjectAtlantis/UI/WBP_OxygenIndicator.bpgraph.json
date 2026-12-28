@@ -529,8 +529,8 @@
 					"guid": "0cad39b244ed86634cf2659a1bd9429b",
 					"class": "K2Node_PromotableOperator",
 					"title": "float > float",
-					"x": 1632,
-					"y": 240,
+					"x": 1120,
+					"y": 288,
 					"comment": null,
 					"pins": [
 						{
@@ -558,7 +558,7 @@
 							"type": "bool",
 							"defaultValue": null,
 							"links": [
-								"b5e358034a28db3851fc21b2410f99c7:i:Condition"
+								"9f1d4af6458d08697ffd3c80680da7d9:i:Index"
 							]
 						},
 						{
@@ -633,8 +633,8 @@
 					"guid": "1e57d86a423a95f0eae75fb0654d2c43",
 					"class": "K2Node_CallFunction",
 					"title": "SetText (Text)",
-					"x": 1632,
-					"y": -32,
+					"x": 1552,
+					"y": -48,
 					"comment": null,
 					"pins": [
 						{
@@ -654,7 +654,7 @@
 							"type": "exec",
 							"defaultValue": null,
 							"links": [
-								"b5e358034a28db3851fc21b2410f99c7:i:execute"
+								"96e59a2549b4ee5d853521815ec9eb56:i:execute"
 							]
 						},
 						{
@@ -838,37 +838,6 @@
 					]
 				},
 				{
-					"guid": "3ffc589a4d77ea5a3cfc91b4bebfbc1f",
-					"class": "K2Node_Knot",
-					"title": "Reroute Node",
-					"x": 1904,
-					"y": 96,
-					"comment": null,
-					"pins": [
-						{
-							"id": "3ffc589a4d77ea5a3cfc91b4bebfbc1f:i:InputPin",
-							"name": "InputPin",
-							"direction": "input",
-							"type": "object:/Script/UMG.TextBlock",
-							"defaultValue": null,
-							"links": [
-								"888360a449ce77ccb1f1558560aee6dd:o:HeldText"
-							]
-						},
-						{
-							"id": "3ffc589a4d77ea5a3cfc91b4bebfbc1f:o:OutputPin",
-							"name": "OutputPin",
-							"direction": "output",
-							"type": "object:/Script/UMG.TextBlock",
-							"defaultValue": null,
-							"links": [
-								"96e59a2549b4ee5d853521815ec9eb56:i:self",
-								"f24f7b0e43cc05214e7b329415c97eb4:i:self"
-							]
-						}
-					]
-				},
-				{
 					"guid": "53b301b04603034da6b0e49b92c37e83",
 					"class": "K2Node_CallFunction",
 					"title": "As Percent",
@@ -1025,8 +994,8 @@
 					"guid": "888360a449ce77ccb1f1558560aee6dd",
 					"class": "K2Node_VariableGet",
 					"title": "Get HeldText",
-					"x": 1632,
-					"y": 128,
+					"x": 1584,
+					"y": 112,
 					"comment": null,
 					"pins": [
 						{
@@ -1037,7 +1006,7 @@
 							"defaultValue": null,
 							"links": [
 								"1e57d86a423a95f0eae75fb0654d2c43:i:self",
-								"3ffc589a4d77ea5a3cfc91b4bebfbc1f:i:InputPin"
+								"96e59a2549b4ee5d853521815ec9eb56:i:self"
 							]
 						},
 						{
@@ -1112,8 +1081,8 @@
 					"guid": "96e59a2549b4ee5d853521815ec9eb56",
 					"class": "K2Node_CallFunction",
 					"title": "SetVisibility",
-					"x": 2096,
-					"y": 0,
+					"x": 1856,
+					"y": -80,
 					"comment": null,
 					"pins": [
 						{
@@ -1123,7 +1092,7 @@
 							"type": "exec",
 							"defaultValue": null,
 							"links": [
-								"b5e358034a28db3851fc21b2410f99c7:o:then"
+								"1e57d86a423a95f0eae75fb0654d2c43:o:then"
 							]
 						},
 						{
@@ -1141,7 +1110,7 @@
 							"type": "object:/Script/UMG.Widget",
 							"defaultValue": null,
 							"links": [
-								"3ffc589a4d77ea5a3cfc91b4bebfbc1f:o:OutputPin"
+								"888360a449ce77ccb1f1558560aee6dd:o:HeldText"
 							]
 						},
 						{
@@ -1149,8 +1118,10 @@
 							"name": "InVisibility",
 							"direction": "input",
 							"type": "byte:/Script/UMG.ESlateVisibility",
-							"defaultValue": "Visible",
-							"links": []
+							"defaultValue": null,
+							"links": [
+								"9f1d4af6458d08697ffd3c80680da7d9:o:ReturnValue"
+							]
 						}
 					]
 				},
@@ -1205,6 +1176,52 @@
 					]
 				},
 				{
+					"guid": "9f1d4af6458d08697ffd3c80680da7d9",
+					"class": "K2Node_Select",
+					"title": "Select",
+					"x": 1376,
+					"y": 272,
+					"comment": null,
+					"pins": [
+						{
+							"id": "9f1d4af6458d08697ffd3c80680da7d9:i:Option 0",
+							"name": "Option 0",
+							"direction": "input",
+							"type": "byte:/Script/UMG.ESlateVisibility",
+							"defaultValue": "Collapsed",
+							"links": []
+						},
+						{
+							"id": "9f1d4af6458d08697ffd3c80680da7d9:i:Option 1",
+							"name": "Option 1",
+							"direction": "input",
+							"type": "byte:/Script/UMG.ESlateVisibility",
+							"defaultValue": "Visible",
+							"links": []
+						},
+						{
+							"id": "9f1d4af6458d08697ffd3c80680da7d9:i:Index",
+							"name": "Index",
+							"direction": "input",
+							"type": "bool",
+							"defaultValue": null,
+							"links": [
+								"0cad39b244ed86634cf2659a1bd9429b:o:ReturnValue"
+							]
+						},
+						{
+							"id": "9f1d4af6458d08697ffd3c80680da7d9:o:ReturnValue",
+							"name": "ReturnValue",
+							"direction": "output",
+							"type": "byte:/Script/UMG.ESlateVisibility",
+							"defaultValue": null,
+							"links": [
+								"96e59a2549b4ee5d853521815ec9eb56:i:InVisibility"
+							]
+						}
+					]
+				},
+				{
 					"guid": "a0a3dd4946dc109670e9539bb5638f1d",
 					"class": "K2Node_VariableGet",
 					"title": "Get Oxygen Component",
@@ -1254,56 +1271,6 @@
 					]
 				},
 				{
-					"guid": "b5e358034a28db3851fc21b2410f99c7",
-					"class": "K2Node_IfThenElse",
-					"title": "Branch",
-					"x": 1840,
-					"y": -16,
-					"comment": null,
-					"pins": [
-						{
-							"id": "b5e358034a28db3851fc21b2410f99c7:i:execute",
-							"name": "execute",
-							"direction": "input",
-							"type": "exec",
-							"defaultValue": null,
-							"links": [
-								"1e57d86a423a95f0eae75fb0654d2c43:o:then"
-							]
-						},
-						{
-							"id": "b5e358034a28db3851fc21b2410f99c7:i:Condition",
-							"name": "Condition",
-							"direction": "input",
-							"type": "bool",
-							"defaultValue": null,
-							"links": [
-								"0cad39b244ed86634cf2659a1bd9429b:o:ReturnValue"
-							]
-						},
-						{
-							"id": "b5e358034a28db3851fc21b2410f99c7:o:then",
-							"name": "then",
-							"direction": "output",
-							"type": "exec",
-							"defaultValue": null,
-							"links": [
-								"96e59a2549b4ee5d853521815ec9eb56:i:execute"
-							]
-						},
-						{
-							"id": "b5e358034a28db3851fc21b2410f99c7:o:else",
-							"name": "else",
-							"direction": "output",
-							"type": "exec",
-							"defaultValue": null,
-							"links": [
-								"f24f7b0e43cc05214e7b329415c97eb4:i:execute"
-							]
-						}
-					]
-				},
-				{
 					"guid": "d1cebea14caf16fbfb28cea2789f4ab5",
 					"class": "K2Node_FormatText",
 					"title": "Format Text",
@@ -1338,52 +1305,6 @@
 							"links": [
 								"53b301b04603034da6b0e49b92c37e83:o:ReturnValue"
 							]
-						}
-					]
-				},
-				{
-					"guid": "f24f7b0e43cc05214e7b329415c97eb4",
-					"class": "K2Node_CallFunction",
-					"title": "SetVisibility",
-					"x": 2096,
-					"y": 208,
-					"comment": null,
-					"pins": [
-						{
-							"id": "f24f7b0e43cc05214e7b329415c97eb4:i:execute",
-							"name": "execute",
-							"direction": "input",
-							"type": "exec",
-							"defaultValue": null,
-							"links": [
-								"b5e358034a28db3851fc21b2410f99c7:o:else"
-							]
-						},
-						{
-							"id": "f24f7b0e43cc05214e7b329415c97eb4:o:then",
-							"name": "then",
-							"direction": "output",
-							"type": "exec",
-							"defaultValue": null,
-							"links": []
-						},
-						{
-							"id": "f24f7b0e43cc05214e7b329415c97eb4:i:self",
-							"name": "self",
-							"direction": "input",
-							"type": "object:/Script/UMG.Widget",
-							"defaultValue": null,
-							"links": [
-								"3ffc589a4d77ea5a3cfc91b4bebfbc1f:o:OutputPin"
-							]
-						},
-						{
-							"id": "f24f7b0e43cc05214e7b329415c97eb4:i:InVisibility",
-							"name": "InVisibility",
-							"direction": "input",
-							"type": "byte:/Script/UMG.ESlateVisibility",
-							"defaultValue": "Collapsed",
-							"links": []
 						}
 					]
 				}
