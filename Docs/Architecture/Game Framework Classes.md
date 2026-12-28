@@ -50,7 +50,7 @@ rule; everything below is a consequence of it.
 
 ## Why it is shaped this way
 
-**Designers should never edit a base class.** `Tech Standards.md` 2.5 is explicit: `Core` is a
+**Designers should never edit a base class.** [Tech Standards](../Standards/Tech%20Standards.md) 2.5 is explicit: `Core` is a
 "don't touch these" folder, and designers make tweaks in child classes that expose
 functionality. The C++/Blueprint split makes that structural rather than a rule people
 remember — the base is a source file behind a compile step, and the leaf is where the Content
@@ -106,7 +106,7 @@ not a thing in Atlantis. They were replaced by `BP_Atlantis*` names that say wha
 for.
 
 **No project infix on the class name.** An earlier pass used `BP_PAPlayerCharacter`. That was
-dropped: `Tech Standards.md` 2.2 already namespaces everything under the
+dropped: [Tech Standards](../Standards/Tech%20Standards.md) 2.2 already namespaces everything under the
 `Content/ProjectAtlantis` top-level folder, so a `PA` in the asset name is redundant path length
 for no information.
 
@@ -148,7 +148,7 @@ and detachment. These queries describe ballast compatibility, not traversal avai
 
 ### Controls
 
-The [debug menu](./Debug%20Menu.md) uses separate Enhanced Input contexts.
+The [debug menu](../Tools%20and%20Testing/Debug%20Menu.md) uses separate Enhanced Input contexts.
 Shipping registers them when launched with `-debug`. The gamepad open shortcut
 uses a chord so Menu on its own remains available for the journal during play.
 
@@ -223,10 +223,10 @@ For any new gameplay class that designers will touch — a weapon, an interactab
    `Content/ProjectAtlantis/Core/...` folder, parented to the C++ class.
 5. **Put composition there**: components, asset references, designer tuning.
 6. **Wire it** through class defaults or a data asset, never a hard cross-reference.
-7. **Recompile, check the Message Log, and confirm zero warnings** per `Tech Standards.md` 3.1.
+7. **Recompile, check the Message Log, and confirm zero warnings** per [Tech Standards](../Standards/Tech%20Standards.md) 3.1.
 
 Base classes that are fundamental to the project live in `Core`; the designer-facing variants
-built on them belong in `Placeables` or another content folder, per `Tech Standards.md` 2.5.
+built on them belong in `Placeables` or another content folder, per [Tech Standards](../Standards/Tech%20Standards.md) 2.5.
 
 ### Migrating existing Blueprint logic into a C++ base
 
