@@ -25,8 +25,8 @@ FOnXChanged OnXChanged                 ← fan-out. open subscription list.
 ```
 
 Reference implementation:
-[`AtlantisPlayerState.h`](../Source/ProjectAtlantis/Public/Core/AtlantisPlayerState.h) ·
-[`AtlantisPlayerState.cpp`](../Source/ProjectAtlantis/Private/Core/AtlantisPlayerState.cpp)
+[`AtlantisPlayerState.h`](../../Source/ProjectAtlantis/Public/Core/AtlantisPlayerState.h) ·
+[`AtlantisPlayerState.cpp`](../../Source/ProjectAtlantis/Private/Core/AtlantisPlayerState.cpp)
 
 Six replicated properties, five change delegates, authority-guarded setters, and persistence
 across seamless travel.
@@ -92,7 +92,7 @@ bound](https://dev.epicgames.com/documentation/en-us/unreal-engine/multicast-del
 which is why declaring an event no one has subscribed to yet is free. If only C++ ever listens, use
 `DECLARE_MULTICAST_DELEGATE_*` and bind with `AddUObject`, keeping the `FDelegateHandle` to
 unbind with — the same way
-[`ScenePerformanceAnalyticsSubsystem`](../Source/ProjectAtlantis/Private/Analytics/ScenePerformanceAnalyticsSubsystem.cpp)
+[`ScenePerformanceAnalyticsSubsystem`](../../Source/ProjectAtlantis/Private/Analytics/ScenePerformanceAnalyticsSubsystem.cpp)
 handles engine delegates.
 
 **Properties are protected and `BlueprintReadOnly`, never `BlueprintReadWrite`.**
@@ -186,7 +186,7 @@ The recipe, in order. Every step matters.
 7. **Add it to `CopyProperties`** if it should survive seamless travel.
 8. **Add a `BlueprintPure` getter.**
 
-Naming follows `Tech Standards.md`: `OnRep_Variable` (3.3.1.2), dispatchers prefixed `On`
+Naming follows [Tech Standards](../Standards/Tech%20Standards.md): `OnRep_Variable` (3.3.1.2), dispatchers prefixed `On`
 (3.3.1.4), RPCs prefixed `Server`/`Client`/`Multicast` (3.3.1.5), booleans prefixed `b`
 (3.2.1.3).
 
