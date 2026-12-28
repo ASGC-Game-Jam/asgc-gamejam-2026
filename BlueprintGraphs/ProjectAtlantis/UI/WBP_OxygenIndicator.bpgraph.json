@@ -526,6 +526,52 @@
 			"type": "Function",
 			"nodes": [
 				{
+					"guid": "0cad39b244ed86634cf2659a1bd9429b",
+					"class": "K2Node_PromotableOperator",
+					"title": "float > float",
+					"x": 1632,
+					"y": 240,
+					"comment": null,
+					"pins": [
+						{
+							"id": "0cad39b244ed86634cf2659a1bd9429b:i:A",
+							"name": "A",
+							"direction": "input",
+							"type": "real:double",
+							"defaultValue": null,
+							"links": [
+								"58d0c6974c54e12d98536b8da6b474f0:o:OxygenPercentHeld"
+							]
+						},
+						{
+							"id": "0cad39b244ed86634cf2659a1bd9429b:i:B",
+							"name": "B",
+							"direction": "input",
+							"type": "real:double",
+							"defaultValue": null,
+							"links": []
+						},
+						{
+							"id": "0cad39b244ed86634cf2659a1bd9429b:o:ReturnValue",
+							"name": "ReturnValue",
+							"direction": "output",
+							"type": "bool",
+							"defaultValue": null,
+							"links": [
+								"b5e358034a28db3851fc21b2410f99c7:i:Condition"
+							]
+						},
+						{
+							"id": "0cad39b244ed86634cf2659a1bd9429b:i:ErrorTolerance",
+							"name": "ErrorTolerance",
+							"direction": "input",
+							"type": "None",
+							"defaultValue": null,
+							"links": []
+						}
+					]
+				},
+				{
 					"guid": "185a56314a7cea3737710da60acb6241",
 					"class": "K2Node_VariableGet",
 					"title": "Get CellsImage",
@@ -579,6 +625,56 @@
 							"defaultValue": null,
 							"links": [
 								"3e5cc35c4945588cc9ba9197d6814ba6:i:A"
+							]
+						}
+					]
+				},
+				{
+					"guid": "1e57d86a423a95f0eae75fb0654d2c43",
+					"class": "K2Node_CallFunction",
+					"title": "SetText (Text)",
+					"x": 1632,
+					"y": -32,
+					"comment": null,
+					"pins": [
+						{
+							"id": "1e57d86a423a95f0eae75fb0654d2c43:i:execute",
+							"name": "execute",
+							"direction": "input",
+							"type": "exec",
+							"defaultValue": null,
+							"links": [
+								"8d9580dc4847c73410c70d8d54f09b67:o:then"
+							]
+						},
+						{
+							"id": "1e57d86a423a95f0eae75fb0654d2c43:o:then",
+							"name": "then",
+							"direction": "output",
+							"type": "exec",
+							"defaultValue": null,
+							"links": [
+								"b5e358034a28db3851fc21b2410f99c7:i:execute"
+							]
+						},
+						{
+							"id": "1e57d86a423a95f0eae75fb0654d2c43:i:self",
+							"name": "self",
+							"direction": "input",
+							"type": "object:/Script/UMG.TextBlock",
+							"defaultValue": null,
+							"links": [
+								"888360a449ce77ccb1f1558560aee6dd:o:HeldText"
+							]
+						},
+						{
+							"id": "1e57d86a423a95f0eae75fb0654d2c43:i:InText",
+							"name": "InText",
+							"direction": "input",
+							"type": "text",
+							"defaultValue": null,
+							"links": [
+								"d1cebea14caf16fbfb28cea2789f4ab5:o:Result"
 							]
 						}
 					]
@@ -742,6 +838,160 @@
 					]
 				},
 				{
+					"guid": "3ffc589a4d77ea5a3cfc91b4bebfbc1f",
+					"class": "K2Node_Knot",
+					"title": "Reroute Node",
+					"x": 1904,
+					"y": 96,
+					"comment": null,
+					"pins": [
+						{
+							"id": "3ffc589a4d77ea5a3cfc91b4bebfbc1f:i:InputPin",
+							"name": "InputPin",
+							"direction": "input",
+							"type": "object:/Script/UMG.TextBlock",
+							"defaultValue": null,
+							"links": [
+								"888360a449ce77ccb1f1558560aee6dd:o:HeldText"
+							]
+						},
+						{
+							"id": "3ffc589a4d77ea5a3cfc91b4bebfbc1f:o:OutputPin",
+							"name": "OutputPin",
+							"direction": "output",
+							"type": "object:/Script/UMG.TextBlock",
+							"defaultValue": null,
+							"links": [
+								"96e59a2549b4ee5d853521815ec9eb56:i:self",
+								"f24f7b0e43cc05214e7b329415c97eb4:i:self"
+							]
+						}
+					]
+				},
+				{
+					"guid": "53b301b04603034da6b0e49b92c37e83",
+					"class": "K2Node_CallFunction",
+					"title": "As Percent",
+					"x": 1056,
+					"y": 192,
+					"comment": null,
+					"pins": [
+						{
+							"id": "53b301b04603034da6b0e49b92c37e83:i:self",
+							"name": "self",
+							"direction": "input",
+							"type": "object:/Script/Engine.KismetTextLibrary",
+							"defaultValue": "/Script/Engine.Default__KismetTextLibrary",
+							"links": []
+						},
+						{
+							"id": "53b301b04603034da6b0e49b92c37e83:i:Value",
+							"name": "Value",
+							"direction": "input",
+							"type": "real:float",
+							"defaultValue": null,
+							"links": [
+								"58d0c6974c54e12d98536b8da6b474f0:o:OxygenPercentHeld"
+							]
+						},
+						{
+							"id": "53b301b04603034da6b0e49b92c37e83:i:RoundingMode",
+							"name": "RoundingMode",
+							"direction": "input",
+							"type": "byte:/Script/Engine.ERoundingMode",
+							"defaultValue": "HalfToEven",
+							"links": []
+						},
+						{
+							"id": "53b301b04603034da6b0e49b92c37e83:i:bAlwaysSign",
+							"name": "bAlwaysSign",
+							"direction": "input",
+							"type": "bool",
+							"defaultValue": "false",
+							"links": []
+						},
+						{
+							"id": "53b301b04603034da6b0e49b92c37e83:i:bUseGrouping",
+							"name": "bUseGrouping",
+							"direction": "input",
+							"type": "bool",
+							"defaultValue": "true",
+							"links": []
+						},
+						{
+							"id": "53b301b04603034da6b0e49b92c37e83:i:MinimumIntegralDigits",
+							"name": "MinimumIntegralDigits",
+							"direction": "input",
+							"type": "int",
+							"defaultValue": "1",
+							"links": []
+						},
+						{
+							"id": "53b301b04603034da6b0e49b92c37e83:i:MaximumIntegralDigits",
+							"name": "MaximumIntegralDigits",
+							"direction": "input",
+							"type": "int",
+							"defaultValue": "324",
+							"links": []
+						},
+						{
+							"id": "53b301b04603034da6b0e49b92c37e83:i:MinimumFractionalDigits",
+							"name": "MinimumFractionalDigits",
+							"direction": "input",
+							"type": "int",
+							"defaultValue": "0",
+							"links": []
+						},
+						{
+							"id": "53b301b04603034da6b0e49b92c37e83:i:MaximumFractionalDigits",
+							"name": "MaximumFractionalDigits",
+							"direction": "input",
+							"type": "int",
+							"defaultValue": "3",
+							"links": []
+						},
+						{
+							"id": "53b301b04603034da6b0e49b92c37e83:o:ReturnValue",
+							"name": "ReturnValue",
+							"direction": "output",
+							"type": "text",
+							"defaultValue": null,
+							"links": [
+								"d1cebea14caf16fbfb28cea2789f4ab5:i:Held"
+							]
+						}
+					]
+				},
+				{
+					"guid": "58d0c6974c54e12d98536b8da6b474f0",
+					"class": "K2Node_VariableGet",
+					"title": "Get OxygenPercentHeld",
+					"x": 848,
+					"y": 288,
+					"comment": null,
+					"pins": [
+						{
+							"id": "58d0c6974c54e12d98536b8da6b474f0:o:OxygenPercentHeld",
+							"name": "OxygenPercentHeld",
+							"direction": "output",
+							"type": "real:double",
+							"defaultValue": null,
+							"links": [
+								"0cad39b244ed86634cf2659a1bd9429b:i:A",
+								"53b301b04603034da6b0e49b92c37e83:i:Value"
+							]
+						},
+						{
+							"id": "58d0c6974c54e12d98536b8da6b474f0:i:self",
+							"name": "self",
+							"direction": "input",
+							"type": "object:/Game/ProjectAtlantis/UI/WBP_OxygenIndicator.WBP_OxygenIndicator_C",
+							"defaultValue": null,
+							"links": []
+						}
+					]
+				},
+				{
 					"guid": "807a29ac4012430106ab5fa1eb8d81b7",
 					"class": "K2Node_CallFunction",
 					"title": "GetOxygenCapacity",
@@ -772,6 +1022,35 @@
 					]
 				},
 				{
+					"guid": "888360a449ce77ccb1f1558560aee6dd",
+					"class": "K2Node_VariableGet",
+					"title": "Get HeldText",
+					"x": 1632,
+					"y": 128,
+					"comment": null,
+					"pins": [
+						{
+							"id": "888360a449ce77ccb1f1558560aee6dd:o:HeldText",
+							"name": "HeldText",
+							"direction": "output",
+							"type": "object:/Script/UMG.TextBlock",
+							"defaultValue": null,
+							"links": [
+								"1e57d86a423a95f0eae75fb0654d2c43:i:self",
+								"3ffc589a4d77ea5a3cfc91b4bebfbc1f:i:InputPin"
+							]
+						},
+						{
+							"id": "888360a449ce77ccb1f1558560aee6dd:i:self",
+							"name": "self",
+							"direction": "input",
+							"type": "object:/Game/ProjectAtlantis/UI/WBP_OxygenIndicator.WBP_OxygenIndicator_C",
+							"defaultValue": null,
+							"links": []
+						}
+					]
+				},
+				{
 					"guid": "8d9580dc4847c73410c70d8d54f09b67",
 					"class": "K2Node_CallFunction",
 					"title": "SetScalarParameterValue",
@@ -795,7 +1074,9 @@
 							"direction": "output",
 							"type": "exec",
 							"defaultValue": null,
-							"links": []
+							"links": [
+								"1e57d86a423a95f0eae75fb0654d2c43:i:execute"
+							]
 						},
 						{
 							"id": "8d9580dc4847c73410c70d8d54f09b67:i:self",
@@ -824,6 +1105,52 @@
 							"links": [
 								"23c6234c411d7498da4fb3b7479d0425:o:OutputPin"
 							]
+						}
+					]
+				},
+				{
+					"guid": "96e59a2549b4ee5d853521815ec9eb56",
+					"class": "K2Node_CallFunction",
+					"title": "SetVisibility",
+					"x": 2096,
+					"y": 0,
+					"comment": null,
+					"pins": [
+						{
+							"id": "96e59a2549b4ee5d853521815ec9eb56:i:execute",
+							"name": "execute",
+							"direction": "input",
+							"type": "exec",
+							"defaultValue": null,
+							"links": [
+								"b5e358034a28db3851fc21b2410f99c7:o:then"
+							]
+						},
+						{
+							"id": "96e59a2549b4ee5d853521815ec9eb56:o:then",
+							"name": "then",
+							"direction": "output",
+							"type": "exec",
+							"defaultValue": null,
+							"links": []
+						},
+						{
+							"id": "96e59a2549b4ee5d853521815ec9eb56:i:self",
+							"name": "self",
+							"direction": "input",
+							"type": "object:/Script/UMG.Widget",
+							"defaultValue": null,
+							"links": [
+								"3ffc589a4d77ea5a3cfc91b4bebfbc1f:o:OutputPin"
+							]
+						},
+						{
+							"id": "96e59a2549b4ee5d853521815ec9eb56:i:InVisibility",
+							"name": "InVisibility",
+							"direction": "input",
+							"type": "byte:/Script/UMG.ESlateVisibility",
+							"defaultValue": "Visible",
+							"links": []
 						}
 					]
 				},
@@ -923,6 +1250,140 @@
 							"links": [
 								"2030fa4244770be2a61af7a7c133ad2e:i:execute"
 							]
+						}
+					]
+				},
+				{
+					"guid": "b5e358034a28db3851fc21b2410f99c7",
+					"class": "K2Node_IfThenElse",
+					"title": "Branch",
+					"x": 1840,
+					"y": -16,
+					"comment": null,
+					"pins": [
+						{
+							"id": "b5e358034a28db3851fc21b2410f99c7:i:execute",
+							"name": "execute",
+							"direction": "input",
+							"type": "exec",
+							"defaultValue": null,
+							"links": [
+								"1e57d86a423a95f0eae75fb0654d2c43:o:then"
+							]
+						},
+						{
+							"id": "b5e358034a28db3851fc21b2410f99c7:i:Condition",
+							"name": "Condition",
+							"direction": "input",
+							"type": "bool",
+							"defaultValue": null,
+							"links": [
+								"0cad39b244ed86634cf2659a1bd9429b:o:ReturnValue"
+							]
+						},
+						{
+							"id": "b5e358034a28db3851fc21b2410f99c7:o:then",
+							"name": "then",
+							"direction": "output",
+							"type": "exec",
+							"defaultValue": null,
+							"links": [
+								"96e59a2549b4ee5d853521815ec9eb56:i:execute"
+							]
+						},
+						{
+							"id": "b5e358034a28db3851fc21b2410f99c7:o:else",
+							"name": "else",
+							"direction": "output",
+							"type": "exec",
+							"defaultValue": null,
+							"links": [
+								"f24f7b0e43cc05214e7b329415c97eb4:i:execute"
+							]
+						}
+					]
+				},
+				{
+					"guid": "d1cebea14caf16fbfb28cea2789f4ab5",
+					"class": "K2Node_FormatText",
+					"title": "Format Text",
+					"x": 1280,
+					"y": 144,
+					"comment": null,
+					"pins": [
+						{
+							"id": "d1cebea14caf16fbfb28cea2789f4ab5:i:Format",
+							"name": "Format",
+							"direction": "input",
+							"type": "text",
+							"defaultValue": "+{Held} HELD",
+							"links": []
+						},
+						{
+							"id": "d1cebea14caf16fbfb28cea2789f4ab5:o:Result",
+							"name": "Result",
+							"direction": "output",
+							"type": "text",
+							"defaultValue": null,
+							"links": [
+								"1e57d86a423a95f0eae75fb0654d2c43:i:InText"
+							]
+						},
+						{
+							"id": "d1cebea14caf16fbfb28cea2789f4ab5:i:Held",
+							"name": "Held",
+							"direction": "input",
+							"type": "text",
+							"defaultValue": null,
+							"links": [
+								"53b301b04603034da6b0e49b92c37e83:o:ReturnValue"
+							]
+						}
+					]
+				},
+				{
+					"guid": "f24f7b0e43cc05214e7b329415c97eb4",
+					"class": "K2Node_CallFunction",
+					"title": "SetVisibility",
+					"x": 2096,
+					"y": 208,
+					"comment": null,
+					"pins": [
+						{
+							"id": "f24f7b0e43cc05214e7b329415c97eb4:i:execute",
+							"name": "execute",
+							"direction": "input",
+							"type": "exec",
+							"defaultValue": null,
+							"links": [
+								"b5e358034a28db3851fc21b2410f99c7:o:else"
+							]
+						},
+						{
+							"id": "f24f7b0e43cc05214e7b329415c97eb4:o:then",
+							"name": "then",
+							"direction": "output",
+							"type": "exec",
+							"defaultValue": null,
+							"links": []
+						},
+						{
+							"id": "f24f7b0e43cc05214e7b329415c97eb4:i:self",
+							"name": "self",
+							"direction": "input",
+							"type": "object:/Script/UMG.Widget",
+							"defaultValue": null,
+							"links": [
+								"3ffc589a4d77ea5a3cfc91b4bebfbc1f:o:OutputPin"
+							]
+						},
+						{
+							"id": "f24f7b0e43cc05214e7b329415c97eb4:i:InVisibility",
+							"name": "InVisibility",
+							"direction": "input",
+							"type": "byte:/Script/UMG.ESlateVisibility",
+							"defaultValue": "Collapsed",
+							"links": []
 						}
 					]
 				}
@@ -3612,6 +4073,7 @@
 			"PercentText": null,
 			"LineShort": null,
 			"LineLong": null,
+			"HeldText": null,
 			"GearOutline": null,
 			"CellsImage": null,
 			"BallastIcon": null,
