@@ -529,8 +529,8 @@
 					"guid": "0238a4b9478fd8c4433259883b17ca70",
 					"class": "K2Node_VariableGet",
 					"title": "Get PercentText",
-					"x": 928,
-					"y": 320,
+					"x": 1040,
+					"y": 240,
 					"comment": null,
 					"pins": [
 						{
@@ -588,7 +588,7 @@
 					"class": "K2Node_VariableSet",
 					"title": "Set IsOutOfOxygen",
 					"x": 992,
-					"y": 128,
+					"y": 144,
 					"comment": null,
 					"pins": [
 						{
@@ -635,8 +635,8 @@
 					"guid": "1b808416455e0e2bd20ed3aebb87a227",
 					"class": "K2Node_VariableGet",
 					"title": "Get Oxygen Component",
-					"x": -272,
-					"y": 368,
+					"x": -240,
+					"y": 304,
 					"comment": null,
 					"pins": [
 						{
@@ -665,7 +665,7 @@
 					"guid": "38b6fcd1491215543087f497c8b39385",
 					"class": "K2Node_CallFunction",
 					"title": "GetCurrentOxygen",
-					"x": 288,
+					"x": 96,
 					"y": 368,
 					"comment": null,
 					"pins": [
@@ -686,7 +686,7 @@
 							"type": "real:float",
 							"defaultValue": null,
 							"links": [
-								"cfffe92a4bd93ce9669aa79a85ad7194:i:A"
+								"ebf5f5d6471890bfe86a2f849a6add72:i:InputPin"
 							]
 						}
 					]
@@ -695,7 +695,7 @@
 					"guid": "b2fefdb84ac131458ff64bb50f18c7d2",
 					"class": "K2Node_CallFunction",
 					"title": "GetAvailableOxygen",
-					"x": 112,
+					"x": 96,
 					"y": 144,
 					"comment": null,
 					"pins": [
@@ -725,8 +725,8 @@
 					"guid": "b44637c34c5a9e4ef239deaf8099bafb",
 					"class": "K2Node_CallFunction",
 					"title": "SetScalarParameterValue",
-					"x": 1744,
-					"y": 224,
+					"x": 1776,
+					"y": 96,
 					"comment": null,
 					"pins": [
 						{
@@ -781,7 +781,7 @@
 					"guid": "cc50c4a2450287d63623d2bbef19d5cf",
 					"class": "K2Node_VariableGet",
 					"title": "Get OxygenPercentDisplayed",
-					"x": 640,
+					"x": 752,
 					"y": 416,
 					"comment": null,
 					"pins": [
@@ -802,7 +802,7 @@
 					"class": "K2Node_PromotableOperator",
 					"title": "float <= float",
 					"x": 640,
-					"y": 304,
+					"y": 311,
 					"comment": null,
 					"pins": [
 						{
@@ -812,7 +812,7 @@
 							"type": "real:double",
 							"defaultValue": null,
 							"links": [
-								"38b6fcd1491215543087f497c8b39385:o:ReturnValue"
+								"ebf5f5d6471890bfe86a2f849a6add72:o:OutputPin"
 							]
 						},
 						{
@@ -895,8 +895,8 @@
 					"guid": "d68fc2b740f01c8eb2c9888fe9ba9388",
 					"class": "K2Node_CallFunction",
 					"title": "GetDynamicMaterial",
-					"x": 1440,
-					"y": 224,
+					"x": 1472,
+					"y": 96,
 					"comment": null,
 					"pins": [
 						{
@@ -945,8 +945,8 @@
 					"guid": "d779e4e4470a73e4cda42cb129158357",
 					"class": "K2Node_VariableGet",
 					"title": "Get CellsImage",
-					"x": 1248,
-					"y": 384,
+					"x": 1280,
+					"y": 256,
 					"comment": null,
 					"pins": [
 						{
@@ -973,8 +973,8 @@
 					"guid": "da6a21324074f3884e4af9baf1b68b07",
 					"class": "K2Node_CallFunction",
 					"title": "SetText (Text)",
-					"x": 1216,
-					"y": 224,
+					"x": 1248,
+					"y": 96,
 					"comment": null,
 					"pins": [
 						{
@@ -1060,11 +1060,41 @@
 					]
 				},
 				{
+					"guid": "ebf5f5d6471890bfe86a2f849a6add72",
+					"class": "K2Node_Knot",
+					"title": "Reroute Node",
+					"x": 464,
+					"y": 320,
+					"comment": null,
+					"pins": [
+						{
+							"id": "ebf5f5d6471890bfe86a2f849a6add72:i:InputPin",
+							"name": "InputPin",
+							"direction": "input",
+							"type": "real:float",
+							"defaultValue": null,
+							"links": [
+								"38b6fcd1491215543087f497c8b39385:o:ReturnValue"
+							]
+						},
+						{
+							"id": "ebf5f5d6471890bfe86a2f849a6add72:o:OutputPin",
+							"name": "OutputPin",
+							"direction": "output",
+							"type": "real:float",
+							"defaultValue": null,
+							"links": [
+								"cfffe92a4bd93ce9669aa79a85ad7194:i:A"
+							]
+						}
+					]
+				},
+				{
 					"guid": "f5e7d9434588fdf04feb5eaa9cdfe900",
 					"class": "K2Node_FunctionEntry",
 					"title": "Refresh Oxygen Display",
 					"x": 432,
-					"y": 48,
+					"y": 64,
 					"comment": null,
 					"pins": [
 						{
@@ -1083,8 +1113,8 @@
 					"guid": "f74ce6df496650e48eded5806e24a7ed",
 					"class": "K2Node_VariableGet",
 					"title": "Get OxygenPercentDisplayed",
-					"x": 1504,
-					"y": 368,
+					"x": 1536,
+					"y": 240,
 					"comment": null,
 					"pins": [
 						{
@@ -1103,8 +1133,8 @@
 					"guid": "fba2f8b74910d95e5f2ecaad1f1aa80a",
 					"class": "K2Node_CallFunction",
 					"title": "As Percent",
-					"x": 864,
-					"y": 400,
+					"x": 1008,
+					"y": 288,
 					"comment": null,
 					"pins": [
 						{

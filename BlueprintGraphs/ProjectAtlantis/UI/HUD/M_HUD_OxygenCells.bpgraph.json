@@ -66,7 +66,7 @@
 							"type": "materialinput:rgba",
 							"defaultValue": null,
 							"links": [
-								"52552cdb4bc395529def32a2c3e41ee6:o:Output"
+								"822ce0ed45e2948759f2d5b11fcd5d22:o:Output"
 							]
 						},
 						{
@@ -266,51 +266,49 @@
 					]
 				},
 				{
-					"guid": "52552cdb4bc395529def32a2c3e41ee6",
+					"guid": "331295cc4048b5c57ac12ca862e9431f",
 					"class": "MaterialGraphNode",
-					"title": "Material Expression Linear Interpolate",
-					"x": 512,
-					"y": 464,
+					"title": "Material Expression Collection Parameter",
+					"x": -1120,
+					"y": 576,
 					"comment": null,
 					"pins": [
 						{
-							"id": "52552cdb4bc395529def32a2c3e41ee6:i:A",
-							"name": "A",
-							"direction": "input",
-							"type": "optional:red",
-							"defaultValue": null,
-							"links": [
-								"8d49ff4b4283a5948741b19f347ec966:o:Output"
-							]
-						},
-						{
-							"id": "52552cdb4bc395529def32a2c3e41ee6:i:B",
-							"name": "B",
-							"direction": "input",
-							"type": "optional:red",
-							"defaultValue": null,
-							"links": [
-								"7c697a48414158f79939fb91f9ff0b07:o:RGB"
-							]
-						},
-						{
-							"id": "52552cdb4bc395529def32a2c3e41ee6:i:Alpha",
-							"name": "Alpha",
-							"direction": "input",
-							"type": "optional:red",
-							"defaultValue": null,
-							"links": [
-								"822ce0ed45e2948759f2d5b11fcd5d22:o:Output"
-							]
-						},
-						{
-							"id": "52552cdb4bc395529def32a2c3e41ee6:o:Output",
+							"id": "331295cc4048b5c57ac12ca862e9431f:o:Output",
 							"name": "Output",
 							"direction": "output",
 							"type": "None",
 							"defaultValue": null,
 							"links": [
-								"00000000000000000000000000000001:i:Final Color"
+								"822ce0ed45e2948759f2d5b11fcd5d22:i:HeldDark"
+							]
+						}
+					]
+				},
+				{
+					"guid": "4f4282494cf8da56971182a4442b7ae3",
+					"class": "MaterialGraphNode",
+					"title": "Material Expression Scalar Parameter",
+					"x": -1088,
+					"y": -256,
+					"comment": null,
+					"pins": [
+						{
+							"id": "4f4282494cf8da56971182a4442b7ae3:i:Default Value",
+							"name": "Default Value",
+							"direction": "input",
+							"type": "optional:red",
+							"defaultValue": "0.2",
+							"links": []
+						},
+						{
+							"id": "4f4282494cf8da56971182a4442b7ae3:o:Output",
+							"name": "Output",
+							"direction": "output",
+							"type": "None",
+							"defaultValue": null,
+							"links": [
+								"822ce0ed45e2948759f2d5b11fcd5d22:i:Held"
 							]
 						}
 					]
@@ -319,8 +317,8 @@
 					"guid": "596713da4c7b3d43dfb54ab89e47d2d3",
 					"class": "MaterialGraphNode",
 					"title": "Material Expression Collection Parameter",
-					"x": 32,
-					"y": 320,
+					"x": -1120,
+					"y": 336,
 					"comment": null,
 					"pins": [
 						{
@@ -330,7 +328,7 @@
 							"type": "None",
 							"defaultValue": null,
 							"links": [
-								"8d49ff4b4283a5948741b19f347ec966:i:Input"
+								"822ce0ed45e2948759f2d5b11fcd5d22:i:EmptyColor"
 							]
 						}
 					]
@@ -339,8 +337,8 @@
 					"guid": "7c697a48414158f79939fb91f9ff0b07",
 					"class": "MaterialGraphNode",
 					"title": "Material Expression Vector Parameter",
-					"x": 32,
-					"y": 512,
+					"x": -1120,
+					"y": 80,
 					"comment": null,
 					"pins": [
 						{
@@ -358,7 +356,7 @@
 							"type": "mask",
 							"defaultValue": null,
 							"links": [
-								"52552cdb4bc395529def32a2c3e41ee6:i:B"
+								"822ce0ed45e2948759f2d5b11fcd5d22:i:FillColor"
 							]
 						},
 						{
@@ -407,8 +405,8 @@
 					"guid": "822ce0ed45e2948759f2d5b11fcd5d22",
 					"class": "MaterialGraphNode_Custom",
 					"title": "Material Expression Custom",
-					"x": -336,
-					"y": 768,
+					"x": -288,
+					"y": -304,
 					"comment": null,
 					"pins": [
 						{
@@ -428,7 +426,7 @@
 							"type": "required",
 							"defaultValue": null,
 							"links": [
-								"976d71344b931d6ff38abe8d4f7f0ec9:o:Output3"
+								"976d71344b931d6ff38abe8d4f7f0ec9:o:Output"
 							]
 						},
 						{
@@ -442,6 +440,16 @@
 							]
 						},
 						{
+							"id": "822ce0ed45e2948759f2d5b11fcd5d22:i:Held",
+							"name": "Held",
+							"direction": "input",
+							"type": "required",
+							"defaultValue": null,
+							"links": [
+								"4f4282494cf8da56971182a4442b7ae3:o:Output"
+							]
+						},
+						{
 							"id": "822ce0ed45e2948759f2d5b11fcd5d22:i:CellCount",
 							"name": "CellCount",
 							"direction": "input",
@@ -452,28 +460,28 @@
 							]
 						},
 						{
-							"id": "822ce0ed45e2948759f2d5b11fcd5d22:o:Output",
-							"name": "Output",
-							"direction": "output",
-							"type": "None",
+							"id": "822ce0ed45e2948759f2d5b11fcd5d22:i:StripeCount",
+							"name": "StripeCount",
+							"direction": "input",
+							"type": "required",
 							"defaultValue": null,
 							"links": [
-								"52552cdb4bc395529def32a2c3e41ee6:i:Alpha"
+								"ec03a6c64106d509df4deb8f31ef6ab4:o:Output"
 							]
-						}
-					]
-				},
-				{
-					"guid": "8d49ff4b4283a5948741b19f347ec966",
-					"class": "MaterialGraphNode",
-					"title": "Material Expression Component Mask",
-					"x": 304,
-					"y": 400,
-					"comment": null,
-					"pins": [
+						},
 						{
-							"id": "8d49ff4b4283a5948741b19f347ec966:i:Input",
-							"name": "Input",
+							"id": "822ce0ed45e2948759f2d5b11fcd5d22:i:FillColor",
+							"name": "FillColor",
+							"direction": "input",
+							"type": "required",
+							"defaultValue": null,
+							"links": [
+								"7c697a48414158f79939fb91f9ff0b07:o:RGB"
+							]
+						},
+						{
+							"id": "822ce0ed45e2948759f2d5b11fcd5d22:i:EmptyColor",
+							"name": "EmptyColor",
 							"direction": "input",
 							"type": "required",
 							"defaultValue": null,
@@ -482,45 +490,33 @@
 							]
 						},
 						{
-							"id": "8d49ff4b4283a5948741b19f347ec966:i:R",
-							"name": "R",
+							"id": "822ce0ed45e2948759f2d5b11fcd5d22:i:HeldLight",
+							"name": "HeldLight",
 							"direction": "input",
-							"type": "optional:bool",
-							"defaultValue": "true",
-							"links": []
+							"type": "required",
+							"defaultValue": null,
+							"links": [
+								"d22ceb934b13022c497139b60545bb5a:o:Output"
+							]
 						},
 						{
-							"id": "8d49ff4b4283a5948741b19f347ec966:i:G",
-							"name": "G",
+							"id": "822ce0ed45e2948759f2d5b11fcd5d22:i:HeldDark",
+							"name": "HeldDark",
 							"direction": "input",
-							"type": "optional:bool",
-							"defaultValue": "true",
-							"links": []
+							"type": "required",
+							"defaultValue": null,
+							"links": [
+								"331295cc4048b5c57ac12ca862e9431f:o:Output"
+							]
 						},
 						{
-							"id": "8d49ff4b4283a5948741b19f347ec966:i:B",
-							"name": "B",
-							"direction": "input",
-							"type": "optional:bool",
-							"defaultValue": "true",
-							"links": []
-						},
-						{
-							"id": "8d49ff4b4283a5948741b19f347ec966:i:A",
-							"name": "A",
-							"direction": "input",
-							"type": "optional:bool",
-							"defaultValue": "false",
-							"links": []
-						},
-						{
-							"id": "8d49ff4b4283a5948741b19f347ec966:o:Output",
+							"id": "822ce0ed45e2948759f2d5b11fcd5d22:o:Output",
 							"name": "Output",
 							"direction": "output",
 							"type": "None",
 							"defaultValue": null,
 							"links": [
-								"52552cdb4bc395529def32a2c3e41ee6:i:A"
+								"00000000000000000000000000000001:i:Final Color"
 							]
 						}
 					]
@@ -529,8 +525,8 @@
 					"guid": "976d71344b931d6ff38abe8d4f7f0ec9",
 					"class": "MaterialGraphNode",
 					"title": "Material Expression Constant 2Vector",
-					"x": -656,
-					"y": 848,
+					"x": -1008,
+					"y": -528,
 					"comment": null,
 					"pins": [
 						{
@@ -555,7 +551,9 @@
 							"direction": "output",
 							"type": "mask",
 							"defaultValue": null,
-							"links": []
+							"links": [
+								"822ce0ed45e2948759f2d5b11fcd5d22:i:Center"
+							]
 						},
 						{
 							"id": "976d71344b931d6ff38abe8d4f7f0ec9:o:Output2",
@@ -571,9 +569,7 @@
 							"direction": "output",
 							"type": "mask:green",
 							"defaultValue": null,
-							"links": [
-								"822ce0ed45e2948759f2d5b11fcd5d22:i:Center"
-							]
+							"links": []
 						}
 					]
 				},
@@ -581,8 +577,8 @@
 					"guid": "c25f5f30480d9da837755e93b31f95f1",
 					"class": "MaterialGraphNode",
 					"title": "Material Expression Scalar Parameter",
-					"x": -704,
-					"y": 1104,
+					"x": -1104,
+					"y": -160,
 					"comment": null,
 					"pins": [
 						{
@@ -606,11 +602,31 @@
 					]
 				},
 				{
+					"guid": "d22ceb934b13022c497139b60545bb5a",
+					"class": "MaterialGraphNode",
+					"title": "Material Expression Collection Parameter",
+					"x": -1120,
+					"y": 464,
+					"comment": null,
+					"pins": [
+						{
+							"id": "d22ceb934b13022c497139b60545bb5a:o:Output",
+							"name": "Output",
+							"direction": "output",
+							"type": "None",
+							"defaultValue": null,
+							"links": [
+								"822ce0ed45e2948759f2d5b11fcd5d22:i:HeldLight"
+							]
+						}
+					]
+				},
+				{
 					"guid": "d4d7ba2045d160abb864f19a6bbe0945",
 					"class": "MaterialGraphNode",
 					"title": "Material Expression Scalar Parameter",
-					"x": -704,
-					"y": 1008,
+					"x": -1088,
+					"y": -386,
 					"comment": null,
 					"pins": [
 						{
@@ -637,8 +653,8 @@
 					"guid": "dc5087af40801052b81cb8bd2a398b37",
 					"class": "MaterialGraphNode",
 					"title": "Material Expression Texture Coordinate",
-					"x": -672,
-					"y": 720,
+					"x": -1088,
+					"y": -646,
 					"comment": null,
 					"pins": [
 						{
@@ -694,11 +710,39 @@
 					]
 				},
 				{
+					"guid": "ec03a6c64106d509df4deb8f31ef6ab4",
+					"class": "MaterialGraphNode",
+					"title": "Material Expression Scalar Parameter",
+					"x": -1104,
+					"y": -48,
+					"comment": null,
+					"pins": [
+						{
+							"id": "ec03a6c64106d509df4deb8f31ef6ab4:i:Default Value",
+							"name": "Default Value",
+							"direction": "input",
+							"type": "optional:red",
+							"defaultValue": "16.0",
+							"links": []
+						},
+						{
+							"id": "ec03a6c64106d509df4deb8f31ef6ab4:o:Output",
+							"name": "Output",
+							"direction": "output",
+							"type": "None",
+							"defaultValue": null,
+							"links": [
+								"822ce0ed45e2948759f2d5b11fcd5d22:i:StripeCount"
+							]
+						}
+					]
+				},
+				{
 					"guid": "fb930ae6460af5895bc47a944f33aae6",
 					"class": "MaterialGraphNode",
 					"title": "Material Expression Texture Sample",
-					"x": 192,
-					"y": 0,
+					"x": 176,
+					"y": 448,
 					"comment": null,
 					"pins": [
 						{
@@ -1086,7 +1130,7 @@
 					"B": 0,
 					"A": 0
 				},
-				"Expression": "/Game/ProjectAtlantis/UI/HUD/M_HUD_OxygenCells.M_HUD_OxygenCells:MaterialExpressionLinearInterpolate_0",
+				"Expression": "/Game/ProjectAtlantis/UI/HUD/M_HUD_OxygenCells.M_HUD_OxygenCells:MaterialExpressionCustom_0",
 				"OutputIndex": 0,
 				"InputName": "None",
 				"Mask": 0,
@@ -1299,16 +1343,18 @@
 			"ExpressionCollection":
 			{
 				"Expressions": [
-					"/Game/ProjectAtlantis/UI/HUD/M_HUD_OxygenCells.M_HUD_OxygenCells:MaterialExpressionTextureSample_1",
+					"/Game/ProjectAtlantis/UI/HUD/M_HUD_OxygenCells.M_HUD_OxygenCells:MaterialExpressionCollectionParameter_2",
+					"/Game/ProjectAtlantis/UI/HUD/M_HUD_OxygenCells.M_HUD_OxygenCells:MaterialExpressionCollectionParameter_1",
 					"/Game/ProjectAtlantis/UI/HUD/M_HUD_OxygenCells.M_HUD_OxygenCells:MaterialExpressionCustom_0",
+					"/Game/ProjectAtlantis/UI/HUD/M_HUD_OxygenCells.M_HUD_OxygenCells:MaterialExpressionTextureSample_1",
+					"/Game/ProjectAtlantis/UI/HUD/M_HUD_OxygenCells.M_HUD_OxygenCells:MaterialExpressionCollectionParameter_0",
 					"/Game/ProjectAtlantis/UI/HUD/M_HUD_OxygenCells.M_HUD_OxygenCells:MaterialExpressionTextureCoordinate_0",
 					"/Game/ProjectAtlantis/UI/HUD/M_HUD_OxygenCells.M_HUD_OxygenCells:MaterialExpressionConstant2Vector_0",
 					"/Game/ProjectAtlantis/UI/HUD/M_HUD_OxygenCells.M_HUD_OxygenCells:MaterialExpressionScalarParameter_0",
 					"/Game/ProjectAtlantis/UI/HUD/M_HUD_OxygenCells.M_HUD_OxygenCells:MaterialExpressionScalarParameter_2",
 					"/Game/ProjectAtlantis/UI/HUD/M_HUD_OxygenCells.M_HUD_OxygenCells:MaterialExpressionVectorParameter_0",
-					"/Game/ProjectAtlantis/UI/HUD/M_HUD_OxygenCells.M_HUD_OxygenCells:MaterialExpressionLinearInterpolate_0",
-					"/Game/ProjectAtlantis/UI/HUD/M_HUD_OxygenCells.M_HUD_OxygenCells:MaterialExpressionCollectionParameter_0",
-					"/Game/ProjectAtlantis/UI/HUD/M_HUD_OxygenCells.M_HUD_OxygenCells:MaterialExpressionComponentMask_0"
+					"/Game/ProjectAtlantis/UI/HUD/M_HUD_OxygenCells.M_HUD_OxygenCells:MaterialExpressionScalarParameter_1",
+					"/Game/ProjectAtlantis/UI/HUD/M_HUD_OxygenCells.M_HUD_OxygenCells:MaterialExpressionScalarParameter_3"
 				],
 				"EditorComments": [],
 				"ExpressionExecBegin": null,
@@ -1349,6 +1395,7 @@
 		},
 		"ParameterOverviewExpansion":
 		{
+			"-12Global": true
 		},
 		"AssetImportData": null
 	}
