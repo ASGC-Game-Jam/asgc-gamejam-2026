@@ -60,7 +60,7 @@ To exclude capture entirely, pass the **build-time UBT flag**:
 & "$env:UE_PATH\Engine\Build\BatchFiles\Build.bat" ProjectAtlantis Win64 Shipping "-Project=$env:PROJECT_PATH" -WithoutScreenshotCapture
 ```
 
-For the `BuildCookRun` command in [RELEASES.md](./RELEASES.md), append
+For the `BuildCookRun` command in [RELEASES.md](../RELEASES.md), append
 `-ubtargs="-WithoutScreenshotCapture"`. Omit it to restore the default build.
 The Editor target also accepts this build flag. Use separate archive folders
 for variants. The previous `-WithScreenshotCapture` opt-in flag is no longer used.
@@ -72,8 +72,7 @@ in; it cannot restore code removed by the build flag. This option enables this
 capture tool; it does not select a Debug build or enable all Unreal debug tools.
 
 Focus checks select the appropriate PIE instance rather than editor panels.
-Unreal handles capture, image encoding, and saving with UI enabled. In UE 5.7,
-embedded PIE can include the surrounding editor window, matching `shot showui`.
+Unreal handles capture, image encoding, and saving with UI enabled. Embedded PIE can include the surrounding editor window, as observed in the earlier capture implementation.
 Use a standalone game window or packaged build for game-only captures.
 UI Blueprints can get **Atlantis
 Screenshot Capture Subsystem** and call **Capture Screenshot**. In Shipping

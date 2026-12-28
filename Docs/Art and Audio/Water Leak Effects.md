@@ -6,7 +6,7 @@ By Malachi Choi
 
 **Introduction:**
 
-This document covers the two Niagara Systems I added to the project: WaterDrop and WaterSpray. Both are prototype initial implementations of these effects and can be easily customized or entirely replaced in the future. For now, they serve as water leakage for prototyping visuals.
+This document covers two Niagara Systems added to the project: `NS_WaterDrop_System` and `NS_WaterSpray_System` in `Content/ProjectAtlantis/Effects/WaterLeak/`. Both are prototype initial implementations of these effects and can be easily customized or entirely replaced in the future. For now, they serve as water leakage for prototyping visuals.
 
 The WaterSpray system was created following some information from this YouTube guide by Peyton Varney: [https://www.youtube.com/watch?v=jr4qrJ-dy5M.](https://www.youtube.com/watch?v=jr4qrJ-dy5M)
 

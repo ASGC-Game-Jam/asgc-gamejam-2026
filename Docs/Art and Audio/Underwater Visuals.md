@@ -2,9 +2,11 @@ Underwater Visuals
 
 By 𝓐𝓝astasia 𝓚𝓘seleva and Michael Verret
 
+Original prototype and showcase notes. The engine version, performance observations and visual variants described below are historical; verify current material settings and selected variants in the editor before integrating them into a level.
+
 # Custom Solution vs the UE5 Water Plugin
 
-When coming up with an implementation for a new feature, one must always ask whether an existing solution already exists and satisfies all the requirements for that feature. If an existing solution does not exist or doesn't satisfy all the requirements, then a custom solution must be developed.
+Before implementing a feature, compare existing solutions against the requirements. Build a custom solution when the existing options do not satisfy those requirements.
 
 Unreal Engine 5 contains a Water Plugin that accomplishes many of the visual effects one would want and expect for underwater visuals. This is an out-of-the-box solution that you just need to enable. However, this plugin has some drawbacks. The biggest of these drawbacks, in my mind, is that it is still experimental. Being experimental means, it is not feature complete, not all the existing features are fully functional and can have bugs, and its continued existence remains in doubt. Any future version of Unreal Engine may remove this experimental plugin. Another drawback I see this plugin having is that it is a very complex implementation that needs fixes and tweaks to be fully functional. The complexity makes it difficult to maintain and future updates to the engine could change any part of it…potentially drastically. The complexity of this plugin and the look and feel of the visuals it creates are also not really in line with a cozy stylized game that is nearly always underwater, which Project Atlantis aims to be.
 

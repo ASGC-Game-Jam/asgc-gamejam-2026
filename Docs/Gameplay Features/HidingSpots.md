@@ -7,7 +7,7 @@ Because hiding spots are smart objects, NPCs will be able to query them in the f
 
 ## Architecture
 
-`Core/Interactables/BP_HidingSpot_Base` is the base for hiding spot assets. It doesn't have a mesh component; it uses a collision sphere to intercept player's interactions by blocking the `Interact` trace channel; it implements `Interact` from `BPI_Interact`.
+`Core/Interactables/BP_HidingSpot_Base` is the base for hiding spot assets. It doesn't have a mesh component; it uses a collision sphere to intercept player's interactions by blocking the `Interact` trace channel; it uses `AC_Interactable` and routes entry and exit through the player's hiding component.
 
 `SOD_HidingSpot` is the Smart Object definition linked to the Smart Object component of `BP_HidingSpot_Base`.
 
@@ -15,7 +15,7 @@ Because hiding spots are smart objects, NPCs will be able to query them in the f
 
 `UAtlantisHidingComponent` contains the enter\exit logic and exposes `IsHiding()` and the `OnHidingStateChanged` event. `AAtlantisPlayerCharacter` has this component.
 
-`Placeables/BP_HidingSpot` is a `BP_HidingSpot_Base` child and should be used to place hiding spots in the level.
+`Placeables/HidingSpot/BP_HidingSpot` is a `BP_HidingSpot_Base` child and should be used to place hiding spots in the level.
 
 
 ## How it works
@@ -48,13 +48,9 @@ Interacting again calls `ExitHidingSpot`, which:
 
 ### Detection
 
-The player is undetected while hiding, only if the hiding spot is actually behind cover.
-Even if the character is hidden in game, it is still detectable from enemies. In order for the player to be undetected, visibility must be blocked by the assets surrounding the hiding spot, or the mesh added to the blueprint.
+The current guard detection component treats a player as concealed while `UAtlantisHidingComponent::IsHiding()` is true, even with a clear line of sight. Existing suspicion follows the normal lost-sight, grace and search rules. This does not make a hiding spot's mesh opaque or change the visibility collision channel.
 
-Open questions:
-
-* Should enemies detect the player if they can still see them? For example if they look directly through the hiding spot entrance?
-* Should enemies search hiding spot if they saw or heard the player near them? And if they didn't?
+See [Guard Detection](./Guard%20Detection.md#hiding-and-concealment). Guards do not yet search individual smart-object hiding slots.
 
 
 ## Placing a hiding spot
@@ -63,7 +59,7 @@ Open questions:
 2. The base Blueprint has no mesh. Place it in an enclosure made of level assets (for example a gap between rocks), or add a mesh in a child Blueprint to create a reusable type of hiding spot. For this hiding spot, meshes with an aperture would work best, a set of rocks, a hollow tree. If the mesh is something like a crate or a barrel, with no apertures, make sure it's hollow. If it has something like a peephole, it may be a good idea to define a new SOD and differentiate the two in the code updating the logic and putting the requested property in the behaviour class.
 3. Scale and position the interaction sphere so it is easy to reach around the entrance, without poking through surrounding walls: a sphere sticking out on the far side of a wall can be interacted with from there. If you need a different shape, set the sphere collision to ignore "Interact" trace channel and add another shape to block it and ignore everything else.
 4. The arrow on the slot gizmo shows the direction the player faces when entering. If the hiding spot has an opening the player can look through, the arrow should point toward it.
-5. The hiding spot shoud be placed behind cover, surrounded by level assets or covered by adding a mesh to the blueprint, otherwise enemies will be able to detect the player.
+5. Place hiding spots behind cover or inside appropriate geometry so their visual presentation communicates a hiding location. Concealment is determined by the active hiding state, not the mesh alone.
 
 
 ## Improvements and future work
@@ -71,5 +67,5 @@ Open questions:
 - Restricted controls are the same for every hiding spot. If needed, the array can be moved to the behaviour class so each hiding spot can choose which controls to restrict.
 - The camera snaps between third and first person; a fade would look better.
 - Peeking is not implemented, the player can only move the camera and look through openings in the hiding spot.
-- There is no visual clue for hiding spots at the moment. We may use the existing highlight or maybe some custom "darkness" material to make hiding spots entrance distinctive, such a material should be transparent or disabled from the inside.
+- The base actor uses the shared interactable system. Add distinctive visual treatment to a child Blueprint if Design needs it.
 - NPC searching of hiding spots is not implemented.

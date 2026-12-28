@@ -6,7 +6,13 @@ This page serves as the central hub for documenting the technical design aspects
 
 This project follows **Unreal Engine's Epic C++ Coding Standard**. All C++ code should adhere to these conventions for consistency and readability across the team.
 
-Full reference: [Epic C++ Coding Standard for Unreal Engine](https://dev.epicgames.com/documentation/unreal-engine/epic-cplusplus-coding-standard-for-unreal-engine?application_version=5.7)
+Full reference: [Epic C++ Coding Standard for Unreal Engine](https://dev.epicgames.com/documentation/unreal-engine/epic-cplusplus-coding-standard-for-unreal-engine)
+
+## Project C++ conventions
+
+- Use tabs for indentation, braces on separate lines, PascalCase names, and the standard Unreal type prefixes (`U`, `A`, `F`, `E`). Prefix booleans with `b`.
+- Use `///` for API documentation and `//` for the intent of implementation logic. Include `@param` and `@return` when they add context. Keep generated headers last.
+- Separate related declarations with blank lines. Use descriptive names and feature-based folders. Do not add the redundant Atlantis prefix to new source filenames; existing class names and Blueprint categories remain as implemented.
 
 ## Source Indentation
 
@@ -25,11 +31,11 @@ The first command reports file and line numbers. The second rewrites only leadin
 
 # Learning & Reference
 
-Here are some amazing external references for learning: (brought to us by [@Seth](#user_mention#222119384))
-*   [Blueprints Visual Scripting](https://dev.epicgames.com/documentation/en-us/unreal-engine/blueprints-visual-scripting-in-unreal-engine?application_version=5.7)
-*   [Blueprint Class Assets](https://dev.epicgames.com/documentation/unreal-engine/blueprint-class-assets-in-unreal-engine?application_version=5.7)
-*   [Data-Driven Gameplay Elements](https://dev.epicgames.com/documentation/unreal-engine/data-driven-gameplay-elements-in-unreal-engine?application_version=5.7)
-*   [Tools and Editors in Unreal Engine](https://dev.epicgames.com/documentation/unreal-engine/tools-and-editors-in-unreal-engine?application_version=5.7)
+References for learning (provided by Seth George):
+*   [Blueprints Visual Scripting](https://dev.epicgames.com/documentation/en-us/unreal-engine/blueprints-visual-scripting-in-unreal-engine)
+*   [Blueprint Class Assets](https://dev.epicgames.com/documentation/unreal-engine/blueprint-class-assets-in-unreal-engine)
+*   [Data-Driven Gameplay Elements](https://dev.epicgames.com/documentation/unreal-engine/data-driven-gameplay-elements-in-unreal-engine)
+*   [Tools and Editors in Unreal Engine](https://dev.epicgames.com/documentation/unreal-engine/tools-and-editors-in-unreal-engine)
 *   [Game Programming Patterns](https://gameprogrammingpatterns.com/)
 *   [Game Design Patterns](https://gameontology.org/)
 
@@ -47,7 +53,7 @@ The word 'map' generally refers to what the average person calls a 'level' and m
 An Identifier is anything that resembles or serves as a "name". For example, the name of an asset, or the name of a material later, or a blueprint property, a variable, or a folder name, or for a data table row name, etc...
 ## Cases
 Default code casing type for C++ is **PascalCase.**
-More details about coding standards please refer to [the previous section](https://app.clickup.com/90141389150/v/dc/2kydgway-3994/2kydgway-2794?block=block-3a5c86fb-67e4-44d9-958b-07dd38dbc32a)
+More details about coding standards please refer to [the previous section](#coding-standards)
 ## Variables / Properties
 The words 'variable' and 'property' in most contexts are interchangeable. If they are both used together in the same context however:
 ### Property
@@ -90,7 +96,7 @@ Most things are prefixed with prefixes being generally an acronym of the asset t
 
 All assets should have a _Base Asset Name_. A Base Asset Name represents a logical grouping of related assets. Any asset that is part of this logical group should follow the standard of `Prefix_BaseAssetName_Variant_Suffix`. Here are some detailed rules regarding each element.
 
-*   `Prefix` and `Suffix` are to be determined by the asset type through the following [Asset Name Modifier tables](https://app.clickup.com/90141389150/v/dc/2kydgway-3994/2kydgway-2794?block=block-opapaUP9dt).
+*   `Prefix` and `Suffix` are to be determined by the asset type through the following [Asset Name Modifier tables](#12-asset-name-modifiers).
 *   `BaseAssetName` should be determined by a short and easily recognizable name related to the context of this group of assets.
     *   For example, if you had a character named Bob, all of Bob's assets would have the `BaseAssetName` of `Bob`.
 *   `Variant` is either a short and easily recognizable name that represents logical grouping of assets that are a subset of an asset's base name.
@@ -102,30 +108,30 @@ Depending on how your asset variants are made, you can chain together variant na
 ## 1.2 Asset Name Modifiers
 When naming an asset, use these tables to determine the prefix and suffix to use with an asset's Base Asset Name.
 ### 1.2.0 Index
-*   [Common Assets](https://app.clickup.com/90141389150/v/dc/2kydgway-3994/2kydgway-2794?block=block-CY3IQEYaHw)
-*   [Animations](https://app.clickup.com/90141389150/v/dc/2kydgway-3994/2kydgway-2794?block=block-3MtpyE3SuO)
-*   [Artificial Intelligence](https://app.clickup.com/90141389150/v/dc/2kydgway-3994/2kydgway-2794?block=block-ypiv7vewqv)
-*   [Blueprints](https://app.clickup.com/90141389150/v/dc/2kydgway-3994/2kydgway-2794?block=block-OX94KIPLm-)
-*   [Materials](https://app.clickup.com/90141389150/v/dc/2kydgway-3994/2kydgway-2794?block=block-gfPzyLyvnk)
-*   [Textures](https://app.clickup.com/90141389150/v/dc/2kydgway-3994/2kydgway-2794?block=block-vBmcNfFeId)
-*   [Miscellaneous](https://app.clickup.com/90141389150/v/dc/2kydgway-3994/2kydgway-2794?block=block-qzCHTC60vs)
-*   [Paper 2D](https://app.clickup.com/90141389150/v/dc/2kydgway-3994/2kydgway-2794?block=block-WgryPwKd61)
-*   [Physics](https://app.clickup.com/90141389150/v/dc/2kydgway-3994/2kydgway-2794?block=block-cJ2uRB_7in)
-*   [Sound](https://app.clickup.com/90141389150/v/dc/2kydgway-3994/2kydgway-2794?block=block-DMbyQf-ZVS)
-*   [User Interface](https://app.clickup.com/90141389150/v/dc/2kydgway-3994/2kydgway-2794?block=block-qDoTrgspzY)
-*   [Effects](https://app.clickup.com/90141389150/v/dc/2kydgway-3994/2kydgway-2794?block=block-Zs5HOozctn)
+*   [Common Assets](#121-common-assets)
+*   [Animations](#122-animations)
+*   [Artificial Intelligence](#123-artificial-intelligence)
+*   [Blueprints](#124-blueprints)
+*   [Materials](#125-materials)
+*   [Textures](#126-textures)
+*   [Miscellaneous](#127-miscellaneous)
+*   [Paper 2D](#128-paper-2d)
+*   [Physics](#129-physics)
+*   [Sound](#1210-sounds)
+*   [User Interface](#1211-user-interface)
+*   [Effects](#1212-effects)
 ### 1.2.1 Common Assets
 
 | Asset Type | Prefix | Suffix | Notes |
 | ---| ---| ---| --- |
-| Level / Map | L\_ |  | Should be in a folder called [Maps](https://app.clickup.com/90141389150/v/dc/2kydgway-3994/2kydgway-2794?block=block-3KVlq-iwE4). |
+| Level / Map | L\_ |  | Should be in a folder called [Maps](#24-all-map-files-belong-in-a-folder-called-maps). |
 | Blueprint | BP\_ |  |  |
 | Material | M\_ |  |  |
 | MetaSound Source | MSS\_ |  |  |
 | Niagara System | NS\_ |  |  |
 | Static Mesh | SM\_ |  |  |
 | Skeletal Mesh | SK\_ |  |  |
-| Texture | T\_ | \_? | See [Textures](https://app.clickup.com/90141389150/v/dc/2kydgway-3994/2kydgway-2794?block=block-vBmcNfFeId) |
+| Texture | T\_ | \_? | See [Textures](#126-textures) |
 | Particle System | PS\_ |  |  |
 | Widget Blueprint | WBP\_ |  |  |
 
@@ -204,7 +210,7 @@ When naming an asset, use these tables to determine the prefix and suffix to use
 | Texture (Mask) | T\_ | \_M |  |
 | Texture (Specular) | T\_ | \_S |  |
 | Texture (Metallic) | T\_ | \_M |  |
-| Texture (Packed) | T\_ | \_\* | See notes below about [packing](https://app.clickup.com/90141389150/v/dc/2kydgway-3994/2kydgway-2794?block=block--ys3ibEFpp). |
+| Texture (Packed) | T\_ | \_\* | See notes below about [packing](#1261-texture-packing). |
 | Texture Cube | TC\_ |  |  |
 | Media Texture | MT\_ |  |  |
 | Render Target | RT\_ |  |  |
@@ -358,15 +364,15 @@ There are multiple ways to lay out the content of a UE5 project. In this style, 
 
 The reasons for this structure are listed in the following sub-sections.
 ## 2.0 Index
-*   [Folder Names](https://app.clickup.com/90141389150/v/dc/2kydgway-3994/2kydgway-2794?block=block-4g02pM_uWO)
-*   [Top-Level Folders](https://app.clickup.com/90141389150/v/dc/2kydgway-3994/2kydgway-2794?block=block-55hsWV0Laf)
-*   [Developer Folders](https://app.clickup.com/90141389150/v/dc/2kydgway-3994/2kydgway-2794?block=block-KZ-KkJsmSG)
-*   [Maps](https://app.clickup.com/90141389150/v/dc/2kydgway-3994/2kydgway-2794?block=block-3KVlq-iwE4)
-*   [Core](https://app.clickup.com/90141389150/v/dc/2kydgway-3994/2kydgway-2794?block=block-UxjMnEorJy)
-*   [Assets and AssetTypes](https://app.clickup.com/90141389150/v/dc/2kydgway-3994/2kydgway-2794?block=block-qyYaw26ZS_)
-*   [Large Sets](https://app.clickup.com/90141389150/v/dc/2kydgway-3994/2kydgway-2794?block=block-vhIGsZ2PMw)
-*   [Material Library](https://app.clickup.com/90141389150/v/dc/2kydgway-3994/2kydgway-2794?block=block-eVlcp6C9Rj)
-*   [Empty Folders](https://app.clickup.com/90141389150/v/dc/2kydgway-3994/2kydgway-2794?block=block-5_V89QMgwI)
+*   [Folder Names](#21-folder-names)
+*   [Top-Level Folders](#22-use-a-top-level-folder-for-project-specific-assets)
+*   [Developer Folders](#23-use-developers-folder-for-local-testing)
+*   [Maps](#24-all-map-files-belong-in-a-folder-called-maps)
+*   [Core](#25-use-a-core-folder-for-critical-blueprints-and-other-assets)
+*   [Assets and AssetTypes](#26-do-not-create-folders-called-assets-or-assettypes)
+*   [Large Sets](#27-subfolders-allowed-for-very-large-asset-sets)
+*   [Material Library](#28-the-materiallibrary-folder-exception)
+*   [Empty Folders](#29-no-empty-folders)
 ## 2.1 Folder Names
 These are common rules for naming any folder in the content structure.
 ### 2.1.1 Always Use PascalCase
@@ -401,13 +407,13 @@ It is very easy for a team member to `accidentally use assets that are not ready
 If these modular assets were placed in a Developer folder, the world builder should never have had a reason to use them and the whole issue would never happen. The Content Browser has specific View Options that will hide Developer folders (they are hidden by default) making it impossible to accidentally use Developer assets under normal use.
 
 Once the assets are ready for use, an artist simply has to move the assets into the project specific folder and fix up redirectors. This is essentially 'promoting' the assets from experimental to production.
-## 2.4 All Map Files Belong In A Folder Called Maps
+## 2.4 All Map Files Belong In A Folder Called Maps
 Map files are incredibly special and it is common for every project to have its own map naming system, especially if they work with sub-levels or streaming levels. No matter what system of map organization is in place for the specific project, all levels should belong in `/Content/ProjectName/Maps`.
 
 Being able to tell someone to open a specific map without having to explain where it is is a great time saver and general 'quality of life' improvement. It is common for levels to be within sub-folders of `Maps`, such as `Maps/Campaign1/` or `Maps/Arenas`, but the most important thing here is that they all exist within `/Content/ProjectName/Maps`.
 
 This also simplifies the job of cooking for engineers. Wrangling levels for a build process can be extremely frustrating if they have to dig through arbitrary folders for them. If a team's maps are all in one place, it is much harder to accidentally not cook a map in a build. It also simplifies lighting build scripts as well as QA processes.
-## 2.5 Use A `Core` Folder For Critical Blueprints And Other Assets
+## 2.5 Use A `Core` Folder For Critical Blueprints And Other Assets
 Use `/Content/ProjectName/Core` folder for assets that are absolutely fundamental to a project's workings.
 
 For example, base `GameMode`, `Character`, `PlayerController`, `GameState`, `PlayerState`, and related Blueprints should live here.
@@ -415,11 +421,11 @@ For example, base `GameMode`, `Character`, `PlayerController`, `GameState`,�
 This creates a very clear "don't touch these" message for other team members. Non-engineers should have very little reason to enter the `Core` folder. Following good code structure style, designers should be making their gameplay tweaks in child classes that expose functionality. World builders should be using prefab Blueprints in designated folders instead of potentially abusing base classes.
 
 For example, if your project requires pickups that can be placed in a level, there should exist a base Pickup class in `Core/Pickups` that defines base behavior for a pickup. Specific pickups such as a Health or Ammo should exist in a folder such as `/Content/ProjectName/Placeables/Pickups/`. Game designers can define and tweak pickups in this folder however they please, but they should not touch `Core/Pickups` as they may unintentionally break pickups project-wide.
-## 2.6 Do Not Create Folders Called `Assets` or `AssetTypes`
-### 2.6.1 Creating a folder named `Assets` is redundant.
+## 2.6 Do Not Create Folders Called `Assets` or `AssetTypes`
+### 2.6.1 Creating a folder named `Assets` is redundant.
 All assets are assets.
 
-### 2.6.2 Creating a folder named `Meshes`, `Textures`, or `Materials` is redundant.
+### 2.6.2 Creating a folder named `Meshes`, `Textures`, or `Materials` is redundant.
 All asset names are named with their asset type in mind. These folders offer only redundant information and the use of these folders can easily be replaced with the robust and easy to use filtering system the Content Browser provides.
 
 Want to view only static mesh in `Environment/Rocks/`? Simply turn on the Static Mesh filter. If all assets are named correctly, they will also be sorted in alphabetical order regardless of prefixes. Want to view both static meshes and skeletal meshes? Simply turn on both filters. This eliminates the need to potentially have to `Control-Click` select two folders in the Content Browser's tree view.
@@ -432,8 +438,8 @@ There are certain asset types that have a huge volume of related files where eac
 
 For example, animations that are shared across multiple characters should lay in `Characters/Common/Animations` and may have sub-folders such as `Locomotion` or `Cinematic`.
 
-> This does not apply to assets like textures and materials. It is common for a `Rocks` folder to have a large amount of textures if there are a large amount of rocks, however these textures are generally only related to a few specific rocks and should be named appropriately. Even if these textures are part of a [Material Library](https://app.clickup.com/90141389150/v/dc/2kydgway-3994/2kydgway-2794?block=block-eVlcp6C9Rj).
-## 2.8 The `MaterialLibrary` folder exception
+> This does not apply to assets like textures and materials. It is common for a `Rocks` folder to have a large amount of textures if there are a large amount of rocks, however these textures are generally only related to a few specific rocks and should be named appropriately. Even if these textures are part of a [Material Library](#28-the-materiallibrary-folder-exception).
+## 2.8 The `MaterialLibrary` folder exception
 If your project makes use of master materials, layered materials, or any form of reusable materials or textures that do not belong to any subset of assets, these assets should be located in `Content/Project/MaterialLibrary`.
 
 This way all 'global' materials have a place to live and are easily located.
@@ -446,12 +452,12 @@ Any testing or debug materials should be within `MaterialLibrary/Debug`. This a
 ## 2.9 No Empty Folders
 There simply shouldn't be any empty folders. They clutter the content browser.
 # 3\. Blueprints
-This section will focus on Blueprint classes and their internals. When possible, style rules conform to [](https://app.clickup.com/90141389150/v/dc/2kydgway-3994/2kydgway-2794?block=block-3a5c86fb-67e4-44d9-958b-07dd38dbc32a).
+Use these rules for Blueprint classes in addition to the [Coding Standards](#coding-standards).
 ## 3.0 Index
-*   [Compiling](https://app.clickup.com/90141389150/v/dc/2kydgway-3994/2kydgway-2794?block=block-ek5DlzW7d6)
-*   [Variables](https://app.clickup.com/90141389150/v/dc/2kydgway-3994/2kydgway-2794?block=block-xadAZamGmd)
-*   [Functions](https://app.clickup.com/90141389150/v/dc/2kydgway-3994/2kydgway-2794?block=block-Um2wO0Re5o)
-*   [Graphs](https://app.clickup.com/90141389150/v/dc/2kydgway-3994/2kydgway-2794?block=block-gKOYU-Ttw3)
+*   [Compiling](#31-compiling)
+*   [Variables](#32-variables)
+*   [Functions](#33-functions-events-and-event-dispatchers)
+*   [Graphs](#34-blueprint-graphs)
 ## 3.1 Compiling
 All blueprints should compile with zero warnings and zero errors. You should fix blueprint warnings and errors immediately as they can quickly cascade into very scary unexpected behavior.
 
@@ -461,18 +467,18 @@ Broken blueprints can cause problems that manifest in other ways, such as broken
 ## 3.2 Variables
 Remember the words `variable` and `property` may be used interchangeably.
 ### 3.2.0 Sub-Index
-*   [Naming](https://app.clickup.com/90141389150/v/dc/2kydgway-3994/2kydgway-2794?block=block-l4zwLJPqP7)
-*   [Editable](https://app.clickup.com/90141389150/v/dc/2kydgway-3994/2kydgway-2794?block=block-z0QYPx6twn)
-*   [Categories](https://app.clickup.com/90141389150/v/dc/2kydgway-3994/2kydgway-2794?block=block-qzvkxD3tU5)
-*   [Access](https://app.clickup.com/90141389150/v/dc/2kydgway-3994/2kydgway-2794?block=block-qigG4Qfv6V)
-*   [Advanced](https://app.clickup.com/90141389150/v/dc/2kydgway-3994/2kydgway-2794?block=block-0tpwe2i9eB)
-*   [Transient](https://app.clickup.com/90141389150/v/dc/2kydgway-3994/2kydgway-2794?block=block-6v-y_x8TzP)
+*   [Naming](#321-naming)
+*   [Editable](#322-editable-variables)
+*   [Categories](#323-categories)
+*   [Access](#324-variable-access-level)
+*   [Advanced](#325-advanced-display)
+*   [Transient](#326-transient-variables)
 ### 3.2.1 Naming
 #### 3.2.1.1 Nouns
 All non-Boolean variable names must be clear, unambiguous, and descriptive nouns.
 
 #### 3.2.1.2 PascalCase
-All non-Boolean variables should be in the form of [PascalCase](https://app.clickup.com/90141389150/v/dc/2kydgway-3994/2kydgway-2794?block=block-3a5c86fb-67e4-44d9-958b-07dd38dbc32a). For Example:
+All non-Boolean variables should be in the form of [PascalCase](#cases). For Example:
 *   `Score`
 *   `Kills`
 *   `TargetPlayer`
@@ -480,7 +486,7 @@ All non-Boolean variables should be in the form of [PascalCase](https://app.cli
 *   `CrosshairColor`
 *   `AbilityID`
 
-#### 3.2.1.3 Boolean `b` Prefix
+#### 3.2.1.3 Boolean `b` Prefix
 All Booleans should be named in PascalCase but prefixed with a lowercase `b`.
 Example: Use `bDead` and `bEvil`, **not** `Dead` and `Evil`.
 UE5 Blueprint editors know not to include the `b` in user-friendly displays of the variable.
@@ -518,7 +524,7 @@ All variable names must not be redundant with their context as all variable refe
 *   `Skills`
 *   `Skin`
 
-#### 3.2.1.6 Do _Not_ Include Atomic Type Names
+#### 3.2.1.6 Do _Not_ Include Atomic Type Names
 Atomic or primitive variables are variables that represent data in their simplest form, such as `Booleans`, `integers`, `floats`, and `enumerations`.
 
 Strings and vectors are considered atomic in terms of style when working with Blueprints, however they are technically not atomic.
@@ -614,7 +620,7 @@ The naming of functions, events, and event dispatchers is critically important. 
 These questions and more can all be answered when functions are named appropriately.
 
 #### 3.3.1.1 All Functions Should Be Verbs
-All functions and events perform some form of action, whether its getting info, calculating data, or causing something to explode. Therefore, all functions should all start with verbs. They should be worded in the present tense whenever possible. They should also have some context as to what they are doing.
+Functions and events perform an action: getting information, calculating data, or changing game state. Therefore, all functions should all start with verbs. They should be worded in the present tense whenever possible. They should also have some context as to what they are doing.
 
 `OnRep` functions, event handlers, and event dispatchers are an exception to this rule.
 
@@ -645,13 +651,13 @@ All functions and events perform some form of action, whether its getting info, 
 *   `Rock`
     *   Verbs with no context, or ambiguous noun.
 
-#### 3.3.1.2 Property RepNotify Functions Always `OnRep_Variable`
+#### 3.3.1.2 Property RepNotify Functions Always `OnRep_Variable`
 All functions for replicated with notification variables should have the form `OnRep_Variable`. This is forced by the Blueprint editor. If you are writing a C++ `OnRep` function however, it should also follow this convention when exposing it to Blueprints.
 
 #### 3.3.1.3 Info Functions Returning Bool Should Ask Questions
 When writing a function that does not change the state of or modify any object and is purely for getting information, state, or computing a yes/no value, it should ask a question. This should also follow [the verb rule](https://github.com/Allar/ue5-style-guide/tree/v2?tab=readme-ov-file#bp-funcs-naming-verbs).
 
-This is extremely important as if a question is not asked, it may be assumed that the function performs an action and is returning whether that action succeeded.
+This is extremely important as if a question is not asked, it may be assumed that the function performs an action and is returning the success of that action.
 
 **Good examples:**
 *   `IsDead`
@@ -673,7 +679,7 @@ This is extremely important as if a question is not asked, it may be assumed tha
 *   `Dead` - Is dead? Will deaden?
 *   `Visibility` - Is visible? Set visibility? A description of flying conditions?
 
-#### 3.3.1.4 Event Handlers and Dispatchers Should Start With `On`
+#### 3.3.1.4 Event Handlers and Dispatchers Should Start With `On`
 Any function that handles an event or dispatches an event should start with `On` and continue to follow [the verb rule](https://github.com/Allar/ue5-style-guide/tree/v2?tab=readme-ov-file#bp-funcs-naming-verbs). The verb may move to the end however if past-tense reads better.
 
 [Collocations](http://dictionary.cambridge.org/us/grammar/british-grammar/about-words-clauses-and-sentences/collocation) of the word `On` are exempt from following the verb rule.
@@ -738,7 +744,7 @@ This rule applies more to public facing or marketplace blueprints, so that other
 
 Simply, any function that has an access specifier of Public should have its description filled out.
 
-#### 3.3.5 All Custom Static Plugin `BlueprintCallable` Functions Must Be Categorized By Plugin Name
+#### 3.3.5 All Custom Static Plugin `BlueprintCallable` Functions Must Be Categorized By Plugin Name
 If your project includes a plugin that defines `static` `BlueprintCallable` functions, they should have their category set to the plugin's name or a subset category of the plugin's name.
 
 For example, `Zed Camera Interface` or `Zed Camera Interface | Image Capturing`.
@@ -750,14 +756,11 @@ Wires should have clear beginnings and ends. You should never have to mentally u
 Always align wires, not nodes. You can't always control the size and pin location on a node, but you can always control the location of a node and thus control the wires. Straight wires provide clear linear flow. Wiggly wires wear wits wickedly. You can straighten wires by using the Straighten
 Connections command with BP nodes selected. **`Hotkey: Q`**
 
-**Good example:** The tops of the nodes are staggered to keep a perfectly straight white exec line. 
-![](https://t90141389150.p.clickup-attachments.com/t90141389150/8326b5bd-474f-48d1-a315-54734be713f6/image.png)
+**Preferred:** Offset node tops so the white execution wire is straight. 
 
-**Bad Example:** The tops of the nodes are aligned creating a wiggly white exec line. 
-![](https://t90141389150.p.clickup-attachments.com/t90141389150/3e3dcbea-7f1e-474a-9e71-4fad445297e5/image.png)
+**Avoid:** Aligning node tops at the expense of the execution wire. 
 
-**Acceptable Example:** Certain nodes might not cooperate no matter how you use the alignment tools. In this situation, try to minimize the wiggle by bringing the node in closer.
-![](https://t90141389150.p.clickup-attachments.com/t90141389150/a5747eb3-dba4-40ab-840f-f2126341bfcf/image.png)
+**Exception:** If pins cannot align, bring the nodes closer and minimize wire bends.
 
 ### 3.4.3 White Exec Lines Are Top Priority
 If you ever have to decide between straightening a linear white exec line or straightening data lines of some kind, always straighten the white exec line.
@@ -783,13 +786,13 @@ This is a subjective check on a per-project basis, but as a general rule any mes
 ## 4.3 Modular Socketless Assets Should Snap To The Grid Cleanly
 This is a subjective check on a per-asset basis, however any modular socketless assets should snap together cleanly based on the project's grid settings.
 
-It is up to the project whether to snap based on a power of 2 grid or on a base 10 grid. However if you are authoring modular socketless assets for the marketplace, Epic's requirement is that they snap cleanly when the grid is set to 10 units or bigger.
+The project selects a power-of-two grid or a base-ten grid. However if you are authoring modular socketless assets for the marketplace, Epic's requirement is that they snap cleanly when the grid is set to 10 units or bigger.
 ## 4.4 All Meshes Must Have Collision
-Regardless of whether an asset is going to be used for collision in a level, all meshes should have proper collision defined. This helps the engine with things such as bounds calculations, occlusion, and lighting. Collision should also be well-formed to the asset.
+All meshes should have proper collision defined, including meshes not intended for collision in a level. This helps the engine with things such as bounds calculations, occlusion, and lighting. Collision should also be well-formed to the asset.
 ## 4.5 All Meshes Should Be Scaled Correctly
 This is a subjective check on a per-project basis, however all assets should be scaled correctly to their project. Level designers or blueprint authors should not have to tweak the scale of meshes to get them to confirm in the editor. Scaling meshes in the engine should be treated as a scale override, not a scale correction.
 # 5\. Levels / Maps
-See [Terminology Note](https://app.clickup.com/90141389150/v/dc/2kydgway-3994/2kydgway-2794?block=block-c92e6933-636d-460a-bbe2-79969a99e47d) regarding "levels" vs "maps".
+See [Terminology Note](#levelsmaps) regarding "levels" vs "maps".
 This section will focus on Level assets and their internals.
 ## 5.1 No Errors Or Warnings
 All levels should load with zero errors or warnings. If a level loads with any errors or warnings, they should be fixed immediately to prevent cascading issues.
@@ -820,4 +823,4 @@ Reference guide published under MIT License.
 ([Check the linked reference for details](https://github.com/Allar/ue5-style-guide/blob/v2/README.md))
 Copyright (c) 2016 Gamemakin LLC
 
-Modifications for the ASGC Game Jam by [@Andre Paganini](#user_mention#101233927).
+Modifications for the ASGC Game Jam by Andre Paganini.

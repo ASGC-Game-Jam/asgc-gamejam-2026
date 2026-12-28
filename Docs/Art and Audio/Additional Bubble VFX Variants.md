@@ -1,6 +1,8 @@
 Additional Bubble VFX Variants
 
-By Jessie Leung (Branch: 200-additional-bubble-vfx-variants)
+By Jessie Leung (original branch: 200-additional-bubble-vfx-variants)
+
+These are authoring notes for the original variants. Confirm Niagara parameters and material defaults in the current assets before tuning them.
 
 # Purpose
 
@@ -14,22 +16,22 @@ It can be referenced/reused as a bubble-like emitter by simply swapping out the 
 
 ## Niagara Systems (ProjectAtlantis\\Effects\\Underwater\\AdditionalBubbles)
 
-1. NS_CartoonBubble_Translucent
-2. NS_CartoonBubble_Dithered
-3. NS_CartoonBubble_Spark
+1. NS_CartoonBubbles_Translucent
+2. NS_CartoonBubbles_Dithered
+3. NS_CartoonBubbles_Spark
 
 ## Materials (MaterialLibrary\\Effects\\Underwater\\AdditionalBubbles)
 
 1. M_CartoonBubble_Translucent
-2. M_CartoonBubble_ Dithered
+2. M_CartoonBubble_Dithered
 
 These systems all produce a non-stop stream of bubble sprites that float upwards and remove themselves at the end of their lifetimes.
 
 # Implementation
 
-## NS_CartoonBubble_Translucent AND NS_CartoonBubble_Dithered
+## NS_CartoonBubbles_Translucent AND NS_CartoonBubbles_Dithered
 
-- These are functionally the same except for the sprite material. Perhaps dithered materials can reduce translucency costs compared to translucent ones, but this is a small effect that should not significantly affect performance
+- These are functionally the same except for the sprite material. Dithered and translucent materials use different rendering paths. Profile the selected variant in the target level before making a performance claim.
 
 #### Exposed parameters and defaults
 
@@ -40,13 +42,13 @@ These systems all produce a non-stop stream of bubble sprites that float upwards
 - Uniform Curve Scale (1) = Scales overall size of particles
 - Wobbleness (0.2) = Frequency of the squash and stretch of sprites. Set it to a non-whole number to avoid synced wobbles
 
-### NS_CartoonBubble_Spark
+### NS_CartoonBubbles_Spark
 
 - Mostly the same as its family, but lacks wobbliness for visual clarity, and disappears with a spark-shrink effect
 
 #### Exposed parameters and defaults
 
-- Same as NS_CartoonBubble_Translucent AND NS_CartoonBubble_Dithered
+- Same as NS_CartoonBubbles_Translucent AND NS_CartoonBubbles_Dithered
 
 ### M_CartoonBubble_Translucent
 

@@ -1,6 +1,6 @@
 # Do NOT fork the project
 
-Forking means your changes will not be reflected in the final project since you are splitting off to make your own
+Contributors work from branches in the shared repository. Clone the project rather than creating a fork.
 
 # Development Setup
 
@@ -14,7 +14,8 @@ Install the following before cloning the repository
 - [Git](https://git-scm.com/install/)
 - [Git LFS](https://git-lfs.com/)
 - Unreal Engine 5.8.4
-- [Visual Studio 2022](https://visualstudio.microsoft.com/vs/older-downloads/) or [Rider](https://www.jetbrains.com/rider/download/) (or another IDE configured for Unreal Engine C++ development)
+- Windows: [Visual Studio 2022](https://visualstudio.microsoft.com/vs/older-downloads/) with the Unreal C++ toolchain, or [Rider](https://www.jetbrains.com/rider/download/) with the required compiler installed
+- macOS: Xcode compatible with the installed engine, and optionally Rider. The project targets Windows and macOS.
   - [Setting up Visual Studio](https://dev.epicgames.com/documentation/unreal-engine/setting-up-visual-studio-development-environment-for-cplusplus-projects-in-unreal-engine)
   - [Setting up Rider](https://tomlooman.com/setup-unreal-engine-cpp-rider/)
 
@@ -39,7 +40,7 @@ git clone https://github.com/ASGC-Game-Jam/asgc-gamejam-2026.git
 cd asgc-gamejam-2026
 ```
 
-Git LFS should automatically download the project assets
+The GitHub repository contains Git LFS pointers. The committed `.lfsconfig` points asset downloads and locking to the separate project Gitea server. Git LFS should automatically download the project assets
 If it doesn't, run
 
 ```bash
@@ -92,11 +93,10 @@ compiles shaders, and prepares the project
 
 ## Connect Unreal revision control
 
-Build `ProjectAtlantisEditor` in Development Editor /
-Win64 and confirm **Git LFS 2** is enabled in Plugins. Connect **Revision Control >
+On Windows, build `ProjectAtlantisEditor` in Development Editor / Win64 and confirm **Git LFS 2** is enabled in Plugins. Connect **Revision Control >
 Git** to the existing repository, enable **Uses Git LFS 2 File Locking workflow**,
 and set the owner name to your Gitea identity. Do not initialize a new repository.
-GitHub and Gitea credentials remain local; the plugin uses the existing LFS endpoint.
+GitHub credentials are used for the source repository; Gitea credentials are used for the LFS endpoint. Keep both local and out of commits, screenshots, and logs.
 The plugin uses your installed Git LFS, with no bundled executable. Verify
 `git lfs version` with the Git executable configured in Unreal and restart the
 editor after installing or updating Git LFS.
@@ -107,6 +107,7 @@ files must be explicitly added with `git add`. Commit/push using Git to retain
 locks through PR merge, or use asset-specific Check In with the patched plugin:
 editor Check In and push now retain locks regardless of **Keep Files Checked Out**.
 Release locks explicitly after merge; the plugin does not monitor PR status.
+
 ## Refresh IDE Projects After an Engine Upgrade
 
 Rider and Visual Studio can retain generated build paths for the previous
@@ -127,7 +128,7 @@ reopen `ProjectAtlantis.uproject` (native Unreal project) or `ProjectAtlantis.sl
 Errors saying `BuildSettingsVersion.V7` or `EngineIncludeOrderVersion.Unreal5_8`
 do not exist indicate that the old engine's UnrealBuildTool is being invoked.
 Check that `Intermediate/ProjectFiles/UECommon.props` points to `UE_5.8`.
-The 5.8 build log uses the bundled .NET 10 SDK.
+Use the .NET SDK bundled with the matching engine installation.
 
 ## Verify Your Setup
 

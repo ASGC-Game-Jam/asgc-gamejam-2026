@@ -54,7 +54,7 @@ one and forgetting the first.
 
 ## The classes, and what each is actually for
 
-### `UGameInstance` — the only thing that survives a level load
+### `UGameInstance` — game-instance lifetime state
 
 [A high-level manager object for an instance of the running game, spawned at game creation and
 not destroyed until the game instance shuts
@@ -190,7 +190,7 @@ and they treat these classes very differently.
 **Non-seamless travel is a full teardown.** Every actor in the world is destroyed and clients
 disconnect and reconnect. Only `UGameInstance` and `ULocalPlayer` survive, and they survive
 because they were never part of the world in the first place. If you need something to cross a
-non-seamless transition, GameInstance is the only answer.
+non-seamless transition, use GameInstance or one of its subsystems for game-instance-lifetime state.
 
 **Seamless travel is more subtle than "things persist."** `AGameModeBase::GetSeamlessTravelActorList`
 is explicit about what carries: PlayerStates are appended *always*, while the GameMode, GameState
@@ -260,7 +260,7 @@ things:
   the actual create / find / join / destroy of an online session, and `FOnlineSessionSettings`.
   This is what you want for matchmaking and invites.
 - **`UGameInstance`** — where people usually *mean* to put "data that lives for the whole
-  session," because it is the only thing that survives a level load.
+  session," because it persists across level loads.
 
 If someone says "put it in session state," ask which of those three they mean. Nine times out of
 ten the answer is a `UGameInstanceSubsystem`.

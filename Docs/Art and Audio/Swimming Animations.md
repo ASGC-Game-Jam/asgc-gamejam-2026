@@ -11,10 +11,10 @@
 
 Both pose transitions blend over 0.2 seconds. Swimming bypasses the land foot IK rig. No movement mode, ballast settings, input mappings, or collision settings are changed.
 
-See `SourceArt/Animations/Swimming/README.md` for source attribution, import settings, and retarget configuration.
+See [Source attribution and import settings](../../SourceArt/Animations/Swimming/README.md) for source attribution, import settings, and retarget configuration.
 
 ## Verification
 
-Development Editor / Win64 build passed. `Atlantis.Animation.SwimmingTransitions` verifies land movement, water entry, idle, passive ballast ascent/descent, active horizontal/vertical swimming, input release, exit, and re-entry. It also evaluates the animation graph to check the distinct forward-swimming pose and the upright land pose after exit. Saved asset checks verify the player assignment, matching Quinn skeleton, looping graph nodes, positive clip durations, and disabled root motion.
+The original animation implementation recorded a passing Development Editor / Win64 build. This is historical validation, not a result for the current commit. `Atlantis.Animation.SwimmingTransitions` verifies land movement, water entry, idle, passive ballast ascent/descent, active horizontal/vertical swimming, input release, exit, and re-entry. It also evaluates the animation graph to check the distinct forward-swimming pose and the upright land pose after exit. Saved asset checks verify the player assignment, matching Quinn skeleton, looping graph nodes, positive clip durations, and disabled root motion.
 
-An automated Play In Editor session in `L_Tutorial_Main`, with rendering enabled, passed checks for entering the actual water volume, underwater idle, active swimming, input release, exiting the volume, and re-entry. The session used the player Blueprint and the tutorial's existing ballast water volume.
+The original implementation also recorded an automated Play In Editor session in `L_Tutorial_Main`, with rendering enabled, passed checks for entering the actual water volume, underwater idle, active swimming, input release, exiting the volume, and re-entry. The session used the player Blueprint and the tutorial's existing ballast water volume.

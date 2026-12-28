@@ -37,7 +37,7 @@ Unreal console, you can also enter `RestartGame`. In standalone play and
 standalone PIE, restart uses Unreal's level travel,
 closing the menu and reloading the current level. A fresh player and PlayerState
 restore oxygen, ballast, position, and other level-owned state through normal
-game initialization. GameInstance and saved data are not cleared. Network
+game initialization. GameInstance and saved data are not cleared. The Discovery subsystem therefore keeps its acquired state during this level restart. Network
 sessions are not restarted by this command.
 
 ## Adding actions
@@ -53,7 +53,7 @@ build guards.
 
 ## Packaged Shipping smoke test
 
-Use a Shipping package from the [Release Process](./RELEASES.md). Enter a
+Use a Shipping package from the [Release Process](../RELEASES.md). Enter a
 playable level for each run.
 
 1. Launch with no options. F7 and the left-stick click + Menu chord should

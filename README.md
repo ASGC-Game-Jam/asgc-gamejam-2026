@@ -2,24 +2,27 @@
 
 Welcome to the official repo for the ASGC Game Jam 2026!
 
-This project exists to give people a chance to build something real together. Whether you're a programmer, artist, designer, writer, composer, or QA tester, the goal is to collaborate, learn, and leave with something you're proud to put in your portfolio.
+This project exists to give people a chance to build something real together. Programmers, artists, designers, writers, composers, and QA testers collaborate on the project, learn from one another, and build work they can include in their portfolios.
 
 ## Getting Started
 
 - Read [Docs/SETUP.md](./Docs/SETUP.md) to get your development environment ready
 - Read [CONTRIBUTING.md](./CONTRIBUTING.md) before making your first contribution
-- Do this https://asgcgithub.pulli.me/ to see [the backlog](https://github.com/orgs/ASGC-Game-Jam/projects/1)
+- Review [the project backlog](https://github.com/orgs/ASGC-Game-Jam/projects/1). Ask Tech for access if needed.
 
 ## Documentation
 
-- [Tech Standards](./Docs/Tech%20Standards.md) — naming conventions, content structure, and Blueprint rules
-- [Game Development Patterns & Principles](./Docs/Game%20Development%20Patterns%20&%20Principles.md) — general patterns reference
-- [Choosing a Gameplay Class](./Docs/Choosing%20a%20Gameplay%20Class.md) — GameMode vs GameState vs PlayerController vs PlayerState vs Pawn, and where a given piece of state belongs
-- [Spawning the Player](./Docs/Spawning%20the%20Player.md) — how the player character actually gets into the level, and why it sometimes doesn't
-- [Game Framework Classes](./Docs/Game%20Framework%20Classes.md) — how GameMode, PlayerController, PlayerState, and Character are split between C++ and Blueprint
-- [Replicated State Pattern](./Docs/Replicated%20State%20Pattern.md) — how server-authoritative state broadcasts changes to the rest of the game
-- [Git plugin and asset locking workflow](./Docs/GitWorkflow.md) — Unreal checkout, PR locks, and CLI fallback
-- [Git Hygiene](./Docs/Git%20Hygiene.md) — branching and commit practice
+See the [documentation index](./Docs/README.md) for the complete list.
+
+- [Tech Standards](./Docs/Standards/Tech%20Standards.md) — naming conventions, content structure, and Blueprint rules
+- [Game Development Patterns & Principles](./Docs/Archive/Game%20Development%20Patterns%20%26%20Principles.md) — archived general patterns reference
+- [Choosing a Gameplay Class](./Docs/Architecture/Choosing%20a%20Gameplay%20Class.md) — GameMode vs GameState vs PlayerController vs PlayerState vs Pawn, and where a given piece of state belongs
+- [Spawning the Player](./Docs/Gameplay%20Features/Spawning%20the%20Player.md) — how the player character actually gets into the level, and why it sometimes doesn't
+- [Game Framework Classes](./Docs/Architecture/Game%20Framework%20Classes.md) — how GameMode, PlayerController, PlayerState, and Character are split between C++ and Blueprint
+- [Replicated State Pattern](./Docs/Architecture/Replicated%20State%20Pattern.md) — how server-authoritative state broadcasts changes to the rest of the game
+- [Git plugin and asset locking workflow](./CONTRIBUTING.md#locking-assets-before-you-edit-them) — Unreal checkout, PR locks, and CLI fallback
+- [Git Hygiene](./Docs/Standards/Git%20Hygiene.md) — branching and commit practice
+- [Discoveries](./Docs/Gameplay%20Features/Discoveries.md) — authored knowledge, acquisition, inspection and progression requirements
 - [Releases](./Docs/RELEASES.md) — build and versioning process
 
 ## Technology
@@ -27,12 +30,12 @@ This project exists to give people a chance to build something real together. Wh
 - Unreal Engine 5.8.4
 - C++ & Blueprints
 - GitHub
-- [Git LFS](https://git-lfs.com/) ([Gitea](https://gittea.dev/))
+- [Git LFS](https://git-lfs.com/) ([project Gitea server](https://asgc.freemyip.com/))
 
 ## Style and Coding Standards
 
-- [Epic’s Unreal Engine coding standard](https://dev.epicgames.com/documentation/unreal-engine/epic-cplusplus-coding-standard-for-unreal-engine?application_version=5.7)
-- [ClickUp Wiki - Adapted from Allar UE5 Style Guide](https://app.clickup.com/90141389150/v/dc/2kydgway-3994/2kydgway-2794?block=block-07cf45ee-629b-434c-8328-b6556af42992)
+- [Epic’s Unreal Engine coding standard](https://dev.epicgames.com/documentation/unreal-engine/epic-cplusplus-coding-standard-for-unreal-engine)
+- [Project Technical Standards](./Docs/Standards/Tech%20Standards.md)
 
 ## License
 

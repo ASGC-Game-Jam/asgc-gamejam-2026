@@ -19,18 +19,19 @@ These documents explain Unreal framework ownership and the project's C++ and Blu
 
 ## Gameplay features
 
+- [Discoveries](./Gameplay%20Features/Discoveries.md) — knowledge, acquisition, inspection and requirements
 - [Interaction](./Gameplay%20Features/Interaction.md)
-- [Examine Mode](./Gameplay%20Features/Examine%20Mode.md)
+- [Checkpoints and caught response](./Gameplay%20Features/Checkpoints.md)
+- [Examine Mode](./Gameplay%20Features/Examine%20Mode.md) — camera prototype and current inspection reference
 - [Guard Detection](./Gameplay%20Features/Guard%20Detection.md)
 - [Guard Patrol and Search](./Gameplay%20Features/Guard%20Patrol%20%26%20Search.md)
-- [Perception](./Gameplay%20Features/Perception.md)
 - [Hiding Spots](./Gameplay%20Features/HidingSpots.md)
 - [Reacting to Player Movement](./Gameplay%20Features/Reacting%20to%20Player%20Movement.md)
 - [Spawning the Player](./Gameplay%20Features/Spawning%20the%20Player.md)
 - [Swimming AI Navigation](./Gameplay%20Features/Swimming%20AI%20Navigation.md)
 - [Tutorial Tips](./Gameplay%20Features/Tutorial%20Tips.md)
 
-These feature notes may describe implementations from earlier milestones. Check the current source and related issues before using them as contracts.
+The C++ implementation and current Blueprint configuration are the reference for feature behaviour. Prototype and compatibility notes are labeled; open issues describe work that is not yet implemented.
 
 ## Tools and testing
 
@@ -40,6 +41,8 @@ These feature notes may describe implementations from earlier milestones. Check 
 - [Gitea 2FA](./Tools%20and%20Testing/Gitea%202FA.md), only when applicable to your authentication setup
 
 ## Art and audio
+
+The original VFX showcase notes describe the authored assets and prototyping decisions. Use the current asset in Unreal for final material and Niagara defaults.
 
 - [Swimming Animations](./Art%20and%20Audio/Swimming%20Animations.md)
 - [UI Audio](./Art%20and%20Audio/UI%20Audio.md)
@@ -57,9 +60,10 @@ These feature notes may describe implementations from earlier milestones. Check 
 
 Archived documents are retained for historical reference, not as current implementation instructions.
 
+- [Legacy Perception Evaluator](./Gameplay%20Features/Perception.md), superseded by Guard Detection
 - [Discovered Clues](./Archive/Discovered%20Clues.md), legacy Journal investigation model
 - [Game Development Patterns and Principles](./Archive/Game%20Development%20Patterns%20%26%20Principles.md), general educational reference
 
 ## Documentation maintenance
 
-Prefer project-specific architecture, contracts, procedures and rationale over reproducing general Unreal tutorials. Link to official engine documentation for generic concepts. When moving a document, update relative links and references from other files. Use GitHub issues and pull requests for temporary work items and defects.
+Prefer project-specific architecture, contracts, procedures and rationale over reproducing general Unreal tutorials. Link to official engine documentation for generic concepts. Verify source classes, exported Blueprint references, project configuration, scripts and asset paths when updating a document. Use PIE and packaged builds to verify runtime behaviour. When moving a document, update relative links and references from other files. Use GitHub issues and pull requests for temporary work items and defects.

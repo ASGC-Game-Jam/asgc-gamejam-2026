@@ -2,7 +2,7 @@
 
 A test routine for the Sound Styles plugin (UI sounds chosen by tags and one style table) in ProjectAtlantis. Work through the parts **in order**: each part leaves the project in the state the next one expects, and the parts that change settings or the style table come last.
 
-Design: [`Plugins/SoundStyles/UI Audio.md`](../Plugins/SoundStyles/UI%20Audio.md) · Usage: [`Plugins/SoundStyles/README.md`](../Plugins/SoundStyles/README.md) · Test kit details: [Appendix](#appendix-the-test-kit)
+Design: [`Plugins/SoundStyles/UI Audio.md`](../../Plugins/SoundStyles/UI%20Audio.md) · Usage: [`Plugins/SoundStyles/README.md`](../../Plugins/SoundStyles/README.md) · Test kit details: [Appendix](#appendix-the-test-kit)
 
 **Time:** about 20 minutes. **You need:** a mouse and, for part 4, a gamepad or the keyboard arrow keys.
 
@@ -41,7 +41,7 @@ No play needed. Undo any edit you make here (Ctrl+Z), or close without saving.
 
 **Style table**
 - [ ] **Right-click in the Content Browser > Audio > Sound Styles > Sound Style Table** creates a table that opens straight into its editor, with a *(default)* row. Delete the new table afterwards.
-- [ ] Open `DA_AtlantisUISoundStyles`. `Menu.Back`, `Pause` and `Journal` sit directly under *(default)*, and `Test.Child` sits under `Test`. Each row shows "N set".
+- [ ] Open the configured `DA_AtlantisUISoundStyles` in `/Game/ProjectAtlantis/UI/Audio/` (see DefaultGame.ini). `Menu.Back`, `Pause` and `Journal` sit directly under *(default)*, and `Test.Child` sits under `Test`. Each row shows "N set".
 - [ ] Select `Test.Child`: **Press** is highlighted, "this class (overrides Test)". The other events are plain, "inherited from Test".
 - [ ] Select `Menu.Back`: **Press** is highlighted, "this class (overrides default)".
 - [ ] Change any value, then **Ctrl+Z**: the change is undone.

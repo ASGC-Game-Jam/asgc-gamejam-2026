@@ -116,8 +116,7 @@ outputs.
 - **Alerted**: Set Focus turns the guard toward the suspect (smoothly, at the controller's yaw rate). Entering the
   state cancels the patrol move, so the guard brakes and hovers while it watches you.
 - **Combat**: the guard keeps facing you and chases your last known location. Swim To with **Follow Target** never
-  finishes: it re-plans when you move more than 200 cm and holds position within 150 cm. Combat behaviour beyond the
-  chase (attacks) is not implemented.
+  finishes: it re-plans when you move more than 200 cm and holds position within 150 cm. The State Tree does not define an attack. With Caught Response Enabled, the player controller handles Combat entry separately and respawns the player at an active checkpoint. See [Checkpoints and caught response](./Checkpoints.md).
 
 ## Search flow
 

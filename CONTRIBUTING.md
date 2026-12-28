@@ -19,7 +19,7 @@ Thanks for contributing to the ASGC Game Jam 2026 project.
 
 Please keep Pull Requests focused on a single feature or fix whenever possible
 
-For more details refer to [Git Hygiene](https://github.com/ASGC-Game-Jam/asgc-gamejam-2026/blob/main/Docs/Git%20Hygiene.md)
+For more details refer to [Git Hygiene](./Docs/Standards/Git%20Hygiene.md)
 
 ## Pull Requests
 
@@ -46,8 +46,8 @@ Connect **Git LFS 2** in Unreal via the **Revision Control** button in the
 bottom-right corner, refresh asset
 status, and use the Content Browser's **Revision Control > Check Out** before
 editing. Confirm the lock owner in the asset tooltip. Multi-select supports
-checking out several assets together. See the [plugin workflow](./Docs/GitWorkflow.md)
-for connection steps, cleanup, and limitations. On branches without the plugin,
+checking out several assets together. See [development setup](./Docs/SETUP.md#connect-unreal-revision-control)
+for connection steps. On branches without the plugin,
 or for external source art, use `git lfs locks` and `git lfs lock "path/to/asset"`.
 
 **Keep locks through PR merge.** Commit and push with Git or your Git client.

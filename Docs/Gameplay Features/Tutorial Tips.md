@@ -1,15 +1,13 @@
 # Tutorial tips
 
-Two blueprints were added in order to make input tips display the correct key:
+Tutorial input tips display a key for an authored Enhanced Input action.
 
-BP_AtlantisTextRenderer, a simple BP with a text renderer component to be used as a base tutorial tip.
+`BP_AtlantisTextRenderer` (Core/UI) supplies the text-renderer base.
 
-BP_AtlantisInputTip, a child of BP_AtlantisTextRenderer containing the logic needed to update the displayed key accordingly to the input method and the key setting.
+`BP_AtlantisInputTip` (Placeables/Tips) inherits from it. Set the instance's Input Action property. Its RefreshText graph queries keys mapped to that action and filters for the current input type. Input-method changes trigger a refresh.
 
 Limitations:
 
 Gamepad keys use the engine's generic names (for example "Gamepad Face Button Bottom"). A future improvement could be displaying icons instead of button names.
 
-Open questions:
-
-Will players be able to change controls settings while in game or only in main menu? The logic doesn't currently account for changes on the fly.
+Test both keyboard and gamepad input in PIE. Runtime control rebinding is not established by the exported graph; validate it before promising that tips refresh for every remap.

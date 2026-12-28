@@ -2,6 +2,8 @@
 
 ## By Alan Lee
 
+Original prototype notes. The six emitter assets are still present; confirm their current user parameters and material settings in the editor before use.
+
 # The Goal of these Emitters
 
 The use case of these niagara system emitters is to provide a set of flexible, modular lightweight emitters that can be used in early prototyping for environment levels for faster iteration cycles. 

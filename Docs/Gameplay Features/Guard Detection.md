@@ -1,7 +1,7 @@
 # Guard Detection
 
 > A Far Cry-style detection meter: an enemy doesn't spot you instantly. While it can see you, a meter fills (faster
-> when you're close). Past a threshold it stops and watches you; when the meter is full it "attacks" (Behaviour TBD). Break line of sight
+> when you're close). Past a threshold it stops and watches you; when the meter is full the controller enters Combat. The caught response can respawn the player at a checkpoint. Break line of sight
 > and it goes looking for you.
 >
 > Related docs: [Guard Patrol & Search.md](./Guard%20Patrol%20%26%20Search.md),
@@ -38,9 +38,8 @@ Code: `Source/ProjectAtlantis/{Public,Private}/AI/Detection/` (`AtlantisDetectio
 Each enemy keeps **one meter per player** (multiplayer-ready). Every tick:
 
 1. **Seen players fill their meter.** For each player character the sight sense currently perceives, the meter goes
-   up by `SightDistanceCurve(distance) × DeltaTime`, capped at 1. Distance is **3D**: a player above or below the
-   enemy counts as far away. There is **no instant detection**, not even at point-blank range. The last known
-   location is refreshed every tick the player is seen.
+   up by `SightDistanceCurve(distance) × StanceMultiplier × DeltaTime`, capped at 1. The default crouch multiplier is 0.5. Distance is **3D**: a player above or below the
+   enemy counts as far away. There is **no instant detection**, not even at point-blank range. The last known location uses the latest successful sight stimulus location when available, not the player's current position after loss of sight.
 2. **Unseen players** first get a **grace time** (5 s) during which the meter holds; after that it drains at
    **Decay Per Second** (0.1/s).
 3. **Aggro** happens when the meter reaches 1. It lasts while the player is seen and through the grace time after
@@ -65,12 +64,12 @@ X = 3D distance in cm, Y = meter gained **per second** while seen (1 = fully det
 The curve is shared by every enemy that uses it, so tuning it changes the whole game. When re-importing it from CSV,
 don't add a header row (it eats the first key).
 
-### Hiding
+### Hiding and concealment
 
 A player whose `UAtlantisHidingComponent::IsHiding()` is true counts as **unseen even in plain line of sight**. A
 hidden player can't be discovered or re-discovered. If an enemy already had a meter on you when you hid, it behaves as
 if it lost sight of you: grace, then drain, and — if it was suspicious — it searches your last known location (where
-you hid). Hiding is also the seam (`IsConcealed`) for future concealment rules.
+you hid). `IsConcealed` also checks overlapping `UAtlantisConcealmentComponent` volumes. By default, the player must crouch inside the volume (for example, tall grass). Crouching outside the volume reduces the meter fill rate but does not make the player invisible.
 
 ## Status
 
@@ -87,15 +86,14 @@ Priority: Combat > Alerted > Searching > Idle. The **suspect** (the player the e
 aggroed first, then seen & suspicious, then lost & searched for; ties go to the fuller meter, then the most recently
 seen player.
 
-Typical flow: patrol (Idle) → glimpse, meter fills → **Alerted** (stops and watches) → meter full → **Combat**
-(chases) → you break line of sight → still Combat for the 5 s grace time → **Searching** → the Give Up Search task (or
-the 45 s cap) forgets you → **Idle**, back to patrol.
+The State Tree transitions through Idle, Alerted, Combat and Searching. If the player controller's caught response is enabled, entering Combat with that player as suspect triggers the checkpoint sequence. Otherwise the Combat branch chases until sight is lost, then follows the grace and search rules.
 
 ### Tuning (on the component)
 
 | Property | Default | |
 |---|---|---|
 | Sight Distance Curve | — (set to `SightDistanceCurve`) | Fill rate per second over 3D distance. |
+| Crouched Sight Multiplier | 0.5 | Multiplies the fill rate for a crouching player. |
 | Suspicion Threshold | 0.3 | Meter level where the enemy reacts (Alerted while seeing, Searching after losing). |
 | Max Search Duration | 45 s | Longest search after losing a suspicious player. |
 | Grace Time | 5 s | How long the meter holds (and aggro lasts) after losing sight. |
@@ -168,18 +166,16 @@ If the controller has no detection component, an error is logged on tree start a
 - **Marker:** the above-head bar is the quickest check that the meter fills only while you're seen.
 - **Tests:** `Atlantis.AI.Perception.Model` (`Private/Tests/AtlantisPerceptionModel.spec.cpp`) covers 3D distance, no
   instant detection, aggro at 1, the threshold, grace → search, the search clock, re-sight boost, ranking and
-  forgetting. See [Automated Tests.md](./Automated%20Tests.md).
+  forgetting. See [Automated Tests.md](../Tools%20and%20Testing/Automated%20Tests.md).
 
 ## Relationship to the old Perception Evaluator
 
-[Perception.md](./Perception.md) describes the original **Perception Evaluator** (`FStateTreePerceptionEvaluator`):
+[Perception.md](./Perception.md) documents the legacy **Perception Evaluator** (`FStateTreePerceptionEvaluator`):
 detection logic inside a State Tree evaluator, 2D distance, an instant-aggro radius, hiding ignored. It **stays in the
 code** unchanged so nothing else breaks, but ST_Enemy no longer uses it: its global evaluator is swapped for
 **Atlantis Detection**, which has the same output names (Status, LastKnownLocation, SuspectActor, Suspicion).
 
-Differences: detection now lives on a component that ticks on its own (not in the tree), distance is 3D, there's no
-instant aggro, hiding makes you unseen, Alerted is driven by the 0.3 threshold, and Searching (with the 45 s cap)
-exists. Tuning moved from the evaluator's parameters to the component. Don't run both on the same enemy: each would
+Detection now lives on a separate component, uses 3D distance, has no instant aggro, and handles crouch and concealment. Alerted is driven by the suspicion threshold; Searching has a separate search timer. Tuning moved from the evaluator's parameters to the component. Don't run both on the same enemy: each would
 push its own status to the controller.
 
 The old evaluator's per-player data (`PerceivedActors` on the controller) is no longer filled by the new system, so

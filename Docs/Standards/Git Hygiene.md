@@ -197,7 +197,7 @@ git lfs lock "Content/Path/Asset.uasset"
 ```
 
 Keep locks while editing and throughout PR review. Commit and push using Git
-or your Git client. Editor Check In and push retain locks regardless o
+or your Git client. Editor Check In and push retain locks regardless of
 **Keep Files Checked Out**. Release locks explicitly after PR merge; the plugin
 does not monitor PR status.
 

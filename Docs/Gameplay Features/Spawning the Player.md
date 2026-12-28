@@ -5,8 +5,8 @@ GameMode does, automatically, before your code runs. Almost every "how do I spaw
 problem is really "my GameMode isn't wired up," and the fix is three settings rather than any
 code at all.
 
-Related: [Choosing a Gameplay Class.md](./Choosing%20a%20Gameplay%20Class.md) for what each class
-is, [Game Framework Classes.md](./Game%20Framework%20Classes.md) for how we split them.
+Related: [Choosing a Gameplay Class.md](../Architecture/Choosing%20a%20Gameplay%20Class.md) for what each class
+is, [Game Framework Classes.md](../Architecture/Game%20Framework%20Classes.md) for how we split them.
 
 ---
 
@@ -45,13 +45,12 @@ what connects input; an unpossessed pawn is scenery no matter how much input log
 ## The three things that must be true
 
 **1. The level uses your GameMode.** World Settings ▸ GameMode Override, or the project-wide
-default in Project Settings ▸ Maps & Modes. `Lvl_ThirdPerson` overrides to `BP_AtlantisGameMode`.
+default in Project Settings ▸ Maps & Modes. [DefaultEngine.ini](../../Config/DefaultEngine.ini) sets `BP_AtlantisGameMode` as the global default. Check the current map for an override.
 
 **2. The GameMode names your pawn.** `DefaultPawnClass` in the GameMode's class defaults.
 `BP_AtlantisGameMode` sets it to `BP_AtlantisPlayerCharacter`.
 
-**3. The level contains an `APlayerStart`.** Drag one in from Place Actors. `Lvl_ThirdPerson`
-has one.
+**3. The level contains an `APlayerStart`.** Drag one in from Place Actors and verify capsule clearance.
 
 Get all three right and the player spawns. Miss any one and you get one of the failures below.
 
@@ -146,12 +145,9 @@ incoming player's name — the built-in way to route specific players to specifi
 Death is not special: killing the pawn and calling `RestartPlayer(Controller)` again runs the
 same path and gives the player a fresh pawn at a start point. The PlayerController and
 PlayerState survive — which is exactly why score and team live there and not on the pawn. See
-[Choosing a Gameplay Class.md](./Choosing%20a%20Gameplay%20Class.md).
+[Choosing a Gameplay Class.md](../Architecture/Choosing%20a%20Gameplay%20Class.md).
 
-A cheaper alternative for a jam game: don't destroy the pawn at all, just move it back. That is
-what `AAtlantisPlayerCharacter::MoveToStart()` is for — it returns the character to the transform
-captured at `BeginPlay`, keeping all its state. Good for respawn-on-fall-out-of-world; not a
-substitute for real respawning if the pawn accumulates state that should reset.
+Atlantis uses a soft-fail [checkpoint response](./Checkpoints.md) when caught: teleport the existing pawn to the active checkpoint, reset relevant movement and detection state, and optionally refill oxygen. `MoveToStart()` is the fallback when no checkpoint is active. It uses the transform captured at BeginPlay. This is not a full level or knowledge-state reset.
 
 > ⚠️ `MoveToStart` and `MoveToTransform` are not authority-guarded today. Called on a client they
 > move the actor locally and desync it. Treat them as server-only until that is fixed.

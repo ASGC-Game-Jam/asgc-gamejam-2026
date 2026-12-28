@@ -1,6 +1,6 @@
 # Reacting to Player Movement
 
-If you're working on Animation, Audio, UI or VFX and need to know what the player is doing (walking, swimming, jumping, landing), this is where to look. Everything below is already in the project; you don't need to add anything to the character to use it.
+If you're working on Animation, Audio, UI or VFX and need to know what the player is doing (walking, swimming, jumping, landing), this is where to look. Use the existing movement and PlayerState APIs instead of adding another tracker to the character.
 
 There are two ways to get the information:
 
@@ -18,9 +18,9 @@ The traversal mode tells you *how* the player is moving through the world, from 
 | `None` | No pawn is possessed, or the engine is in a mode we don't use |
 | `Terrestrial` | Walking, jumping or falling in a breathable area |
 | `Swimming` | Moving through water |
-| `SurfaceWalking` | Attached to an underwater walkable surface. Not produced yet, it comes with Sea Walk (#47) |
+| `SurfaceWalking` | Defined in the traversal enum but not emitted by the current PlayerState mapping. Surface walking is implemented as custom movement modes in `UAtlantisMovementComponent`; use `IsSurfaceWalking()` on that component for the actual movement state. |
 
-Walking and falling are both `Terrestrial`, so jumping does **not** change the traversal mode.
+Walking and falling are both `Terrestrial`, so jumping does **not** change the traversal mode. The current mapping reports custom movement modes as `None`, including surface walking. Do not subscribe to a SurfaceWalking PlayerState transition and assume it fires.
 
 It lives on the **PlayerState**, not on the character:
 
@@ -73,4 +73,4 @@ Plus `On Traversal Mode Changed` on the PlayerState, described above.
 
 ---
 
-Missing something you need? Comment on #240 and I'll try to get on that ASAP or reach out to a lead
+If a required value is missing, comment on [#240](https://github.com/ASGC-Game-Jam/asgc-gamejam-2026/issues/240) or check with Tech.

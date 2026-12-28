@@ -62,19 +62,17 @@ At the first observation/tick/flush after a forward UTC date change, day counter
 
 ## Validation
 
-Build with Unreal 5.7.4:
+Build the Development Editor target with the project’s current Unreal Engine version (see [Setup](../SETUP.md)):
 
 ```text
 Build.bat ProjectAtlantisEditor Win64 Development -Project=<absolute ProjectAtlantis.uproject> -WaitMutex -NoHotReloadFromIDE -NoUBA -NoDebugInfo
 ```
 
-`-NoUBA -NoDebugInfo` were necessary on the validation host to avoid local build-accelerator permissions and an MSVC D8050 debug-record failure. They change generated build output only. The editor target compiled successfully.
+`-NoUBA -NoDebugInfo` were used on the original validation host for build-accelerator and compiler issues. They are not required for a normal editor build.
 
 Run `Automation RunTests Atlantis.Analytics.Manager` in Unreal's automation console, or use UnrealEditor-Cmd with `-unattended -nullrhi -ExecCmds="Automation RunTests Atlantis.Analytics.Manager" -TestExit="Automation Test Queue Empty"` and a report directory. The analytics cases are Aggregation, BudgetAndFairness, FailureAndReentrancy, RolloverAndSessions, Persistence, BoundsAndBlueprint, WorldLifecycle, AsyncOrderingAndSnapshots, AsyncDayRollover, AsyncEightHourCutoff, AsyncFailureAndRetry, AsyncShutdownOrdering, and AsyncSpacingBudget. They use a private fake SDK sink and accelerated time; Persistence and AsyncShutdownOrdering also save/reload unique real disk slots and remove them afterward. Promise-controlled writes test pending I/O and frame ordering deterministically. These cases explicitly verify that repeated flushes, spacing, failures and rollover cannot increase the 320 + 150 periodic allowance or the 10-summary reserve. WorldLifecycle verifies automatic initialization, actual world pause/resume filtering, simulated travel callbacks, and shutdown deduplication. Blueprint-callable flags are checked through Unreal reflection. These tests do not prove server delivery or replace interactive travel through authored maps.
 
-MCP inspection is unavailable on this host: the MCP server points to another project and the editor plugin is offline. No binary assets were edited. Packaged-build results and remaining validation limitations are recorded in the task's final report.
-
-The final asynchronous implementation was validated on 2026-10-17: all 23 tests in the full Atlantis editor group and all 13 analytics cases in the packaged Windows Development executable passed, with zero test warnings or failures. AsyncSpacingBudget holds active gameplay at 300 seconds while adding frames, new observations and hundreds of flush requests, and confirms that periodic usage remains exactly six with the summary reserve untouched. The analytics cases support both EditorContext and ClientContext and inject provider-unavailable behavior rather than relying on the editor-only SDK guard.
+Historical validation: the asynchronous implementation was validated on 2026-10-17 with Unreal 5.7.4; all 23 tests in the full Atlantis editor group and all 13 analytics cases in the packaged Windows Development executable passed, with zero test warnings or failures. AsyncSpacingBudget holds active gameplay at 300 seconds while adding frames, new observations and hundreds of flush requests, and confirms that periodic usage remains exactly six with the summary reserve untouched. The analytics cases support both EditorContext and ClientContext and inject provider-unavailable behavior rather than relying on the editor-only SDK guard.
 
 A minimal Windows Development package was built/cooked/staged successfully with `/Engine/Maps/Entry`. The initial cook reported six existing text-localization warnings in credits assets and no errors; assets were not resaved. Rebuild/restage used the cooked content after the final source changes. Packaged tests used `-nullrhi`, a separate `-UserDir`, and an injected SDK sink. This verifies runtime initialization, reflected API access, manager behavior and disk serialization in a cooked executable, but not actual dashboard delivery or interactive gameplay through authored maps.
 
@@ -82,7 +80,7 @@ For manual completion, use a normal packaged gameplay session lasting over five 
 
 ## Ballast Analytics (#311)
 
-The Ballast feature owns three buoyancy states: Descend, Wander, and Ascend. The authoritative `AAtlantisPlayerState::SetBallastState` path records an entry only after Oxygen allocation succeeds and the state actually changes. Initial state, unchanged requests, rejected allocation requests, and replicated `OnBallastChanged` callbacks do not increment these counters. The GameInstance's `UGameplayAnalyticsSubsystem` owns aggregation and scheduled submission.
+The Ballast feature owns three buoyancy states: Descend, Wander, and Ascend. The authoritative `AAtlantisPlayerState::SetBallastState` path records an entry only after the accepted authoritative state change. The emergency Ascend path can reallocate zero oxygen; accepted state changes still count. Initial state, unchanged requests, rejected allocation requests, and replicated `OnBallastChanged` callbacks do not increment these counters. The GameInstance's `UGameplayAnalyticsSubsystem` owns aggregation and scheduled submission.
 
 | Identifier | Aggregation | Value / recording trigger |
 | --- | --- | --- |
@@ -93,4 +91,4 @@ The Ballast feature owns three buoyancy states: Descend, Wander, and Ascend. The
 | `Ballast:Duration:Wander` | Sum | Active gameplay seconds in Wander |
 | `Ballast:Duration:Ascend` | Sum | Active gameplay seconds in Ascend |
 
-**Implementation status on branch `311-ballast-analytics`:** All six metrics are wired. Authoritative PlayerStates register the duration IDs as Sum and record their current state's frame delta from the manager's active-gameplay tick. The manager only broadcasts for its primary unpaused gameplay world, excluding dedicated servers and menu maps. Each active frame is assigned to one current Ballast state; PlayerStates remove their tick subscription on EndPlay, so replacement and world teardown do not leave stale observers. All samples use the manager's existing aggregation, persistence, scheduling, and shared quota.
+**Current source:** All six metrics are wired in `AAtlantisPlayerState`. Authoritative PlayerStates register the duration IDs as Sum and record their current state's frame delta from the manager's active-gameplay tick. The manager only broadcasts for its primary unpaused gameplay world, excluding dedicated servers and menu maps. Each active frame is assigned to one current Ballast state; PlayerStates remove their tick subscription on EndPlay, so replacement and world teardown do not leave stale observers. All samples use the manager's existing aggregation, persistence, scheduling, and shared quota.

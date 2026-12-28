@@ -18,7 +18,7 @@ Both are Blueprint children of C++ components (`UAtlantisInteractorComponent` an
 - `AC_Interactor` binds `IA_Interact` itself, in C++, through its **Interact Action** property.
 - Pressing interact uses whatever the player is currently looking at. Your Blueprint only reacts to **On Interacted**.
 
-Adding your own `IA_Interact` node would run your logic on every press, whether or not the player is looking at your object, and on top of the interactor.
+Adding another `IA_Interact` handler runs its logic on every press, including when the object is not focused. Use the existing interaction event.
 
 
 ## How it works
@@ -83,7 +83,9 @@ Set on the Blueprint; the C++ has no defaults.
 
 ## Puzzle groups (`Atlantis Puzzle Group`)
 
-A puzzle group is a set of interactables that must all be used to solve a puzzle (for example, three pipes that open a door).
+A puzzle group is a set of interactables that must all be used to solve a physical puzzle (for example, three pipes that open a door).
+
+**Current limitation:** this actor tracks member interactions, not player knowledge. Use [Discovery requirements](./Discoveries.md#gameplay-requirements) for knowledge-based progression. The puzzle actor still exists and its integration with Discovery progression is tracked in [#190](https://github.com/ASGC-Game-Jam/asgc-gamejam-2026/issues/190). Do not add a parallel Quest or Clue tracker.
 
 1. Place an **Atlantis Puzzle Group** actor in the level (Place Actors → search "Atlantis Puzzle Group").
 2. Add the puzzle's actors to **Members**. Any actor with `AC_Interactable` works: no special parent class, and nothing to wire in the member. The group listens to them itself. The `AC_Interactable` must already be on the actor when the level starts (not added at runtime).
@@ -92,7 +94,7 @@ A puzzle group is a set of interactables that must all be used to solve a puzzle
 
 The members still run their own **On Interacted** logic (sounds, animations); the group just counts them.
 
-Only the player's uses count. Uses by AI don't. When a use doesn't count (out of turn, by AI, or after the puzzle is solved), a **Single Use** member gets its use back, so it can't lock the puzzle.
+Only the player's uses count. Uses by AI don't. When an uncompleted member's use does not count (out of order, by AI or after the group is complete), it is re-enabled if **Single Use** is enabled. Members that already counted remain spent.
 
 | Name | What it does |
 |---|---|
@@ -101,7 +103,7 @@ Only the player's uses count. Uses by AI don't. When a use doesn't count (out of
 | **Is Complete** / **Get Completed Count** | Current progress. |
 | **Reset Puzzle** | Clears progress and re-enables **Single Use** members. |
 
-Problems (empty Members, an empty slot, a member listed twice, a member without `AC_Interactable`) are logged as warnings on Begin Play. Bad entries are skipped, and the group completes once every usable member has been used.
+Problems (empty Members, an empty slot, a member listed twice, a member without `AC_Interactable`) are logged as warnings on Begin Play. Bad entries are skipped. The group completes once every usable member has been used; a group with no usable members never completes.
 
 In C++, `UAtlantisInteractableComponent::OnInteractedNative` is the same event as **On Interacted** but also passes which interactable fired; that's what the group listens to.
 
