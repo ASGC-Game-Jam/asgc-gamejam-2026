@@ -522,6 +522,422 @@
 			"comments": []
 		},
 		{
+			"name": "Refresh Held Oxygen",
+			"type": "Function",
+			"nodes": [
+				{
+					"guid": "185a56314a7cea3737710da60acb6241",
+					"class": "K2Node_VariableGet",
+					"title": "Get CellsImage",
+					"x": 1008,
+					"y": 80,
+					"comment": null,
+					"pins": [
+						{
+							"id": "185a56314a7cea3737710da60acb6241:o:CellsImage",
+							"name": "CellsImage",
+							"direction": "output",
+							"type": "object:/Script/UMG.Image",
+							"defaultValue": null,
+							"links": [
+								"9c1d381a4ad4a3efd432ee9b1125daef:i:self"
+							]
+						},
+						{
+							"id": "185a56314a7cea3737710da60acb6241:i:self",
+							"name": "self",
+							"direction": "input",
+							"type": "object:/Game/ProjectAtlantis/UI/WBP_OxygenIndicator.WBP_OxygenIndicator_C",
+							"defaultValue": null,
+							"links": []
+						}
+					]
+				},
+				{
+					"guid": "1a0e6b3646b4cb0687a8ea94083efddf",
+					"class": "K2Node_CallFunction",
+					"title": "GetAllocatedOxygen",
+					"x": 240,
+					"y": 48,
+					"comment": null,
+					"pins": [
+						{
+							"id": "1a0e6b3646b4cb0687a8ea94083efddf:i:self",
+							"name": "self",
+							"direction": "input",
+							"type": "object:/Script/ProjectAtlantis.AtlantisOxygenComponent",
+							"defaultValue": null,
+							"links": [
+								"a0a3dd4946dc109670e9539bb5638f1d:o:Oxygen Component"
+							]
+						},
+						{
+							"id": "1a0e6b3646b4cb0687a8ea94083efddf:o:ReturnValue",
+							"name": "ReturnValue",
+							"direction": "output",
+							"type": "real:float",
+							"defaultValue": null,
+							"links": [
+								"ce85ce7946487c98196fdd9dfa58e802:i:A"
+							]
+						}
+					]
+				},
+				{
+					"guid": "2030fa4244770be2a61af7a7c133ad2e",
+					"class": "K2Node_VariableSet",
+					"title": "Set OxygenPercentHeld",
+					"x": 704,
+					"y": -16,
+					"comment": null,
+					"pins": [
+						{
+							"id": "2030fa4244770be2a61af7a7c133ad2e:i:execute",
+							"name": "execute",
+							"direction": "input",
+							"type": "exec",
+							"defaultValue": null,
+							"links": [
+								"ad12b05f43a9b836ca7786b6c0205a61:o:then"
+							]
+						},
+						{
+							"id": "2030fa4244770be2a61af7a7c133ad2e:o:then",
+							"name": "then",
+							"direction": "output",
+							"type": "exec",
+							"defaultValue": null,
+							"links": [
+								"9c1d381a4ad4a3efd432ee9b1125daef:i:execute"
+							]
+						},
+						{
+							"id": "2030fa4244770be2a61af7a7c133ad2e:i:OxygenPercentHeld",
+							"name": "OxygenPercentHeld",
+							"direction": "input",
+							"type": "real:double",
+							"defaultValue": null,
+							"links": [
+								"ce85ce7946487c98196fdd9dfa58e802:o:ReturnValue"
+							]
+						},
+						{
+							"id": "2030fa4244770be2a61af7a7c133ad2e:i:self",
+							"name": "self",
+							"direction": "input",
+							"type": "object:/Game/ProjectAtlantis/UI/WBP_OxygenIndicator.WBP_OxygenIndicator_C",
+							"defaultValue": null,
+							"links": []
+						},
+						{
+							"id": "2030fa4244770be2a61af7a7c133ad2e:o:Output_Get",
+							"name": "Output_Get",
+							"direction": "output",
+							"type": "real:double",
+							"defaultValue": null,
+							"links": [
+								"340bfb614024e72d760bd3a8274fdf4a:i:InputPin"
+							]
+						}
+					]
+				},
+				{
+					"guid": "23c6234c411d7498da4fb3b7479d0425",
+					"class": "K2Node_Knot",
+					"title": "Reroute Node",
+					"x": 1168,
+					"y": 128,
+					"comment": null,
+					"pins": [
+						{
+							"id": "23c6234c411d7498da4fb3b7479d0425:i:InputPin",
+							"name": "InputPin",
+							"direction": "input",
+							"type": "real:double",
+							"defaultValue": null,
+							"links": [
+								"340bfb614024e72d760bd3a8274fdf4a:o:OutputPin"
+							]
+						},
+						{
+							"id": "23c6234c411d7498da4fb3b7479d0425:o:OutputPin",
+							"name": "OutputPin",
+							"direction": "output",
+							"type": "real:double",
+							"defaultValue": null,
+							"links": [
+								"8d9580dc4847c73410c70d8d54f09b67:i:Value"
+							]
+						}
+					]
+				},
+				{
+					"guid": "340bfb614024e72d760bd3a8274fdf4a",
+					"class": "K2Node_Knot",
+					"title": "Reroute Node",
+					"x": 944,
+					"y": 128,
+					"comment": null,
+					"pins": [
+						{
+							"id": "340bfb614024e72d760bd3a8274fdf4a:i:InputPin",
+							"name": "InputPin",
+							"direction": "input",
+							"type": "real:double",
+							"defaultValue": null,
+							"links": [
+								"2030fa4244770be2a61af7a7c133ad2e:o:Output_Get"
+							]
+						},
+						{
+							"id": "340bfb614024e72d760bd3a8274fdf4a:o:OutputPin",
+							"name": "OutputPin",
+							"direction": "output",
+							"type": "real:double",
+							"defaultValue": null,
+							"links": [
+								"23c6234c411d7498da4fb3b7479d0425:i:InputPin"
+							]
+						}
+					]
+				},
+				{
+					"guid": "807a29ac4012430106ab5fa1eb8d81b7",
+					"class": "K2Node_CallFunction",
+					"title": "GetOxygenCapacity",
+					"x": 240,
+					"y": 208,
+					"comment": null,
+					"pins": [
+						{
+							"id": "807a29ac4012430106ab5fa1eb8d81b7:i:self",
+							"name": "self",
+							"direction": "input",
+							"type": "object:/Script/ProjectAtlantis.AtlantisOxygenComponent",
+							"defaultValue": null,
+							"links": [
+								"a0a3dd4946dc109670e9539bb5638f1d:o:Oxygen Component"
+							]
+						},
+						{
+							"id": "807a29ac4012430106ab5fa1eb8d81b7:o:ReturnValue",
+							"name": "ReturnValue",
+							"direction": "output",
+							"type": "real:float",
+							"defaultValue": null,
+							"links": [
+								"ce85ce7946487c98196fdd9dfa58e802:i:B"
+							]
+						}
+					]
+				},
+				{
+					"guid": "8d9580dc4847c73410c70d8d54f09b67",
+					"class": "K2Node_CallFunction",
+					"title": "SetScalarParameterValue",
+					"x": 1264,
+					"y": -48,
+					"comment": null,
+					"pins": [
+						{
+							"id": "8d9580dc4847c73410c70d8d54f09b67:i:execute",
+							"name": "execute",
+							"direction": "input",
+							"type": "exec",
+							"defaultValue": null,
+							"links": [
+								"9c1d381a4ad4a3efd432ee9b1125daef:o:then"
+							]
+						},
+						{
+							"id": "8d9580dc4847c73410c70d8d54f09b67:o:then",
+							"name": "then",
+							"direction": "output",
+							"type": "exec",
+							"defaultValue": null,
+							"links": []
+						},
+						{
+							"id": "8d9580dc4847c73410c70d8d54f09b67:i:self",
+							"name": "self",
+							"direction": "input",
+							"type": "object:/Script/Engine.MaterialInstanceDynamic",
+							"defaultValue": null,
+							"links": [
+								"9c1d381a4ad4a3efd432ee9b1125daef:o:ReturnValue"
+							]
+						},
+						{
+							"id": "8d9580dc4847c73410c70d8d54f09b67:i:ParameterName",
+							"name": "ParameterName",
+							"direction": "input",
+							"type": "name",
+							"defaultValue": "Held",
+							"links": []
+						},
+						{
+							"id": "8d9580dc4847c73410c70d8d54f09b67:i:Value",
+							"name": "Value",
+							"direction": "input",
+							"type": "real:float",
+							"defaultValue": null,
+							"links": [
+								"23c6234c411d7498da4fb3b7479d0425:o:OutputPin"
+							]
+						}
+					]
+				},
+				{
+					"guid": "9c1d381a4ad4a3efd432ee9b1125daef",
+					"class": "K2Node_CallFunction",
+					"title": "GetDynamicMaterial",
+					"x": 1008,
+					"y": -48,
+					"comment": null,
+					"pins": [
+						{
+							"id": "9c1d381a4ad4a3efd432ee9b1125daef:i:execute",
+							"name": "execute",
+							"direction": "input",
+							"type": "exec",
+							"defaultValue": null,
+							"links": [
+								"2030fa4244770be2a61af7a7c133ad2e:o:then"
+							]
+						},
+						{
+							"id": "9c1d381a4ad4a3efd432ee9b1125daef:o:then",
+							"name": "then",
+							"direction": "output",
+							"type": "exec",
+							"defaultValue": null,
+							"links": [
+								"8d9580dc4847c73410c70d8d54f09b67:i:execute"
+							]
+						},
+						{
+							"id": "9c1d381a4ad4a3efd432ee9b1125daef:i:self",
+							"name": "self",
+							"direction": "input",
+							"type": "object:/Script/UMG.Image",
+							"defaultValue": null,
+							"links": [
+								"185a56314a7cea3737710da60acb6241:o:CellsImage"
+							]
+						},
+						{
+							"id": "9c1d381a4ad4a3efd432ee9b1125daef:o:ReturnValue",
+							"name": "ReturnValue",
+							"direction": "output",
+							"type": "object:/Script/Engine.MaterialInstanceDynamic",
+							"defaultValue": null,
+							"links": [
+								"8d9580dc4847c73410c70d8d54f09b67:i:self"
+							]
+						}
+					]
+				},
+				{
+					"guid": "a0a3dd4946dc109670e9539bb5638f1d",
+					"class": "K2Node_VariableGet",
+					"title": "Get Oxygen Component",
+					"x": 32,
+					"y": 160,
+					"comment": null,
+					"pins": [
+						{
+							"id": "a0a3dd4946dc109670e9539bb5638f1d:o:Oxygen Component",
+							"name": "Oxygen Component",
+							"direction": "output",
+							"type": "object:/Script/ProjectAtlantis.AtlantisOxygenComponent",
+							"defaultValue": null,
+							"links": [
+								"1a0e6b3646b4cb0687a8ea94083efddf:i:self",
+								"807a29ac4012430106ab5fa1eb8d81b7:i:self"
+							]
+						},
+						{
+							"id": "a0a3dd4946dc109670e9539bb5638f1d:i:self",
+							"name": "self",
+							"direction": "input",
+							"type": "object:/Game/ProjectAtlantis/UI/WBP_OxygenIndicator.WBP_OxygenIndicator_C",
+							"defaultValue": null,
+							"links": []
+						}
+					]
+				},
+				{
+					"guid": "ad12b05f43a9b836ca7786b6c0205a61",
+					"class": "K2Node_FunctionEntry",
+					"title": "Refresh Held Oxygen",
+					"x": 496,
+					"y": -96,
+					"comment": null,
+					"pins": [
+						{
+							"id": "ad12b05f43a9b836ca7786b6c0205a61:o:then",
+							"name": "then",
+							"direction": "output",
+							"type": "exec",
+							"defaultValue": null,
+							"links": [
+								"2030fa4244770be2a61af7a7c133ad2e:i:execute"
+							]
+						}
+					]
+				},
+				{
+					"guid": "ce85ce7946487c98196fdd9dfa58e802",
+					"class": "K2Node_CallFunction",
+					"title": "% (Float)",
+					"x": 544,
+					"y": 144,
+					"comment": null,
+					"pins": [
+						{
+							"id": "ce85ce7946487c98196fdd9dfa58e802:i:self",
+							"name": "self",
+							"direction": "input",
+							"type": "object:/Script/Engine.KismetMathLibrary",
+							"defaultValue": "/Script/Engine.Default__KismetMathLibrary",
+							"links": []
+						},
+						{
+							"id": "ce85ce7946487c98196fdd9dfa58e802:i:A",
+							"name": "A",
+							"direction": "input",
+							"type": "real:double",
+							"defaultValue": null,
+							"links": [
+								"1a0e6b3646b4cb0687a8ea94083efddf:o:ReturnValue"
+							]
+						},
+						{
+							"id": "ce85ce7946487c98196fdd9dfa58e802:i:B",
+							"name": "B",
+							"direction": "input",
+							"type": "real:double",
+							"defaultValue": null,
+							"links": [
+								"807a29ac4012430106ab5fa1eb8d81b7:o:ReturnValue"
+							]
+						},
+						{
+							"id": "ce85ce7946487c98196fdd9dfa58e802:o:ReturnValue",
+							"name": "ReturnValue",
+							"direction": "output",
+							"type": "real:double",
+							"defaultValue": null,
+							"links": [
+								"2030fa4244770be2a61af7a7c133ad2e:i:OxygenPercentHeld"
+							]
+						}
+					]
+				}
+			],
+			"comments": []
+		},
+		{
 			"name": "Refresh Oxygen Display",
 			"type": "Function",
 			"nodes": [
@@ -1364,7 +1780,9 @@
 							"direction": "output",
 							"type": "exec",
 							"defaultValue": null,
-							"links": []
+							"links": [
+								"94e3f9d84a041dd04b9a5bb20866b6f0:i:execute"
+							]
 						},
 						{
 							"id": "0aaa3a404ccd65800fae11b1a467dee7:i:self",
@@ -1584,7 +2002,9 @@
 							"direction": "output",
 							"type": "exec",
 							"defaultValue": null,
-							"links": []
+							"links": [
+								"6a423de04c5eac7e58f2e3950f5bd339:i:execute"
+							]
 						},
 						{
 							"id": "303c0edf4ab4a74c4105edad52198826:i:self",
@@ -1878,6 +2298,42 @@
 					]
 				},
 				{
+					"guid": "6a423de04c5eac7e58f2e3950f5bd339",
+					"class": "K2Node_CallFunction",
+					"title": "Refresh Held Oxygen",
+					"x": -304,
+					"y": 848,
+					"comment": null,
+					"pins": [
+						{
+							"id": "6a423de04c5eac7e58f2e3950f5bd339:i:execute",
+							"name": "execute",
+							"direction": "input",
+							"type": "exec",
+							"defaultValue": null,
+							"links": [
+								"303c0edf4ab4a74c4105edad52198826:o:then"
+							]
+						},
+						{
+							"id": "6a423de04c5eac7e58f2e3950f5bd339:o:then",
+							"name": "then",
+							"direction": "output",
+							"type": "exec",
+							"defaultValue": null,
+							"links": []
+						},
+						{
+							"id": "6a423de04c5eac7e58f2e3950f5bd339:i:self",
+							"name": "self",
+							"direction": "input",
+							"type": "object:self",
+							"defaultValue": null,
+							"links": []
+						}
+					]
+				},
+				{
 					"guid": "6c8e86e2402df4f27db11ab43ee76846",
 					"class": "K2Node_AddDelegate",
 					"title": "Bind Event to On Ballast Changed",
@@ -2154,6 +2610,42 @@
 							"links": [
 								"33a1de6a444dd5f69e68c09e402d5c95:o:OutputDelegate"
 							]
+						}
+					]
+				},
+				{
+					"guid": "94e3f9d84a041dd04b9a5bb20866b6f0",
+					"class": "K2Node_CallFunction",
+					"title": "Refresh Held Oxygen",
+					"x": 3296,
+					"y": 480,
+					"comment": null,
+					"pins": [
+						{
+							"id": "94e3f9d84a041dd04b9a5bb20866b6f0:i:execute",
+							"name": "execute",
+							"direction": "input",
+							"type": "exec",
+							"defaultValue": null,
+							"links": [
+								"0aaa3a404ccd65800fae11b1a467dee7:o:then"
+							]
+						},
+						{
+							"id": "94e3f9d84a041dd04b9a5bb20866b6f0:o:then",
+							"name": "then",
+							"direction": "output",
+							"type": "exec",
+							"defaultValue": null,
+							"links": []
+						},
+						{
+							"id": "94e3f9d84a041dd04b9a5bb20866b6f0:i:self",
+							"name": "self",
+							"direction": "input",
+							"type": "object:self",
+							"defaultValue": null,
+							"links": []
 						}
 					]
 				},
@@ -3110,6 +3602,13 @@
 				"category": "Ballast Icons",
 				"defaultValue": "",
 				"instanceEditable": false
+			},
+			"OxygenPercentHeld":
+			{
+				"type": "real:double",
+				"category": "Default",
+				"defaultValue": "",
+				"instanceEditable": false
 			}
 		},
 		"components":
@@ -3134,6 +3633,7 @@
 				"Wander": "/Game/ProjectAtlantis/UI/HUD/Textures/T_HUD_Ballast_Wander.T_HUD_Ballast_Wander"
 			},
 			"WasConsumingOxygen": false,
+			"OxygenPercentHeld": 0,
 			"ColorAndOpacity":
 			{
 				"R": 1,
