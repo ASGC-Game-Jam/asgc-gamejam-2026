@@ -15,7 +15,7 @@
 					"guid": "0238a4b9478fd8c4433259883b17ca70",
 					"class": "K2Node_VariableGet",
 					"title": "Get PercentText",
-					"x": 944,
+					"x": 928,
 					"y": 320,
 					"comment": null,
 					"pins": [
@@ -365,7 +365,7 @@
 					"guid": "fba2f8b74910d95e5f2ecaad1f1aa80a",
 					"class": "K2Node_CallFunction",
 					"title": "As Percent",
-					"x": 896,
+					"x": 864,
 					"y": 400,
 					"comment": null,
 					"pins": [
@@ -664,7 +664,7 @@
 					"class": "K2Node_CallFunction",
 					"title": "Refresh Oxygen Display",
 					"x": 2272,
-					"y": 496,
+					"y": 480,
 					"comment": null,
 					"pins": [
 						{
@@ -696,11 +696,41 @@
 					]
 				},
 				{
+					"guid": "25c5c0f54f7067eb1968ebbdabd78907",
+					"class": "K2Node_Knot",
+					"title": "Reroute Node",
+					"x": 2208,
+					"y": 1120,
+					"comment": null,
+					"pins": [
+						{
+							"id": "25c5c0f54f7067eb1968ebbdabd78907:i:InputPin",
+							"name": "InputPin",
+							"direction": "input",
+							"type": "object:/Script/UMG.TextBlock",
+							"defaultValue": null,
+							"links": [
+								"e8c8fe3146e9b21eb11ccdae7d25c698:o:PercentText"
+							]
+						},
+						{
+							"id": "25c5c0f54f7067eb1968ebbdabd78907:o:OutputPin",
+							"name": "OutputPin",
+							"direction": "output",
+							"type": "object:/Script/UMG.TextBlock",
+							"defaultValue": null,
+							"links": [
+								"a12dd8844471c4e8868856b14182341b:i:self"
+							]
+						}
+					]
+				},
+				{
 					"guid": "303c0edf4ab4a74c4105edad52198826",
 					"class": "K2Node_CallFunction",
 					"title": "Refresh Oxygen Display",
 					"x": 448,
-					"y": 800,
+					"y": 784,
 					"comment": null,
 					"pins": [
 						{
@@ -806,6 +836,36 @@
 					]
 				},
 				{
+					"guid": "60a535c64610ed0011bcb78f51b4e376",
+					"class": "K2Node_Knot",
+					"title": "Reroute Node",
+					"x": 2192,
+					"y": 784,
+					"comment": null,
+					"pins": [
+						{
+							"id": "60a535c64610ed0011bcb78f51b4e376:i:InputPin",
+							"name": "InputPin",
+							"direction": "input",
+							"type": "object:/Script/UMG.TextBlock",
+							"defaultValue": null,
+							"links": [
+								"e8c8fe3146e9b21eb11ccdae7d25c698:o:PercentText"
+							]
+						},
+						{
+							"id": "60a535c64610ed0011bcb78f51b4e376:o:OutputPin",
+							"name": "OutputPin",
+							"direction": "output",
+							"type": "object:/Script/UMG.TextBlock",
+							"defaultValue": null,
+							"links": [
+								"70c728754da06a805b35baab412e5b16:i:self"
+							]
+						}
+					]
+				},
+				{
 					"guid": "63d89e08430e7985181957860aa24bb9",
 					"class": "K2Node_VariableGet",
 					"title": "Get OxygenComponent",
@@ -865,11 +925,75 @@
 					]
 				},
 				{
+					"guid": "70c728754da06a805b35baab412e5b16",
+					"class": "K2Node_CallFunction",
+					"title": "SetColorAndOpacity",
+					"x": 2288,
+					"y": 704,
+					"comment": null,
+					"pins": [
+						{
+							"id": "70c728754da06a805b35baab412e5b16:i:execute",
+							"name": "execute",
+							"direction": "input",
+							"type": "exec",
+							"defaultValue": null,
+							"links": [
+								"d949462b49a3cd6843905bba9aa4bcda:o:then"
+							]
+						},
+						{
+							"id": "70c728754da06a805b35baab412e5b16:o:then",
+							"name": "then",
+							"direction": "output",
+							"type": "exec",
+							"defaultValue": null,
+							"links": []
+						},
+						{
+							"id": "70c728754da06a805b35baab412e5b16:i:self",
+							"name": "self",
+							"direction": "input",
+							"type": "object:/Script/UMG.TextBlock",
+							"defaultValue": null,
+							"links": [
+								"60a535c64610ed0011bcb78f51b4e376:o:OutputPin"
+							]
+						},
+						{
+							"id": "70c728754da06a805b35baab412e5b16:i:InColorAndOpacity",
+							"name": "InColorAndOpacity",
+							"direction": "input",
+							"type": "struct:/Script/SlateCore.SlateColor",
+							"defaultValue": null,
+							"links": []
+						},
+						{
+							"id": "70c728754da06a805b35baab412e5b16:i:InColorAndOpacity_SpecifiedColor",
+							"name": "InColorAndOpacity_SpecifiedColor",
+							"direction": "input",
+							"type": "struct:/Script/CoreUObject.LinearColor",
+							"defaultValue": null,
+							"links": [
+								"e06df36e44c51071ad1ff78fab519484:o:CriticalOxygenColor"
+							]
+						},
+						{
+							"id": "70c728754da06a805b35baab412e5b16:i:InColorAndOpacity_ColorUseRule",
+							"name": "InColorAndOpacity_ColorUseRule",
+							"direction": "input",
+							"type": "byte:/Script/SlateCore.ESlateColorStylingMode",
+							"defaultValue": "UseColor_Specified",
+							"links": []
+						}
+					]
+				},
+				{
 					"guid": "87432c8c40f4ec6760b1f0ae5af2bad8",
 					"class": "K2Node_CustomEvent",
 					"title": "On Allocated Oxygen Changed",
 					"x": 160,
-					"y": 768,
+					"y": 736,
 					"comment": null,
 					"pins": [
 						{
@@ -997,6 +1121,34 @@
 					]
 				},
 				{
+					"guid": "9e84a2f84013e9d62a595cbf50952be1",
+					"class": "K2Node_VariableGet",
+					"title": "Get NormalOxygenColor",
+					"x": 2304,
+					"y": 1232,
+					"comment": null,
+					"pins": [
+						{
+							"id": "9e84a2f84013e9d62a595cbf50952be1:o:NormalOxygenColor",
+							"name": "NormalOxygenColor",
+							"direction": "output",
+							"type": "struct:/Script/CoreUObject.LinearColor",
+							"defaultValue": null,
+							"links": [
+								"a12dd8844471c4e8868856b14182341b:i:InColorAndOpacity_SpecifiedColor"
+							]
+						},
+						{
+							"id": "9e84a2f84013e9d62a595cbf50952be1:i:self",
+							"name": "self",
+							"direction": "input",
+							"type": "object:/Game/ProjectAtlantis/UI/WBP_OxygenIndicator.WBP_OxygenIndicator_C",
+							"defaultValue": null,
+							"links": []
+						}
+					]
+				},
+				{
 					"guid": "9ff4fecc45d28ac0ddce64a268446e06",
 					"class": "K2Node_DynamicCast",
 					"title": "Cast To AtlantisPlayerState",
@@ -1058,6 +1210,70 @@
 							"direction": "output",
 							"type": "bool",
 							"defaultValue": null,
+							"links": []
+						}
+					]
+				},
+				{
+					"guid": "a12dd8844471c4e8868856b14182341b",
+					"class": "K2Node_CallFunction",
+					"title": "SetColorAndOpacity",
+					"x": 2304,
+					"y": 1040,
+					"comment": null,
+					"pins": [
+						{
+							"id": "a12dd8844471c4e8868856b14182341b:i:execute",
+							"name": "execute",
+							"direction": "input",
+							"type": "exec",
+							"defaultValue": null,
+							"links": [
+								"d949462b49a3cd6843905bba9aa4bcda:o:else"
+							]
+						},
+						{
+							"id": "a12dd8844471c4e8868856b14182341b:o:then",
+							"name": "then",
+							"direction": "output",
+							"type": "exec",
+							"defaultValue": null,
+							"links": []
+						},
+						{
+							"id": "a12dd8844471c4e8868856b14182341b:i:self",
+							"name": "self",
+							"direction": "input",
+							"type": "object:/Script/UMG.TextBlock",
+							"defaultValue": null,
+							"links": [
+								"25c5c0f54f7067eb1968ebbdabd78907:o:OutputPin"
+							]
+						},
+						{
+							"id": "a12dd8844471c4e8868856b14182341b:i:InColorAndOpacity",
+							"name": "InColorAndOpacity",
+							"direction": "input",
+							"type": "struct:/Script/SlateCore.SlateColor",
+							"defaultValue": null,
+							"links": []
+						},
+						{
+							"id": "a12dd8844471c4e8868856b14182341b:i:InColorAndOpacity_SpecifiedColor",
+							"name": "InColorAndOpacity_SpecifiedColor",
+							"direction": "input",
+							"type": "struct:/Script/CoreUObject.LinearColor",
+							"defaultValue": null,
+							"links": [
+								"9e84a2f84013e9d62a595cbf50952be1:o:NormalOxygenColor"
+							]
+						},
+						{
+							"id": "a12dd8844471c4e8868856b14182341b:i:InColorAndOpacity_ColorUseRule",
+							"name": "InColorAndOpacity_ColorUseRule",
+							"direction": "input",
+							"type": "byte:/Script/SlateCore.ESlateColorStylingMode",
+							"defaultValue": "UseColor_Specified",
 							"links": []
 						}
 					]
@@ -1227,6 +1443,56 @@
 					]
 				},
 				{
+					"guid": "d949462b49a3cd6843905bba9aa4bcda",
+					"class": "K2Node_IfThenElse",
+					"title": "Branch",
+					"x": 1904,
+					"y": 720,
+					"comment": null,
+					"pins": [
+						{
+							"id": "d949462b49a3cd6843905bba9aa4bcda:i:execute",
+							"name": "execute",
+							"direction": "input",
+							"type": "exec",
+							"defaultValue": null,
+							"links": [
+								"eabc2dcc4d83e32f0cdaba90e253f098:o:then"
+							]
+						},
+						{
+							"id": "d949462b49a3cd6843905bba9aa4bcda:i:Condition",
+							"name": "Condition",
+							"direction": "input",
+							"type": "bool",
+							"defaultValue": null,
+							"links": [
+								"eabc2dcc4d83e32f0cdaba90e253f098:o:bCriticalOxygen"
+							]
+						},
+						{
+							"id": "d949462b49a3cd6843905bba9aa4bcda:o:then",
+							"name": "then",
+							"direction": "output",
+							"type": "exec",
+							"defaultValue": null,
+							"links": [
+								"70c728754da06a805b35baab412e5b16:i:execute"
+							]
+						},
+						{
+							"id": "d949462b49a3cd6843905bba9aa4bcda:o:else",
+							"name": "else",
+							"direction": "output",
+							"type": "exec",
+							"defaultValue": null,
+							"links": [
+								"a12dd8844471c4e8868856b14182341b:i:execute"
+							]
+						}
+					]
+				},
+				{
 					"guid": "df4e232d42ee446f84312083dca48f5c",
 					"class": "K2Node_Knot",
 					"title": "Reroute Node",
@@ -1257,6 +1523,63 @@
 					]
 				},
 				{
+					"guid": "e06df36e44c51071ad1ff78fab519484",
+					"class": "K2Node_VariableGet",
+					"title": "Get CriticalOxygenColor",
+					"x": 2288,
+					"y": 912,
+					"comment": null,
+					"pins": [
+						{
+							"id": "e06df36e44c51071ad1ff78fab519484:o:CriticalOxygenColor",
+							"name": "CriticalOxygenColor",
+							"direction": "output",
+							"type": "struct:/Script/CoreUObject.LinearColor",
+							"defaultValue": null,
+							"links": [
+								"70c728754da06a805b35baab412e5b16:i:InColorAndOpacity_SpecifiedColor"
+							]
+						},
+						{
+							"id": "e06df36e44c51071ad1ff78fab519484:i:self",
+							"name": "self",
+							"direction": "input",
+							"type": "object:/Game/ProjectAtlantis/UI/WBP_OxygenIndicator.WBP_OxygenIndicator_C",
+							"defaultValue": null,
+							"links": []
+						}
+					]
+				},
+				{
+					"guid": "e8c8fe3146e9b21eb11ccdae7d25c698",
+					"class": "K2Node_VariableGet",
+					"title": "Get PercentText",
+					"x": 1920,
+					"y": 928,
+					"comment": null,
+					"pins": [
+						{
+							"id": "e8c8fe3146e9b21eb11ccdae7d25c698:o:PercentText",
+							"name": "PercentText",
+							"direction": "output",
+							"type": "object:/Script/UMG.TextBlock",
+							"defaultValue": null,
+							"links": [
+								"25c5c0f54f7067eb1968ebbdabd78907:i:InputPin",
+								"60a535c64610ed0011bcb78f51b4e376:i:InputPin"
+							]
+						},
+						{
+							"id": "e8c8fe3146e9b21eb11ccdae7d25c698:i:self",
+							"name": "self",
+							"direction": "input",
+							"type": "object:/Game/ProjectAtlantis/UI/WBP_OxygenIndicator.WBP_OxygenIndicator_C",
+							"defaultValue": null,
+							"links": []
+						}
+					]
+				},
+				{
 					"guid": "eabc2dcc4d83e32f0cdaba90e253f098",
 					"class": "K2Node_CustomEvent",
 					"title": "OnCriticalOxygenChanged_Event",
@@ -1280,7 +1603,9 @@
 							"direction": "output",
 							"type": "exec",
 							"defaultValue": null,
-							"links": []
+							"links": [
+								"d949462b49a3cd6843905bba9aa4bcda:i:execute"
+							]
 						},
 						{
 							"id": "eabc2dcc4d83e32f0cdaba90e253f098:o:bCriticalOxygen",
@@ -1288,7 +1613,9 @@
 							"direction": "output",
 							"type": "bool",
 							"defaultValue": null,
-							"links": []
+							"links": [
+								"d949462b49a3cd6843905bba9aa4bcda:i:Condition"
+							]
 						}
 					]
 				},
@@ -1352,6 +1679,20 @@
 				"category": "Default",
 				"defaultValue": "",
 				"instanceEditable": false
+			},
+			"NormalOxygenColor":
+			{
+				"type": "struct:/Script/CoreUObject.LinearColor",
+				"category": "Default",
+				"defaultValue": "",
+				"instanceEditable": false
+			},
+			"CriticalOxygenColor":
+			{
+				"type": "struct:/Script/CoreUObject.LinearColor",
+				"category": "Default",
+				"defaultValue": "",
+				"instanceEditable": false
 			}
 		},
 		"components":
@@ -1367,6 +1708,20 @@
 			"BallastIcon": null,
 			"Atlantis Player State": null,
 			"Oxygen Component": null,
+			"NormalOxygenColor":
+			{
+				"R": 0.79129799999999995,
+				"G": 0.973445,
+				"B": 1,
+				"A": 1
+			},
+			"CriticalOxygenColor":
+			{
+				"R": 1,
+				"G": 0.102242,
+				"B": 0.102242,
+				"A": 1
+			},
 			"ColorAndOpacity":
 			{
 				"R": 1,
