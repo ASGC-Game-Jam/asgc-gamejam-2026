@@ -160,5 +160,5 @@ Once your environment is working
 ## In Case You Enabled 2FA on Gitea
 
 If you enabled 2FA on Gitea, plain username/password Git authentication stops
-working. See [Gitea 2FA.md](./Gitea%202FA.md) for how to set up an access
+working. See [Gitea 2FA.md](./Tools%20and%20Testing/Gitea%202FA.md) for how to set up an access
 token instead, for both Bash (WSL) and PowerShell.
