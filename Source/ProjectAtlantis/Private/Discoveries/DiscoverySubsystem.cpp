@@ -7,7 +7,8 @@ DEFINE_LOG_CATEGORY_STATIC(LogDiscovery, Log, All);
 ///////////////
 
 void UDiscoverySubsystem::Initialize(
-	FSubsystemCollectionBase& Collection)
+	FSubsystemCollectionBase& Collection
+)
 {
 	Super::Initialize(Collection);
 
@@ -40,7 +41,8 @@ void UDiscoverySubsystem::Deinitialize()
 
 bool UDiscoverySubsystem::GetDiscoveryDefinition(
 	FName DiscoveryId,
-	FDiscoveryDefinition& OutDefinition) const
+	FDiscoveryDefinition& OutDefinition
+) const
 {
 	OutDefinition = FDiscoveryDefinition();
 
@@ -74,7 +76,8 @@ EDiscoveryOutcome UDiscoverySubsystem::AcquireDiscovery(
 	const TArray<FName>& InformationIds,
 	EDiscoverySourceType SourceType,
 	FName SourceId,
-	const TArray<FName>& InputDiscoveryIds)
+	const TArray<FName>& InputDiscoveryIds
+)
 {
 	FDiscoveryDefinition Definition;
 
@@ -204,7 +207,6 @@ EDiscoveryOutcome UDiscoverySubsystem::AcquireDiscovery(
 	LogDiscoveryState(State);
 
 	// Broadcast events after all acquisition state has been committed
-
 	if (bNewDiscovery)
 	{
 		OnDiscoveryAcquired.Broadcast(DiscoveryId);
@@ -242,7 +244,6 @@ EDiscoveryOutcome UDiscoverySubsystem::AcquireDiscoveryFromReference(
 	const TArray<FName>& InputDiscoveryIds)
 {
 	// Only accept references to the canonical Discovery table
-
 	if (!DiscoveryTable ||
 		Reference.Discovery.DataTable != DiscoveryTable.Get())
 	{
@@ -273,11 +274,74 @@ bool UDiscoverySubsystem::HasInformation(
 	FName DiscoveryId,
 	FName InformationId) const
 {
-	const FDiscoveryState* State =
-		AcquiredDiscoveries.Find(DiscoveryId);
+	const FDiscoveryState* State = AcquiredDiscoveries.Find(DiscoveryId);
 
-	return State &&
-		State->AcquiredInformationIds.Contains(InformationId);
+	return State && State->AcquiredInformationIds.Contains(InformationId);
+}
+
+bool UDiscoverySubsystem::IsRequirementSatisfied(
+	const FDiscoveryRequirement& Requirement) const
+{
+	// Reject references outside the canonical Discovery table
+	if (!DiscoveryTable ||
+		Requirement.Discovery.DataTable != DiscoveryTable.Get() ||
+		Requirement.Discovery.RowName.IsNone())
+	{
+		return false;
+	}
+
+	const FName DiscoveryId = Requirement.Discovery.RowName;
+
+	// An unspecified information ID requires only general awareness
+	if (Requirement.InformationId.IsNone())
+	{
+		return HasDiscovery(DiscoveryId);
+	}
+
+	return HasInformation(
+		DiscoveryId,
+		Requirement.InformationId
+	);
+}
+
+bool UDiscoverySubsystem::IsRequirementGroupSatisfied(
+	const FDiscoveryRequirementGroup& Group) const
+{
+	switch (Group.Mode)
+	{
+	case EDiscoveryRequirementMode::All:
+
+		// Reject the group as soon as a requirement fails
+		for (const FDiscoveryRequirement& Requirement : Group.Requirements)
+		{
+			if (!IsRequirementSatisfied(Requirement))
+			{
+				return false;
+			}
+		}
+
+		// Allow empty groups to represent unrestricted gameplay
+		return true;
+
+	case EDiscoveryRequirementMode::Any:
+
+		// Accept the group as soon as a requirement succeeds
+		for (const FDiscoveryRequirement& Requirement : Group.Requirements)
+		{
+			if (IsRequirementSatisfied(Requirement))
+			{
+				return true;
+			}
+		}
+
+		// No satisfied alternatives exist, including empty groups
+		return false;
+
+	default:
+
+		// Reject unsupported evaluation modes
+		return false;
+	}
 }
 
 bool UDiscoverySubsystem::HasAcquiredFromSource(
@@ -334,8 +398,7 @@ bool UDiscoverySubsystem::GetDiscoveryState(
 	FName DiscoveryId,
 	FDiscoveryState& OutState) const
 {
-	const FDiscoveryState* State =
-		AcquiredDiscoveries.Find(DiscoveryId);
+	const FDiscoveryState* State = AcquiredDiscoveries.Find(DiscoveryId);
 
 	if (!State)
 	{
@@ -354,7 +417,6 @@ TArray<FDiscoveryState> UDiscoverySubsystem::GetAcquiredDiscoveries() const
 	AcquiredDiscoveries.GenerateValueArray(States);
 
 	// Return states in a deterministic order
-
 	States.Sort(
 		[](const FDiscoveryState& A, const FDiscoveryState& B)
 		{
@@ -375,8 +437,7 @@ void UDiscoverySubsystem::LogAcquisition(
 	FName SourceId,
 	EDiscoveryOutcome Outcome) const
 {
-	static constexpr TCHAR Format[] =
-		TEXT("Discovery Acquisition=%s | SourceType=%s | SourceId=%s | Outcome=%s");
+	static constexpr TCHAR Format[] = TEXT("Discovery Acquisition=%s | SourceType=%s | SourceId=%s | Outcome=%s");
 
 	const FString DiscoveryName = DiscoveryId.ToString();
 	const FString SourceTypeName = UEnum::GetValueAsString(SourceType);
@@ -394,55 +455,26 @@ void UDiscoverySubsystem::LogAcquisition(
 
 void UDiscoverySubsystem::LogDiscoveryState(const FDiscoveryState& State) const
 {
-	UE_LOG(
-		LogDiscovery,
-		Log,
-		TEXT("Discovery: %s"),
-		*State.DiscoveryId.ToString()
-	);
-
-	UE_LOG(
-		LogDiscovery,
-		Log,
-		TEXT("Acquired Information (%d)"),
-		State.AcquiredInformationIds.Num()
-	);
+	UE_LOG(LogDiscovery, Log, TEXT("Discovery: %s"), *State.DiscoveryId.ToString());
+	UE_LOG(LogDiscovery, Log, TEXT("Acquired Information (%d)"), State.AcquiredInformationIds.Num());
 
 	for (const FName InformationId : State.AcquiredInformationIds)
 	{
-		UE_LOG(
-			LogDiscovery,
-			Log,
-			TEXT("    %s"),
-			*InformationId.ToString()
-		);
+		UE_LOG(LogDiscovery, Log, TEXT("    %s"), *InformationId.ToString());
 	}
 
-	UE_LOG(
-		LogDiscovery,
-		Log,
-		TEXT("Acquisition Sources (%d)"),
-		State.Acquisitions.Num()
-	);
+	UE_LOG(LogDiscovery, Log, TEXT("Acquisition Sources (%d)"), State.Acquisitions.Num());
 
 	for (const FDiscoveryAcquisition& RecordedAcquisition : State.Acquisitions)
 	{
-		UE_LOG(
-			LogDiscovery,
-			Log,
-			TEXT("    %s | %s"),
-			*UEnum::GetValueAsString(RecordedAcquisition.SourceType),
-			*RecordedAcquisition.SourceId.ToString()
+		UE_LOG(LogDiscovery, Log, TEXT("    %s | %s"),
+			   *UEnum::GetValueAsString(RecordedAcquisition.SourceType),
+			   *RecordedAcquisition.SourceId.ToString()
 		);
 
 		for (const FName InformationId : RecordedAcquisition.InformationIds)
 		{
-			UE_LOG(
-				LogDiscovery,
-				Log,
-				TEXT("        %s"),
-				*InformationId.ToString()
-			);
+			UE_LOG(LogDiscovery, Log, TEXT("        %s"), *InformationId.ToString());
 		}
 	}
 }

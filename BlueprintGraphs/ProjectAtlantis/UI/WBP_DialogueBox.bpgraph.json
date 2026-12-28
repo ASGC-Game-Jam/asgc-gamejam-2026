@@ -44,7 +44,7 @@
 				{
 					"guid": "a1cf341340792167e3cbe98dd793c301",
 					"class": "K2Node_CallFunction",
-					"title": "Set Text",
+					"title": "SetText",
 					"x": -128,
 					"y": -48,
 					"comment": null,
@@ -128,8 +128,8 @@
 					"guid": "0157ae3c4c0a23e23c4bf2afc448c45e",
 					"class": "K2Node_CallFunction",
 					"title": "To String (Text)",
-					"x": 480,
-					"y": 715,
+					"x": 736,
+					"y": 704,
 					"comment": null,
 					"pins": [
 						{
@@ -203,9 +203,9 @@
 				{
 					"guid": "02965a0945c78096200372b468121ea4",
 					"class": "K2Node_Event",
-					"title": "Event Pre Construct",
+					"title": "Event PreConstruct",
 					"x": 0,
-					"y": 0,
+					"y": -368,
 					"comment": "This node is disabled and will not be called.\r\nDrag off pins to build functionality.",
 					"pins": [
 						{
@@ -298,8 +298,8 @@
 					"guid": "0b1628214664779c384ec38c0145480d",
 					"class": "K2Node_VariableGet",
 					"title": "Get Dialogue Sentence",
-					"x": 288,
-					"y": 714,
+					"x": 544,
+					"y": 703,
 					"comment": null,
 					"pins": [
 						{
@@ -327,7 +327,7 @@
 					"class": "K2Node_AssignDelegate",
 					"title": "Assign On Story Begin",
 					"x": 1408,
-					"y": -128,
+					"y": 320,
 					"comment": null,
 					"pins": [
 						{
@@ -373,9 +373,9 @@
 				{
 					"guid": "101c35b747baa0bc6482d69dfa131770",
 					"class": "K2Node_CallFunction",
-					"title": "Get All Widgets Of Class",
+					"title": "GetAllWidgetsOfClass",
 					"x": 288,
-					"y": -128,
+					"y": 320,
 					"comment": null,
 					"pins": [
 						{
@@ -443,6 +443,52 @@
 					]
 				},
 				{
+					"guid": "10408d86465df783593827b1f8aac501",
+					"class": "K2Node_CallFunction",
+					"title": "SetVisibility",
+					"x": 224,
+					"y": 624,
+					"comment": null,
+					"pins": [
+						{
+							"id": "10408d86465df783593827b1f8aac501:i:execute",
+							"name": "execute",
+							"direction": "input",
+							"type": "exec",
+							"defaultValue": null,
+							"links": [
+								"8eeb4af0427e0e4169bc778c5e06508c:o:then"
+							]
+						},
+						{
+							"id": "10408d86465df783593827b1f8aac501:o:then",
+							"name": "then",
+							"direction": "output",
+							"type": "exec",
+							"defaultValue": null,
+							"links": [
+								"f4122f894e0d8ce54fb67b820e30d14b:i:execute"
+							]
+						},
+						{
+							"id": "10408d86465df783593827b1f8aac501:i:self",
+							"name": "self",
+							"direction": "input",
+							"type": "object:/Script/UMG.Widget",
+							"defaultValue": null,
+							"links": []
+						},
+						{
+							"id": "10408d86465df783593827b1f8aac501:i:InVisibility",
+							"name": "InVisibility",
+							"direction": "input",
+							"type": "byte:/Script/UMG.ESlateVisibility",
+							"defaultValue": "Visible",
+							"links": []
+						}
+					]
+				},
+				{
 					"guid": "11fd372348b19f7611d4e2aee607794d",
 					"class": "K2Node_VariableSet",
 					"title": "Set Type Writer Finished",
@@ -500,8 +546,8 @@
 					"guid": "19461ba248dc8aea8c530cb503d1c1d5",
 					"class": "K2Node_Knot",
 					"title": "Reroute Node",
-					"x": 192,
-					"y": 784,
+					"x": 224,
+					"y": 800,
 					"comment": null,
 					"pins": [
 						{
@@ -578,8 +624,8 @@
 					"guid": "1f28aa6342f0bf40a06a4ea45fc21432",
 					"class": "K2Node_CallFunction",
 					"title": "SkipToNextLine",
-					"x": 2576,
-					"y": 1282,
+					"x": 1840,
+					"y": 1104,
 					"comment": null,
 					"pins": [
 						{
@@ -624,8 +670,8 @@
 					"guid": "259b77ad42dccde6ca599db42def059f",
 					"class": "K2Node_CallFunction",
 					"title": "HasChoices",
-					"x": 1792,
-					"y": 1403,
+					"x": 928,
+					"y": 1168,
 					"comment": null,
 					"pins": [
 						{
@@ -655,7 +701,7 @@
 					"class": "K2Node_VariableSet",
 					"title": "Set DisplayWidget",
 					"x": 896,
-					"y": -112,
+					"y": 336,
 					"comment": null,
 					"pins": [
 						{
@@ -710,8 +756,8 @@
 					"guid": "311d8678421ade98192182a14380d112",
 					"class": "K2Node_VariableGet",
 					"title": "Get DisplayWidget",
-					"x": 2416,
-					"y": 1250,
+					"x": 1648,
+					"y": 1184,
 					"comment": null,
 					"pins": [
 						{
@@ -738,8 +784,8 @@
 					"guid": "34b2a45a4a9643234d67149eab1b9eb5",
 					"class": "K2Node_CommutativeAssociativeBinaryOperator",
 					"title": "Max (Float)",
-					"x": 1920,
-					"y": 1136,
+					"x": 1888,
+					"y": 1296,
 					"comment": "Sets a min line length for lines with no tag",
 					"pins": [
 						{
@@ -784,8 +830,8 @@
 					"guid": "3f6a779c40ed1123247326b20d4e65e5",
 					"class": "K2Node_VariableSet",
 					"title": "Set Story",
-					"x": 1568,
-					"y": 39,
+					"x": 1504,
+					"y": 480,
 					"comment": null,
 					"pins": [
 						{
@@ -867,7 +913,7 @@
 					"class": "K2Node_GetArrayItem",
 					"title": "Get (a copy)",
 					"x": 656,
-					"y": -74,
+					"y": 374,
 					"comment": null,
 					"pins": [
 						{
@@ -904,8 +950,8 @@
 					"guid": "5eb1a2bb4edb6945d18308995927c161",
 					"class": "K2Node_CallFunction",
 					"title": "NOT Boolean",
-					"x": 2032,
-					"y": 1442,
+					"x": 1216,
+					"y": 1200,
 					"comment": null,
 					"pins": [
 						{
@@ -970,8 +1016,8 @@
 					"guid": "70b376c44cc375a7dca2dc9974ed1f56",
 					"class": "K2Node_CallFunction",
 					"title": "GetTagWithPrefixAndStrip",
-					"x": 1456,
-					"y": 1111,
+					"x": 1408,
+					"y": 1280,
 					"comment": null,
 					"pins": [
 						{
@@ -1015,9 +1061,9 @@
 				{
 					"guid": "7320dc8a40a4cdee34fcf1ba2c50fa77",
 					"class": "K2Node_Event",
-					"title": "Event On Initialized",
+					"title": "Event OnInitialized",
 					"x": 0,
-					"y": -128,
+					"y": 320,
 					"comment": null,
 					"pins": [
 						{
@@ -1044,8 +1090,8 @@
 					"guid": "7873f1304f4d355db06a70938d18bcce",
 					"class": "K2Node_CustomEvent",
 					"title": "Line Completed",
-					"x": 1936,
-					"y": 1282,
+					"x": 1216,
+					"y": 1104,
 					"comment": null,
 					"pins": [
 						{
@@ -1055,7 +1101,7 @@
 							"type": "delegate",
 							"defaultValue": null,
 							"links": [
-								"9f04e5244c025196e0b4aa9ea9107135:i:Delegate"
+								"c8ff754b41f8c574706123a473c21172:i:InputPin"
 							]
 						},
 						{
@@ -1075,7 +1121,7 @@
 					"class": "K2Node_Event",
 					"title": "Event Tick",
 					"x": 0,
-					"y": 416,
+					"y": 48,
 					"comment": "This node is disabled and will not be called.\r\nDrag off pins to build functionality.",
 					"pins": [
 						{
@@ -1116,8 +1162,8 @@
 					"guid": "7ee31ee6457b33061aaee4ab871bc65d",
 					"class": "K2Node_CustomEvent",
 					"title": "EventOnStoryBegin_Event",
-					"x": 1152,
-					"y": 7,
+					"x": 1136,
+					"y": 448,
 					"comment": null,
 					"pins": [
 						{
@@ -1157,7 +1203,7 @@
 					"class": "K2Node_GetEngineSubsystem",
 					"title": "Get Inkpot",
 					"x": 1136,
-					"y": -73,
+					"y": 375,
 					"comment": null,
 					"pins": [
 						{
@@ -1177,7 +1223,7 @@
 					"class": "K2Node_CustomEvent",
 					"title": "StartDialogue",
 					"x": 0,
-					"y": 608,
+					"y": 624,
 					"comment": null,
 					"pins": [
 						{
@@ -1195,7 +1241,7 @@
 							"type": "exec",
 							"defaultValue": null,
 							"links": [
-								"f4122f894e0d8ce54fb67b820e30d14b:i:execute"
+								"10408d86465df783593827b1f8aac501:i:execute"
 							]
 						},
 						{
@@ -1222,8 +1268,8 @@
 					"guid": "9268618a47a76386b9873a8d5cc71155",
 					"class": "K2Node_VariableGet",
 					"title": "Get DialogueRichTextBlock",
-					"x": 400,
-					"y": 816,
+					"x": 672,
+					"y": 752,
 					"comment": null,
 					"pins": [
 						{
@@ -1289,7 +1335,7 @@
 							"type": "delegate",
 							"defaultValue": null,
 							"links": [
-								"7873f1304f4d355db06a70938d18bcce:o:OutputDelegate"
+								"fd8c0bd3403e07eb2652fa962fc331c8:o:OutputPin"
 							]
 						},
 						{
@@ -1404,8 +1450,8 @@
 					"guid": "a639420046b0bb435c4b0aa6d26573ac",
 					"class": "K2Node_VariableGet",
 					"title": "Get Story",
-					"x": 1568,
-					"y": 1442,
+					"x": 736,
+					"y": 1200,
 					"comment": null,
 					"pins": [
 						{
@@ -1432,8 +1478,8 @@
 					"guid": "b1a4f97940872e8b3cd75db73bb36604",
 					"class": "K2Node_VariableGet",
 					"title": "Get Story",
-					"x": 1280,
-					"y": 1134,
+					"x": 1248,
+					"y": 1296,
 					"comment": null,
 					"pins": [
 						{
@@ -1460,8 +1506,8 @@
 					"guid": "b3eb8a1d4b2c7b014e1f1ab9e4447ccb",
 					"class": "K2Node_CallFunction",
 					"title": "String To Float",
-					"x": 1776,
-					"y": 1134,
+					"x": 1744,
+					"y": 1296,
 					"comment": null,
 					"pins": [
 						{
@@ -1498,8 +1544,8 @@
 					"guid": "b70f48a64d727a6699a4d5b1a6088b75",
 					"class": "K2Node_VariableGet",
 					"title": "Get SkipOnLineComplete",
-					"x": 1648,
-					"y": 930,
+					"x": 1616,
+					"y": 1024,
 					"comment": null,
 					"pins": [
 						{
@@ -1526,8 +1572,8 @@
 					"guid": "b81dfc1b4ce29c6df1cf59b82d505011",
 					"class": "K2Node_IfThenElse",
 					"title": "Branch",
-					"x": 2208,
-					"y": 1298,
+					"x": 1408,
+					"y": 1120,
 					"comment": null,
 					"pins": [
 						{
@@ -1571,6 +1617,36 @@
 					]
 				},
 				{
+					"guid": "c8ff754b41f8c574706123a473c21172",
+					"class": "K2Node_Knot",
+					"title": "Reroute Node",
+					"x": 1408,
+					"y": 1072,
+					"comment": null,
+					"pins": [
+						{
+							"id": "c8ff754b41f8c574706123a473c21172:i:InputPin",
+							"name": "InputPin",
+							"direction": "input",
+							"type": "delegate",
+							"defaultValue": null,
+							"links": [
+								"7873f1304f4d355db06a70938d18bcce:o:OutputDelegate"
+							]
+						},
+						{
+							"id": "c8ff754b41f8c574706123a473c21172:o:OutputPin",
+							"name": "OutputPin",
+							"direction": "output",
+							"type": "delegate",
+							"defaultValue": null,
+							"links": [
+								"fd8c0bd3403e07eb2652fa962fc331c8:i:InputPin"
+							]
+						}
+					]
+				},
+				{
 					"guid": "df07f8d441ce4a48f737c4975b4e7c23",
 					"class": "K2Node_Event",
 					"title": "Event OnDialogueLineCompleted",
@@ -1603,7 +1679,7 @@
 					"class": "K2Node_Event",
 					"title": "Event Construct",
 					"x": 0,
-					"y": 208,
+					"y": -160,
 					"comment": "This node is disabled and will not be called.\r\nDrag off pins to build functionality.",
 					"pins": [
 						{
@@ -1628,8 +1704,8 @@
 					"guid": "f4122f894e0d8ce54fb67b820e30d14b",
 					"class": "K2Node_CallFunction",
 					"title": "HandleDialogueTypeWriterEffect",
-					"x": 624,
-					"y": 609,
+					"x": 912,
+					"y": 624,
 					"comment": null,
 					"pins": [
 						{
@@ -1639,7 +1715,7 @@
 							"type": "exec",
 							"defaultValue": null,
 							"links": [
-								"8eeb4af0427e0e4169bc778c5e06508c:o:then"
+								"10408d86465df783593827b1f8aac501:o:then"
 							]
 						},
 						{
@@ -1742,6 +1818,36 @@
 							"defaultValue": null,
 							"links": [
 								"b70f48a64d727a6699a4d5b1a6088b75:o:SkipOnLineComplete"
+							]
+						}
+					]
+				},
+				{
+					"guid": "fd8c0bd3403e07eb2652fa962fc331c8",
+					"class": "K2Node_Knot",
+					"title": "Reroute Node",
+					"x": 2048,
+					"y": 1072,
+					"comment": null,
+					"pins": [
+						{
+							"id": "fd8c0bd3403e07eb2652fa962fc331c8:i:InputPin",
+							"name": "InputPin",
+							"direction": "input",
+							"type": "delegate",
+							"defaultValue": null,
+							"links": [
+								"c8ff754b41f8c574706123a473c21172:o:OutputPin"
+							]
+						},
+						{
+							"id": "fd8c0bd3403e07eb2652fa962fc331c8:o:OutputPin",
+							"name": "OutputPin",
+							"direction": "output",
+							"type": "delegate",
+							"defaultValue": null,
+							"links": [
+								"9f04e5244c025196e0b4aa9ea9107135:i:Delegate"
 							]
 						}
 					]

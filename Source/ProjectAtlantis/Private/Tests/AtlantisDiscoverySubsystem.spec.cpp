@@ -86,6 +86,18 @@ struct FDiscoverySubsystemFixture
 		Table->AddRow(DiscoveryId, Definition);
 	}
 
+	FDiscoveryRequirement MakeRequirement(
+		FName DiscoveryId,
+		FName InformationId = NAME_None) const
+	{
+		FDiscoveryRequirement Requirement;
+		Requirement.Discovery.DataTable = Table.Get();
+		Requirement.Discovery.RowName = DiscoveryId;
+		Requirement.InformationId = InformationId;
+
+		return Requirement;
+	}
+
 	void AcquireEurekaInputs()
 	{
 		Subsystem->AcquireDiscovery(
@@ -1069,6 +1081,171 @@ void FAtlantisDiscoverySubsystemSpec::Define()
 					  Subsystem->HasDiscovery(TEXT("TestConnection")));
 		});
 	});
+
+	Describe(TEXT("Requirements"), [this]()
+	{
+		It(TEXT("should require an acquired Discovery"), [this]()
+		{
+			UDiscoverySubsystem* Subsystem = Fixture->Subsystem.Get();
+
+			const FDiscoveryRequirement Requirement =
+				Fixture->MakeRequirement(TEXT("TestDevice"));
+
+			TestFalse(
+				TEXT("Requirement initially unsatisfied"),
+				Subsystem->IsRequirementSatisfied(Requirement)
+			);
+
+			Fixture->AcquireEurekaInputs();
+
+			TestTrue(
+				TEXT("Requirement satisfied after acquisition"),
+				Subsystem->IsRequirementSatisfied(Requirement)
+			);
+		});
+
+		It(TEXT("should require specific acquired information"), [this]()
+		{
+			UDiscoverySubsystem* Subsystem = Fixture->Subsystem.Get();
+
+			Fixture->AcquireEurekaInputs();
+
+			TestTrue(
+				TEXT("Acquired information satisfies requirement"),
+				Subsystem->IsRequirementSatisfied(
+					Fixture->MakeRequirement(
+						TEXT("TestDevice"),
+						TEXT("Appearance")
+					)
+				)
+			);
+
+			TestFalse(
+				TEXT("Locked information does not satisfy requirement"),
+				Subsystem->IsRequirementSatisfied(
+					Fixture->MakeRequirement(
+						TEXT("TestDevice"),
+						TEXT("Function")
+					)
+				)
+			);
+		});
+
+		It(TEXT("should require every requirement in All mode"), [this]()
+		{
+			UDiscoverySubsystem* Subsystem = Fixture->Subsystem.Get();
+
+			Fixture->AcquireEurekaInputs();
+
+			FDiscoveryRequirementGroup Group;
+			Group.Mode = EDiscoveryRequirementMode::All;
+			Group.Requirements = {
+				Fixture->MakeRequirement(TEXT("TestDevice"), TEXT("Appearance")),
+				Fixture->MakeRequirement(TEXT("TestLocation"))
+			};
+
+			TestTrue(
+				TEXT("All requirements satisfied"),
+				Subsystem->IsRequirementGroupSatisfied(Group)
+			);
+
+			Group.Requirements.Add(
+				Fixture->MakeRequirement(TEXT("TestDevice"), TEXT("Function"))
+			);
+
+			TestFalse(
+				TEXT("One unsatisfied requirement fails the group"),
+				Subsystem->IsRequirementGroupSatisfied(Group)
+			);
+		});
+
+		It(TEXT("should require at least one requirement in Any mode"), [this]()
+		{
+			UDiscoverySubsystem* Subsystem = Fixture->Subsystem.Get();
+
+			FDiscoveryRequirementGroup Group;
+			Group.Mode = EDiscoveryRequirementMode::Any;
+			Group.Requirements = {
+				Fixture->MakeRequirement(TEXT("TestDevice"), TEXT("Appearance")),
+				Fixture->MakeRequirement(TEXT("TestDevice"), TEXT("Function"))
+			};
+
+			TestFalse(
+				TEXT("No requirements satisfied"),
+				Subsystem->IsRequirementGroupSatisfied(Group)
+			);
+
+			Fixture->AcquireEurekaInputs();
+
+			TestTrue(
+				TEXT("One satisfied requirement passes the group"),
+				Subsystem->IsRequirementGroupSatisfied(Group)
+			);
+		});
+
+		It(TEXT("should evaluate empty requirement groups"), [this]()
+		{
+			UDiscoverySubsystem* Subsystem = Fixture->Subsystem.Get();
+
+			FDiscoveryRequirementGroup Group;
+
+			Group.Mode = EDiscoveryRequirementMode::All;
+
+			TestTrue(
+				TEXT("Empty All group is satisfied"),
+				Subsystem->IsRequirementGroupSatisfied(Group)
+			);
+
+			Group.Mode = EDiscoveryRequirementMode::Any;
+
+			TestFalse(
+				TEXT("Empty Any group is unsatisfied"),
+				Subsystem->IsRequirementGroupSatisfied(Group)
+			);
+		});
+
+		It(TEXT("should reject invalid requirements"), [this]()
+		{
+			UDiscoverySubsystem* Subsystem = Fixture->Subsystem.Get();
+
+			Fixture->AcquireEurekaInputs();
+
+			TestFalse(
+				TEXT("Unknown Discovery rejected"),
+				Subsystem->IsRequirementSatisfied(
+					Fixture->MakeRequirement(TEXT("UnknownDiscovery"))
+				)
+			);
+
+			TestFalse(
+				TEXT("Unknown information rejected"),
+				Subsystem->IsRequirementSatisfied(
+					Fixture->MakeRequirement(
+						TEXT("TestDevice"),
+						TEXT("UnknownInformation")
+					)
+				)
+			);
+
+			FDiscoveryRequirement Requirement =
+				Fixture->MakeRequirement(TEXT("TestDevice"));
+
+			Requirement.Discovery.DataTable = nullptr;
+
+			TestFalse(
+				TEXT("Missing data table rejected"),
+				Subsystem->IsRequirementSatisfied(Requirement)
+			);
+
+			Requirement = Fixture->MakeRequirement(NAME_None);
+
+			TestFalse(
+				TEXT("Missing Discovery ID rejected"),
+				Subsystem->IsRequirementSatisfied(Requirement)
+			);
+		});
+	});
+
 }
 
 #endif
