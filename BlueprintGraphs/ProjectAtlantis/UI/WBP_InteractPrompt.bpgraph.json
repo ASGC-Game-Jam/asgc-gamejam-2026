@@ -12,6 +12,109 @@
 			"type": "Function",
 			"nodes": [
 				{
+					"guid": "1411065249c6ac6af213518616499c3a",
+					"class": "K2Node_CallFunction",
+					"title": "Lerp",
+					"x": 650,
+					"y": 300,
+					"comment": null,
+					"pins": [
+						{
+							"id": "1411065249c6ac6af213518616499c3a:i:self",
+							"name": "self",
+							"direction": "input",
+							"type": "object:/Script/Engine.KismetMathLibrary",
+							"defaultValue": "/Script/Engine.Default__KismetMathLibrary",
+							"links": []
+						},
+						{
+							"id": "1411065249c6ac6af213518616499c3a:i:A",
+							"name": "A",
+							"direction": "input",
+							"type": "real:double",
+							"defaultValue": null,
+							"links": [
+								"cf7615ff4816434ee3295490d12787d7:o:NearbyKeyScale"
+							]
+						},
+						{
+							"id": "1411065249c6ac6af213518616499c3a:i:B",
+							"name": "B",
+							"direction": "input",
+							"type": "real:double",
+							"defaultValue": "1.0",
+							"links": []
+						},
+						{
+							"id": "1411065249c6ac6af213518616499c3a:i:Alpha",
+							"name": "Alpha",
+							"direction": "input",
+							"type": "real:double",
+							"defaultValue": null,
+							"links": [
+								"6d9d517e4e791f14efff00bdb1b0ba38:o:ReturnValue"
+							]
+						},
+						{
+							"id": "1411065249c6ac6af213518616499c3a:o:ReturnValue",
+							"name": "ReturnValue",
+							"direction": "output",
+							"type": "real:double",
+							"defaultValue": null,
+							"links": [
+								"6a12be5c4dbff36f2418bbb1a891ed42:i:InDouble"
+							]
+						}
+					]
+				},
+				{
+					"guid": "15112f7144555b235d2351bbb7ea2cae",
+					"class": "K2Node_CallFunction",
+					"title": "Power",
+					"x": 1100,
+					"y": 300,
+					"comment": null,
+					"pins": [
+						{
+							"id": "15112f7144555b235d2351bbb7ea2cae:i:self",
+							"name": "self",
+							"direction": "input",
+							"type": "object:/Script/Engine.KismetMathLibrary",
+							"defaultValue": "/Script/Engine.Default__KismetMathLibrary",
+							"links": []
+						},
+						{
+							"id": "15112f7144555b235d2351bbb7ea2cae:i:Base",
+							"name": "Base",
+							"direction": "input",
+							"type": "real:double",
+							"defaultValue": null,
+							"links": [
+								"6d9d517e4e791f14efff00bdb1b0ba38:o:ReturnValue"
+							]
+						},
+						{
+							"id": "15112f7144555b235d2351bbb7ea2cae:i:Exp",
+							"name": "Exp",
+							"direction": "input",
+							"type": "real:double",
+							"defaultValue": "3.0",
+							"links": []
+						},
+						{
+							"id": "15112f7144555b235d2351bbb7ea2cae:o:ReturnValue",
+							"name": "ReturnValue",
+							"direction": "output",
+							"type": "real:double",
+							"defaultValue": null,
+							"links": [
+								"1cd0af9a494bbd9dde735981c9d06457:i:InOpacity",
+								"8cf1966443970b71cf26f79246624a91:i:InOpacity"
+							]
+						}
+					]
+				},
+				{
 					"guid": "1c14bddb4d0914dcbc51b9b57942e380",
 					"class": "K2Node_VariableGet",
 					"title": "Get Diamond",
@@ -36,6 +139,54 @@
 							"type": "object:/Game/ProjectAtlantis/UI/WBP_InteractPrompt.WBP_InteractPrompt_C",
 							"defaultValue": null,
 							"links": []
+						}
+					]
+				},
+				{
+					"guid": "1cd0af9a494bbd9dde735981c9d06457",
+					"class": "K2Node_CallFunction",
+					"title": "SetRenderOpacity",
+					"x": 1800,
+					"y": 0,
+					"comment": null,
+					"pins": [
+						{
+							"id": "1cd0af9a494bbd9dde735981c9d06457:i:execute",
+							"name": "execute",
+							"direction": "input",
+							"type": "exec",
+							"defaultValue": null,
+							"links": [
+								"8cf1966443970b71cf26f79246624a91:o:then"
+							]
+						},
+						{
+							"id": "1cd0af9a494bbd9dde735981c9d06457:o:then",
+							"name": "then",
+							"direction": "output",
+							"type": "exec",
+							"defaultValue": null,
+							"links": []
+						},
+						{
+							"id": "1cd0af9a494bbd9dde735981c9d06457:i:self",
+							"name": "self",
+							"direction": "input",
+							"type": "object:/Script/UMG.Widget",
+							"defaultValue": null,
+							"links": [
+								"8f9832a84f0991520c531883ec9430ee:o:PromptLabel"
+							]
+						},
+						{
+							"id": "1cd0af9a494bbd9dde735981c9d06457:i:InOpacity",
+							"name": "InOpacity",
+							"direction": "input",
+							"type": "real:float",
+							"defaultValue": null,
+							"links": [
+								"15112f7144555b235d2351bbb7ea2cae:o:ReturnValue"
+							]
 						}
 					]
 				},
@@ -90,6 +241,44 @@
 					]
 				},
 				{
+					"guid": "6a12be5c4dbff36f2418bbb1a891ed42",
+					"class": "K2Node_CallFunction",
+					"title": "To Vector2D",
+					"x": 850,
+					"y": 300,
+					"comment": null,
+					"pins": [
+						{
+							"id": "6a12be5c4dbff36f2418bbb1a891ed42:i:self",
+							"name": "self",
+							"direction": "input",
+							"type": "object:/Script/Engine.KismetMathLibrary",
+							"defaultValue": "/Script/Engine.Default__KismetMathLibrary",
+							"links": []
+						},
+						{
+							"id": "6a12be5c4dbff36f2418bbb1a891ed42:i:InDouble",
+							"name": "InDouble",
+							"direction": "input",
+							"type": "real:double",
+							"defaultValue": null,
+							"links": [
+								"1411065249c6ac6af213518616499c3a:o:ReturnValue"
+							]
+						},
+						{
+							"id": "6a12be5c4dbff36f2418bbb1a891ed42:o:ReturnValue",
+							"name": "ReturnValue",
+							"direction": "output",
+							"type": "struct:/Script/CoreUObject.Vector2D",
+							"defaultValue": null,
+							"links": [
+								"8d39c7954b7b9b395ca4a19667f30510:i:Scale"
+							]
+						}
+					]
+				},
+				{
 					"guid": "6d9d517e4e791f14efff00bdb1b0ba38",
 					"class": "K2Node_CallFunction",
 					"title": "Clamp (Float)",
@@ -138,6 +327,8 @@
 							"type": "real:double",
 							"defaultValue": null,
 							"links": [
+								"1411065249c6ac6af213518616499c3a:i:Alpha",
+								"15112f7144555b235d2351bbb7ea2cae:i:Base",
 								"a9a9789d40ca96eacc2607a72e0db1ff:i:Value"
 							]
 						}
@@ -174,6 +365,134 @@
 					]
 				},
 				{
+					"guid": "8cf1966443970b71cf26f79246624a91",
+					"class": "K2Node_CallFunction",
+					"title": "SetRenderOpacity",
+					"x": 1450,
+					"y": 0,
+					"comment": null,
+					"pins": [
+						{
+							"id": "8cf1966443970b71cf26f79246624a91:i:execute",
+							"name": "execute",
+							"direction": "input",
+							"type": "exec",
+							"defaultValue": null,
+							"links": [
+								"8d39c7954b7b9b395ca4a19667f30510:o:then"
+							]
+						},
+						{
+							"id": "8cf1966443970b71cf26f79246624a91:o:then",
+							"name": "then",
+							"direction": "output",
+							"type": "exec",
+							"defaultValue": null,
+							"links": [
+								"1cd0af9a494bbd9dde735981c9d06457:i:execute"
+							]
+						},
+						{
+							"id": "8cf1966443970b71cf26f79246624a91:i:self",
+							"name": "self",
+							"direction": "input",
+							"type": "object:/Script/UMG.Widget",
+							"defaultValue": null,
+							"links": [
+								"c750295e49b706a3c6df80b40fa45d0a:o:KeyLabel"
+							]
+						},
+						{
+							"id": "8cf1966443970b71cf26f79246624a91:i:InOpacity",
+							"name": "InOpacity",
+							"direction": "input",
+							"type": "real:float",
+							"defaultValue": null,
+							"links": [
+								"15112f7144555b235d2351bbb7ea2cae:o:ReturnValue"
+							]
+						}
+					]
+				},
+				{
+					"guid": "8d39c7954b7b9b395ca4a19667f30510",
+					"class": "K2Node_CallFunction",
+					"title": "SetRenderScale",
+					"x": 1100,
+					"y": 0,
+					"comment": null,
+					"pins": [
+						{
+							"id": "8d39c7954b7b9b395ca4a19667f30510:i:execute",
+							"name": "execute",
+							"direction": "input",
+							"type": "exec",
+							"defaultValue": null,
+							"links": [
+								"a9a9789d40ca96eacc2607a72e0db1ff:o:then"
+							]
+						},
+						{
+							"id": "8d39c7954b7b9b395ca4a19667f30510:o:then",
+							"name": "then",
+							"direction": "output",
+							"type": "exec",
+							"defaultValue": null,
+							"links": [
+								"8cf1966443970b71cf26f79246624a91:i:execute"
+							]
+						},
+						{
+							"id": "8d39c7954b7b9b395ca4a19667f30510:i:self",
+							"name": "self",
+							"direction": "input",
+							"type": "object:/Script/UMG.Widget",
+							"defaultValue": null,
+							"links": [
+								"e08e9856459946b5d2f0ed8d5c35e501:o:KeyLabel"
+							]
+						},
+						{
+							"id": "8d39c7954b7b9b395ca4a19667f30510:i:Scale",
+							"name": "Scale",
+							"direction": "input",
+							"type": "struct:/Script/CoreUObject.Vector2D",
+							"defaultValue": null,
+							"links": [
+								"6a12be5c4dbff36f2418bbb1a891ed42:o:ReturnValue"
+							]
+						}
+					]
+				},
+				{
+					"guid": "8f9832a84f0991520c531883ec9430ee",
+					"class": "K2Node_VariableGet",
+					"title": "Get PromptLabel",
+					"x": 1630,
+					"y": 130,
+					"comment": null,
+					"pins": [
+						{
+							"id": "8f9832a84f0991520c531883ec9430ee:o:PromptLabel",
+							"name": "PromptLabel",
+							"direction": "output",
+							"type": "object:/Script/UMG.TextBlock",
+							"defaultValue": null,
+							"links": [
+								"1cd0af9a494bbd9dde735981c9d06457:i:self"
+							]
+						},
+						{
+							"id": "8f9832a84f0991520c531883ec9430ee:i:self",
+							"name": "self",
+							"direction": "input",
+							"type": "object:/Game/ProjectAtlantis/UI/WBP_InteractPrompt.WBP_InteractPrompt_C",
+							"defaultValue": null,
+							"links": []
+						}
+					]
+				},
+				{
 					"guid": "a9a9789d40ca96eacc2607a72e0db1ff",
 					"class": "K2Node_CallFunction",
 					"title": "SetScalarParameterValue",
@@ -197,7 +516,9 @@
 							"direction": "output",
 							"type": "exec",
 							"defaultValue": null,
-							"links": []
+							"links": [
+								"8d39c7954b7b9b395ca4a19667f30510:i:execute"
+							]
 						},
 						{
 							"id": "a9a9789d40ca96eacc2607a72e0db1ff:i:self",
@@ -228,6 +549,203 @@
 							]
 						}
 					]
+				},
+				{
+					"guid": "c750295e49b706a3c6df80b40fa45d0a",
+					"class": "K2Node_VariableGet",
+					"title": "Get KeyLabel",
+					"x": 1280,
+					"y": 130,
+					"comment": null,
+					"pins": [
+						{
+							"id": "c750295e49b706a3c6df80b40fa45d0a:o:KeyLabel",
+							"name": "KeyLabel",
+							"direction": "output",
+							"type": "object:/Script/UMG.TextBlock",
+							"defaultValue": null,
+							"links": [
+								"8cf1966443970b71cf26f79246624a91:i:self"
+							]
+						},
+						{
+							"id": "c750295e49b706a3c6df80b40fa45d0a:i:self",
+							"name": "self",
+							"direction": "input",
+							"type": "object:/Game/ProjectAtlantis/UI/WBP_InteractPrompt.WBP_InteractPrompt_C",
+							"defaultValue": null,
+							"links": []
+						}
+					]
+				},
+				{
+					"guid": "cf7615ff4816434ee3295490d12787d7",
+					"class": "K2Node_VariableGet",
+					"title": "Get NearbyKeyScale",
+					"x": 420,
+					"y": 300,
+					"comment": null,
+					"pins": [
+						{
+							"id": "cf7615ff4816434ee3295490d12787d7:o:NearbyKeyScale",
+							"name": "NearbyKeyScale",
+							"direction": "output",
+							"type": "real:double",
+							"defaultValue": null,
+							"links": [
+								"1411065249c6ac6af213518616499c3a:i:A"
+							]
+						},
+						{
+							"id": "cf7615ff4816434ee3295490d12787d7:i:self",
+							"name": "self",
+							"direction": "input",
+							"type": "object:/Game/ProjectAtlantis/UI/WBP_InteractPrompt.WBP_InteractPrompt_C",
+							"defaultValue": null,
+							"links": []
+						}
+					]
+				},
+				{
+					"guid": "e08e9856459946b5d2f0ed8d5c35e501",
+					"class": "K2Node_VariableGet",
+					"title": "Get KeyLabel",
+					"x": 900,
+					"y": 130,
+					"comment": null,
+					"pins": [
+						{
+							"id": "e08e9856459946b5d2f0ed8d5c35e501:o:KeyLabel",
+							"name": "KeyLabel",
+							"direction": "output",
+							"type": "object:/Script/UMG.TextBlock",
+							"defaultValue": null,
+							"links": [
+								"8d39c7954b7b9b395ca4a19667f30510:i:self"
+							]
+						},
+						{
+							"id": "e08e9856459946b5d2f0ed8d5c35e501:i:self",
+							"name": "self",
+							"direction": "input",
+							"type": "object:/Game/ProjectAtlantis/UI/WBP_InteractPrompt.WBP_InteractPrompt_C",
+							"defaultValue": null,
+							"links": []
+						}
+					]
+				}
+			],
+			"comments": []
+		},
+		{
+			"name": "SetPromptText",
+			"type": "Function",
+			"nodes": [
+				{
+					"guid": "b567576844d5728e877691bed5fd7e8c",
+					"class": "K2Node_FunctionEntry",
+					"title": "SetPromptText",
+					"x": 0,
+					"y": 0,
+					"comment": null,
+					"pins": [
+						{
+							"id": "b567576844d5728e877691bed5fd7e8c:o:then",
+							"name": "then",
+							"direction": "output",
+							"type": "exec",
+							"defaultValue": null,
+							"links": [
+								"fc1967d648d6ecfdf2cc33b668d76a8e:i:execute"
+							]
+						},
+						{
+							"id": "b567576844d5728e877691bed5fd7e8c:o:PromptText",
+							"name": "PromptText",
+							"direction": "output",
+							"type": "text",
+							"defaultValue": null,
+							"links": [
+								"fc1967d648d6ecfdf2cc33b668d76a8e:i:InText"
+							]
+						}
+					]
+				},
+				{
+					"guid": "eec494924829533b638a2680ddb2925c",
+					"class": "K2Node_VariableGet",
+					"title": "Get PromptLabel",
+					"x": 150,
+					"y": 130,
+					"comment": null,
+					"pins": [
+						{
+							"id": "eec494924829533b638a2680ddb2925c:o:PromptLabel",
+							"name": "PromptLabel",
+							"direction": "output",
+							"type": "object:/Script/UMG.TextBlock",
+							"defaultValue": null,
+							"links": [
+								"fc1967d648d6ecfdf2cc33b668d76a8e:i:self"
+							]
+						},
+						{
+							"id": "eec494924829533b638a2680ddb2925c:i:self",
+							"name": "self",
+							"direction": "input",
+							"type": "object:/Game/ProjectAtlantis/UI/WBP_InteractPrompt.WBP_InteractPrompt_C",
+							"defaultValue": null,
+							"links": []
+						}
+					]
+				},
+				{
+					"guid": "fc1967d648d6ecfdf2cc33b668d76a8e",
+					"class": "K2Node_CallFunction",
+					"title": "SetText (Text)",
+					"x": 350,
+					"y": 0,
+					"comment": null,
+					"pins": [
+						{
+							"id": "fc1967d648d6ecfdf2cc33b668d76a8e:i:execute",
+							"name": "execute",
+							"direction": "input",
+							"type": "exec",
+							"defaultValue": null,
+							"links": [
+								"b567576844d5728e877691bed5fd7e8c:o:then"
+							]
+						},
+						{
+							"id": "fc1967d648d6ecfdf2cc33b668d76a8e:o:then",
+							"name": "then",
+							"direction": "output",
+							"type": "exec",
+							"defaultValue": null,
+							"links": []
+						},
+						{
+							"id": "fc1967d648d6ecfdf2cc33b668d76a8e:i:self",
+							"name": "self",
+							"direction": "input",
+							"type": "object:/Script/UMG.TextBlock",
+							"defaultValue": null,
+							"links": [
+								"eec494924829533b638a2680ddb2925c:o:PromptLabel"
+							]
+						},
+						{
+							"id": "fc1967d648d6ecfdf2cc33b668d76a8e:i:InText",
+							"name": "InText",
+							"direction": "input",
+							"type": "text",
+							"defaultValue": null,
+							"links": [
+								"b567576844d5728e877691bed5fd7e8c:o:PromptText"
+							]
+						}
+					]
 				}
 			],
 			"comments": []
@@ -236,6 +754,34 @@
 			"name": "EventGraph",
 			"type": "Ubergraph",
 			"nodes": [
+				{
+					"guid": "0e02c7c64ce3614edc35faaa5a2cc8d2",
+					"class": "K2Node_VariableGet",
+					"title": "Get KeyLabel",
+					"x": 650,
+					"y": 458,
+					"comment": null,
+					"pins": [
+						{
+							"id": "0e02c7c64ce3614edc35faaa5a2cc8d2:o:KeyLabel",
+							"name": "KeyLabel",
+							"direction": "output",
+							"type": "object:/Script/UMG.TextBlock",
+							"defaultValue": null,
+							"links": [
+								"3ae6f1ad4dce1989a29224ba035bd5b9:i:self"
+							]
+						},
+						{
+							"id": "0e02c7c64ce3614edc35faaa5a2cc8d2:i:self",
+							"name": "self",
+							"direction": "input",
+							"type": "object:/Game/ProjectAtlantis/UI/WBP_InteractPrompt.WBP_InteractPrompt_C",
+							"defaultValue": null,
+							"links": []
+						}
+					]
+				},
 				{
 					"guid": "0e499fdd48ccb771e59aebacabda0b55",
 					"class": "K2Node_CallFunction",
@@ -251,7 +797,7 @@
 							"type": "exec",
 							"defaultValue": null,
 							"links": [
-								"1dd043904b672a1d1c64a1b9750b4ce8:o:then"
+								"7fa4fdc14f4cded5bdf92a827810bb25:o:then"
 							]
 						},
 						{
@@ -303,7 +849,246 @@
 							"type": "exec",
 							"defaultValue": null,
 							"links": [
+								"c93ca55d42d834869d81d68cd7a13fb6:i:execute"
+							]
+						}
+					]
+				},
+				{
+					"guid": "3ae6f1ad4dce1989a29224ba035bd5b9",
+					"class": "K2Node_CallFunction",
+					"title": "SetColorAndOpacity",
+					"x": 850,
+					"y": 208,
+					"comment": null,
+					"pins": [
+						{
+							"id": "3ae6f1ad4dce1989a29224ba035bd5b9:i:execute",
+							"name": "execute",
+							"direction": "input",
+							"type": "exec",
+							"defaultValue": null,
+							"links": [
+								"c93ca55d42d834869d81d68cd7a13fb6:o:then"
+							]
+						},
+						{
+							"id": "3ae6f1ad4dce1989a29224ba035bd5b9:o:then",
+							"name": "then",
+							"direction": "output",
+							"type": "exec",
+							"defaultValue": null,
+							"links": [
+								"7fa4fdc14f4cded5bdf92a827810bb25:i:execute"
+							]
+						},
+						{
+							"id": "3ae6f1ad4dce1989a29224ba035bd5b9:i:self",
+							"name": "self",
+							"direction": "input",
+							"type": "object:/Script/UMG.TextBlock",
+							"defaultValue": null,
+							"links": [
+								"0e02c7c64ce3614edc35faaa5a2cc8d2:o:KeyLabel"
+							]
+						},
+						{
+							"id": "3ae6f1ad4dce1989a29224ba035bd5b9:i:InColorAndOpacity",
+							"name": "InColorAndOpacity",
+							"direction": "input",
+							"type": "struct:/Script/SlateCore.SlateColor",
+							"defaultValue": null,
+							"links": [
+								"7dafdf544a990c56b53a638862247a77:o:SlateColor"
+							]
+						}
+					]
+				},
+				{
+					"guid": "7dafdf544a990c56b53a638862247a77",
+					"class": "K2Node_MakeStruct",
+					"title": "Make Slate Color",
+					"x": 550,
+					"y": 628,
+					"comment": null,
+					"pins": [
+						{
+							"id": "7dafdf544a990c56b53a638862247a77:o:SlateColor",
+							"name": "SlateColor",
+							"direction": "output",
+							"type": "struct:/Script/SlateCore.SlateColor",
+							"defaultValue": null,
+							"links": [
+								"3ae6f1ad4dce1989a29224ba035bd5b9:i:InColorAndOpacity",
+								"7fa4fdc14f4cded5bdf92a827810bb25:i:InColorAndOpacity"
+							]
+						},
+						{
+							"id": "7dafdf544a990c56b53a638862247a77:i:SpecifiedColor",
+							"name": "SpecifiedColor",
+							"direction": "input",
+							"type": "struct:/Script/CoreUObject.LinearColor",
+							"defaultValue": null,
+							"links": [
+								"c93ca55d42d834869d81d68cd7a13fb6:o:ReturnValue"
+							]
+						},
+						{
+							"id": "7dafdf544a990c56b53a638862247a77:i:ColorUseRule",
+							"name": "ColorUseRule",
+							"direction": "input",
+							"type": "byte:/Script/SlateCore.ESlateColorStylingMode",
+							"defaultValue": "UseColor_Specified",
+							"links": []
+						}
+					]
+				},
+				{
+					"guid": "7fa4fdc14f4cded5bdf92a827810bb25",
+					"class": "K2Node_CallFunction",
+					"title": "SetColorAndOpacity",
+					"x": 1350,
+					"y": 208,
+					"comment": null,
+					"pins": [
+						{
+							"id": "7fa4fdc14f4cded5bdf92a827810bb25:i:execute",
+							"name": "execute",
+							"direction": "input",
+							"type": "exec",
+							"defaultValue": null,
+							"links": [
+								"3ae6f1ad4dce1989a29224ba035bd5b9:o:then"
+							]
+						},
+						{
+							"id": "7fa4fdc14f4cded5bdf92a827810bb25:o:then",
+							"name": "then",
+							"direction": "output",
+							"type": "exec",
+							"defaultValue": null,
+							"links": [
 								"0e499fdd48ccb771e59aebacabda0b55:i:execute"
+							]
+						},
+						{
+							"id": "7fa4fdc14f4cded5bdf92a827810bb25:i:self",
+							"name": "self",
+							"direction": "input",
+							"type": "object:/Script/UMG.TextBlock",
+							"defaultValue": null,
+							"links": [
+								"bb89af3f4535aa2923cd32b0335b553d:o:PromptLabel"
+							]
+						},
+						{
+							"id": "7fa4fdc14f4cded5bdf92a827810bb25:i:InColorAndOpacity",
+							"name": "InColorAndOpacity",
+							"direction": "input",
+							"type": "struct:/Script/SlateCore.SlateColor",
+							"defaultValue": null,
+							"links": [
+								"7dafdf544a990c56b53a638862247a77:o:SlateColor"
+							]
+						}
+					]
+				},
+				{
+					"guid": "bb89af3f4535aa2923cd32b0335b553d",
+					"class": "K2Node_VariableGet",
+					"title": "Get PromptLabel",
+					"x": 1150,
+					"y": 458,
+					"comment": null,
+					"pins": [
+						{
+							"id": "bb89af3f4535aa2923cd32b0335b553d:o:PromptLabel",
+							"name": "PromptLabel",
+							"direction": "output",
+							"type": "object:/Script/UMG.TextBlock",
+							"defaultValue": null,
+							"links": [
+								"7fa4fdc14f4cded5bdf92a827810bb25:i:self"
+							]
+						},
+						{
+							"id": "bb89af3f4535aa2923cd32b0335b553d:i:self",
+							"name": "self",
+							"direction": "input",
+							"type": "object:/Game/ProjectAtlantis/UI/WBP_InteractPrompt.WBP_InteractPrompt_C",
+							"defaultValue": null,
+							"links": []
+						}
+					]
+				},
+				{
+					"guid": "c93ca55d42d834869d81d68cd7a13fb6",
+					"class": "K2Node_CallMaterialParameterCollectionFunction",
+					"title": "GetVectorParameterValue",
+					"x": 250,
+					"y": 208,
+					"comment": null,
+					"pins": [
+						{
+							"id": "c93ca55d42d834869d81d68cd7a13fb6:i:execute",
+							"name": "execute",
+							"direction": "input",
+							"type": "exec",
+							"defaultValue": null,
+							"links": [
+								"1dd043904b672a1d1c64a1b9750b4ce8:o:then"
+							]
+						},
+						{
+							"id": "c93ca55d42d834869d81d68cd7a13fb6:o:then",
+							"name": "then",
+							"direction": "output",
+							"type": "exec",
+							"defaultValue": null,
+							"links": [
+								"3ae6f1ad4dce1989a29224ba035bd5b9:i:execute"
+							]
+						},
+						{
+							"id": "c93ca55d42d834869d81d68cd7a13fb6:i:self",
+							"name": "self",
+							"direction": "input",
+							"type": "object:/Script/Engine.KismetMaterialLibrary",
+							"defaultValue": "/Script/Engine.Default__KismetMaterialLibrary",
+							"links": []
+						},
+						{
+							"id": "c93ca55d42d834869d81d68cd7a13fb6:i:WorldContextObject",
+							"name": "WorldContextObject",
+							"direction": "input",
+							"type": "object:/Script/CoreUObject.Object",
+							"defaultValue": null,
+							"links": []
+						},
+						{
+							"id": "c93ca55d42d834869d81d68cd7a13fb6:i:Collection",
+							"name": "Collection",
+							"direction": "input",
+							"type": "object:/Script/Engine.MaterialParameterCollection",
+							"defaultValue": "/Game/ProjectAtlantis/UI/Style/MPC_UI_Palette.MPC_UI_Palette",
+							"links": []
+						},
+						{
+							"id": "c93ca55d42d834869d81d68cd7a13fb6:i:ParameterName",
+							"name": "ParameterName",
+							"direction": "input",
+							"type": "name",
+							"defaultValue": "White",
+							"links": []
+						},
+						{
+							"id": "c93ca55d42d834869d81d68cd7a13fb6:o:ReturnValue",
+							"name": "ReturnValue",
+							"direction": "output",
+							"type": "struct:/Script/CoreUObject.LinearColor",
+							"defaultValue": null,
+							"links": [
+								"7dafdf544a990c56b53a638862247a77:i:SpecifiedColor"
 							]
 						}
 					]
