@@ -86,6 +86,7 @@ void UAtlantisInteractorComponent::TickComponent(float DeltaTime, ELevelTick Tic
 
 void UAtlantisInteractorComponent::EndPlay(const EEndPlayReason::Type EndPlayReason)
 {
+	LookedAtInteractable.Reset();
 	SetFocus(nullptr);
 	Super::EndPlay(EndPlayReason);
 }
@@ -99,10 +100,16 @@ bool UAtlantisInteractorComponent::Interact()
 
 void UAtlantisInteractorComponent::RefreshFocus()
 {
-	SetFocus(FindInteractable());
+	float Distance = 0.f;
+	UAtlantisInteractableComponent* Found = FindInteractable(Distance);
+	LookedAtInteractable = Found;
+
+	// Only what is in reach can be focused and used
+
+	SetFocus(Distance <= InteractionRange ? Found : nullptr);
 }
 
-UAtlantisInteractableComponent* UAtlantisInteractorComponent::FindInteractable() const
+UAtlantisInteractableComponent* UAtlantisInteractorComponent::FindInteractable(float& OutDistance) const
 {
 	const AActor* Owner = GetOwner();
 	UWorld* World = GetWorld();
@@ -118,7 +125,7 @@ UAtlantisInteractableComponent* UAtlantisInteractorComponent::FindInteractable()
 	
 	const float OwnerDistanceAlongView = FMath::Max(0.f, FVector::DotProduct(Owner->GetActorLocation() - ViewLocation, Direction));
 	const FVector Start = ViewLocation + Direction * OwnerDistanceAlongView;
-	const FVector End = Start + Direction * InteractionRange;
+	const FVector End = Start + Direction * FMath::Max(InteractionRange, LookRange);
 
 	FCollisionQueryParams Params(SCENE_QUERY_STAT(AtlantisInteractorTrace), InteractorTraceSettings::bTraceComplex, Owner);
 	FHitResult Hit;
@@ -169,6 +176,7 @@ UAtlantisInteractableComponent* UAtlantisInteractorComponent::FindInteractable()
 	{
 		return nullptr;
 	}
+	OutDistance = Hit.Distance;
 
 	TArray<UAtlantisInteractableComponent*> Interactables;
 	Hit.GetActor()->GetComponents<UAtlantisInteractableComponent>(Interactables);

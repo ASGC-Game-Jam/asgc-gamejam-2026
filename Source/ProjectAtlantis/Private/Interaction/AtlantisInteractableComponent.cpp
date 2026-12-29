@@ -1,6 +1,7 @@
 // Copyright (c) 2026 ASGC
 
 #include "Interaction/AtlantisInteractableComponent.h"
+#include "Interaction/InteractPromptComponent.h"
 #include "Components/MeshComponent.h"
 #include "GameFramework/Actor.h"
 #include "Materials/MaterialInterface.h"
@@ -22,6 +23,23 @@ void UAtlantisInteractableComponent::BeginPlay()
 			TEXT("%s on %s: bHighlightWhenFocused is on but HighlightMaterial is not set, so it will never highlight."),
 			*GetName(), *GetNameSafe(GetOwner()));
 	}
+
+	CreatePrompt();
+}
+
+void UAtlantisInteractableComponent::CreatePrompt()
+{
+	AActor* Owner = GetOwner();
+	if (!PromptClass || !Owner || !Owner->GetRootComponent())
+	{
+		return;
+	}
+
+	UInteractPromptComponent* Prompt = NewObject<UInteractPromptComponent>(Owner, PromptClass);
+	Prompt->SetInteractable(this);
+	Prompt->SetupAttachment(Owner->GetRootComponent());
+	Prompt->SetRelativeLocation(PromptOffset);
+	Prompt->RegisterComponent();
 }
 
 bool UAtlantisInteractableComponent::TryInteract(AActor* Interactor)

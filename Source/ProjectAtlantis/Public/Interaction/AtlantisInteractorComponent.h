@@ -28,6 +28,10 @@ public:
 	UPROPERTY(EditAnywhere, BlueprintReadWrite, Category = "Atlantis|Interaction", meta = (ClampMin = "0"))
 	float InteractionRange = 0.f;
 
+	/// How far the player can look at an interactable before it is in reach, so its prompt can start to open. Never less than InteractionRange
+	UPROPERTY(EditAnywhere, BlueprintReadWrite, Category = "Atlantis|Interaction", meta = (ClampMin = "0", Units = "Centimeters"))
+	float LookRange = 0.f;
+
 	/** Radius of the focus sweep. Bigger is more forgiving when aiming at small objects. 0 = line trace. */
 	UPROPERTY(EditAnywhere, BlueprintReadWrite, Category = "Atlantis|Interaction", meta = (ClampMin = "0"))
 	float TraceRadius = 0.f;
@@ -56,6 +60,10 @@ public:
 	UFUNCTION(BlueprintPure, Category = "Atlantis|Interaction")
 	UAtlantisInteractableComponent* GetFocusedInteractable() const { return FocusedInteractable.Get(); }
 
+	/// The interactable the player is looking at within LookRange, in reach or not. Null if there is none
+	UFUNCTION(BlueprintPure, Category = "Atlantis|Interaction")
+	UAtlantisInteractableComponent* GetLookedAtInteractable() const { return LookedAtInteractable.Get(); }
+
 	/** Re-runs the focus trace immediately. Runs every tick. */
 	UFUNCTION(BlueprintCallable, Category = "Atlantis|Interaction")
 	void RefreshFocus();
@@ -69,8 +77,11 @@ protected:
 	virtual void EndPlay(const EEndPlayReason::Type EndPlayReason) override;
 
 private:
-	/** Finds the interactable in front of the owner, or null */
-	UAtlantisInteractableComponent* FindInteractable() const;
+	/// Finds the interactable in front of the owner
+	///
+	/// @param OutDistance Distance the sweep travelled to reach it
+	/// @return Interactable within LookRange, or null
+	UAtlantisInteractableComponent* FindInteractable(float& OutDistance) const;
 
 	/** View location/direction: the player's camera if possessed, otherwise the owner's eyes */
 	void GetViewPoint(FVector& OutLocation, FRotator& OutRotation) const;
@@ -86,6 +97,9 @@ private:
 	void HandleInteractInput() { Interact(); }
 
 	TWeakObjectPtr<UAtlantisInteractableComponent> FocusedInteractable;
+
+	/// The interactable in front of the player, even if it is out of reach
+	TWeakObjectPtr<UAtlantisInteractableComponent> LookedAtInteractable;
 
 	/** The interactable this component told it is being looked at (only ever set for player-controlled owners) */
 	TWeakObjectPtr<UAtlantisInteractableComponent> ShownFocus;

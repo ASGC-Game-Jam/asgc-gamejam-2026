@@ -4,7 +4,7 @@
 	"package": "/Game/ProjectAtlantis/UI/WBP_InteractPrompt",
 	"asset": "WBP_InteractPrompt",
 	"assetClass": "WidgetBlueprint",
-	"parentClass": "UserWidget",
+	"parentClass": "InteractPromptWidget",
 	"blueprintType": "BPTYPE_Normal",
 	"graphs": [
 		{
@@ -783,50 +783,6 @@
 					]
 				},
 				{
-					"guid": "0e499fdd48ccb771e59aebacabda0b55",
-					"class": "K2Node_CallFunction",
-					"title": "SetOpen",
-					"x": 224,
-					"y": 192,
-					"comment": null,
-					"pins": [
-						{
-							"id": "0e499fdd48ccb771e59aebacabda0b55:i:execute",
-							"name": "execute",
-							"direction": "input",
-							"type": "exec",
-							"defaultValue": null,
-							"links": [
-								"7fa4fdc14f4cded5bdf92a827810bb25:o:then"
-							]
-						},
-						{
-							"id": "0e499fdd48ccb771e59aebacabda0b55:o:then",
-							"name": "then",
-							"direction": "output",
-							"type": "exec",
-							"defaultValue": null,
-							"links": []
-						},
-						{
-							"id": "0e499fdd48ccb771e59aebacabda0b55:i:self",
-							"name": "self",
-							"direction": "input",
-							"type": "object:self",
-							"defaultValue": null,
-							"links": []
-						},
-						{
-							"id": "0e499fdd48ccb771e59aebacabda0b55:i:Open",
-							"name": "Open",
-							"direction": "input",
-							"type": "real:double",
-							"defaultValue": "0.0",
-							"links": []
-						}
-					]
-				},
-				{
 					"guid": "1dd043904b672a1d1c64a1b9750b4ce8",
 					"class": "K2Node_Event",
 					"title": "Event Construct",
@@ -905,6 +861,44 @@
 					]
 				},
 				{
+					"guid": "594761dc445941a3de0efbb6acf03f68",
+					"class": "K2Node_Event",
+					"title": "Event OnOpenChanged",
+					"x": 0,
+					"y": 688,
+					"comment": null,
+					"pins": [
+						{
+							"id": "594761dc445941a3de0efbb6acf03f68:o:OutputDelegate",
+							"name": "OutputDelegate",
+							"direction": "output",
+							"type": "delegate",
+							"defaultValue": null,
+							"links": []
+						},
+						{
+							"id": "594761dc445941a3de0efbb6acf03f68:o:then",
+							"name": "then",
+							"direction": "output",
+							"type": "exec",
+							"defaultValue": null,
+							"links": [
+								"bdeb09094b143b410bb7babe87c5b543:i:execute"
+							]
+						},
+						{
+							"id": "594761dc445941a3de0efbb6acf03f68:o:Open",
+							"name": "Open",
+							"direction": "output",
+							"type": "real:float",
+							"defaultValue": null,
+							"links": [
+								"bdeb09094b143b410bb7babe87c5b543:i:Open"
+							]
+						}
+					]
+				},
+				{
 					"guid": "7dafdf544a990c56b53a638862247a77",
 					"class": "K2Node_MakeStruct",
 					"title": "Make Slate Color",
@@ -967,9 +961,7 @@
 							"direction": "output",
 							"type": "exec",
 							"defaultValue": null,
-							"links": [
-								"0e499fdd48ccb771e59aebacabda0b55:i:execute"
-							]
+							"links": []
 						},
 						{
 							"id": "7fa4fdc14f4cded5bdf92a827810bb25:i:self",
@@ -989,6 +981,52 @@
 							"defaultValue": null,
 							"links": [
 								"7dafdf544a990c56b53a638862247a77:o:SlateColor"
+							]
+						}
+					]
+				},
+				{
+					"guid": "a2487ca14f8a5923f63628833c2a50e5",
+					"class": "K2Node_CallFunction",
+					"title": "SetPromptText",
+					"x": 400,
+					"y": 950,
+					"comment": null,
+					"pins": [
+						{
+							"id": "a2487ca14f8a5923f63628833c2a50e5:i:execute",
+							"name": "execute",
+							"direction": "input",
+							"type": "exec",
+							"defaultValue": null,
+							"links": [
+								"f269b6aa4b6c5d3890765e972b9a06f4:o:then"
+							]
+						},
+						{
+							"id": "a2487ca14f8a5923f63628833c2a50e5:o:then",
+							"name": "then",
+							"direction": "output",
+							"type": "exec",
+							"defaultValue": null,
+							"links": []
+						},
+						{
+							"id": "a2487ca14f8a5923f63628833c2a50e5:i:self",
+							"name": "self",
+							"direction": "input",
+							"type": "object:self",
+							"defaultValue": null,
+							"links": []
+						},
+						{
+							"id": "a2487ca14f8a5923f63628833c2a50e5:i:PromptText",
+							"name": "PromptText",
+							"direction": "input",
+							"type": "text",
+							"defaultValue": null,
+							"links": [
+								"f269b6aa4b6c5d3890765e972b9a06f4:o:PromptText"
 							]
 						}
 					]
@@ -1018,6 +1056,52 @@
 							"type": "object:/Game/ProjectAtlantis/UI/WBP_InteractPrompt.WBP_InteractPrompt_C",
 							"defaultValue": null,
 							"links": []
+						}
+					]
+				},
+				{
+					"guid": "bdeb09094b143b410bb7babe87c5b543",
+					"class": "K2Node_CallFunction",
+					"title": "SetOpen",
+					"x": 400,
+					"y": 700,
+					"comment": null,
+					"pins": [
+						{
+							"id": "bdeb09094b143b410bb7babe87c5b543:i:execute",
+							"name": "execute",
+							"direction": "input",
+							"type": "exec",
+							"defaultValue": null,
+							"links": [
+								"594761dc445941a3de0efbb6acf03f68:o:then"
+							]
+						},
+						{
+							"id": "bdeb09094b143b410bb7babe87c5b543:o:then",
+							"name": "then",
+							"direction": "output",
+							"type": "exec",
+							"defaultValue": null,
+							"links": []
+						},
+						{
+							"id": "bdeb09094b143b410bb7babe87c5b543:i:self",
+							"name": "self",
+							"direction": "input",
+							"type": "object:self",
+							"defaultValue": null,
+							"links": []
+						},
+						{
+							"id": "bdeb09094b143b410bb7babe87c5b543:i:Open",
+							"name": "Open",
+							"direction": "input",
+							"type": "real:double",
+							"defaultValue": null,
+							"links": [
+								"594761dc445941a3de0efbb6acf03f68:o:Open"
+							]
 						}
 					]
 				},
@@ -1089,6 +1173,44 @@
 							"defaultValue": null,
 							"links": [
 								"7dafdf544a990c56b53a638862247a77:i:SpecifiedColor"
+							]
+						}
+					]
+				},
+				{
+					"guid": "f269b6aa4b6c5d3890765e972b9a06f4",
+					"class": "K2Node_Event",
+					"title": "Event OnPromptTextChanged",
+					"x": 0,
+					"y": 944,
+					"comment": null,
+					"pins": [
+						{
+							"id": "f269b6aa4b6c5d3890765e972b9a06f4:o:OutputDelegate",
+							"name": "OutputDelegate",
+							"direction": "output",
+							"type": "delegate",
+							"defaultValue": null,
+							"links": []
+						},
+						{
+							"id": "f269b6aa4b6c5d3890765e972b9a06f4:o:then",
+							"name": "then",
+							"direction": "output",
+							"type": "exec",
+							"defaultValue": null,
+							"links": [
+								"a2487ca14f8a5923f63628833c2a50e5:i:execute"
+							]
+						},
+						{
+							"id": "f269b6aa4b6c5d3890765e972b9a06f4:o:PromptText",
+							"name": "PromptText",
+							"direction": "output",
+							"type": "text",
+							"defaultValue": null,
+							"links": [
+								"a2487ca14f8a5923f63628833c2a50e5:i:PromptText"
 							]
 						}
 					]

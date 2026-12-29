@@ -9,6 +9,7 @@
 class UMaterialInterface;
 class UMeshComponent;
 class UAtlantisInteractableComponent;
+class UInteractPromptComponent;
 
 /** Fired on the interactable when an interactor (the player) uses it */
 DECLARE_DYNAMIC_MULTICAST_DELEGATE_OneParam(FAtlantisOnInteracted, AActor*, Interactor);
@@ -47,6 +48,22 @@ public:
 	/** Overlay material applied to the owner's meshes while focused */
 	UPROPERTY(EditAnywhere, BlueprintReadWrite, Category = "Atlantis|Interaction|Highlight")
 	TObjectPtr<UMaterialInterface> HighlightMaterial;
+
+	/// Prompt created on the owner at Begin Play. Empty for no prompt
+	UPROPERTY(EditAnywhere, BlueprintReadOnly, Category = "Atlantis|Interaction|Prompt")
+	TSubclassOf<UInteractPromptComponent> PromptClass;
+
+	/// Distance from the player at which the prompt appears
+	UPROPERTY(EditAnywhere, BlueprintReadOnly, Category = "Atlantis|Interaction|Prompt", meta = (ClampMin = "0", Units = "Centimeters"))
+	float MarkerDistance = 0.f;
+
+	/// Shows the small marker when the player is near but not looking. Turn off for secrets and hidden clues
+	UPROPERTY(EditAnywhere, BlueprintReadOnly, Category = "Atlantis|Interaction|Prompt")
+	bool bShowNearbyMarker = true;
+
+	/// Moves the prompt away from the center of the owner, in the owner's local space
+	UPROPERTY(EditAnywhere, BlueprintReadOnly, Category = "Atlantis|Interaction|Prompt")
+	FVector PromptOffset = FVector::ZeroVector;
 
 	/** Called when an interactor uses this interactable. Put the object-specific behavior here */
 	UPROPERTY(BlueprintAssignable, Category = "Atlantis|Interaction")
@@ -103,6 +120,9 @@ protected:
 	virtual void EndPlay(const EEndPlayReason::Type EndPlayReason) override;
 
 private:
+	/// Creates the prompt on the owner, if there is a prompt class
+	void CreatePrompt();
+
 	/** Applies or removes HighlightMaterial on the owner's meshes, restoring their previous overlay */
 	void SetHighlighted(bool bHighlighted);
 
