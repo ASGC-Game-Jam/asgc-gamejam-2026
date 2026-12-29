@@ -118,7 +118,7 @@ bool UInteractPromptComponent::IsSightBlocked(const APawn& Player) const
 
 float UInteractPromptComponent::CalculateTargetOpen(const UAtlantisInteractorComponent& Interactor,float Distance,bool bLookedAt) const
 {
-	if (!bLookedAt)
+	if (!bLookedAt || !Interactable->CanPromptOpen())
 	{
 		return 0.f;
 	}

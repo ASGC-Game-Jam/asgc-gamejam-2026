@@ -63,7 +63,7 @@ public:
 	UFUNCTION(BlueprintPure, Category = "Atlantis|Puzzle")
 	int32 GetCompletedCount() const { return CompletedMembers.Num(); }
 
-	/** Clears progress so the puzzle can be solved again. Re-enables Single Use members */
+	/** Clears progress so the puzzle can be solved again. Re-enables the members that were used */
 	UFUNCTION(BlueprintCallable, Category = "Atlantis|Puzzle")
 	void ResetPuzzle();
 
@@ -78,6 +78,14 @@ private:
 
 	/** Whether Member is the one that may count next */
 	bool CanComplete(const AActor* Member) const;
+
+	/// Turns off every interactable of a member that is done
+	///
+	/// @param Member Member to turn off
+	void DisableMember(const AActor* Member);
+
+	/// Lets only the members that may count next open their prompt. The others keep the small marker
+	void RefreshPrompts();
 
 	/** Only the player solves puzzles, so AI interactors don't count */
 	static bool IsPlayerInteractor(const AActor* Interactor);

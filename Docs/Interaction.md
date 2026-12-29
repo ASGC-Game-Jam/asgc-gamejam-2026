@@ -65,10 +65,12 @@ Example: `Content/Developers/ramiro/BP_InteractablePipe`.
 | **Prompt Class** | The prompt created on the actor at Begin Play. The Blueprint default is `AC_InteractPrompt`. Empty = no prompt. |
 | **Marker Distance** | How close the player must be for the prompt to appear, in cm. The Blueprint default is 800. 0 = the prompt never shows. |
 | **Show Nearby Marker** | Shows the small marker when the player is near but not looking at the object. Turn it off for secrets and hidden clues: the prompt then only appears when the player looks at them. |
-| **Prompt Offset** | Moves the prompt away from the actor's root component, in the actor's local space. Use it when the root is not where the prompt should be, like a mesh with its pivot in a corner. |
+| **Prompt Offset** | Moves the prompt away from the center of the actor's meshes, in the actor's local space. |
 | **Highlight When Focused** | Puts **Highlight Material** as an overlay on all of the actor's meshes while it is focused. |
 | **Highlight Material** | The overlay. The Blueprint default is `MaterialLibrary/Interactable/MI_Interactable_Outline`. A warning is logged if highlight is on but this is empty. |
 | **On Interacted** (Interactor) | The object was used. Put the object-specific behavior here. |
+| **On Puzzle Step Completed** (Interactor) | A use counted in an [Atlantis Puzzle Group](#puzzle-groups-atlantis-puzzle-group). Put the solved look here, like a mesh swap: unlike **On Interacted**, it doesn't fire for a wrong or out of turn use. |
+| **Set Prompt Can Open** / **Can Prompt Open** | While off, the prompt stays the small marker even when the player looks at the object. In Order puzzle groups use it for members whose turn has not come. |
 | **On Focused** / **On Unfocused** (Interactor) | The player started or stopped looking at it. |
 | **Is Focused**, **Can Interact** | Queries for your own logic. |
 
@@ -94,6 +96,7 @@ Every actor with `AC_Interactable` gets its own prompt when the level starts. Th
 | The player is | The prompt shows |
 |---|---|
 | Within **Marker Distance**, not looking at the object | A small marker, if **Show Nearby Marker** is on and nothing blocks the view |
+| Looking at it, but it is not its turn in an **In Order** puzzle group | The small marker |
 | Looking at it, out of reach | Opens a little more the closer the player gets |
 | Looking at it, within **Interaction Range** | Fully open: the object can be used |
 
@@ -124,12 +127,14 @@ The members still run their own **On Interacted** logic (sounds, animations); th
 
 Only the player's uses count. Uses by AI don't. When a use doesn't count (out of turn, by AI, or after the puzzle is solved), a **Single Use** member gets its use back, so it can't lock the puzzle.
 
+A member that counted is disabled, so its prompt disappears and it can't be used again until **Reset Puzzle**. With **In Order**, only the next member's prompt opens; the others stay small markers. To change how a member looks once it counted, use **On Puzzle Step Completed** on its `AC_Interactable`.
+
 | Name | What it does |
 |---|---|
 | **On Step Completed** (Group, Member, Completed Count) | Fired each time a member counts. Use it for progress feedback. |
 | **On Group Completed** (Group) | Fired when every member has been used. Fires again if the puzzle is reset and solved again. |
 | **Is Complete** / **Get Completed Count** | Current progress. |
-| **Reset Puzzle** | Clears progress and re-enables **Single Use** members. |
+| **Reset Puzzle** | Clears progress and re-enables the members that were used. It does not undo what the members did in **On Puzzle Step Completed**. |
 
 Problems (empty Members, an empty slot, a member listed twice, a member without `AC_Interactable`) are logged as warnings on Begin Play. Bad entries are skipped, and the group completes once every usable member has been used.
 
@@ -169,7 +174,7 @@ The sweep also passes through, even when they block Interact:
 
 1. **Prompt Class** is empty or **Marker Distance** is 0 on that object.
 2. The object is disabled, or was **Single Use** and already used.
-3. It only shows when you look straight at the object: **Show Nearby Marker** is off, or something blocks the **Sight Channel** between the camera and the object's root.
+3. It only shows when you look straight at the object: **Show Nearby Marker** is off, or something blocks the **Sight Channel** between the camera and the center of the object.
 4. It's in the wrong place, like inside another object or in the floor: move it with **Prompt Offset**.
 
 **Interact runs my logic even when I'm not looking at the object:** you added an `IA_Interact` input node. Remove it and use **On Interacted**.

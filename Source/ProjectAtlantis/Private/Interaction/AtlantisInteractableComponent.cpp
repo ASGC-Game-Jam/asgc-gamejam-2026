@@ -3,10 +3,36 @@
 #include "Interaction/AtlantisInteractableComponent.h"
 #include "Interaction/InteractPromptComponent.h"
 #include "Components/MeshComponent.h"
+#include "Components/WidgetComponent.h"
 #include "GameFramework/Actor.h"
 #include "Materials/MaterialInterface.h"
 
 DEFINE_LOG_CATEGORY_STATIC(LogAtlantisInteractable, Log, All);
+
+namespace
+{
+	/// Finds the center of the visible meshes of an actor
+	///
+	/// @param Actor Actor to look at
+	/// @return Center in world space, or the actor's location if it has no visible mesh
+	FVector FindMeshesCenter(const AActor& Actor)
+	{
+		TInlineComponentArray<UMeshComponent*> Meshes;
+		Actor.GetComponents(Meshes);
+
+		// Widget components are mesh components too, but they are not part of the object
+
+		FBox Bounds(ForceInit);
+		for (const UMeshComponent* MeshComponent : Meshes)
+		{
+			if (MeshComponent->IsVisible() && !MeshComponent->IsA<UWidgetComponent>())
+			{
+				Bounds += MeshComponent->Bounds.GetBox();
+			}
+		}
+		return Bounds.IsValid ? Bounds.GetCenter() : Actor.GetActorLocation();
+	}
+}
 
 UAtlantisInteractableComponent::UAtlantisInteractableComponent()
 {
@@ -35,10 +61,12 @@ void UAtlantisInteractableComponent::CreatePrompt()
 		return;
 	}
 
+	const FVector LocalCenter = Owner->GetRootComponent()->GetComponentTransform().InverseTransformPosition(FindMeshesCenter(*Owner));
+
 	UInteractPromptComponent* Prompt = NewObject<UInteractPromptComponent>(Owner, PromptClass);
 	Prompt->SetInteractable(this);
 	Prompt->SetupAttachment(Owner->GetRootComponent());
-	Prompt->SetRelativeLocation(PromptOffset);
+	Prompt->SetRelativeLocation(LocalCenter + PromptOffset);
 	Prompt->RegisterComponent();
 }
 

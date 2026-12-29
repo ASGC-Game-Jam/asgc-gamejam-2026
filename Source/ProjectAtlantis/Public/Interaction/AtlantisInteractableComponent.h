@@ -61,13 +61,17 @@ public:
 	UPROPERTY(EditAnywhere, BlueprintReadOnly, Category = "Atlantis|Interaction|Prompt")
 	bool bShowNearbyMarker = true;
 
-	/// Moves the prompt away from the root component of the owner, in the owner's local space
+	/// Moves the prompt away from the center of the owner's meshes, in the owner's local space
 	UPROPERTY(EditAnywhere, BlueprintReadOnly, Category = "Atlantis|Interaction|Prompt")
 	FVector PromptOffset = FVector::ZeroVector;
 
 	/** Called when an interactor uses this interactable. Put the object-specific behavior here */
 	UPROPERTY(BlueprintAssignable, Category = "Atlantis|Interaction")
 	FAtlantisOnInteracted OnInteracted;
+
+	/// Called when a use of this interactable counts towards its Atlantis Puzzle Group. Put the solved look here, like a mesh swap
+	UPROPERTY(BlueprintAssignable, Category = "Atlantis|Interaction")
+	FAtlantisOnInteracted OnPuzzleStepCompleted;
 
 	/** Fired right after OnInteracted. C++ only */
 	FAtlantisOnInteractedNative OnInteractedNative;
@@ -91,6 +95,16 @@ public:
 	/** Turns the interactable on/off */
 	UFUNCTION(BlueprintCallable, Category = "Atlantis|Interaction")
 	void SetInteractionEnabled(bool bNewEnabled);
+
+	/// Sets whether the prompt can open. While it can't, the prompt stays the small marker even when the player looks at it
+	///
+	/// @param bNewCanOpen True to let the prompt open
+	UFUNCTION(BlueprintCallable, Category = "Atlantis|Interaction")
+	void SetPromptCanOpen(bool bNewCanOpen) { bPromptCanOpen = bNewCanOpen; }
+
+	/// Whether the prompt can open, or only show the small marker
+	UFUNCTION(BlueprintPure, Category = "Atlantis|Interaction")
+	bool CanPromptOpen() const { return bPromptCanOpen; }
 
 	/** Whether an interactor is currently looking at this interactable. */
 	UFUNCTION(BlueprintPure, Category = "Atlantis|Interaction")
@@ -125,6 +139,9 @@ private:
 
 	/** Applies or removes HighlightMaterial on the owner's meshes, restoring their previous overlay */
 	void SetHighlighted(bool bHighlighted);
+
+	/// False keeps the prompt as the small marker
+	bool bPromptCanOpen = true;
 
 	/** Everyone currently looking at this. The highlight stays on until the last one looks away */
 	TSet<TWeakObjectPtr<AActor>> FocusingInteractors;

@@ -12,15 +12,53 @@
 			"type": "Ubergraph",
 			"nodes": [
 				{
-					"guid": "072833fa470c4254a5f37499c82bd6bc",
-					"class": "K2Node_AddDelegate",
-					"title": "Bind Event to On Group Completed",
-					"x": 256,
+					"guid": "2196bed04b3fbc1f871686ad091bcdc8",
+					"class": "K2Node_CallFunction",
+					"title": "Open Door",
+					"x": 544,
+					"y": 560,
+					"comment": null,
+					"pins": [
+						{
+							"id": "2196bed04b3fbc1f871686ad091bcdc8:i:execute",
+							"name": "execute",
+							"direction": "input",
+							"type": "exec",
+							"defaultValue": null,
+							"links": [
+								"c2cc10bf4d0844c9d304a8b12ac6e69e:o:then"
+							]
+						},
+						{
+							"id": "2196bed04b3fbc1f871686ad091bcdc8:o:then",
+							"name": "then",
+							"direction": "output",
+							"type": "exec",
+							"defaultValue": null,
+							"links": []
+						},
+						{
+							"id": "2196bed04b3fbc1f871686ad091bcdc8:i:self",
+							"name": "self",
+							"direction": "input",
+							"type": "object:/Game/ProjectAtlantis/Placeables/Door/BP_DoorFrame.BP_DoorFrame_C",
+							"defaultValue": null,
+							"links": [
+								"7f4dfd794fc05d3ef0f5448ca5c44c24:o:BP_PuzzleDoor"
+							]
+						}
+					]
+				},
+				{
+					"guid": "2a49906b4474066bf5b90a962d2cc6f9",
+					"class": "K2Node_AssignDelegate",
+					"title": "Assign On Group Completed",
+					"x": 240,
 					"y": 400,
 					"comment": null,
 					"pins": [
 						{
-							"id": "072833fa470c4254a5f37499c82bd6bc:i:execute",
+							"id": "2a49906b4474066bf5b90a962d2cc6f9:i:execute",
 							"name": "execute",
 							"direction": "input",
 							"type": "exec",
@@ -30,7 +68,7 @@
 							]
 						},
 						{
-							"id": "072833fa470c4254a5f37499c82bd6bc:o:then",
+							"id": "2a49906b4474066bf5b90a962d2cc6f9:o:then",
 							"name": "then",
 							"direction": "output",
 							"type": "exec",
@@ -38,101 +76,102 @@
 							"links": []
 						},
 						{
-							"id": "072833fa470c4254a5f37499c82bd6bc:i:self",
+							"id": "2a49906b4474066bf5b90a962d2cc6f9:i:self",
 							"name": "self",
 							"direction": "input",
-							"type": "object:/Game/ProjectAtlantis/Core/Interactables/BP_PuzzleGroup.BP_PuzzleGroup_C",
+							"type": "object:/Script/ProjectAtlantis.AtlantisPuzzleGroup",
 							"defaultValue": null,
 							"links": [
-								"bfdad83d46cd1906ac20ef82e4344699:o:BP_PuzzleGroup"
+								"2ed2fa264e841c1f8d189aa4d6b5bb99:o:PuzzleGroup01"
 							]
 						},
 						{
-							"id": "072833fa470c4254a5f37499c82bd6bc:i:Delegate",
+							"id": "2a49906b4474066bf5b90a962d2cc6f9:i:Delegate",
 							"name": "Delegate",
 							"direction": "input",
 							"type": "delegate",
 							"defaultValue": null,
 							"links": [
-								"e87d251a4e5b40392d840da2adfa67b7:o:OutputDelegate"
+								"4dbd1b274c6263e534cfcfa0570511ee:o:OutputDelegate"
 							]
 						}
 					]
 				},
 				{
-					"guid": "4a0e10174a86ba28509e54bf4402b01a",
-					"class": "K2Node_CallFunction",
-					"title": "Unlock",
-					"x": 256,
-					"y": 576,
+					"guid": "2ed2fa264e841c1f8d189aa4d6b5bb99",
+					"class": "K2Node_Literal",
+					"title": "PuzzleGroup01",
+					"x": 32,
+					"y": 464,
 					"comment": null,
 					"pins": [
 						{
-							"id": "4a0e10174a86ba28509e54bf4402b01a:i:execute",
-							"name": "execute",
-							"direction": "input",
-							"type": "exec",
+							"id": "2ed2fa264e841c1f8d189aa4d6b5bb99:o:PuzzleGroup01",
+							"name": "PuzzleGroup01",
+							"direction": "output",
+							"type": "object:/Script/ProjectAtlantis.AtlantisPuzzleGroup",
 							"defaultValue": null,
 							"links": [
-								"e87d251a4e5b40392d840da2adfa67b7:o:then"
+								"2a49906b4474066bf5b90a962d2cc6f9:i:self"
+							]
+						}
+					]
+				},
+				{
+					"guid": "4dbd1b274c6263e534cfcfa0570511ee",
+					"class": "K2Node_CustomEvent",
+					"title": "OnGroupCompleted_Event",
+					"x": 16,
+					"y": 544,
+					"comment": null,
+					"pins": [
+						{
+							"id": "4dbd1b274c6263e534cfcfa0570511ee:o:OutputDelegate",
+							"name": "OutputDelegate",
+							"direction": "output",
+							"type": "delegate",
+							"defaultValue": null,
+							"links": [
+								"2a49906b4474066bf5b90a962d2cc6f9:i:Delegate"
 							]
 						},
 						{
-							"id": "4a0e10174a86ba28509e54bf4402b01a:o:then",
+							"id": "4dbd1b274c6263e534cfcfa0570511ee:o:then",
 							"name": "then",
 							"direction": "output",
 							"type": "exec",
 							"defaultValue": null,
 							"links": [
-								"4e8364eb46e175e9cb7caca7908fa776:i:execute"
+								"c2cc10bf4d0844c9d304a8b12ac6e69e:i:execute"
 							]
 						},
 						{
-							"id": "4a0e10174a86ba28509e54bf4402b01a:i:self",
-							"name": "self",
-							"direction": "input",
+							"id": "4dbd1b274c6263e534cfcfa0570511ee:o:Group",
+							"name": "Group",
+							"direction": "output",
+							"type": "object:/Script/ProjectAtlantis.AtlantisPuzzleGroup",
+							"defaultValue": null,
+							"links": []
+						}
+					]
+				},
+				{
+					"guid": "7f4dfd794fc05d3ef0f5448ca5c44c24",
+					"class": "K2Node_Literal",
+					"title": "BP_PuzzleDoor",
+					"x": 80,
+					"y": 720,
+					"comment": null,
+					"pins": [
+						{
+							"id": "7f4dfd794fc05d3ef0f5448ca5c44c24:o:BP_PuzzleDoor",
+							"name": "BP_PuzzleDoor",
+							"direction": "output",
 							"type": "object:/Game/Developers/ramiro/BP_PuzzleDoor.BP_PuzzleDoor_C",
 							"defaultValue": null,
 							"links": [
-								"cab49aa14f679e64b6fe16ad5ea124e0:o:BP_PuzzleDoor"
-							]
-						}
-					]
-				},
-				{
-					"guid": "4e8364eb46e175e9cb7caca7908fa776",
-					"class": "K2Node_CallFunction",
-					"title": "Open Door",
-					"x": 512,
-					"y": 576,
-					"comment": null,
-					"pins": [
-						{
-							"id": "4e8364eb46e175e9cb7caca7908fa776:i:execute",
-							"name": "execute",
-							"direction": "input",
-							"type": "exec",
-							"defaultValue": null,
-							"links": [
-								"4a0e10174a86ba28509e54bf4402b01a:o:then"
-							]
-						},
-						{
-							"id": "4e8364eb46e175e9cb7caca7908fa776:o:then",
-							"name": "then",
-							"direction": "output",
-							"type": "exec",
-							"defaultValue": null,
-							"links": []
-						},
-						{
-							"id": "4e8364eb46e175e9cb7caca7908fa776:i:self",
-							"name": "self",
-							"direction": "input",
-							"type": "object:/Game/ProjectAtlantis/Placeables/Door/BP_DoorFrame.BP_DoorFrame_C",
-							"defaultValue": null,
-							"links": [
-								"cab49aa14f679e64b6fe16ad5ea124e0:o:BP_PuzzleDoor"
+								"2196bed04b3fbc1f871686ad091bcdc8:i:self",
+								"c2cc10bf4d0844c9d304a8b12ac6e69e:i:self"
 							]
 						}
 					]
@@ -160,48 +199,47 @@
 							"type": "exec",
 							"defaultValue": null,
 							"links": [
-								"072833fa470c4254a5f37499c82bd6bc:i:execute"
+								"2a49906b4474066bf5b90a962d2cc6f9:i:execute"
 							]
 						}
 					]
 				},
 				{
-					"guid": "bfdad83d46cd1906ac20ef82e4344699",
-					"class": "K2Node_Literal",
-					"title": "BP_PuzzleGroup",
-					"x": 16,
-					"y": 496,
+					"guid": "c2cc10bf4d0844c9d304a8b12ac6e69e",
+					"class": "K2Node_CallFunction",
+					"title": "Unlock",
+					"x": 288,
+					"y": 560,
 					"comment": null,
 					"pins": [
 						{
-							"id": "bfdad83d46cd1906ac20ef82e4344699:o:BP_PuzzleGroup",
-							"name": "BP_PuzzleGroup",
-							"direction": "output",
-							"type": "object:/Game/ProjectAtlantis/Core/Interactables/BP_PuzzleGroup.BP_PuzzleGroup_C",
+							"id": "c2cc10bf4d0844c9d304a8b12ac6e69e:i:execute",
+							"name": "execute",
+							"direction": "input",
+							"type": "exec",
 							"defaultValue": null,
 							"links": [
-								"072833fa470c4254a5f37499c82bd6bc:i:self"
+								"4dbd1b274c6263e534cfcfa0570511ee:o:then"
 							]
-						}
-					]
-				},
-				{
-					"guid": "cab49aa14f679e64b6fe16ad5ea124e0",
-					"class": "K2Node_Literal",
-					"title": "BP_PuzzleDoor",
-					"x": 48,
-					"y": 736,
-					"comment": null,
-					"pins": [
+						},
 						{
-							"id": "cab49aa14f679e64b6fe16ad5ea124e0:o:BP_PuzzleDoor",
-							"name": "BP_PuzzleDoor",
+							"id": "c2cc10bf4d0844c9d304a8b12ac6e69e:o:then",
+							"name": "then",
 							"direction": "output",
+							"type": "exec",
+							"defaultValue": null,
+							"links": [
+								"2196bed04b3fbc1f871686ad091bcdc8:i:execute"
+							]
+						},
+						{
+							"id": "c2cc10bf4d0844c9d304a8b12ac6e69e:i:self",
+							"name": "self",
+							"direction": "input",
 							"type": "object:/Game/Developers/ramiro/BP_PuzzleDoor.BP_PuzzleDoor_C",
 							"defaultValue": null,
 							"links": [
-								"4a0e10174a86ba28509e54bf4402b01a:i:self",
-								"4e8364eb46e175e9cb7caca7908fa776:i:self"
+								"7f4dfd794fc05d3ef0f5448ca5c44c24:o:BP_PuzzleDoor"
 							]
 						}
 					]
@@ -236,44 +274,6 @@
 							"direction": "output",
 							"type": "real:float",
 							"defaultValue": "0.0",
-							"links": []
-						}
-					]
-				},
-				{
-					"guid": "e87d251a4e5b40392d840da2adfa67b7",
-					"class": "K2Node_CustomEvent",
-					"title": "OnPipesSolved",
-					"x": 48,
-					"y": 576,
-					"comment": null,
-					"pins": [
-						{
-							"id": "e87d251a4e5b40392d840da2adfa67b7:o:OutputDelegate",
-							"name": "OutputDelegate",
-							"direction": "output",
-							"type": "delegate",
-							"defaultValue": null,
-							"links": [
-								"072833fa470c4254a5f37499c82bd6bc:i:Delegate"
-							]
-						},
-						{
-							"id": "e87d251a4e5b40392d840da2adfa67b7:o:then",
-							"name": "then",
-							"direction": "output",
-							"type": "exec",
-							"defaultValue": null,
-							"links": [
-								"4a0e10174a86ba28509e54bf4402b01a:i:execute"
-							]
-						},
-						{
-							"id": "e87d251a4e5b40392d840da2adfa67b7:o:GroupReference",
-							"name": "GroupReference",
-							"direction": "output",
-							"type": "object:/Game/ProjectAtlantis/Core/Interactables/BP_PuzzleGroup.BP_PuzzleGroup_C",
-							"defaultValue": null,
 							"links": []
 						}
 					]

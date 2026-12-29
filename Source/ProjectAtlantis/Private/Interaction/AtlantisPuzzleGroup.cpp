@@ -71,6 +71,8 @@ void AAtlantisPuzzleGroup::BeginPlay()
 	{
 		UE_LOG(LogAtlantisPuzzleGroup, Warning, TEXT("%s: no usable members, so it can never be completed."), *GetName());
 	}
+
+	RefreshPrompts();
 }
 
 void AAtlantisPuzzleGroup::EndPlay(const EEndPlayReason::Type EndPlayReason)
@@ -80,6 +82,7 @@ void AAtlantisPuzzleGroup::EndPlay(const EEndPlayReason::Type EndPlayReason)
 		if (UAtlantisInteractableComponent* Interactable = Binding.Key.Get())
 		{
 			Interactable->OnInteractedNative.Remove(Binding.Value);
+			Interactable->SetPromptCanOpen(true);
 		}
 	}
 	Bindings.Reset();
@@ -88,16 +91,18 @@ void AAtlantisPuzzleGroup::EndPlay(const EEndPlayReason::Type EndPlayReason)
 
 void AAtlantisPuzzleGroup::ResetPuzzle()
 {
-	CompletedMembers.Reset();
-	bIsComplete = false;
-
 	for (const TPair<TWeakObjectPtr<UAtlantisInteractableComponent>, FDelegateHandle>& Binding : Bindings)
 	{
-		if (UAtlantisInteractableComponent* Interactable = Binding.Key.Get(); Interactable && Interactable->bSingleUse)
+		UAtlantisInteractableComponent* Interactable = Binding.Key.Get();
+		if (Interactable && (Interactable->bSingleUse || CompletedMembers.Contains(Interactable->GetOwner())))
 		{
 			Interactable->SetInteractionEnabled(true);
 		}
 	}
+
+	CompletedMembers.Reset();
+	bIsComplete = false;
+	RefreshPrompts();
 }
 
 void AAtlantisPuzzleGroup::HandleMemberInteracted(UAtlantisInteractableComponent* Interactable, AActor* Interactor)
@@ -114,9 +119,16 @@ void AAtlantisPuzzleGroup::HandleMemberInteracted(UAtlantisInteractableComponent
 	}
 
 	CompletedMembers.Add(Member);
+
+	// A member that counted is done, and the next one may open its prompt
+
+	DisableMember(Member);
+	RefreshPrompts();
+
+	Interactable->OnPuzzleStepCompleted.Broadcast(Interactor);
 	OnStepCompleted.Broadcast(this, Member, CompletedMembers.Num());
 
-	// Re-check bIsComplete: an OnStepCompleted handler may have used another member and completed the group already
+	// Re-check bIsComplete: a step completed handler may have used another member and completed the group already
 	if (!bIsComplete && CompletedMembers.Num() == ValidMembers.Num())
 	{
 		bIsComplete = true;
@@ -138,6 +150,29 @@ bool AAtlantisPuzzleGroup::CanComplete(const AActor* Member) const
 	case EAtlantisPuzzleOrder::AnyOrder:
 	default:
 		return ValidMembers.Contains(Member);
+	}
+}
+
+void AAtlantisPuzzleGroup::DisableMember(const AActor* Member)
+{
+	for (const TPair<TWeakObjectPtr<UAtlantisInteractableComponent>, FDelegateHandle>& Binding : Bindings)
+	{
+		UAtlantisInteractableComponent* Interactable = Binding.Key.Get();
+		if (Interactable && Interactable->GetOwner() == Member)
+		{
+			Interactable->SetInteractionEnabled(false);
+		}
+	}
+}
+
+void AAtlantisPuzzleGroup::RefreshPrompts()
+{
+	for (const TPair<TWeakObjectPtr<UAtlantisInteractableComponent>, FDelegateHandle>& Binding : Bindings)
+	{
+		if (UAtlantisInteractableComponent* Interactable = Binding.Key.Get())
+		{
+			Interactable->SetPromptCanOpen(CanComplete(Interactable->GetOwner()));
+		}
 	}
 }
 
