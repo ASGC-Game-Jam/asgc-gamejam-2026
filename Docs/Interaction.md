@@ -5,7 +5,7 @@
 Interaction is split between two components:
 
 - **`AC_Interactor`** sits on the player (`BP_AtlantisPlayerCharacter`). Every frame it looks along the camera view and finds the interactable the player is aiming at. When the player presses interact, it uses that interactable.
-- **`AC_Interactable`** sits on anything the player can use: pipes, doors, NPCs, hiding spots, pickups. It highlights while the player looks at it and fires **On Interacted** when it is used.
+- **`AC_Interactable`** sits on anything the player can use: pipes, doors, NPCs, hiding spots, pickups. It highlights while the player looks at it, shows a [key prompt](#key-prompt) and fires **On Interacted** when it is used.
 
 Both are Blueprint children of C++ components (`UAtlantisInteractorComponent` and `UAtlantisInteractableComponent`, in `Source/ProjectAtlantis/.../Interaction/`). The Blueprints hold the configuration; the C++ holds the logic. Both live in `Content/ProjectAtlantis/Core/Interactables/`.
 
@@ -28,10 +28,11 @@ Adding your own `IA_Interact` node would run your logic on every press, whether 
 Every tick, `AC_Interactor`:
 
 1. Gets the camera's location and direction.
-2. Sweeps a sphere (**Trace Radius**) along the view on the **Interact** trace channel. The sweep starts level with the player rather than at the camera, so objects between the camera and the player are skipped, and it is **Interaction Range** long.
-3. Takes the **first thing that blocks the Interact channel**. If that actor has an `AC_Interactable` that is enabled, it becomes the focus. Anything else (a wall, a rock) blocks the view and nothing is focused.
+2. Sweeps a sphere (**Trace Radius**) along the view on the **Interact** trace channel. The sweep starts level with the player rather than at the camera, so objects between the camera and the player are skipped, and it is as long as **Look Range** or **Interaction Range**, whichever is bigger.
+3. Takes the **first thing that blocks the Interact channel**. If that actor has an `AC_Interactable` that is enabled, the player is **looking at** it (**Get Looked At Interactable**). Anything else (a wall, a rock) blocks the view.
+4. If that interactable is also within **Interaction Range**, it becomes the **focus** (**Get Focused Interactable**). Only the focus highlights and can be used. The part between the two ranges is just for the prompt.
 
-When the focus changes, the old interactable fires **On Unfocused** and the new one fires **On Focused**, and the highlight moves. The interactor also fires its own **On Focus Changed**, for things like a prompt widget.
+When the focus changes, the old interactable fires **On Unfocused** and the new one fires **On Focused**, and the highlight moves. The interactor also fires its own **On Focus Changed**.
 
 Highlight and the focus events only happen for a pawn driven by a local player.
 
@@ -47,7 +48,7 @@ You can also trigger it from code or Blueprint: **Interact** on the interactor, 
 1. Add the **`AC_Interactable`** component to your actor.
 2. Make sure the mesh (or a collision shape) the player aims at **blocks the `Interact` trace channel**. `BlockAll` does; for `Custom`, set **Interact** to **Block**. See [Collision](#collision).
 3. Select `AC_Interactable`, and in the Details panel's **Events** section click **+** next to **On Interacted**. Put your object's behavior after that event.
-4. Play and look at the object: it should highlight. If it doesn't, see [Troubleshooting](#troubleshooting).
+4. Play and look at the object: it should show the key prompt and highlight. If it doesn't, see [Troubleshooting](#troubleshooting).
 
 Want a different hit area than the mesh (for example a bigger, easier target)? Set the mesh to ignore **Interact**, and add a shape that blocks **Interact** and ignores everything else. Keep that shape from poking through walls, or it can be used from the other side.
 
@@ -60,7 +61,11 @@ Example: `Content/Developers/ramiro/BP_InteractablePipe`.
 |---|---|
 | **Enabled** | Off = can't be focused or used. Change it at runtime with **Set Interaction Enabled**; disabling clears the focus and the highlight. |
 | **Single Use** | Disables itself after the first successful interaction. |
-| **Prompt Text** | Text a prompt widget can show for this object, like "Talk" or "Open". |
+| **Prompt Text** | Text next to the key in the prompt, like "Talk" or "Open". Empty = only the key. Read when the prompt appears, so a change shows the next time it appears. |
+| **Prompt Class** | The prompt created on the actor at Begin Play. The Blueprint default is `AC_InteractPrompt`. Empty = no prompt. |
+| **Marker Distance** | How close the player must be for the prompt to appear, in cm. The Blueprint default is 800. 0 = the prompt never shows. |
+| **Show Nearby Marker** | Shows the small marker when the player is near but not looking at the object. Turn it off for secrets and hidden clues: the prompt then only appears when the player looks at them. |
+| **Prompt Offset** | Moves the prompt away from the actor's root component, in the actor's local space. Use it when the root is not where the prompt should be, like a mesh with its pivot in a corner. |
 | **Highlight When Focused** | Puts **Highlight Material** as an overlay on all of the actor's meshes while it is focused. |
 | **Highlight Material** | The overlay. The Blueprint default is `MaterialLibrary/Interactable/MI_Interactable_Outline`. A warning is logged if highlight is on but this is empty. |
 | **On Interacted** (Interactor) | The object was used. Put the object-specific behavior here. |
@@ -74,11 +79,36 @@ Set on the Blueprint; the C++ has no defaults.
 
 | Property | Current value | What it does |
 |---|---|---|
-| **Interaction Range** | 300 | How far the sweep reaches, measured from the player, not the camera. 0 = nothing can be focused (a warning is logged). |
+| **Interaction Range** | 300 | How close an object must be to be focused and used, measured from the player, not the camera. 0 = nothing can be focused (a warning is logged). |
+| **Look Range** | 800 | How far away the player can look at an object, so its prompt can start to open before it is in reach. Never less than **Interaction Range**. |
 | **Trace Radius** | 15 | Radius of the sweep. Bigger is more forgiving on small objects. 0 = a line trace. |
 | **Trace Channel** | Interact | Must be the project's **Interact** trace channel. |
 | **Interact Action** | `IA_Interact` | The input that triggers an interaction. Empty = the button does nothing (a warning is logged). |
 | **Draw Debug** | off | Draws the sweep: green up to what it hit, with a green sphere at the hit point (drawn on top, so the character doesn't hide it); red when it hit nothing. |
+
+
+## Key prompt
+
+Every actor with `AC_Interactable` gets its own prompt when the level starts. There is nothing to add or wire. The options are on `AC_Interactable` (see [above](#interactable-options-ac_interactable)).
+
+| The player is | The prompt shows |
+|---|---|
+| Within **Marker Distance**, not looking at the object | A small marker, if **Show Nearby Marker** is on and nothing blocks the view |
+| Looking at it, out of reach | Opens a little more the closer the player gets |
+| Looking at it, within **Interaction Range** | Fully open: the object can be used |
+
+The prompt is hidden while the object is disabled (including a used **Single Use** object), while the game is paused, and while the player is inspecting an object.
+
+Three pieces work together:
+
+- **`AC_InteractPrompt`** (`Core/Interactables/`, C++ parent `UInteractPromptComponent`) decides when the prompt shows and how open it is. Its settings apply to every prompt:
+  - **Open Time** (0.2): seconds to open or close completely.
+  - **Max Open Out Of Reach** (0.9): how far it can open while the object is out of reach.
+  - **Sight Channel** (Visibility): what hides the small marker, like a wall between the camera and the object.
+- **`WBP_InteractPrompt`** (`UI/`, C++ parent `UInteractPromptWidget`) decides how it looks. It reacts to **On Open Changed** (0 = small marker, 1 = fully open) and **On Prompt Text Changed**.
+- **`M_UI_InteractPrompt`** (`UI/`) draws the shape.
+
+The key is always shown as "F" for now. It does not change with the input device or the key binding.
 
 
 ## Puzzle groups (`Atlantis Puzzle Group`)
@@ -132,7 +162,14 @@ The sweep also passes through, even when they block Interact:
 1. **The mesh doesn't block Interact.** Check its collision preset against the list above.
 2. **Something else blocks Interact first.** An invisible blocker in front of or around the object stops the sweep before it reaches it: a water body, or a shape with physics collision (Query and Physics) set to block. Volumes and query-only triggers are skipped (see above). Turn on **Draw Debug** on `AC_Interactor` and see where the green line stops.
 3. **It's disabled.** **Enabled** is off, something called **Set Interaction Enabled** (false), or it was **Single Use** and already used.
-4. **It's out of range.** The range is measured from the player, not the camera.
+4. **It's out of range.** The range is measured from the player, not the camera. A prompt that is not fully open means the object is still out of reach.
 5. **It's focused but doesn't highlight.** **Highlight When Focused** is off or **Highlight Material** is empty (check the log).
+
+**The key prompt doesn't show:**
+
+1. **Prompt Class** is empty or **Marker Distance** is 0 on that object.
+2. The object is disabled, or was **Single Use** and already used.
+3. It only shows when you look straight at the object: **Show Nearby Marker** is off, or something blocks the **Sight Channel** between the camera and the object's root.
+4. It's in the wrong place, like inside another object or in the floor: move it with **Prompt Offset**.
 
 **Interact runs my logic even when I'm not looking at the object:** you added an `IA_Interact` input node. Remove it and use **On Interacted**.

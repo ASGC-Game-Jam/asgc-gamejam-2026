@@ -61,7 +61,7 @@ public:
 	UPROPERTY(EditAnywhere, BlueprintReadOnly, Category = "Atlantis|Interaction|Prompt")
 	bool bShowNearbyMarker = true;
 
-	/// Moves the prompt away from the center of the owner, in the owner's local space
+	/// Moves the prompt away from the root component of the owner, in the owner's local space
 	UPROPERTY(EditAnywhere, BlueprintReadOnly, Category = "Atlantis|Interaction|Prompt")
 	FVector PromptOffset = FVector::ZeroVector;
 

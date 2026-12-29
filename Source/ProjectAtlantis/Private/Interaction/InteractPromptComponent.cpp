@@ -21,11 +21,9 @@ UInteractPromptComponent::UInteractPromptComponent()
 	PrimaryComponentTick.bCanEverTick = true;
 
 	// Keeps ticking while paused so the prompt can hide behind menus
-
 	PrimaryComponentTick.bTickEvenWhenPaused = true;
 
 	// Constant size on screen, and never in the way of the player or the interact sweep
-
 	SetWidgetSpace(EWidgetSpace::Screen);
 	SetDrawAtDesiredSize(true);
 	SetCollisionProfileName(UCollisionProfile::NoCollision_ProfileName);
@@ -50,16 +48,11 @@ void UInteractPromptComponent::BeginPlay()
 	}
 }
 
-void UInteractPromptComponent::TickComponent(
-	float DeltaTime,
-	ELevelTick TickType,
-	FActorComponentTickFunction* ThisTickFunction
-)
+void UInteractPromptComponent::TickComponent(float DeltaTime,ELevelTick TickType,FActorComponentTickFunction* ThisTickFunction)
 {
 	Super::TickComponent(DeltaTime, TickType, ThisTickFunction);
 
 	// Hide right away when there is nobody to show the prompt to, the game is paused, or an object is being inspected
-
 	const APawn* Player = UGameplayStatics::GetPlayerPawn(this, 0);
 	const UAtlantisInteractorComponent* Interactor = Player
 		? Player->FindComponentByClass<UAtlantisInteractorComponent>()
@@ -75,14 +68,12 @@ void UInteractPromptComponent::TickComponent(
 	}
 
 	// Decide what the prompt should look like
-
 	const float Distance = FVector::Dist(Player->GetActorLocation(), GetComponentLocation());
 	const bool bLookedAt = Interactor->GetLookedAtInteractable() == Interactable;
 	const bool bShouldShow = ShouldShow(*Player, Distance, bLookedAt);
 	const float TargetOpen = bShouldShow ? CalculateTargetOpen(*Interactor, Distance, bLookedAt) : 0.f;
 
 	// Move toward it, and hide only once the prompt has closed
-
 	if (bShouldShow)
 	{
 		SetShown(true);
@@ -96,11 +87,7 @@ void UInteractPromptComponent::TickComponent(
 
 // Queries
 
-bool UInteractPromptComponent::ShouldShow(
-	const APawn& Player,
-	float Distance,
-	bool bLookedAt
-) const
+bool UInteractPromptComponent::ShouldShow(const APawn& Player,float Distance, bool bLookedAt) const
 {
 	if (!Interactable->CanInteract() || Distance > Interactable->MarkerDistance)
 	{
@@ -129,11 +116,7 @@ bool UInteractPromptComponent::IsSightBlocked(const APawn& Player) const
 	return GetWorld()->LineTraceTestByChannel(ViewLocation, GetComponentLocation(), SightChannel, Params);
 }
 
-float UInteractPromptComponent::CalculateTargetOpen(
-	const UAtlantisInteractorComponent& Interactor,
-	float Distance,
-	bool bLookedAt
-) const
+float UInteractPromptComponent::CalculateTargetOpen(const UAtlantisInteractorComponent& Interactor,float Distance,bool bLookedAt) const
 {
 	if (!bLookedAt)
 	{
