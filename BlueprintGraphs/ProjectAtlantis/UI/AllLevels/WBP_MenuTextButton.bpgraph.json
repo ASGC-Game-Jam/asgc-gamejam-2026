@@ -1,0 +1,675 @@
+{
+	"version": 2,
+	"generatedBy": "keystone-blueprint-export",
+	"package": "/Game/ProjectAtlantis/UI/AllLevels/WBP_MenuTextButton",
+	"asset": "WBP_MenuTextButton",
+	"assetClass": "WidgetBlueprint",
+	"parentClass": "UserWidget",
+	"blueprintType": "BPTYPE_Normal",
+	"graphs": [
+		{
+			"name": "OnClicked",
+			"type": "Delegate",
+			"nodes": [
+				{
+					"guid": "676abf354256e1cf1a075ab4c27e77be",
+					"class": "K2Node_FunctionEntry",
+					"title": "OnClicked",
+					"x": 0,
+					"y": 0,
+					"comment": null,
+					"pins": [
+						{
+							"id": "676abf354256e1cf1a075ab4c27e77be:o:then",
+							"name": "then",
+							"direction": "output",
+							"type": "exec",
+							"defaultValue": null,
+							"links": []
+						}
+					]
+				}
+			],
+			"comments": []
+		},
+		{
+			"name": "EventGraph",
+			"type": "Ubergraph",
+			"nodes": [
+				{
+					"guid": "0d4d795341835d7505951a809ccf4d0e",
+					"class": "K2Node_Event",
+					"title": "Event PreConstruct",
+					"x": 0,
+					"y": 0,
+					"comment": null,
+					"pins": [
+						{
+							"id": "0d4d795341835d7505951a809ccf4d0e:o:OutputDelegate",
+							"name": "OutputDelegate",
+							"direction": "output",
+							"type": "delegate",
+							"defaultValue": null,
+							"links": []
+						},
+						{
+							"id": "0d4d795341835d7505951a809ccf4d0e:o:then",
+							"name": "then",
+							"direction": "output",
+							"type": "exec",
+							"defaultValue": null,
+							"links": [
+								"86fdff984ebe3a9fa22fe4a7add7c042:i:execute"
+							]
+						},
+						{
+							"id": "0d4d795341835d7505951a809ccf4d0e:o:IsDesignTime",
+							"name": "IsDesignTime",
+							"direction": "output",
+							"type": "bool",
+							"defaultValue": "false",
+							"links": []
+						}
+					]
+				},
+				{
+					"guid": "1616e33a45c9520c85f650843866257d",
+					"class": "K2Node_VariableGet",
+					"title": "Get HoverLine",
+					"x": 32,
+					"y": 640,
+					"comment": null,
+					"pins": [
+						{
+							"id": "1616e33a45c9520c85f650843866257d:o:HoverLine",
+							"name": "HoverLine",
+							"direction": "output",
+							"type": "object:/Script/UMG.Image",
+							"defaultValue": null,
+							"links": [
+								"67cc7c2a4b8825ce1ae1ac90b6d12af8:i:self",
+								"712253374ed6e0ee012c5e9919c110cc:i:self"
+							]
+						},
+						{
+							"id": "1616e33a45c9520c85f650843866257d:i:self",
+							"name": "self",
+							"direction": "input",
+							"type": "object:/Game/ProjectAtlantis/UI/AllLevels/WBP_MenuTextButton.WBP_MenuTextButton_C",
+							"defaultValue": null,
+							"links": []
+						}
+					]
+				},
+				{
+					"guid": "2c1f53024769f770160005aeb9b772c8",
+					"class": "K2Node_ComponentBoundEvent",
+					"title": "On Clicked (Button)",
+					"x": 0,
+					"y": 256,
+					"comment": null,
+					"pins": [
+						{
+							"id": "2c1f53024769f770160005aeb9b772c8:o:OutputDelegate",
+							"name": "OutputDelegate",
+							"direction": "output",
+							"type": "delegate",
+							"defaultValue": null,
+							"links": []
+						},
+						{
+							"id": "2c1f53024769f770160005aeb9b772c8:o:then",
+							"name": "then",
+							"direction": "output",
+							"type": "exec",
+							"defaultValue": null,
+							"links": [
+								"e858319b47bde6649a6dd0890ccb4e49:i:execute"
+							]
+						}
+					]
+				},
+				{
+					"guid": "302938c14942b0b5308e19a1fa587063",
+					"class": "K2Node_VariableGet",
+					"title": "Get ButtonLabel",
+					"x": 224,
+					"y": 64,
+					"comment": null,
+					"pins": [
+						{
+							"id": "302938c14942b0b5308e19a1fa587063:o:ButtonLabel",
+							"name": "ButtonLabel",
+							"direction": "output",
+							"type": "object:/Script/UMG.TextBlock",
+							"defaultValue": null,
+							"links": [
+								"86fdff984ebe3a9fa22fe4a7add7c042:i:self"
+							]
+						},
+						{
+							"id": "302938c14942b0b5308e19a1fa587063:i:self",
+							"name": "self",
+							"direction": "input",
+							"type": "object:/Game/ProjectAtlantis/UI/AllLevels/WBP_MenuTextButton.WBP_MenuTextButton_C",
+							"defaultValue": null,
+							"links": []
+						}
+					]
+				},
+				{
+					"guid": "446570464c9adaa4423adf8e697e7be7",
+					"class": "K2Node_VariableSet",
+					"title": "Set SoundClasses",
+					"x": 768,
+					"y": 16,
+					"comment": null,
+					"pins": [
+						{
+							"id": "446570464c9adaa4423adf8e697e7be7:i:execute",
+							"name": "execute",
+							"direction": "input",
+							"type": "exec",
+							"defaultValue": null,
+							"links": [
+								"86fdff984ebe3a9fa22fe4a7add7c042:o:then"
+							]
+						},
+						{
+							"id": "446570464c9adaa4423adf8e697e7be7:o:then",
+							"name": "then",
+							"direction": "output",
+							"type": "exec",
+							"defaultValue": null,
+							"links": []
+						},
+						{
+							"id": "446570464c9adaa4423adf8e697e7be7:i:SoundClasses",
+							"name": "SoundClasses",
+							"direction": "input",
+							"type": "struct:/Script/GameplayTags.GameplayTagContainer",
+							"defaultValue": null,
+							"links": [
+								"d112034747c8dfb5b195cfb46793fd2e:o:SoundClasses"
+							]
+						},
+						{
+							"id": "446570464c9adaa4423adf8e697e7be7:o:Output_Get",
+							"name": "Output_Get",
+							"direction": "output",
+							"type": "struct:/Script/GameplayTags.GameplayTagContainer",
+							"defaultValue": null,
+							"links": []
+						},
+						{
+							"id": "446570464c9adaa4423adf8e697e7be7:i:self",
+							"name": "self",
+							"direction": "input",
+							"type": "object:/Script/SoundStyles.SoundStyleButton",
+							"defaultValue": null,
+							"links": [
+								"ff0a8f4c4051e6f1d4ec65b2c7f0e9f5:o:Button"
+							]
+						}
+					]
+				},
+				{
+					"guid": "495512f14df97ad34571378343e19a5c",
+					"class": "K2Node_VariableGet",
+					"title": "Get ButtonText",
+					"x": 224,
+					"y": 112,
+					"comment": null,
+					"pins": [
+						{
+							"id": "495512f14df97ad34571378343e19a5c:o:ButtonText",
+							"name": "ButtonText",
+							"direction": "output",
+							"type": "text",
+							"defaultValue": null,
+							"links": [
+								"86fdff984ebe3a9fa22fe4a7add7c042:i:InText"
+							]
+						},
+						{
+							"id": "495512f14df97ad34571378343e19a5c:i:self",
+							"name": "self",
+							"direction": "input",
+							"type": "object:/Game/ProjectAtlantis/UI/AllLevels/WBP_MenuTextButton.WBP_MenuTextButton_C",
+							"defaultValue": null,
+							"links": []
+						}
+					]
+				},
+				{
+					"guid": "67cc7c2a4b8825ce1ae1ac90b6d12af8",
+					"class": "K2Node_CallFunction",
+					"title": "SetVisibility",
+					"x": 224,
+					"y": 496,
+					"comment": null,
+					"pins": [
+						{
+							"id": "67cc7c2a4b8825ce1ae1ac90b6d12af8:i:execute",
+							"name": "execute",
+							"direction": "input",
+							"type": "exec",
+							"defaultValue": null,
+							"links": [
+								"f59d84e74dbcb4a395780880f00f3b13:o:then"
+							]
+						},
+						{
+							"id": "67cc7c2a4b8825ce1ae1ac90b6d12af8:o:then",
+							"name": "then",
+							"direction": "output",
+							"type": "exec",
+							"defaultValue": null,
+							"links": []
+						},
+						{
+							"id": "67cc7c2a4b8825ce1ae1ac90b6d12af8:i:self",
+							"name": "self",
+							"direction": "input",
+							"type": "object:/Script/UMG.Widget",
+							"defaultValue": null,
+							"links": [
+								"1616e33a45c9520c85f650843866257d:o:HoverLine"
+							]
+						},
+						{
+							"id": "67cc7c2a4b8825ce1ae1ac90b6d12af8:i:InVisibility",
+							"name": "InVisibility",
+							"direction": "input",
+							"type": "byte:/Script/UMG.ESlateVisibility",
+							"defaultValue": "Visible",
+							"links": []
+						}
+					]
+				},
+				{
+					"guid": "712253374ed6e0ee012c5e9919c110cc",
+					"class": "K2Node_CallFunction",
+					"title": "SetVisibility",
+					"x": 224,
+					"y": 688,
+					"comment": null,
+					"pins": [
+						{
+							"id": "712253374ed6e0ee012c5e9919c110cc:i:execute",
+							"name": "execute",
+							"direction": "input",
+							"type": "exec",
+							"defaultValue": null,
+							"links": [
+								"a6e3706041daec16b20e4da97d662c80:o:then"
+							]
+						},
+						{
+							"id": "712253374ed6e0ee012c5e9919c110cc:o:then",
+							"name": "then",
+							"direction": "output",
+							"type": "exec",
+							"defaultValue": null,
+							"links": []
+						},
+						{
+							"id": "712253374ed6e0ee012c5e9919c110cc:i:self",
+							"name": "self",
+							"direction": "input",
+							"type": "object:/Script/UMG.Widget",
+							"defaultValue": null,
+							"links": [
+								"1616e33a45c9520c85f650843866257d:o:HoverLine"
+							]
+						},
+						{
+							"id": "712253374ed6e0ee012c5e9919c110cc:i:InVisibility",
+							"name": "InVisibility",
+							"direction": "input",
+							"type": "byte:/Script/UMG.ESlateVisibility",
+							"defaultValue": "Collapsed",
+							"links": []
+						}
+					]
+				},
+				{
+					"guid": "86fdff984ebe3a9fa22fe4a7add7c042",
+					"class": "K2Node_CallFunction",
+					"title": "SetText (Text)",
+					"x": 384,
+					"y": -16,
+					"comment": null,
+					"pins": [
+						{
+							"id": "86fdff984ebe3a9fa22fe4a7add7c042:i:execute",
+							"name": "execute",
+							"direction": "input",
+							"type": "exec",
+							"defaultValue": null,
+							"links": [
+								"0d4d795341835d7505951a809ccf4d0e:o:then"
+							]
+						},
+						{
+							"id": "86fdff984ebe3a9fa22fe4a7add7c042:o:then",
+							"name": "then",
+							"direction": "output",
+							"type": "exec",
+							"defaultValue": null,
+							"links": [
+								"446570464c9adaa4423adf8e697e7be7:i:execute"
+							]
+						},
+						{
+							"id": "86fdff984ebe3a9fa22fe4a7add7c042:i:self",
+							"name": "self",
+							"direction": "input",
+							"type": "object:/Script/UMG.TextBlock",
+							"defaultValue": null,
+							"links": [
+								"302938c14942b0b5308e19a1fa587063:o:ButtonLabel"
+							]
+						},
+						{
+							"id": "86fdff984ebe3a9fa22fe4a7add7c042:i:InText",
+							"name": "InText",
+							"direction": "input",
+							"type": "text",
+							"defaultValue": null,
+							"links": [
+								"495512f14df97ad34571378343e19a5c:o:ButtonText"
+							]
+						}
+					]
+				},
+				{
+					"guid": "a6e3706041daec16b20e4da97d662c80",
+					"class": "K2Node_ComponentBoundEvent",
+					"title": "On Unhovered (Button)",
+					"x": -32,
+					"y": 704,
+					"comment": null,
+					"pins": [
+						{
+							"id": "a6e3706041daec16b20e4da97d662c80:o:OutputDelegate",
+							"name": "OutputDelegate",
+							"direction": "output",
+							"type": "delegate",
+							"defaultValue": null,
+							"links": []
+						},
+						{
+							"id": "a6e3706041daec16b20e4da97d662c80:o:then",
+							"name": "then",
+							"direction": "output",
+							"type": "exec",
+							"defaultValue": null,
+							"links": [
+								"712253374ed6e0ee012c5e9919c110cc:i:execute"
+							]
+						}
+					]
+				},
+				{
+					"guid": "d112034747c8dfb5b195cfb46793fd2e",
+					"class": "K2Node_VariableGet",
+					"title": "Get SoundClasses",
+					"x": 576,
+					"y": 112,
+					"comment": null,
+					"pins": [
+						{
+							"id": "d112034747c8dfb5b195cfb46793fd2e:o:SoundClasses",
+							"name": "SoundClasses",
+							"direction": "output",
+							"type": "struct:/Script/GameplayTags.GameplayTagContainer",
+							"defaultValue": null,
+							"links": [
+								"446570464c9adaa4423adf8e697e7be7:i:SoundClasses"
+							]
+						},
+						{
+							"id": "d112034747c8dfb5b195cfb46793fd2e:i:self",
+							"name": "self",
+							"direction": "input",
+							"type": "object:/Game/ProjectAtlantis/UI/AllLevels/WBP_MenuTextButton.WBP_MenuTextButton_C",
+							"defaultValue": null,
+							"links": []
+						}
+					]
+				},
+				{
+					"guid": "e858319b47bde6649a6dd0890ccb4e49",
+					"class": "K2Node_CallDelegate",
+					"title": "Call On Clicked",
+					"x": 224,
+					"y": 256,
+					"comment": null,
+					"pins": [
+						{
+							"id": "e858319b47bde6649a6dd0890ccb4e49:i:execute",
+							"name": "execute",
+							"direction": "input",
+							"type": "exec",
+							"defaultValue": null,
+							"links": [
+								"2c1f53024769f770160005aeb9b772c8:o:then"
+							]
+						},
+						{
+							"id": "e858319b47bde6649a6dd0890ccb4e49:o:then",
+							"name": "then",
+							"direction": "output",
+							"type": "exec",
+							"defaultValue": null,
+							"links": []
+						},
+						{
+							"id": "e858319b47bde6649a6dd0890ccb4e49:i:self",
+							"name": "self",
+							"direction": "input",
+							"type": "object:/Game/ProjectAtlantis/UI/AllLevels/WBP_MenuTextButton.WBP_MenuTextButton_C",
+							"defaultValue": null,
+							"links": []
+						}
+					]
+				},
+				{
+					"guid": "f59d84e74dbcb4a395780880f00f3b13",
+					"class": "K2Node_ComponentBoundEvent",
+					"title": "On Hovered (Button)",
+					"x": 0,
+					"y": 512,
+					"comment": null,
+					"pins": [
+						{
+							"id": "f59d84e74dbcb4a395780880f00f3b13:o:OutputDelegate",
+							"name": "OutputDelegate",
+							"direction": "output",
+							"type": "delegate",
+							"defaultValue": null,
+							"links": []
+						},
+						{
+							"id": "f59d84e74dbcb4a395780880f00f3b13:o:then",
+							"name": "then",
+							"direction": "output",
+							"type": "exec",
+							"defaultValue": null,
+							"links": [
+								"67cc7c2a4b8825ce1ae1ac90b6d12af8:i:execute"
+							]
+						}
+					]
+				},
+				{
+					"guid": "ff0a8f4c4051e6f1d4ec65b2c7f0e9f5",
+					"class": "K2Node_VariableGet",
+					"title": "Get Button",
+					"x": 528,
+					"y": -160,
+					"comment": null,
+					"pins": [
+						{
+							"id": "ff0a8f4c4051e6f1d4ec65b2c7f0e9f5:o:Button",
+							"name": "Button",
+							"direction": "output",
+							"type": "object:/Script/SoundStyles.SoundStyleButton",
+							"defaultValue": null,
+							"links": [
+								"446570464c9adaa4423adf8e697e7be7:i:self"
+							]
+						},
+						{
+							"id": "ff0a8f4c4051e6f1d4ec65b2c7f0e9f5:i:self",
+							"name": "self",
+							"direction": "input",
+							"type": "object:/Game/ProjectAtlantis/UI/AllLevels/WBP_MenuTextButton.WBP_MenuTextButton_C",
+							"defaultValue": null,
+							"links": []
+						}
+					]
+				}
+			],
+			"comments": []
+		}
+	],
+	"properties":
+	{
+		"variables":
+		{
+			"OnClicked":
+			{
+				"type": "mcdelegate",
+				"category": "Default",
+				"defaultValue": "",
+				"instanceEditable": false
+			},
+			"ButtonText":
+			{
+				"type": "text",
+				"category": "Default",
+				"defaultValue": "",
+				"instanceEditable": true
+			},
+			"SoundClasses":
+			{
+				"type": "struct:/Script/GameplayTags.GameplayTagContainer",
+				"category": "Sound Styles",
+				"defaultValue": "",
+				"instanceEditable": true
+			}
+		},
+		"components":
+		{
+		},
+		"defaults":
+		{
+			"HoverLine": null,
+			"ButtonLabel": null,
+			"Button": null,
+			"ButtonText": "Button",
+			"SoundClasses":
+			{
+				"GameplayTags": []
+			},
+			"ColorAndOpacity":
+			{
+				"R": 1,
+				"G": 1,
+				"B": 1,
+				"A": 1
+			},
+			"ForegroundColor":
+			{
+				"SpecifiedColor":
+				{
+					"R": 1,
+					"G": 0,
+					"B": 1,
+					"A": 1
+				},
+				"ColorUseRule": "UseColor_Foreground"
+			},
+			"Padding":
+			{
+				"Left": 0,
+				"Top": 0,
+				"Right": 0,
+				"Bottom": 0
+			},
+			"Priority": 0,
+			"bIsFocusable": false,
+			"bStopAction": false,
+			"bAutomaticallyRegisterInputOnConstruction": false,
+			"NamedSlotBindings": [],
+			"Extensions": [],
+			"DesignTimeSize":
+			{
+				"X": 100,
+				"Y": 100
+			},
+			"DesignSizeMode": "FillScreen",
+			"PaletteCategory": "User Created",
+			"PreviewBackground": null,
+			"bHasScriptImplementedTick": false,
+			"bHasScriptImplementedPaint": false,
+			"TickFrequency": "Auto",
+			"DesiredFocusWidget":
+			{
+				"WidgetName": "None"
+			},
+			"Slot": null,
+			"ToolTipText": "",
+			"ToolTipWidget": null,
+			"RenderTransform":
+			{
+				"Translation":
+				{
+					"X": 0,
+					"Y": 0
+				},
+				"Scale":
+				{
+					"X": 1,
+					"Y": 1
+				},
+				"Shear":
+				{
+					"X": 0,
+					"Y": 0
+				},
+				"Angle": 0
+			},
+			"RenderTransformPivot":
+			{
+				"X": 0.5,
+				"Y": 0.5
+			},
+			"FlowDirectionPreference": "Inherit",
+			"bIsVariable": true,
+			"bIsEnabled": true,
+			"bOverride_Cursor": false,
+			"bOverrideAccessibleDefaults": false,
+			"bCanChildrenBeAccessible": true,
+			"AccessibleBehavior": "NotAccessible",
+			"AccessibleSummaryBehavior": "Auto",
+			"AccessibleText": "",
+			"AccessibleSummaryText": "",
+			"bIsVolatile": false,
+			"bHiddenInDesigner": false,
+			"bExpandedInDesigner": false,
+			"bLockedInDesigner": false,
+			"Cursor": "Default",
+			"Clipping": "Inherit",
+			"Visibility": "SelfHitTestInvisible",
+			"PixelSnapping": "Inherit",
+			"RenderOpacity": 1,
+			"AccessibleWidgetData": null,
+			"Navigation": null,
+			"DisplayLabel": "",
+			"CategoryName": ""
+		}
+	}
+}
