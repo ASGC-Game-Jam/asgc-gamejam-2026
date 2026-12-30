@@ -1,9 +1,10 @@
-// Copyright (c) 2026 ASGC
-
 #include "Interaction/AtlantisInteractableComponent.h"
 #include "Components/MeshComponent.h"
 #include "GameFramework/Actor.h"
 #include "Materials/MaterialInterface.h"
+#include "Discoveries/DiscoverySubsystem.h"
+#include "Engine/GameInstance.h"
+#include "Engine/World.h"
 
 DEFINE_LOG_CATEGORY_STATIC(LogAtlantisInteractable, Log, All);
 
@@ -18,10 +19,42 @@ void UAtlantisInteractableComponent::BeginPlay()
 
 	if (bHighlightWhenFocused && !HighlightMaterial)
 	{
-		UE_LOG(LogAtlantisInteractable, Warning,
+		UE_LOG(
+			LogAtlantisInteractable,
+			Warning,
 			TEXT("%s on %s: bHighlightWhenFocused is on but HighlightMaterial is not set, so it will never highlight."),
-			*GetName(), *GetNameSafe(GetOwner()));
+			*GetName(),
+			*GetNameSafe(GetOwner())
+		);
 	}
+}
+
+bool UAtlantisInteractableComponent::CanInteract() const
+{
+	if (!bEnabled)
+	{
+		return false;
+	}
+
+	// unrestricted interactions do not require a Discovery
+	if (DiscoveryRequirements.Mode == EDiscoveryRequirementMode::All &&
+		DiscoveryRequirements.Requirements.IsEmpty()
+	)
+	{
+		return true;
+	}
+
+	const UWorld* World = GetWorld();
+	UGameInstance* GameInstance = World ? World->GetGameInstance() : nullptr;
+
+	if (!GameInstance)
+	{
+		return false;
+	}
+
+	const UDiscoverySubsystem* DiscoverySubsystem = GameInstance->GetSubsystem<UDiscoverySubsystem>();
+
+	return DiscoverySubsystem && DiscoverySubsystem->IsRequirementGroupSatisfied(DiscoveryRequirements);
 }
 
 bool UAtlantisInteractableComponent::TryInteract(AActor* Interactor)

@@ -1,5 +1,3 @@
-// Copyright (c) 2026 ASGC
-
 #include "Interaction/AtlantisPuzzleGroup.h"
 #include "Interaction/AtlantisInteractableComponent.h"
 #include "Components/BillboardComponent.h"
@@ -46,7 +44,7 @@ void AAtlantisPuzzleGroup::BeginPlay()
 		if (bAlreadySeen)
 		{
 			UE_LOG(LogAtlantisPuzzleGroup, Warning, TEXT("%s: %s is in Members twice, the second entry is skipped."),
-				*GetName(), *Member->GetName());
+			       *GetName(), *Member->GetName());
 			continue;
 		}
 
@@ -54,22 +52,25 @@ void AAtlantisPuzzleGroup::BeginPlay()
 		Member->GetComponents<UAtlantisInteractableComponent>(Interactables);
 		if (Interactables.IsEmpty())
 		{
-			UE_LOG(LogAtlantisPuzzleGroup, Warning, TEXT("%s: member %s has no Atlantis Interactable component, it is skipped."),
-				*GetName(), *Member->GetName());
+			UE_LOG(LogAtlantisPuzzleGroup, Warning,
+			       TEXT("%s: member %s has no Atlantis Interactable component, it is skipped."),
+			       *GetName(), *Member->GetName());
 			continue;
 		}
 
 		ValidMembers.Add(Member);
 		for (UAtlantisInteractableComponent* Interactable : Interactables)
 		{
-			const FDelegateHandle Handle = Interactable->OnInteractedNative.AddUObject(this, &AAtlantisPuzzleGroup::HandleMemberInteracted);
+			const FDelegateHandle Handle = Interactable->OnInteractedNative.AddUObject(
+				this, &AAtlantisPuzzleGroup::HandleMemberInteracted);
 			Bindings.Emplace(Interactable, Handle);
 		}
 	}
 
 	if (!Members.IsEmpty() && ValidMembers.IsEmpty())
 	{
-		UE_LOG(LogAtlantisPuzzleGroup, Warning, TEXT("%s: no usable members, so it can never be completed."), *GetName());
+		UE_LOG(LogAtlantisPuzzleGroup, Warning, TEXT("%s: no usable members, so it can never be completed."),
+		       *GetName());
 	}
 }
 

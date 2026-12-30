@@ -1,9 +1,8 @@
-// Copyright (c) 2026 ASGC
-
 #pragma once
 
 #include "CoreMinimal.h"
 #include "Components/ActorComponent.h"
+#include "Discoveries/DiscoveryTypes.h"
 #include "AtlantisInteractableComponent.generated.h"
 
 class UMaterialInterface;
@@ -14,11 +13,14 @@ class UAtlantisInteractableComponent;
 DECLARE_DYNAMIC_MULTICAST_DELEGATE_OneParam(FAtlantisOnInteracted, AActor*, Interactor);
 
 /** C++ version of OnInteracted that also says which interactable fired, so one listener can watch many (e.g. puzzle groups) */
-DECLARE_MULTICAST_DELEGATE_TwoParams(FAtlantisOnInteractedNative, UAtlantisInteractableComponent* /*Interactable*/, AActor* /*Interactor*/);
+DECLARE_MULTICAST_DELEGATE_TwoParams(
+	FAtlantisOnInteractedNative,
+	UAtlantisInteractableComponent* /*Interactable*/,
+	AActor* /*Interactor*/
+);
 
 /** Fired when an interactor starts or stops looking at this interactable*/
 DECLARE_DYNAMIC_MULTICAST_DELEGATE_OneParam(FAtlantisOnInteractableFocusChanged, AActor*, Interactor);
-
 
 /**
  * Not spawnable directly: designers add a Blueprint child, which holds all configuration
@@ -39,6 +41,14 @@ public:
 	/** If true, the interactable disables itself after its first successful interaction */
 	UPROPERTY(EditAnywhere, BlueprintReadWrite, Category = "Atlantis|Interaction")
 	bool bSingleUse = false;
+
+	/// Knowledge required before this interactable can be used
+	UPROPERTY(
+		EditAnywhere,
+		BlueprintReadOnly,
+		Category = "Atlantis|Interaction|Requirements"
+	)
+	FDiscoveryRequirementGroup DiscoveryRequirements;
 
 	/** If true, the owner's meshes get HighlightMaterial as overlay while the player is looking at it */
 	UPROPERTY(EditAnywhere, BlueprintReadWrite, Category = "Atlantis|Interaction|Highlight")
@@ -67,9 +77,10 @@ public:
 	UFUNCTION(BlueprintCallable, Category = "Atlantis|Interaction")
 	bool TryInteract(AActor* Interactor);
 
-	/** Whether this interactable can currently be used */
+	/// Checks if the interaction is enabled and its Discovery requirements are satisfied
+	/// @return True if the interaction is available
 	UFUNCTION(BlueprintPure, Category = "Atlantis|Interaction")
-	bool CanInteract() const { return bEnabled; }
+	bool CanInteract() const;
 
 	/** Turns the interactable on/off */
 	UFUNCTION(BlueprintCallable, Category = "Atlantis|Interaction")
