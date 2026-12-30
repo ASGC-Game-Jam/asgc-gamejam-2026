@@ -48,7 +48,7 @@ void UAtlantisInteractableComponent::SetInteractionEnabled(bool bNewEnabled)
 	{
 		const TSet<TWeakObjectPtr<AActor>> Focusing = FocusingInteractors;
 		for (const TWeakObjectPtr<AActor>& Interactor : Focusing)
-		{
+		{                                                                                                                                                                                                                                                                     
 			NotifyUnfocused(Interactor.Get());
 		}
 		FocusingInteractors.Reset();
