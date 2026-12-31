@@ -8,74 +8,1891 @@
 	"blueprintType": "BPTYPE_Normal",
 	"graphs": [
 		{
-			"name": "Refresh Oxygen Display",
+			"name": "Refresh Ballast Icon",
 			"type": "Function",
 			"nodes": [
 				{
-					"guid": "0005c64b404c422fad1df9b38d098c42",
-					"class": "K2Node_FormatText",
-					"title": "Format Text",
-					"x": 1573,
-					"y": 671,
+					"guid": "1af7a2884ee893e7c2c47b91fd07e7f9",
+					"class": "K2Node_VariableGet",
+					"title": "Get BallastIcon",
+					"x": 1632,
+					"y": -192,
 					"comment": null,
 					"pins": [
 						{
-							"id": "0005c64b404c422fad1df9b38d098c42:i:Format",
-							"name": "Format",
+							"id": "1af7a2884ee893e7c2c47b91fd07e7f9:o:BallastIcon",
+							"name": "BallastIcon",
+							"direction": "output",
+							"type": "object:/Script/UMG.Image",
+							"defaultValue": null,
+							"links": [
+								"e331e39c489aeec281e892bbb2ea23bf:i:self"
+							]
+						},
+						{
+							"id": "1af7a2884ee893e7c2c47b91fd07e7f9:i:self",
+							"name": "self",
 							"direction": "input",
-							"type": "text",
-							"defaultValue": "{Available} / {Capacity}",
+							"type": "object:/Game/ProjectAtlantis/UI/WBP_OxygenIndicator.WBP_OxygenIndicator_C",
+							"defaultValue": null,
+							"links": []
+						}
+					]
+				},
+				{
+					"guid": "1aff97924ab3693e543e32a6d49c63ca",
+					"class": "K2Node_CallFunction",
+					"title": "Find",
+					"x": 1552,
+					"y": -144,
+					"comment": null,
+					"pins": [
+						{
+							"id": "1aff97924ab3693e543e32a6d49c63ca:i:self",
+							"name": "self",
+							"direction": "input",
+							"type": "object:/Script/Engine.BlueprintMapLibrary",
+							"defaultValue": "/Script/Engine.Default__BlueprintMapLibrary",
 							"links": []
 						},
 						{
-							"id": "0005c64b404c422fad1df9b38d098c42:o:Result",
-							"name": "Result",
+							"id": "1aff97924ab3693e543e32a6d49c63ca:i:TargetMap",
+							"name": "TargetMap",
+							"direction": "input",
+							"type": "byte:/Script/ProjectAtlantis.EAtlantisBallastState{k:v}",
+							"defaultValue": null,
+							"links": [
+								"fe93fc9c4a71e4f2ca4e0ca57b67de3f:o:BallastIcons"
+							]
+						},
+						{
+							"id": "1aff97924ab3693e543e32a6d49c63ca:i:Key",
+							"name": "Key",
+							"direction": "input",
+							"type": "byte:/Script/ProjectAtlantis.EAtlantisBallastState",
+							"defaultValue": null,
+							"links": [
+								"966e06b443fa328aa5bd93b9c0716aac:o:ReturnValue"
+							]
+						},
+						{
+							"id": "1aff97924ab3693e543e32a6d49c63ca:o:Value",
+							"name": "Value",
 							"direction": "output",
-							"type": "text",
+							"type": "object:/Script/Engine.Texture2D",
 							"defaultValue": null,
 							"links": [
-								"919e3f4d4f6ff28b664234b17ebca399:i:B"
+								"e331e39c489aeec281e892bbb2ea23bf:i:Texture"
 							]
 						},
 						{
-							"id": "0005c64b404c422fad1df9b38d098c42:i:Available",
-							"name": "Available",
+							"id": "1aff97924ab3693e543e32a6d49c63ca:o:ReturnValue",
+							"name": "ReturnValue",
+							"direction": "output",
+							"type": "bool",
+							"defaultValue": "false",
+							"links": []
+						}
+					]
+				},
+				{
+					"guid": "1d955fa841bae804aada0f89bb00c056",
+					"class": "K2Node_CallFunction",
+					"title": "NOT Boolean",
+					"x": 960,
+					"y": 48,
+					"comment": null,
+					"pins": [
+						{
+							"id": "1d955fa841bae804aada0f89bb00c056:i:self",
+							"name": "self",
 							"direction": "input",
-							"type": "text",
+							"type": "object:/Script/Engine.KismetMathLibrary",
+							"defaultValue": "/Script/Engine.Default__KismetMathLibrary",
+							"links": []
+						},
+						{
+							"id": "1d955fa841bae804aada0f89bb00c056:i:A",
+							"name": "A",
+							"direction": "input",
+							"type": "bool",
 							"defaultValue": null,
 							"links": [
-								"6eb4fca546a0ee8e8a55ddb217418e61:o:ReturnValue"
+								"4734832d464a3d430b020793f9fb5621:o:ReturnValue"
 							]
 						},
 						{
-							"id": "0005c64b404c422fad1df9b38d098c42:i:Capacity",
-							"name": "Capacity",
-							"direction": "input",
-							"type": "text",
+							"id": "1d955fa841bae804aada0f89bb00c056:o:ReturnValue",
+							"name": "ReturnValue",
+							"direction": "output",
+							"type": "bool",
 							"defaultValue": null,
 							"links": [
-								"32bb4058412b7da093b5fda12d8c75b7:o:ReturnValue"
+								"966e06b443fa328aa5bd93b9c0716aac:i:Index"
 							]
 						}
 					]
 				},
 				{
-					"guid": "09d71d3c49c9bf33178e6fa71ea7f5a4",
-					"class": "K2Node_VariableGet",
-					"title": "Get IsOutOfOxygen",
-					"x": 1216,
-					"y": 320,
+					"guid": "33fb3ce14552bfd4ca51648f6dab1504",
+					"class": "K2Node_Knot",
+					"title": "Reroute Node",
+					"x": 2048,
+					"y": 112,
 					"comment": null,
 					"pins": [
 						{
-							"id": "09d71d3c49c9bf33178e6fa71ea7f5a4:o:IsOutOfOxygen",
-							"name": "IsOutOfOxygen",
+							"id": "33fb3ce14552bfd4ca51648f6dab1504:i:InputPin",
+							"name": "InputPin",
+							"direction": "input",
+							"type": "bool",
+							"defaultValue": null,
+							"links": [
+								"e16301b847918c7437491cb1a736aaf8:o:OutputPin"
+							]
+						},
+						{
+							"id": "33fb3ce14552bfd4ca51648f6dab1504:o:OutputPin",
+							"name": "OutputPin",
 							"direction": "output",
 							"type": "bool",
 							"defaultValue": null,
 							"links": [
-								"2dcc8a9a48ef187039144f892a911a9b:i:bPickA",
-								"866d4ccf4c6f5dce9da3f681f1579ccb:i:bPickA"
+								"95c949e64c2c2c386e10e5a4dc37df6d:i:WasConsumingOxygen"
+							]
+						}
+					]
+				},
+				{
+					"guid": "4734832d464a3d430b020793f9fb5621",
+					"class": "K2Node_CallFunction",
+					"title": "IsConsumingOxygen",
+					"x": 672,
+					"y": 16,
+					"comment": null,
+					"pins": [
+						{
+							"id": "4734832d464a3d430b020793f9fb5621:i:self",
+							"name": "self",
+							"direction": "input",
+							"type": "object:/Script/ProjectAtlantis.AtlantisOxygenComponent",
+							"defaultValue": null,
+							"links": [
+								"a317b15446db6b4f5c04bf862aade2e5:o:Oxygen Component"
+							]
+						},
+						{
+							"id": "4734832d464a3d430b020793f9fb5621:o:ReturnValue",
+							"name": "ReturnValue",
+							"direction": "output",
+							"type": "bool",
+							"defaultValue": null,
+							"links": [
+								"1d955fa841bae804aada0f89bb00c056:i:A",
+								"e16301b847918c7437491cb1a736aaf8:i:InputPin"
+							]
+						}
+					]
+				},
+				{
+					"guid": "5c6c8f0648dc7b95a7d854888a58d389",
+					"class": "K2Node_CallFunction",
+					"title": "GetBallastState",
+					"x": 768,
+					"y": -96,
+					"comment": null,
+					"pins": [
+						{
+							"id": "5c6c8f0648dc7b95a7d854888a58d389:i:self",
+							"name": "self",
+							"direction": "input",
+							"type": "object:/Script/ProjectAtlantis.AtlantisPlayerState",
+							"defaultValue": null,
+							"links": [
+								"66b57c4a4b8ce6d0637b21bb6639d3c9:o:Atlantis Player State"
+							]
+						},
+						{
+							"id": "5c6c8f0648dc7b95a7d854888a58d389:o:ReturnValue",
+							"name": "ReturnValue",
+							"direction": "output",
+							"type": "byte:/Script/ProjectAtlantis.EAtlantisBallastState",
+							"defaultValue": null,
+							"links": [
+								"966e06b443fa328aa5bd93b9c0716aac:i:Option 0"
+							]
+						}
+					]
+				},
+				{
+					"guid": "66b57c4a4b8ce6d0637b21bb6639d3c9",
+					"class": "K2Node_VariableGet",
+					"title": "Get Atlantis Player State",
+					"x": 496,
+					"y": -80,
+					"comment": null,
+					"pins": [
+						{
+							"id": "66b57c4a4b8ce6d0637b21bb6639d3c9:o:Atlantis Player State",
+							"name": "Atlantis Player State",
+							"direction": "output",
+							"type": "object:/Script/ProjectAtlantis.AtlantisPlayerState",
+							"defaultValue": null,
+							"links": [
+								"5c6c8f0648dc7b95a7d854888a58d389:i:self"
+							]
+						},
+						{
+							"id": "66b57c4a4b8ce6d0637b21bb6639d3c9:i:self",
+							"name": "self",
+							"direction": "input",
+							"type": "object:/Game/ProjectAtlantis/UI/WBP_OxygenIndicator.WBP_OxygenIndicator_C",
+							"defaultValue": null,
+							"links": []
+						}
+					]
+				},
+				{
+					"guid": "95c949e64c2c2c386e10e5a4dc37df6d",
+					"class": "K2Node_VariableSet",
+					"title": "Set WasConsumingOxygen",
+					"x": 2160,
+					"y": -224,
+					"comment": null,
+					"pins": [
+						{
+							"id": "95c949e64c2c2c386e10e5a4dc37df6d:i:execute",
+							"name": "execute",
+							"direction": "input",
+							"type": "exec",
+							"defaultValue": null,
+							"links": [
+								"e331e39c489aeec281e892bbb2ea23bf:o:then"
+							]
+						},
+						{
+							"id": "95c949e64c2c2c386e10e5a4dc37df6d:o:then",
+							"name": "then",
+							"direction": "output",
+							"type": "exec",
+							"defaultValue": null,
+							"links": []
+						},
+						{
+							"id": "95c949e64c2c2c386e10e5a4dc37df6d:i:WasConsumingOxygen",
+							"name": "WasConsumingOxygen",
+							"direction": "input",
+							"type": "bool",
+							"defaultValue": null,
+							"links": [
+								"33fb3ce14552bfd4ca51648f6dab1504:o:OutputPin"
+							]
+						},
+						{
+							"id": "95c949e64c2c2c386e10e5a4dc37df6d:i:self",
+							"name": "self",
+							"direction": "input",
+							"type": "object:/Game/ProjectAtlantis/UI/WBP_OxygenIndicator.WBP_OxygenIndicator_C",
+							"defaultValue": null,
+							"links": []
+						},
+						{
+							"id": "95c949e64c2c2c386e10e5a4dc37df6d:o:Output_Get",
+							"name": "Output_Get",
+							"direction": "output",
+							"type": "bool",
+							"defaultValue": "false",
+							"links": []
+						}
+					]
+				},
+				{
+					"guid": "966e06b443fa328aa5bd93b9c0716aac",
+					"class": "K2Node_Select",
+					"title": "Select",
+					"x": 1168,
+					"y": -80,
+					"comment": null,
+					"pins": [
+						{
+							"id": "966e06b443fa328aa5bd93b9c0716aac:i:Option 0",
+							"name": "Option 0",
+							"direction": "input",
+							"type": "byte:/Script/ProjectAtlantis.EAtlantisBallastState",
+							"defaultValue": null,
+							"links": [
+								"5c6c8f0648dc7b95a7d854888a58d389:o:ReturnValue"
+							]
+						},
+						{
+							"id": "966e06b443fa328aa5bd93b9c0716aac:i:Option 1",
+							"name": "Option 1",
+							"direction": "input",
+							"type": "byte:/Script/ProjectAtlantis.EAtlantisBallastState",
+							"defaultValue": "None",
+							"links": []
+						},
+						{
+							"id": "966e06b443fa328aa5bd93b9c0716aac:i:Index",
+							"name": "Index",
+							"direction": "input",
+							"type": "bool",
+							"defaultValue": null,
+							"links": [
+								"1d955fa841bae804aada0f89bb00c056:o:ReturnValue"
+							]
+						},
+						{
+							"id": "966e06b443fa328aa5bd93b9c0716aac:o:ReturnValue",
+							"name": "ReturnValue",
+							"direction": "output",
+							"type": "byte:/Script/ProjectAtlantis.EAtlantisBallastState",
+							"defaultValue": null,
+							"links": [
+								"1aff97924ab3693e543e32a6d49c63ca:i:Key"
+							]
+						}
+					]
+				},
+				{
+					"guid": "a317b15446db6b4f5c04bf862aade2e5",
+					"class": "K2Node_VariableGet",
+					"title": "Get Oxygen Component",
+					"x": 448,
+					"y": 48,
+					"comment": null,
+					"pins": [
+						{
+							"id": "a317b15446db6b4f5c04bf862aade2e5:o:Oxygen Component",
+							"name": "Oxygen Component",
+							"direction": "output",
+							"type": "object:/Script/ProjectAtlantis.AtlantisOxygenComponent",
+							"defaultValue": null,
+							"links": [
+								"4734832d464a3d430b020793f9fb5621:i:self"
+							]
+						},
+						{
+							"id": "a317b15446db6b4f5c04bf862aade2e5:i:self",
+							"name": "self",
+							"direction": "input",
+							"type": "object:/Game/ProjectAtlantis/UI/WBP_OxygenIndicator.WBP_OxygenIndicator_C",
+							"defaultValue": null,
+							"links": []
+						}
+					]
+				},
+				{
+					"guid": "a34d9f84410f60230987fdbf5ac6c5ad",
+					"class": "K2Node_FunctionEntry",
+					"title": "Refresh Ballast Icon",
+					"x": 1584,
+					"y": -288,
+					"comment": null,
+					"pins": [
+						{
+							"id": "a34d9f84410f60230987fdbf5ac6c5ad:o:then",
+							"name": "then",
+							"direction": "output",
+							"type": "exec",
+							"defaultValue": null,
+							"links": [
+								"e331e39c489aeec281e892bbb2ea23bf:i:execute"
+							]
+						}
+					]
+				},
+				{
+					"guid": "e16301b847918c7437491cb1a736aaf8",
+					"class": "K2Node_Knot",
+					"title": "Reroute Node",
+					"x": 960,
+					"y": 128,
+					"comment": null,
+					"pins": [
+						{
+							"id": "e16301b847918c7437491cb1a736aaf8:i:InputPin",
+							"name": "InputPin",
+							"direction": "input",
+							"type": "bool",
+							"defaultValue": null,
+							"links": [
+								"4734832d464a3d430b020793f9fb5621:o:ReturnValue"
+							]
+						},
+						{
+							"id": "e16301b847918c7437491cb1a736aaf8:o:OutputPin",
+							"name": "OutputPin",
+							"direction": "output",
+							"type": "bool",
+							"defaultValue": null,
+							"links": [
+								"33fb3ce14552bfd4ca51648f6dab1504:i:InputPin"
+							]
+						}
+					]
+				},
+				{
+					"guid": "e331e39c489aeec281e892bbb2ea23bf",
+					"class": "K2Node_CallFunction",
+					"title": "SetBrushFromTexture",
+					"x": 1904,
+					"y": -256,
+					"comment": null,
+					"pins": [
+						{
+							"id": "e331e39c489aeec281e892bbb2ea23bf:i:execute",
+							"name": "execute",
+							"direction": "input",
+							"type": "exec",
+							"defaultValue": null,
+							"links": [
+								"a34d9f84410f60230987fdbf5ac6c5ad:o:then"
+							]
+						},
+						{
+							"id": "e331e39c489aeec281e892bbb2ea23bf:o:then",
+							"name": "then",
+							"direction": "output",
+							"type": "exec",
+							"defaultValue": null,
+							"links": [
+								"95c949e64c2c2c386e10e5a4dc37df6d:i:execute"
+							]
+						},
+						{
+							"id": "e331e39c489aeec281e892bbb2ea23bf:i:self",
+							"name": "self",
+							"direction": "input",
+							"type": "object:/Script/UMG.Image",
+							"defaultValue": null,
+							"links": [
+								"1af7a2884ee893e7c2c47b91fd07e7f9:o:BallastIcon"
+							]
+						},
+						{
+							"id": "e331e39c489aeec281e892bbb2ea23bf:i:Texture",
+							"name": "Texture",
+							"direction": "input",
+							"type": "object:/Script/Engine.Texture2D",
+							"defaultValue": null,
+							"links": [
+								"1aff97924ab3693e543e32a6d49c63ca:o:Value"
+							]
+						},
+						{
+							"id": "e331e39c489aeec281e892bbb2ea23bf:i:bMatchSize",
+							"name": "bMatchSize",
+							"direction": "input",
+							"type": "bool",
+							"defaultValue": "false",
+							"links": []
+						}
+					]
+				},
+				{
+					"guid": "fe93fc9c4a71e4f2ca4e0ca57b67de3f",
+					"class": "K2Node_VariableGet",
+					"title": "Get BallastIcons",
+					"x": 1280,
+					"y": -144,
+					"comment": null,
+					"pins": [
+						{
+							"id": "fe93fc9c4a71e4f2ca4e0ca57b67de3f:o:BallastIcons",
+							"name": "BallastIcons",
+							"direction": "output",
+							"type": "byte:/Script/ProjectAtlantis.EAtlantisBallastState{k:v}",
+							"defaultValue": null,
+							"links": [
+								"1aff97924ab3693e543e32a6d49c63ca:i:TargetMap"
+							]
+						},
+						{
+							"id": "fe93fc9c4a71e4f2ca4e0ca57b67de3f:i:self",
+							"name": "self",
+							"direction": "input",
+							"type": "object:/Game/ProjectAtlantis/UI/WBP_OxygenIndicator.WBP_OxygenIndicator_C",
+							"defaultValue": null,
+							"links": []
+						}
+					]
+				}
+			],
+			"comments": []
+		},
+		{
+			"name": "Refresh Held Oxygen",
+			"type": "Function",
+			"nodes": [
+				{
+					"guid": "0cad39b244ed86634cf2659a1bd9429b",
+					"class": "K2Node_PromotableOperator",
+					"title": "float > float",
+					"x": 1120,
+					"y": 288,
+					"comment": null,
+					"pins": [
+						{
+							"id": "0cad39b244ed86634cf2659a1bd9429b:i:A",
+							"name": "A",
+							"direction": "input",
+							"type": "real:double",
+							"defaultValue": null,
+							"links": [
+								"58d0c6974c54e12d98536b8da6b474f0:o:OxygenPercentHeld"
+							]
+						},
+						{
+							"id": "0cad39b244ed86634cf2659a1bd9429b:i:B",
+							"name": "B",
+							"direction": "input",
+							"type": "real:double",
+							"defaultValue": null,
+							"links": []
+						},
+						{
+							"id": "0cad39b244ed86634cf2659a1bd9429b:o:ReturnValue",
+							"name": "ReturnValue",
+							"direction": "output",
+							"type": "bool",
+							"defaultValue": null,
+							"links": [
+								"9f1d4af6458d08697ffd3c80680da7d9:i:Index"
+							]
+						},
+						{
+							"id": "0cad39b244ed86634cf2659a1bd9429b:i:ErrorTolerance",
+							"name": "ErrorTolerance",
+							"direction": "input",
+							"type": "None",
+							"defaultValue": null,
+							"links": []
+						}
+					]
+				},
+				{
+					"guid": "185a56314a7cea3737710da60acb6241",
+					"class": "K2Node_VariableGet",
+					"title": "Get CellsImage",
+					"x": 1008,
+					"y": 80,
+					"comment": null,
+					"pins": [
+						{
+							"id": "185a56314a7cea3737710da60acb6241:o:CellsImage",
+							"name": "CellsImage",
+							"direction": "output",
+							"type": "object:/Script/UMG.Image",
+							"defaultValue": null,
+							"links": [
+								"9c1d381a4ad4a3efd432ee9b1125daef:i:self"
+							]
+						},
+						{
+							"id": "185a56314a7cea3737710da60acb6241:i:self",
+							"name": "self",
+							"direction": "input",
+							"type": "object:/Game/ProjectAtlantis/UI/WBP_OxygenIndicator.WBP_OxygenIndicator_C",
+							"defaultValue": null,
+							"links": []
+						}
+					]
+				},
+				{
+					"guid": "1a0e6b3646b4cb0687a8ea94083efddf",
+					"class": "K2Node_CallFunction",
+					"title": "GetAllocatedOxygen",
+					"x": 240,
+					"y": 48,
+					"comment": null,
+					"pins": [
+						{
+							"id": "1a0e6b3646b4cb0687a8ea94083efddf:i:self",
+							"name": "self",
+							"direction": "input",
+							"type": "object:/Script/ProjectAtlantis.AtlantisOxygenComponent",
+							"defaultValue": null,
+							"links": [
+								"a0a3dd4946dc109670e9539bb5638f1d:o:Oxygen Component"
+							]
+						},
+						{
+							"id": "1a0e6b3646b4cb0687a8ea94083efddf:o:ReturnValue",
+							"name": "ReturnValue",
+							"direction": "output",
+							"type": "real:float",
+							"defaultValue": null,
+							"links": [
+								"3e5cc35c4945588cc9ba9197d6814ba6:i:A"
+							]
+						}
+					]
+				},
+				{
+					"guid": "1e57d86a423a95f0eae75fb0654d2c43",
+					"class": "K2Node_CallFunction",
+					"title": "SetText (Text)",
+					"x": 1552,
+					"y": -48,
+					"comment": null,
+					"pins": [
+						{
+							"id": "1e57d86a423a95f0eae75fb0654d2c43:i:execute",
+							"name": "execute",
+							"direction": "input",
+							"type": "exec",
+							"defaultValue": null,
+							"links": [
+								"8d9580dc4847c73410c70d8d54f09b67:o:then"
+							]
+						},
+						{
+							"id": "1e57d86a423a95f0eae75fb0654d2c43:o:then",
+							"name": "then",
+							"direction": "output",
+							"type": "exec",
+							"defaultValue": null,
+							"links": [
+								"96e59a2549b4ee5d853521815ec9eb56:i:execute"
+							]
+						},
+						{
+							"id": "1e57d86a423a95f0eae75fb0654d2c43:i:self",
+							"name": "self",
+							"direction": "input",
+							"type": "object:/Script/UMG.TextBlock",
+							"defaultValue": null,
+							"links": [
+								"888360a449ce77ccb1f1558560aee6dd:o:HeldText"
+							]
+						},
+						{
+							"id": "1e57d86a423a95f0eae75fb0654d2c43:i:InText",
+							"name": "InText",
+							"direction": "input",
+							"type": "text",
+							"defaultValue": null,
+							"links": [
+								"d1cebea14caf16fbfb28cea2789f4ab5:o:Result"
+							]
+						}
+					]
+				},
+				{
+					"guid": "2030fa4244770be2a61af7a7c133ad2e",
+					"class": "K2Node_VariableSet",
+					"title": "Set OxygenPercentHeld",
+					"x": 704,
+					"y": -16,
+					"comment": null,
+					"pins": [
+						{
+							"id": "2030fa4244770be2a61af7a7c133ad2e:i:execute",
+							"name": "execute",
+							"direction": "input",
+							"type": "exec",
+							"defaultValue": null,
+							"links": [
+								"ad12b05f43a9b836ca7786b6c0205a61:o:then"
+							]
+						},
+						{
+							"id": "2030fa4244770be2a61af7a7c133ad2e:o:then",
+							"name": "then",
+							"direction": "output",
+							"type": "exec",
+							"defaultValue": null,
+							"links": [
+								"9c1d381a4ad4a3efd432ee9b1125daef:i:execute"
+							]
+						},
+						{
+							"id": "2030fa4244770be2a61af7a7c133ad2e:i:OxygenPercentHeld",
+							"name": "OxygenPercentHeld",
+							"direction": "input",
+							"type": "real:double",
+							"defaultValue": null,
+							"links": [
+								"3e5cc35c4945588cc9ba9197d6814ba6:o:ReturnValue"
+							]
+						},
+						{
+							"id": "2030fa4244770be2a61af7a7c133ad2e:i:self",
+							"name": "self",
+							"direction": "input",
+							"type": "object:/Game/ProjectAtlantis/UI/WBP_OxygenIndicator.WBP_OxygenIndicator_C",
+							"defaultValue": null,
+							"links": []
+						},
+						{
+							"id": "2030fa4244770be2a61af7a7c133ad2e:o:Output_Get",
+							"name": "Output_Get",
+							"direction": "output",
+							"type": "real:double",
+							"defaultValue": null,
+							"links": [
+								"340bfb614024e72d760bd3a8274fdf4a:i:InputPin"
+							]
+						}
+					]
+				},
+				{
+					"guid": "23c6234c411d7498da4fb3b7479d0425",
+					"class": "K2Node_Knot",
+					"title": "Reroute Node",
+					"x": 1168,
+					"y": 128,
+					"comment": null,
+					"pins": [
+						{
+							"id": "23c6234c411d7498da4fb3b7479d0425:i:InputPin",
+							"name": "InputPin",
+							"direction": "input",
+							"type": "real:double",
+							"defaultValue": null,
+							"links": [
+								"340bfb614024e72d760bd3a8274fdf4a:o:OutputPin"
+							]
+						},
+						{
+							"id": "23c6234c411d7498da4fb3b7479d0425:o:OutputPin",
+							"name": "OutputPin",
+							"direction": "output",
+							"type": "real:double",
+							"defaultValue": null,
+							"links": [
+								"8d9580dc4847c73410c70d8d54f09b67:i:Value"
+							]
+						}
+					]
+				},
+				{
+					"guid": "340bfb614024e72d760bd3a8274fdf4a",
+					"class": "K2Node_Knot",
+					"title": "Reroute Node",
+					"x": 944,
+					"y": 128,
+					"comment": null,
+					"pins": [
+						{
+							"id": "340bfb614024e72d760bd3a8274fdf4a:i:InputPin",
+							"name": "InputPin",
+							"direction": "input",
+							"type": "real:double",
+							"defaultValue": null,
+							"links": [
+								"2030fa4244770be2a61af7a7c133ad2e:o:Output_Get"
+							]
+						},
+						{
+							"id": "340bfb614024e72d760bd3a8274fdf4a:o:OutputPin",
+							"name": "OutputPin",
+							"direction": "output",
+							"type": "real:double",
+							"defaultValue": null,
+							"links": [
+								"23c6234c411d7498da4fb3b7479d0425:i:InputPin"
+							]
+						}
+					]
+				},
+				{
+					"guid": "3e5cc35c4945588cc9ba9197d6814ba6",
+					"class": "K2Node_PromotableOperator",
+					"title": "float / float",
+					"x": 560,
+					"y": 112,
+					"comment": null,
+					"pins": [
+						{
+							"id": "3e5cc35c4945588cc9ba9197d6814ba6:i:A",
+							"name": "A",
+							"direction": "input",
+							"type": "real:double",
+							"defaultValue": null,
+							"links": [
+								"1a0e6b3646b4cb0687a8ea94083efddf:o:ReturnValue"
+							]
+						},
+						{
+							"id": "3e5cc35c4945588cc9ba9197d6814ba6:i:B",
+							"name": "B",
+							"direction": "input",
+							"type": "real:double",
+							"defaultValue": null,
+							"links": [
+								"807a29ac4012430106ab5fa1eb8d81b7:o:ReturnValue"
+							]
+						},
+						{
+							"id": "3e5cc35c4945588cc9ba9197d6814ba6:o:ReturnValue",
+							"name": "ReturnValue",
+							"direction": "output",
+							"type": "real:double",
+							"defaultValue": null,
+							"links": [
+								"2030fa4244770be2a61af7a7c133ad2e:i:OxygenPercentHeld"
+							]
+						}
+					]
+				},
+				{
+					"guid": "53b301b04603034da6b0e49b92c37e83",
+					"class": "K2Node_CallFunction",
+					"title": "As Percent",
+					"x": 1056,
+					"y": 192,
+					"comment": null,
+					"pins": [
+						{
+							"id": "53b301b04603034da6b0e49b92c37e83:i:self",
+							"name": "self",
+							"direction": "input",
+							"type": "object:/Script/Engine.KismetTextLibrary",
+							"defaultValue": "/Script/Engine.Default__KismetTextLibrary",
+							"links": []
+						},
+						{
+							"id": "53b301b04603034da6b0e49b92c37e83:i:Value",
+							"name": "Value",
+							"direction": "input",
+							"type": "real:float",
+							"defaultValue": null,
+							"links": [
+								"58d0c6974c54e12d98536b8da6b474f0:o:OxygenPercentHeld"
+							]
+						},
+						{
+							"id": "53b301b04603034da6b0e49b92c37e83:i:RoundingMode",
+							"name": "RoundingMode",
+							"direction": "input",
+							"type": "byte:/Script/Engine.ERoundingMode",
+							"defaultValue": "HalfToEven",
+							"links": []
+						},
+						{
+							"id": "53b301b04603034da6b0e49b92c37e83:i:bAlwaysSign",
+							"name": "bAlwaysSign",
+							"direction": "input",
+							"type": "bool",
+							"defaultValue": "false",
+							"links": []
+						},
+						{
+							"id": "53b301b04603034da6b0e49b92c37e83:i:bUseGrouping",
+							"name": "bUseGrouping",
+							"direction": "input",
+							"type": "bool",
+							"defaultValue": "true",
+							"links": []
+						},
+						{
+							"id": "53b301b04603034da6b0e49b92c37e83:i:MinimumIntegralDigits",
+							"name": "MinimumIntegralDigits",
+							"direction": "input",
+							"type": "int",
+							"defaultValue": "1",
+							"links": []
+						},
+						{
+							"id": "53b301b04603034da6b0e49b92c37e83:i:MaximumIntegralDigits",
+							"name": "MaximumIntegralDigits",
+							"direction": "input",
+							"type": "int",
+							"defaultValue": "324",
+							"links": []
+						},
+						{
+							"id": "53b301b04603034da6b0e49b92c37e83:i:MinimumFractionalDigits",
+							"name": "MinimumFractionalDigits",
+							"direction": "input",
+							"type": "int",
+							"defaultValue": "0",
+							"links": []
+						},
+						{
+							"id": "53b301b04603034da6b0e49b92c37e83:i:MaximumFractionalDigits",
+							"name": "MaximumFractionalDigits",
+							"direction": "input",
+							"type": "int",
+							"defaultValue": "3",
+							"links": []
+						},
+						{
+							"id": "53b301b04603034da6b0e49b92c37e83:o:ReturnValue",
+							"name": "ReturnValue",
+							"direction": "output",
+							"type": "text",
+							"defaultValue": null,
+							"links": [
+								"d1cebea14caf16fbfb28cea2789f4ab5:i:Held"
+							]
+						}
+					]
+				},
+				{
+					"guid": "58d0c6974c54e12d98536b8da6b474f0",
+					"class": "K2Node_VariableGet",
+					"title": "Get OxygenPercentHeld",
+					"x": 848,
+					"y": 288,
+					"comment": null,
+					"pins": [
+						{
+							"id": "58d0c6974c54e12d98536b8da6b474f0:o:OxygenPercentHeld",
+							"name": "OxygenPercentHeld",
+							"direction": "output",
+							"type": "real:double",
+							"defaultValue": null,
+							"links": [
+								"0cad39b244ed86634cf2659a1bd9429b:i:A",
+								"53b301b04603034da6b0e49b92c37e83:i:Value"
+							]
+						},
+						{
+							"id": "58d0c6974c54e12d98536b8da6b474f0:i:self",
+							"name": "self",
+							"direction": "input",
+							"type": "object:/Game/ProjectAtlantis/UI/WBP_OxygenIndicator.WBP_OxygenIndicator_C",
+							"defaultValue": null,
+							"links": []
+						}
+					]
+				},
+				{
+					"guid": "807a29ac4012430106ab5fa1eb8d81b7",
+					"class": "K2Node_CallFunction",
+					"title": "GetOxygenCapacity",
+					"x": 240,
+					"y": 208,
+					"comment": null,
+					"pins": [
+						{
+							"id": "807a29ac4012430106ab5fa1eb8d81b7:i:self",
+							"name": "self",
+							"direction": "input",
+							"type": "object:/Script/ProjectAtlantis.AtlantisOxygenComponent",
+							"defaultValue": null,
+							"links": [
+								"a0a3dd4946dc109670e9539bb5638f1d:o:Oxygen Component"
+							]
+						},
+						{
+							"id": "807a29ac4012430106ab5fa1eb8d81b7:o:ReturnValue",
+							"name": "ReturnValue",
+							"direction": "output",
+							"type": "real:float",
+							"defaultValue": null,
+							"links": [
+								"3e5cc35c4945588cc9ba9197d6814ba6:i:B"
+							]
+						}
+					]
+				},
+				{
+					"guid": "888360a449ce77ccb1f1558560aee6dd",
+					"class": "K2Node_VariableGet",
+					"title": "Get HeldText",
+					"x": 1584,
+					"y": 112,
+					"comment": null,
+					"pins": [
+						{
+							"id": "888360a449ce77ccb1f1558560aee6dd:o:HeldText",
+							"name": "HeldText",
+							"direction": "output",
+							"type": "object:/Script/UMG.TextBlock",
+							"defaultValue": null,
+							"links": [
+								"1e57d86a423a95f0eae75fb0654d2c43:i:self",
+								"96e59a2549b4ee5d853521815ec9eb56:i:self"
+							]
+						},
+						{
+							"id": "888360a449ce77ccb1f1558560aee6dd:i:self",
+							"name": "self",
+							"direction": "input",
+							"type": "object:/Game/ProjectAtlantis/UI/WBP_OxygenIndicator.WBP_OxygenIndicator_C",
+							"defaultValue": null,
+							"links": []
+						}
+					]
+				},
+				{
+					"guid": "8d9580dc4847c73410c70d8d54f09b67",
+					"class": "K2Node_CallFunction",
+					"title": "SetScalarParameterValue",
+					"x": 1264,
+					"y": -48,
+					"comment": null,
+					"pins": [
+						{
+							"id": "8d9580dc4847c73410c70d8d54f09b67:i:execute",
+							"name": "execute",
+							"direction": "input",
+							"type": "exec",
+							"defaultValue": null,
+							"links": [
+								"9c1d381a4ad4a3efd432ee9b1125daef:o:then"
+							]
+						},
+						{
+							"id": "8d9580dc4847c73410c70d8d54f09b67:o:then",
+							"name": "then",
+							"direction": "output",
+							"type": "exec",
+							"defaultValue": null,
+							"links": [
+								"1e57d86a423a95f0eae75fb0654d2c43:i:execute"
+							]
+						},
+						{
+							"id": "8d9580dc4847c73410c70d8d54f09b67:i:self",
+							"name": "self",
+							"direction": "input",
+							"type": "object:/Script/Engine.MaterialInstanceDynamic",
+							"defaultValue": null,
+							"links": [
+								"9c1d381a4ad4a3efd432ee9b1125daef:o:ReturnValue"
+							]
+						},
+						{
+							"id": "8d9580dc4847c73410c70d8d54f09b67:i:ParameterName",
+							"name": "ParameterName",
+							"direction": "input",
+							"type": "name",
+							"defaultValue": "Held",
+							"links": []
+						},
+						{
+							"id": "8d9580dc4847c73410c70d8d54f09b67:i:Value",
+							"name": "Value",
+							"direction": "input",
+							"type": "real:float",
+							"defaultValue": null,
+							"links": [
+								"23c6234c411d7498da4fb3b7479d0425:o:OutputPin"
+							]
+						}
+					]
+				},
+				{
+					"guid": "96e59a2549b4ee5d853521815ec9eb56",
+					"class": "K2Node_CallFunction",
+					"title": "SetVisibility",
+					"x": 1792,
+					"y": -48,
+					"comment": null,
+					"pins": [
+						{
+							"id": "96e59a2549b4ee5d853521815ec9eb56:i:execute",
+							"name": "execute",
+							"direction": "input",
+							"type": "exec",
+							"defaultValue": null,
+							"links": [
+								"1e57d86a423a95f0eae75fb0654d2c43:o:then"
+							]
+						},
+						{
+							"id": "96e59a2549b4ee5d853521815ec9eb56:o:then",
+							"name": "then",
+							"direction": "output",
+							"type": "exec",
+							"defaultValue": null,
+							"links": []
+						},
+						{
+							"id": "96e59a2549b4ee5d853521815ec9eb56:i:self",
+							"name": "self",
+							"direction": "input",
+							"type": "object:/Script/UMG.Widget",
+							"defaultValue": null,
+							"links": [
+								"888360a449ce77ccb1f1558560aee6dd:o:HeldText"
+							]
+						},
+						{
+							"id": "96e59a2549b4ee5d853521815ec9eb56:i:InVisibility",
+							"name": "InVisibility",
+							"direction": "input",
+							"type": "byte:/Script/UMG.ESlateVisibility",
+							"defaultValue": null,
+							"links": [
+								"9f1d4af6458d08697ffd3c80680da7d9:o:ReturnValue"
+							]
+						}
+					]
+				},
+				{
+					"guid": "9c1d381a4ad4a3efd432ee9b1125daef",
+					"class": "K2Node_CallFunction",
+					"title": "GetDynamicMaterial",
+					"x": 1008,
+					"y": -48,
+					"comment": null,
+					"pins": [
+						{
+							"id": "9c1d381a4ad4a3efd432ee9b1125daef:i:execute",
+							"name": "execute",
+							"direction": "input",
+							"type": "exec",
+							"defaultValue": null,
+							"links": [
+								"2030fa4244770be2a61af7a7c133ad2e:o:then"
+							]
+						},
+						{
+							"id": "9c1d381a4ad4a3efd432ee9b1125daef:o:then",
+							"name": "then",
+							"direction": "output",
+							"type": "exec",
+							"defaultValue": null,
+							"links": [
+								"8d9580dc4847c73410c70d8d54f09b67:i:execute"
+							]
+						},
+						{
+							"id": "9c1d381a4ad4a3efd432ee9b1125daef:i:self",
+							"name": "self",
+							"direction": "input",
+							"type": "object:/Script/UMG.Image",
+							"defaultValue": null,
+							"links": [
+								"185a56314a7cea3737710da60acb6241:o:CellsImage"
+							]
+						},
+						{
+							"id": "9c1d381a4ad4a3efd432ee9b1125daef:o:ReturnValue",
+							"name": "ReturnValue",
+							"direction": "output",
+							"type": "object:/Script/Engine.MaterialInstanceDynamic",
+							"defaultValue": null,
+							"links": [
+								"8d9580dc4847c73410c70d8d54f09b67:i:self"
+							]
+						}
+					]
+				},
+				{
+					"guid": "9f1d4af6458d08697ffd3c80680da7d9",
+					"class": "K2Node_Select",
+					"title": "Select",
+					"x": 1376,
+					"y": 272,
+					"comment": null,
+					"pins": [
+						{
+							"id": "9f1d4af6458d08697ffd3c80680da7d9:i:Option 0",
+							"name": "Option 0",
+							"direction": "input",
+							"type": "byte:/Script/UMG.ESlateVisibility",
+							"defaultValue": "Collapsed",
+							"links": []
+						},
+						{
+							"id": "9f1d4af6458d08697ffd3c80680da7d9:i:Option 1",
+							"name": "Option 1",
+							"direction": "input",
+							"type": "byte:/Script/UMG.ESlateVisibility",
+							"defaultValue": "Visible",
+							"links": []
+						},
+						{
+							"id": "9f1d4af6458d08697ffd3c80680da7d9:i:Index",
+							"name": "Index",
+							"direction": "input",
+							"type": "bool",
+							"defaultValue": null,
+							"links": [
+								"0cad39b244ed86634cf2659a1bd9429b:o:ReturnValue"
+							]
+						},
+						{
+							"id": "9f1d4af6458d08697ffd3c80680da7d9:o:ReturnValue",
+							"name": "ReturnValue",
+							"direction": "output",
+							"type": "byte:/Script/UMG.ESlateVisibility",
+							"defaultValue": null,
+							"links": [
+								"96e59a2549b4ee5d853521815ec9eb56:i:InVisibility"
+							]
+						}
+					]
+				},
+				{
+					"guid": "a0a3dd4946dc109670e9539bb5638f1d",
+					"class": "K2Node_VariableGet",
+					"title": "Get Oxygen Component",
+					"x": 32,
+					"y": 160,
+					"comment": null,
+					"pins": [
+						{
+							"id": "a0a3dd4946dc109670e9539bb5638f1d:o:Oxygen Component",
+							"name": "Oxygen Component",
+							"direction": "output",
+							"type": "object:/Script/ProjectAtlantis.AtlantisOxygenComponent",
+							"defaultValue": null,
+							"links": [
+								"1a0e6b3646b4cb0687a8ea94083efddf:i:self",
+								"807a29ac4012430106ab5fa1eb8d81b7:i:self"
+							]
+						},
+						{
+							"id": "a0a3dd4946dc109670e9539bb5638f1d:i:self",
+							"name": "self",
+							"direction": "input",
+							"type": "object:/Game/ProjectAtlantis/UI/WBP_OxygenIndicator.WBP_OxygenIndicator_C",
+							"defaultValue": null,
+							"links": []
+						}
+					]
+				},
+				{
+					"guid": "ad12b05f43a9b836ca7786b6c0205a61",
+					"class": "K2Node_FunctionEntry",
+					"title": "Refresh Held Oxygen",
+					"x": 496,
+					"y": -96,
+					"comment": null,
+					"pins": [
+						{
+							"id": "ad12b05f43a9b836ca7786b6c0205a61:o:then",
+							"name": "then",
+							"direction": "output",
+							"type": "exec",
+							"defaultValue": null,
+							"links": [
+								"2030fa4244770be2a61af7a7c133ad2e:i:execute"
+							]
+						}
+					]
+				},
+				{
+					"guid": "d1cebea14caf16fbfb28cea2789f4ab5",
+					"class": "K2Node_FormatText",
+					"title": "Format Text",
+					"x": 1280,
+					"y": 144,
+					"comment": null,
+					"pins": [
+						{
+							"id": "d1cebea14caf16fbfb28cea2789f4ab5:i:Format",
+							"name": "Format",
+							"direction": "input",
+							"type": "text",
+							"defaultValue": "+{Held} HELD",
+							"links": []
+						},
+						{
+							"id": "d1cebea14caf16fbfb28cea2789f4ab5:o:Result",
+							"name": "Result",
+							"direction": "output",
+							"type": "text",
+							"defaultValue": null,
+							"links": [
+								"1e57d86a423a95f0eae75fb0654d2c43:i:InText"
+							]
+						},
+						{
+							"id": "d1cebea14caf16fbfb28cea2789f4ab5:i:Held",
+							"name": "Held",
+							"direction": "input",
+							"type": "text",
+							"defaultValue": null,
+							"links": [
+								"53b301b04603034da6b0e49b92c37e83:o:ReturnValue"
+							]
+						}
+					]
+				}
+			],
+			"comments": []
+		},
+		{
+			"name": "Refresh Oxygen Color",
+			"type": "Function",
+			"nodes": [
+				{
+					"guid": "0d8ea8dc4985723dde549da10547b9f4",
+					"class": "K2Node_VariableGet",
+					"title": "Get Oxygen Component",
+					"x": -256,
+					"y": 336,
+					"comment": null,
+					"pins": [
+						{
+							"id": "0d8ea8dc4985723dde549da10547b9f4:o:Oxygen Component",
+							"name": "Oxygen Component",
+							"direction": "output",
+							"type": "object:/Script/ProjectAtlantis.AtlantisOxygenComponent",
+							"defaultValue": null,
+							"links": [
+								"fbd6c348407df913a6dd13a818cc7ac4:i:self"
+							]
+						},
+						{
+							"id": "0d8ea8dc4985723dde549da10547b9f4:i:self",
+							"name": "self",
+							"direction": "input",
+							"type": "object:/Game/ProjectAtlantis/UI/WBP_OxygenIndicator.WBP_OxygenIndicator_C",
+							"defaultValue": null,
+							"links": []
+						}
+					]
+				},
+				{
+					"guid": "1181da054ff2d89f959c7a841bb254e1",
+					"class": "K2Node_VariableGet",
+					"title": "Get PercentText",
+					"x": 784,
+					"y": 192,
+					"comment": null,
+					"pins": [
+						{
+							"id": "1181da054ff2d89f959c7a841bb254e1:o:PercentText",
+							"name": "PercentText",
+							"direction": "output",
+							"type": "object:/Script/UMG.TextBlock",
+							"defaultValue": null,
+							"links": [
+								"938835144b99ce35c32ecc9ca85776db:i:self"
+							]
+						},
+						{
+							"id": "1181da054ff2d89f959c7a841bb254e1:i:self",
+							"name": "self",
+							"direction": "input",
+							"type": "object:/Game/ProjectAtlantis/UI/WBP_OxygenIndicator.WBP_OxygenIndicator_C",
+							"defaultValue": null,
+							"links": []
+						}
+					]
+				},
+				{
+					"guid": "2eec2e5941c0c44f7cbaf5a2dd61f892",
+					"class": "K2Node_Knot",
+					"title": "Reroute Node",
+					"x": 960,
+					"y": 320,
+					"comment": null,
+					"pins": [
+						{
+							"id": "2eec2e5941c0c44f7cbaf5a2dd61f892:i:InputPin",
+							"name": "InputPin",
+							"direction": "input",
+							"type": "struct:/Script/CoreUObject.LinearColor",
+							"defaultValue": null,
+							"links": [
+								"5035d6f14fbaf389a2f88987e1919866:o:OutputPin"
+							]
+						},
+						{
+							"id": "2eec2e5941c0c44f7cbaf5a2dd61f892:o:OutputPin",
+							"name": "OutputPin",
+							"direction": "output",
+							"type": "struct:/Script/CoreUObject.LinearColor",
+							"defaultValue": null,
+							"links": [
+								"e3a06eed43dc25691d0656beb31f9155:i:InputPin"
+							]
+						}
+					]
+				},
+				{
+					"guid": "387f60f94415caf156408a94e88cb4ec",
+					"class": "K2Node_CallMaterialParameterCollectionFunction",
+					"title": "GetVectorParameterValue",
+					"x": 592,
+					"y": 16,
+					"comment": null,
+					"pins": [
+						{
+							"id": "387f60f94415caf156408a94e88cb4ec:i:execute",
+							"name": "execute",
+							"direction": "input",
+							"type": "exec",
+							"defaultValue": null,
+							"links": [
+								"b36752d14515f340af0f9b9f49dd431e:o:then"
+							]
+						},
+						{
+							"id": "387f60f94415caf156408a94e88cb4ec:o:then",
+							"name": "then",
+							"direction": "output",
+							"type": "exec",
+							"defaultValue": null,
+							"links": [
+								"938835144b99ce35c32ecc9ca85776db:i:execute"
+							]
+						},
+						{
+							"id": "387f60f94415caf156408a94e88cb4ec:i:self",
+							"name": "self",
+							"direction": "input",
+							"type": "object:/Script/Engine.KismetMaterialLibrary",
+							"defaultValue": "/Script/Engine.Default__KismetMaterialLibrary",
+							"links": []
+						},
+						{
+							"id": "387f60f94415caf156408a94e88cb4ec:i:WorldContextObject",
+							"name": "WorldContextObject",
+							"direction": "input",
+							"type": "object:/Script/CoreUObject.Object",
+							"defaultValue": null,
+							"links": []
+						},
+						{
+							"id": "387f60f94415caf156408a94e88cb4ec:i:Collection",
+							"name": "Collection",
+							"direction": "input",
+							"type": "object:/Script/Engine.MaterialParameterCollection",
+							"defaultValue": "/Game/ProjectAtlantis/UI/Style/MPC_UI_Palette.MPC_UI_Palette",
+							"links": []
+						},
+						{
+							"id": "387f60f94415caf156408a94e88cb4ec:i:ParameterName",
+							"name": "ParameterName",
+							"direction": "input",
+							"type": "name",
+							"defaultValue": null,
+							"links": [
+								"50394d044afd7b93a9ad948a898add8a:o:ReturnValue"
+							]
+						},
+						{
+							"id": "387f60f94415caf156408a94e88cb4ec:o:ReturnValue",
+							"name": "ReturnValue",
+							"direction": "output",
+							"type": "struct:/Script/CoreUObject.LinearColor",
+							"defaultValue": null,
+							"links": [
+								"5035d6f14fbaf389a2f88987e1919866:i:InputPin"
+							]
+						}
+					]
+				},
+				{
+					"guid": "5035d6f14fbaf389a2f88987e1919866",
+					"class": "K2Node_Knot",
+					"title": "Reroute Node",
+					"x": 912,
+					"y": 80,
+					"comment": null,
+					"pins": [
+						{
+							"id": "5035d6f14fbaf389a2f88987e1919866:i:InputPin",
+							"name": "InputPin",
+							"direction": "input",
+							"type": "struct:/Script/CoreUObject.LinearColor",
+							"defaultValue": null,
+							"links": [
+								"387f60f94415caf156408a94e88cb4ec:o:ReturnValue"
+							]
+						},
+						{
+							"id": "5035d6f14fbaf389a2f88987e1919866:o:OutputPin",
+							"name": "OutputPin",
+							"direction": "output",
+							"type": "struct:/Script/CoreUObject.LinearColor",
+							"defaultValue": null,
+							"links": [
+								"2eec2e5941c0c44f7cbaf5a2dd61f892:i:InputPin",
+								"938835144b99ce35c32ecc9ca85776db:i:InColorAndOpacity_SpecifiedColor"
+							]
+						}
+					]
+				},
+				{
+					"guid": "50394d044afd7b93a9ad948a898add8a",
+					"class": "K2Node_Select",
+					"title": "Select",
+					"x": 288,
+					"y": 240,
+					"comment": null,
+					"pins": [
+						{
+							"id": "50394d044afd7b93a9ad948a898add8a:i:Option 0",
+							"name": "Option 0",
+							"direction": "input",
+							"type": "name",
+							"defaultValue": "White",
+							"links": []
+						},
+						{
+							"id": "50394d044afd7b93a9ad948a898add8a:i:Option 1",
+							"name": "Option 1",
+							"direction": "input",
+							"type": "name",
+							"defaultValue": "Status_Red",
+							"links": []
+						},
+						{
+							"id": "50394d044afd7b93a9ad948a898add8a:i:Index",
+							"name": "Index",
+							"direction": "input",
+							"type": "bool",
+							"defaultValue": null,
+							"links": [
+								"fbd6c348407df913a6dd13a818cc7ac4:o:ReturnValue"
+							]
+						},
+						{
+							"id": "50394d044afd7b93a9ad948a898add8a:o:ReturnValue",
+							"name": "ReturnValue",
+							"direction": "output",
+							"type": "name",
+							"defaultValue": null,
+							"links": [
+								"387f60f94415caf156408a94e88cb4ec:i:ParameterName"
+							]
+						}
+					]
+				},
+				{
+					"guid": "8aff523e49d8ec99f7d8ce802d8b5b7c",
+					"class": "K2Node_CallFunction",
+					"title": "GetDynamicMaterial",
+					"x": 1360,
+					"y": 0,
+					"comment": null,
+					"pins": [
+						{
+							"id": "8aff523e49d8ec99f7d8ce802d8b5b7c:i:execute",
+							"name": "execute",
+							"direction": "input",
+							"type": "exec",
+							"defaultValue": null,
+							"links": [
+								"938835144b99ce35c32ecc9ca85776db:o:then"
+							]
+						},
+						{
+							"id": "8aff523e49d8ec99f7d8ce802d8b5b7c:o:then",
+							"name": "then",
+							"direction": "output",
+							"type": "exec",
+							"defaultValue": null,
+							"links": [
+								"febfc98443a9b416fdb43d921519267f:i:execute"
+							]
+						},
+						{
+							"id": "8aff523e49d8ec99f7d8ce802d8b5b7c:i:self",
+							"name": "self",
+							"direction": "input",
+							"type": "object:/Script/UMG.Image",
+							"defaultValue": null,
+							"links": [
+								"be18e3b649a40920be7417b4c657c6de:o:CellsImage"
+							]
+						},
+						{
+							"id": "8aff523e49d8ec99f7d8ce802d8b5b7c:o:ReturnValue",
+							"name": "ReturnValue",
+							"direction": "output",
+							"type": "object:/Script/Engine.MaterialInstanceDynamic",
+							"defaultValue": null,
+							"links": [
+								"febfc98443a9b416fdb43d921519267f:i:self"
+							]
+						}
+					]
+				},
+				{
+					"guid": "938835144b99ce35c32ecc9ca85776db",
+					"class": "K2Node_CallFunction",
+					"title": "SetColorAndOpacity",
+					"x": 1008,
+					"y": 0,
+					"comment": null,
+					"pins": [
+						{
+							"id": "938835144b99ce35c32ecc9ca85776db:i:execute",
+							"name": "execute",
+							"direction": "input",
+							"type": "exec",
+							"defaultValue": null,
+							"links": [
+								"387f60f94415caf156408a94e88cb4ec:o:then"
+							]
+						},
+						{
+							"id": "938835144b99ce35c32ecc9ca85776db:o:then",
+							"name": "then",
+							"direction": "output",
+							"type": "exec",
+							"defaultValue": null,
+							"links": [
+								"8aff523e49d8ec99f7d8ce802d8b5b7c:i:execute"
+							]
+						},
+						{
+							"id": "938835144b99ce35c32ecc9ca85776db:i:self",
+							"name": "self",
+							"direction": "input",
+							"type": "object:/Script/UMG.TextBlock",
+							"defaultValue": null,
+							"links": [
+								"1181da054ff2d89f959c7a841bb254e1:o:PercentText"
+							]
+						},
+						{
+							"id": "938835144b99ce35c32ecc9ca85776db:i:InColorAndOpacity",
+							"name": "InColorAndOpacity",
+							"direction": "input",
+							"type": "struct:/Script/SlateCore.SlateColor",
+							"defaultValue": null,
+							"links": []
+						},
+						{
+							"id": "938835144b99ce35c32ecc9ca85776db:i:InColorAndOpacity_SpecifiedColor",
+							"name": "InColorAndOpacity_SpecifiedColor",
+							"direction": "input",
+							"type": "struct:/Script/CoreUObject.LinearColor",
+							"defaultValue": null,
+							"links": [
+								"5035d6f14fbaf389a2f88987e1919866:o:OutputPin"
+							]
+						},
+						{
+							"id": "938835144b99ce35c32ecc9ca85776db:i:InColorAndOpacity_ColorUseRule",
+							"name": "InColorAndOpacity_ColorUseRule",
+							"direction": "input",
+							"type": "byte:/Script/SlateCore.ESlateColorStylingMode",
+							"defaultValue": "UseColor_Specified",
+							"links": []
+						}
+					]
+				},
+				{
+					"guid": "b36752d14515f340af0f9b9f49dd431e",
+					"class": "K2Node_FunctionEntry",
+					"title": "Refresh Oxygen Color",
+					"x": 320,
+					"y": 16,
+					"comment": null,
+					"pins": [
+						{
+							"id": "b36752d14515f340af0f9b9f49dd431e:o:then",
+							"name": "then",
+							"direction": "output",
+							"type": "exec",
+							"defaultValue": null,
+							"links": [
+								"387f60f94415caf156408a94e88cb4ec:i:execute"
+							]
+						}
+					]
+				},
+				{
+					"guid": "be18e3b649a40920be7417b4c657c6de",
+					"class": "K2Node_VariableGet",
+					"title": "Get CellsImage",
+					"x": 1200,
+					"y": 224,
+					"comment": null,
+					"pins": [
+						{
+							"id": "be18e3b649a40920be7417b4c657c6de:o:CellsImage",
+							"name": "CellsImage",
+							"direction": "output",
+							"type": "object:/Script/UMG.Image",
+							"defaultValue": null,
+							"links": [
+								"8aff523e49d8ec99f7d8ce802d8b5b7c:i:self"
+							]
+						},
+						{
+							"id": "be18e3b649a40920be7417b4c657c6de:i:self",
+							"name": "self",
+							"direction": "input",
+							"type": "object:/Game/ProjectAtlantis/UI/WBP_OxygenIndicator.WBP_OxygenIndicator_C",
+							"defaultValue": null,
+							"links": []
+						}
+					]
+				},
+				{
+					"guid": "e3a06eed43dc25691d0656beb31f9155",
+					"class": "K2Node_Knot",
+					"title": "Reroute Node",
+					"x": 1312,
+					"y": 320,
+					"comment": null,
+					"pins": [
+						{
+							"id": "e3a06eed43dc25691d0656beb31f9155:i:InputPin",
+							"name": "InputPin",
+							"direction": "input",
+							"type": "struct:/Script/CoreUObject.LinearColor",
+							"defaultValue": null,
+							"links": [
+								"2eec2e5941c0c44f7cbaf5a2dd61f892:o:OutputPin"
+							]
+						},
+						{
+							"id": "e3a06eed43dc25691d0656beb31f9155:o:OutputPin",
+							"name": "OutputPin",
+							"direction": "output",
+							"type": "struct:/Script/CoreUObject.LinearColor",
+							"defaultValue": null,
+							"links": [
+								"febfc98443a9b416fdb43d921519267f:i:Value"
+							]
+						}
+					]
+				},
+				{
+					"guid": "fbd6c348407df913a6dd13a818cc7ac4",
+					"class": "K2Node_CallFunction",
+					"title": "IsCriticalOxygen",
+					"x": -48,
+					"y": 304,
+					"comment": null,
+					"pins": [
+						{
+							"id": "fbd6c348407df913a6dd13a818cc7ac4:i:self",
+							"name": "self",
+							"direction": "input",
+							"type": "object:/Script/ProjectAtlantis.AtlantisOxygenComponent",
+							"defaultValue": null,
+							"links": [
+								"0d8ea8dc4985723dde549da10547b9f4:o:Oxygen Component"
+							]
+						},
+						{
+							"id": "fbd6c348407df913a6dd13a818cc7ac4:o:ReturnValue",
+							"name": "ReturnValue",
+							"direction": "output",
+							"type": "bool",
+							"defaultValue": null,
+							"links": [
+								"50394d044afd7b93a9ad948a898add8a:i:Index"
+							]
+						}
+					]
+				},
+				{
+					"guid": "febfc98443a9b416fdb43d921519267f",
+					"class": "K2Node_CallFunction",
+					"title": "SetVectorParameterValue",
+					"x": 1616,
+					"y": 0,
+					"comment": null,
+					"pins": [
+						{
+							"id": "febfc98443a9b416fdb43d921519267f:i:execute",
+							"name": "execute",
+							"direction": "input",
+							"type": "exec",
+							"defaultValue": null,
+							"links": [
+								"8aff523e49d8ec99f7d8ce802d8b5b7c:o:then"
+							]
+						},
+						{
+							"id": "febfc98443a9b416fdb43d921519267f:o:then",
+							"name": "then",
+							"direction": "output",
+							"type": "exec",
+							"defaultValue": null,
+							"links": []
+						},
+						{
+							"id": "febfc98443a9b416fdb43d921519267f:i:self",
+							"name": "self",
+							"direction": "input",
+							"type": "object:/Script/Engine.MaterialInstanceDynamic",
+							"defaultValue": null,
+							"links": [
+								"8aff523e49d8ec99f7d8ce802d8b5b7c:o:ReturnValue"
+							]
+						},
+						{
+							"id": "febfc98443a9b416fdb43d921519267f:i:ParameterName",
+							"name": "ParameterName",
+							"direction": "input",
+							"type": "name",
+							"defaultValue": "FillColor",
+							"links": []
+						},
+						{
+							"id": "febfc98443a9b416fdb43d921519267f:i:Value",
+							"name": "Value",
+							"direction": "input",
+							"type": "struct:/Script/CoreUObject.LinearColor",
+							"defaultValue": null,
+							"links": [
+								"e3a06eed43dc25691d0656beb31f9155:o:OutputPin"
+							]
+						}
+					]
+				}
+			],
+			"comments": []
+		},
+		{
+			"name": "Refresh Oxygen Display",
+			"type": "Function",
+			"nodes": [
+				{
+					"guid": "0238a4b9478fd8c4433259883b17ca70",
+					"class": "K2Node_VariableGet",
+					"title": "Get PercentText",
+					"x": 1040,
+					"y": 240,
+					"comment": null,
+					"pins": [
+						{
+							"id": "0238a4b9478fd8c4433259883b17ca70:o:PercentText",
+							"name": "PercentText",
+							"direction": "output",
+							"type": "object:/Script/UMG.TextBlock",
+							"defaultValue": null,
+							"links": [
+								"da6a21324074f3884e4af9baf1b68b07:i:self"
+							]
+						},
+						{
+							"id": "0238a4b9478fd8c4433259883b17ca70:i:self",
+							"name": "self",
+							"direction": "input",
+							"type": "object:/Game/ProjectAtlantis/UI/WBP_OxygenIndicator.WBP_OxygenIndicator_C",
+							"defaultValue": null,
+							"links": []
+						}
+					]
+				},
+				{
+					"guid": "05d043e34cc28e35ab080b8f6f5ccbef",
+					"class": "K2Node_CallFunction",
+					"title": "GetOxygenCapacity",
+					"x": 96,
+					"y": 256,
+					"comment": null,
+					"pins": [
+						{
+							"id": "05d043e34cc28e35ab080b8f6f5ccbef:i:self",
+							"name": "self",
+							"direction": "input",
+							"type": "object:/Script/ProjectAtlantis.AtlantisOxygenComponent",
+							"defaultValue": null,
+							"links": [
+								"1b808416455e0e2bd20ed3aebb87a227:o:Oxygen Component"
+							]
+						},
+						{
+							"id": "05d043e34cc28e35ab080b8f6f5ccbef:o:ReturnValue",
+							"name": "ReturnValue",
+							"direction": "output",
+							"type": "real:float",
+							"defaultValue": null,
+							"links": [
+								"eb601768453b0076eeca04b7c5fdc889:i:B"
 							]
 						}
 					]
@@ -84,8 +1901,8 @@
 					"guid": "0b23639046979083cfe4e5842247039e",
 					"class": "K2Node_VariableSet",
 					"title": "Set IsOutOfOxygen",
-					"x": 928,
-					"y": -47,
+					"x": 992,
+					"y": 144,
 					"comment": null,
 					"pins": [
 						{
@@ -95,7 +1912,7 @@
 							"type": "exec",
 							"defaultValue": null,
 							"links": [
-								"f5e7d9434588fdf04feb5eaa9cdfe900:o:then"
+								"d0f832214a2cf8685a8ab589218f67b9:o:then"
 							]
 						},
 						{
@@ -105,7 +1922,7 @@
 							"type": "exec",
 							"defaultValue": null,
 							"links": [
-								"22056d494e4c9baf3c3090a85a009cc9:i:execute"
+								"da6a21324074f3884e4af9baf1b68b07:i:execute"
 							]
 						},
 						{
@@ -132,8 +1949,8 @@
 					"guid": "1b808416455e0e2bd20ed3aebb87a227",
 					"class": "K2Node_VariableGet",
 					"title": "Get Oxygen Component",
-					"x": 5,
-					"y": 479,
+					"x": -240,
+					"y": 304,
 					"comment": null,
 					"pins": [
 						{
@@ -143,9 +1960,9 @@
 							"type": "object:/Script/ProjectAtlantis.AtlantisOxygenComponent",
 							"defaultValue": null,
 							"links": [
+								"05d043e34cc28e35ab080b8f6f5ccbef:i:self",
 								"38b6fcd1491215543087f497c8b39385:i:self",
-								"b0540057478a3cb4d87c35af29956304:i:self",
-								"c0bdf21746fd17c43e98979d4eea7372:i:self"
+								"b2fefdb84ac131458ff64bb50f18c7d2:i:self"
 							]
 						},
 						{
@@ -159,239 +1976,11 @@
 					]
 				},
 				{
-					"guid": "22056d494e4c9baf3c3090a85a009cc9",
-					"class": "K2Node_CallFunction",
-					"title": "Set Percent",
-					"x": 1728,
-					"y": -80,
-					"comment": null,
-					"pins": [
-						{
-							"id": "22056d494e4c9baf3c3090a85a009cc9:i:execute",
-							"name": "execute",
-							"direction": "input",
-							"type": "exec",
-							"defaultValue": null,
-							"links": [
-								"0b23639046979083cfe4e5842247039e:o:then"
-							]
-						},
-						{
-							"id": "22056d494e4c9baf3c3090a85a009cc9:o:then",
-							"name": "then",
-							"direction": "output",
-							"type": "exec",
-							"defaultValue": null,
-							"links": [
-								"7fe43eda4d478035625669b6c5644d38:i:execute"
-							]
-						},
-						{
-							"id": "22056d494e4c9baf3c3090a85a009cc9:i:self",
-							"name": "self",
-							"direction": "input",
-							"type": "object:/Script/UMG.ProgressBar",
-							"defaultValue": null,
-							"links": [
-								"606688eb4e9a4fdf69ed90b359e5819a:o:OxygenDisplay"
-							]
-						},
-						{
-							"id": "22056d494e4c9baf3c3090a85a009cc9:i:InPercent",
-							"name": "InPercent",
-							"direction": "input",
-							"type": "real:float",
-							"defaultValue": null,
-							"links": [
-								"2dcc8a9a48ef187039144f892a911a9b:o:ReturnValue"
-							]
-						}
-					]
-				},
-				{
-					"guid": "2dcc8a9a48ef187039144f892a911a9b",
-					"class": "K2Node_CallFunction",
-					"title": "Select Float",
-					"x": 1392,
-					"y": 113,
-					"comment": null,
-					"pins": [
-						{
-							"id": "2dcc8a9a48ef187039144f892a911a9b:i:self",
-							"name": "self",
-							"direction": "input",
-							"type": "object:/Script/Engine.KismetMathLibrary",
-							"defaultValue": "/Script/Engine.Default__KismetMathLibrary",
-							"links": []
-						},
-						{
-							"id": "2dcc8a9a48ef187039144f892a911a9b:i:A",
-							"name": "A",
-							"direction": "input",
-							"type": "real:double",
-							"defaultValue": "1.000000",
-							"links": []
-						},
-						{
-							"id": "2dcc8a9a48ef187039144f892a911a9b:i:B",
-							"name": "B",
-							"direction": "input",
-							"type": "real:double",
-							"defaultValue": null,
-							"links": [
-								"9738e61f472619bb6610fcb28716a804:o:ReturnValue"
-							]
-						},
-						{
-							"id": "2dcc8a9a48ef187039144f892a911a9b:i:bPickA",
-							"name": "bPickA",
-							"direction": "input",
-							"type": "bool",
-							"defaultValue": null,
-							"links": [
-								"09d71d3c49c9bf33178e6fa71ea7f5a4:o:IsOutOfOxygen"
-							]
-						},
-						{
-							"id": "2dcc8a9a48ef187039144f892a911a9b:o:ReturnValue",
-							"name": "ReturnValue",
-							"direction": "output",
-							"type": "real:double",
-							"defaultValue": null,
-							"links": [
-								"22056d494e4c9baf3c3090a85a009cc9:i:InPercent"
-							]
-						}
-					]
-				},
-				{
-					"guid": "32bb4058412b7da093b5fda12d8c75b7",
-					"class": "K2Node_CallFunction",
-					"title": "To Text (Float)",
-					"x": 1280,
-					"y": 800,
-					"comment": null,
-					"pins": [
-						{
-							"id": "32bb4058412b7da093b5fda12d8c75b7:i:self",
-							"name": "self",
-							"direction": "input",
-							"type": "object:/Script/Engine.KismetTextLibrary",
-							"defaultValue": "/Script/Engine.Default__KismetTextLibrary",
-							"links": []
-						},
-						{
-							"id": "32bb4058412b7da093b5fda12d8c75b7:i:Value",
-							"name": "Value",
-							"direction": "input",
-							"type": "real:double",
-							"defaultValue": null,
-							"links": [
-								"c0bdf21746fd17c43e98979d4eea7372:o:ReturnValue"
-							]
-						},
-						{
-							"id": "32bb4058412b7da093b5fda12d8c75b7:i:RoundingMode",
-							"name": "RoundingMode",
-							"direction": "input",
-							"type": "byte:/Script/Engine.ERoundingMode",
-							"defaultValue": "HalfToEven",
-							"links": []
-						},
-						{
-							"id": "32bb4058412b7da093b5fda12d8c75b7:i:bAlwaysSign",
-							"name": "bAlwaysSign",
-							"direction": "input",
-							"type": "bool",
-							"defaultValue": "false",
-							"links": []
-						},
-						{
-							"id": "32bb4058412b7da093b5fda12d8c75b7:i:bUseGrouping",
-							"name": "bUseGrouping",
-							"direction": "input",
-							"type": "bool",
-							"defaultValue": "true",
-							"links": []
-						},
-						{
-							"id": "32bb4058412b7da093b5fda12d8c75b7:i:MinimumIntegralDigits",
-							"name": "MinimumIntegralDigits",
-							"direction": "input",
-							"type": "int",
-							"defaultValue": "1",
-							"links": []
-						},
-						{
-							"id": "32bb4058412b7da093b5fda12d8c75b7:i:MaximumIntegralDigits",
-							"name": "MaximumIntegralDigits",
-							"direction": "input",
-							"type": "int",
-							"defaultValue": "324",
-							"links": []
-						},
-						{
-							"id": "32bb4058412b7da093b5fda12d8c75b7:i:MinimumFractionalDigits",
-							"name": "MinimumFractionalDigits",
-							"direction": "input",
-							"type": "int",
-							"defaultValue": "0",
-							"links": []
-						},
-						{
-							"id": "32bb4058412b7da093b5fda12d8c75b7:i:MaximumFractionalDigits",
-							"name": "MaximumFractionalDigits",
-							"direction": "input",
-							"type": "int",
-							"defaultValue": "3",
-							"links": []
-						},
-						{
-							"id": "32bb4058412b7da093b5fda12d8c75b7:o:ReturnValue",
-							"name": "ReturnValue",
-							"direction": "output",
-							"type": "text",
-							"defaultValue": null,
-							"links": [
-								"0005c64b404c422fad1df9b38d098c42:i:Capacity"
-							]
-						}
-					]
-				},
-				{
-					"guid": "385dac864057bbf06650a7ac598ac525",
-					"class": "K2Node_VariableGet",
-					"title": "Get PercentageText",
-					"x": 2224,
-					"y": 176,
-					"comment": null,
-					"pins": [
-						{
-							"id": "385dac864057bbf06650a7ac598ac525:o:PercentageText",
-							"name": "PercentageText",
-							"direction": "output",
-							"type": "object:/Script/UMG.TextBlock",
-							"defaultValue": null,
-							"links": [
-								"acf9bd2148d6cb43d181dfb103e404b1:i:self"
-							]
-						},
-						{
-							"id": "385dac864057bbf06650a7ac598ac525:i:self",
-							"name": "self",
-							"direction": "input",
-							"type": "object:/Game/ProjectAtlantis/UI/WBP_OxygenIndicator.WBP_OxygenIndicator_C",
-							"defaultValue": null,
-							"links": []
-						}
-					]
-				},
-				{
 					"guid": "38b6fcd1491215543087f497c8b39385",
 					"class": "K2Node_CallFunction",
 					"title": "GetCurrentOxygen",
-					"x": 304,
-					"y": 112,
+					"x": 96,
+					"y": 368,
 					"comment": null,
 					"pins": [
 						{
@@ -411,412 +2000,21 @@
 							"type": "real:float",
 							"defaultValue": null,
 							"links": [
-								"cfffe92a4bd93ce9669aa79a85ad7194:i:A"
+								"ebf5f5d6471890bfe86a2f849a6add72:i:InputPin"
 							]
 						}
 					]
 				},
 				{
-					"guid": "606688eb4e9a4fdf69ed90b359e5819a",
-					"class": "K2Node_VariableGet",
-					"title": "Get OxygenDisplay",
-					"x": 1552,
-					"y": -224,
-					"comment": null,
-					"pins": [
-						{
-							"id": "606688eb4e9a4fdf69ed90b359e5819a:o:OxygenDisplay",
-							"name": "OxygenDisplay",
-							"direction": "output",
-							"type": "object:/Script/UMG.ProgressBar",
-							"defaultValue": null,
-							"links": [
-								"22056d494e4c9baf3c3090a85a009cc9:i:self",
-								"7fe43eda4d478035625669b6c5644d38:i:self"
-							]
-						},
-						{
-							"id": "606688eb4e9a4fdf69ed90b359e5819a:i:self",
-							"name": "self",
-							"direction": "input",
-							"type": "object:/Game/ProjectAtlantis/UI/WBP_OxygenIndicator.WBP_OxygenIndicator_C",
-							"defaultValue": null,
-							"links": []
-						}
-					]
-				},
-				{
-					"guid": "6eb4fca546a0ee8e8a55ddb217418e61",
-					"class": "K2Node_CallFunction",
-					"title": "To Text (Float)",
-					"x": 1280,
-					"y": 704,
-					"comment": null,
-					"pins": [
-						{
-							"id": "6eb4fca546a0ee8e8a55ddb217418e61:i:self",
-							"name": "self",
-							"direction": "input",
-							"type": "object:/Script/Engine.KismetTextLibrary",
-							"defaultValue": "/Script/Engine.Default__KismetTextLibrary",
-							"links": []
-						},
-						{
-							"id": "6eb4fca546a0ee8e8a55ddb217418e61:i:Value",
-							"name": "Value",
-							"direction": "input",
-							"type": "real:double",
-							"defaultValue": null,
-							"links": [
-								"b0540057478a3cb4d87c35af29956304:o:ReturnValue"
-							]
-						},
-						{
-							"id": "6eb4fca546a0ee8e8a55ddb217418e61:i:RoundingMode",
-							"name": "RoundingMode",
-							"direction": "input",
-							"type": "byte:/Script/Engine.ERoundingMode",
-							"defaultValue": "HalfToEven",
-							"links": []
-						},
-						{
-							"id": "6eb4fca546a0ee8e8a55ddb217418e61:i:bAlwaysSign",
-							"name": "bAlwaysSign",
-							"direction": "input",
-							"type": "bool",
-							"defaultValue": "false",
-							"links": []
-						},
-						{
-							"id": "6eb4fca546a0ee8e8a55ddb217418e61:i:bUseGrouping",
-							"name": "bUseGrouping",
-							"direction": "input",
-							"type": "bool",
-							"defaultValue": "true",
-							"links": []
-						},
-						{
-							"id": "6eb4fca546a0ee8e8a55ddb217418e61:i:MinimumIntegralDigits",
-							"name": "MinimumIntegralDigits",
-							"direction": "input",
-							"type": "int",
-							"defaultValue": "1",
-							"links": []
-						},
-						{
-							"id": "6eb4fca546a0ee8e8a55ddb217418e61:i:MaximumIntegralDigits",
-							"name": "MaximumIntegralDigits",
-							"direction": "input",
-							"type": "int",
-							"defaultValue": "324",
-							"links": []
-						},
-						{
-							"id": "6eb4fca546a0ee8e8a55ddb217418e61:i:MinimumFractionalDigits",
-							"name": "MinimumFractionalDigits",
-							"direction": "input",
-							"type": "int",
-							"defaultValue": "0",
-							"links": []
-						},
-						{
-							"id": "6eb4fca546a0ee8e8a55ddb217418e61:i:MaximumFractionalDigits",
-							"name": "MaximumFractionalDigits",
-							"direction": "input",
-							"type": "int",
-							"defaultValue": "3",
-							"links": []
-						},
-						{
-							"id": "6eb4fca546a0ee8e8a55ddb217418e61:o:ReturnValue",
-							"name": "ReturnValue",
-							"direction": "output",
-							"type": "text",
-							"defaultValue": null,
-							"links": [
-								"0005c64b404c422fad1df9b38d098c42:i:Available"
-							]
-						}
-					]
-				},
-				{
-					"guid": "7fe43eda4d478035625669b6c5644d38",
-					"class": "K2Node_CallFunction",
-					"title": "Set Fill Color and Opacity",
-					"x": 2192,
-					"y": -80,
-					"comment": null,
-					"pins": [
-						{
-							"id": "7fe43eda4d478035625669b6c5644d38:i:execute",
-							"name": "execute",
-							"direction": "input",
-							"type": "exec",
-							"defaultValue": null,
-							"links": [
-								"22056d494e4c9baf3c3090a85a009cc9:o:then"
-							]
-						},
-						{
-							"id": "7fe43eda4d478035625669b6c5644d38:o:then",
-							"name": "then",
-							"direction": "output",
-							"type": "exec",
-							"defaultValue": null,
-							"links": [
-								"acf9bd2148d6cb43d181dfb103e404b1:i:execute"
-							]
-						},
-						{
-							"id": "7fe43eda4d478035625669b6c5644d38:i:self",
-							"name": "self",
-							"direction": "input",
-							"type": "object:/Script/UMG.ProgressBar",
-							"defaultValue": null,
-							"links": [
-								"606688eb4e9a4fdf69ed90b359e5819a:o:OxygenDisplay"
-							]
-						},
-						{
-							"id": "7fe43eda4d478035625669b6c5644d38:i:InColor",
-							"name": "InColor",
-							"direction": "input",
-							"type": "struct:/Script/CoreUObject.LinearColor",
-							"defaultValue": null,
-							"links": [
-								"866d4ccf4c6f5dce9da3f681f1579ccb:o:ReturnValue"
-							]
-						}
-					]
-				},
-				{
-					"guid": "866d4ccf4c6f5dce9da3f681f1579ccb",
-					"class": "K2Node_CallFunction",
-					"title": "Select Color",
-					"x": 1904,
-					"y": 112,
-					"comment": null,
-					"pins": [
-						{
-							"id": "866d4ccf4c6f5dce9da3f681f1579ccb:i:self",
-							"name": "self",
-							"direction": "input",
-							"type": "object:/Script/Engine.KismetMathLibrary",
-							"defaultValue": "/Script/Engine.Default__KismetMathLibrary",
-							"links": []
-						},
-						{
-							"id": "866d4ccf4c6f5dce9da3f681f1579ccb:i:A",
-							"name": "A",
-							"direction": "input",
-							"type": "struct:/Script/CoreUObject.LinearColor",
-							"defaultValue": "(R=0.693872,G=0.174647,B=0.174647,A=1.000000)",
-							"links": []
-						},
-						{
-							"id": "866d4ccf4c6f5dce9da3f681f1579ccb:i:B",
-							"name": "B",
-							"direction": "input",
-							"type": "struct:/Script/CoreUObject.LinearColor",
-							"defaultValue": null,
-							"links": []
-						},
-						{
-							"id": "866d4ccf4c6f5dce9da3f681f1579ccb:i:bPickA",
-							"name": "bPickA",
-							"direction": "input",
-							"type": "bool",
-							"defaultValue": null,
-							"links": [
-								"09d71d3c49c9bf33178e6fa71ea7f5a4:o:IsOutOfOxygen"
-							]
-						},
-						{
-							"id": "866d4ccf4c6f5dce9da3f681f1579ccb:o:ReturnValue",
-							"name": "ReturnValue",
-							"direction": "output",
-							"type": "struct:/Script/CoreUObject.LinearColor",
-							"defaultValue": null,
-							"links": [
-								"7fe43eda4d478035625669b6c5644d38:i:InColor"
-							]
-						}
-					]
-				},
-				{
-					"guid": "919e3f4d4f6ff28b664234b17ebca399",
-					"class": "K2Node_CallFunction",
-					"title": "Select Text",
-					"x": 2064,
-					"y": 624,
-					"comment": null,
-					"pins": [
-						{
-							"id": "919e3f4d4f6ff28b664234b17ebca399:i:self",
-							"name": "self",
-							"direction": "input",
-							"type": "object:/Script/Engine.KismetMathLibrary",
-							"defaultValue": "/Script/Engine.Default__KismetMathLibrary",
-							"links": []
-						},
-						{
-							"id": "919e3f4d4f6ff28b664234b17ebca399:i:A",
-							"name": "A",
-							"direction": "input",
-							"type": "text",
-							"defaultValue": "OXYGEN EMPTY | WANDER LOCKED",
-							"links": []
-						},
-						{
-							"id": "919e3f4d4f6ff28b664234b17ebca399:i:B",
-							"name": "B",
-							"direction": "input",
-							"type": "text",
-							"defaultValue": null,
-							"links": [
-								"0005c64b404c422fad1df9b38d098c42:o:Result"
-							]
-						},
-						{
-							"id": "919e3f4d4f6ff28b664234b17ebca399:i:bPickA",
-							"name": "bPickA",
-							"direction": "input",
-							"type": "bool",
-							"defaultValue": null,
-							"links": [
-								"ad598e584d696451c75c198effcf56ae:o:IsOutOfOxygen"
-							]
-						},
-						{
-							"id": "919e3f4d4f6ff28b664234b17ebca399:o:ReturnValue",
-							"name": "ReturnValue",
-							"direction": "output",
-							"type": "text",
-							"defaultValue": null,
-							"links": [
-								"acf9bd2148d6cb43d181dfb103e404b1:i:InText"
-							]
-						}
-					]
-				},
-				{
-					"guid": "9738e61f472619bb6610fcb28716a804",
-					"class": "K2Node_PromotableOperator",
-					"title": "float / float",
-					"x": 1040,
-					"y": 173,
-					"comment": null,
-					"pins": [
-						{
-							"id": "9738e61f472619bb6610fcb28716a804:i:A",
-							"name": "A",
-							"direction": "input",
-							"type": "real:double",
-							"defaultValue": null,
-							"links": [
-								"b0540057478a3cb4d87c35af29956304:o:ReturnValue"
-							]
-						},
-						{
-							"id": "9738e61f472619bb6610fcb28716a804:i:B",
-							"name": "B",
-							"direction": "input",
-							"type": "real:double",
-							"defaultValue": null,
-							"links": [
-								"c0bdf21746fd17c43e98979d4eea7372:o:ReturnValue"
-							]
-						},
-						{
-							"id": "9738e61f472619bb6610fcb28716a804:o:ReturnValue",
-							"name": "ReturnValue",
-							"direction": "output",
-							"type": "real:double",
-							"defaultValue": null,
-							"links": [
-								"2dcc8a9a48ef187039144f892a911a9b:i:B"
-							]
-						}
-					]
-				},
-				{
-					"guid": "acf9bd2148d6cb43d181dfb103e404b1",
-					"class": "K2Node_CallFunction",
-					"title": "SetText (Text)",
-					"x": 2624,
-					"y": -80,
-					"comment": null,
-					"pins": [
-						{
-							"id": "acf9bd2148d6cb43d181dfb103e404b1:i:execute",
-							"name": "execute",
-							"direction": "input",
-							"type": "exec",
-							"defaultValue": null,
-							"links": [
-								"7fe43eda4d478035625669b6c5644d38:o:then"
-							]
-						},
-						{
-							"id": "acf9bd2148d6cb43d181dfb103e404b1:o:then",
-							"name": "then",
-							"direction": "output",
-							"type": "exec",
-							"defaultValue": null,
-							"links": []
-						},
-						{
-							"id": "acf9bd2148d6cb43d181dfb103e404b1:i:self",
-							"name": "self",
-							"direction": "input",
-							"type": "object:/Script/UMG.TextBlock",
-							"defaultValue": null,
-							"links": [
-								"385dac864057bbf06650a7ac598ac525:o:PercentageText"
-							]
-						},
-						{
-							"id": "acf9bd2148d6cb43d181dfb103e404b1:i:InText",
-							"name": "InText",
-							"direction": "input",
-							"type": "text",
-							"defaultValue": null,
-							"links": [
-								"919e3f4d4f6ff28b664234b17ebca399:o:ReturnValue"
-							]
-						}
-					]
-				},
-				{
-					"guid": "ad598e584d696451c75c198effcf56ae",
-					"class": "K2Node_VariableGet",
-					"title": "Get IsOutOfOxygen",
-					"x": 1933,
-					"y": 832,
-					"comment": null,
-					"pins": [
-						{
-							"id": "ad598e584d696451c75c198effcf56ae:o:IsOutOfOxygen",
-							"name": "IsOutOfOxygen",
-							"direction": "output",
-							"type": "bool",
-							"defaultValue": null,
-							"links": [
-								"919e3f4d4f6ff28b664234b17ebca399:i:bPickA"
-							]
-						}
-					]
-				},
-				{
-					"guid": "b0540057478a3cb4d87c35af29956304",
+					"guid": "b2fefdb84ac131458ff64bb50f18c7d2",
 					"class": "K2Node_CallFunction",
 					"title": "GetAvailableOxygen",
-					"x": 304,
-					"y": 373,
+					"x": 96,
+					"y": 144,
 					"comment": null,
 					"pins": [
 						{
-							"id": "b0540057478a3cb4d87c35af29956304:i:self",
+							"id": "b2fefdb84ac131458ff64bb50f18c7d2:i:self",
 							"name": "self",
 							"direction": "input",
 							"type": "object:/Script/ProjectAtlantis.AtlantisOxygenComponent",
@@ -826,45 +2024,89 @@
 							]
 						},
 						{
-							"id": "b0540057478a3cb4d87c35af29956304:o:ReturnValue",
+							"id": "b2fefdb84ac131458ff64bb50f18c7d2:o:ReturnValue",
 							"name": "ReturnValue",
 							"direction": "output",
 							"type": "real:float",
 							"defaultValue": null,
 							"links": [
-								"6eb4fca546a0ee8e8a55ddb217418e61:i:Value",
-								"9738e61f472619bb6610fcb28716a804:i:A"
+								"eb601768453b0076eeca04b7c5fdc889:i:A"
 							]
 						}
 					]
 				},
 				{
-					"guid": "c0bdf21746fd17c43e98979d4eea7372",
+					"guid": "b44637c34c5a9e4ef239deaf8099bafb",
 					"class": "K2Node_CallFunction",
-					"title": "GetOxygenCapacity",
-					"x": 304,
-					"y": 784,
+					"title": "SetScalarParameterValue",
+					"x": 1776,
+					"y": 96,
 					"comment": null,
 					"pins": [
 						{
-							"id": "c0bdf21746fd17c43e98979d4eea7372:i:self",
-							"name": "self",
+							"id": "b44637c34c5a9e4ef239deaf8099bafb:i:execute",
+							"name": "execute",
 							"direction": "input",
-							"type": "object:/Script/ProjectAtlantis.AtlantisOxygenComponent",
+							"type": "exec",
 							"defaultValue": null,
 							"links": [
-								"1b808416455e0e2bd20ed3aebb87a227:o:Oxygen Component"
+								"d68fc2b740f01c8eb2c9888fe9ba9388:o:then"
 							]
 						},
 						{
-							"id": "c0bdf21746fd17c43e98979d4eea7372:o:ReturnValue",
-							"name": "ReturnValue",
+							"id": "b44637c34c5a9e4ef239deaf8099bafb:o:then",
+							"name": "then",
 							"direction": "output",
+							"type": "exec",
+							"defaultValue": null,
+							"links": []
+						},
+						{
+							"id": "b44637c34c5a9e4ef239deaf8099bafb:i:self",
+							"name": "self",
+							"direction": "input",
+							"type": "object:/Script/Engine.MaterialInstanceDynamic",
+							"defaultValue": null,
+							"links": [
+								"d68fc2b740f01c8eb2c9888fe9ba9388:o:ReturnValue"
+							]
+						},
+						{
+							"id": "b44637c34c5a9e4ef239deaf8099bafb:i:ParameterName",
+							"name": "ParameterName",
+							"direction": "input",
+							"type": "name",
+							"defaultValue": "Fill",
+							"links": []
+						},
+						{
+							"id": "b44637c34c5a9e4ef239deaf8099bafb:i:Value",
+							"name": "Value",
+							"direction": "input",
 							"type": "real:float",
 							"defaultValue": null,
 							"links": [
-								"32bb4058412b7da093b5fda12d8c75b7:i:Value",
-								"9738e61f472619bb6610fcb28716a804:i:B"
+								"f74ce6df496650e48eded5806e24a7ed:o:OxygenPercentDisplayed"
+							]
+						}
+					]
+				},
+				{
+					"guid": "cc50c4a2450287d63623d2bbef19d5cf",
+					"class": "K2Node_VariableGet",
+					"title": "Get OxygenPercentDisplayed",
+					"x": 752,
+					"y": 416,
+					"comment": null,
+					"pins": [
+						{
+							"id": "cc50c4a2450287d63623d2bbef19d5cf:o:OxygenPercentDisplayed",
+							"name": "OxygenPercentDisplayed",
+							"direction": "output",
+							"type": "real:double",
+							"defaultValue": null,
+							"links": [
+								"fba2f8b74910d95e5f2ecaad1f1aa80a:i:Value"
 							]
 						}
 					]
@@ -873,8 +2115,8 @@
 					"guid": "cfffe92a4bd93ce9669aa79a85ad7194",
 					"class": "K2Node_PromotableOperator",
 					"title": "float <= float",
-					"x": 672,
-					"y": 151,
+					"x": 640,
+					"y": 311,
 					"comment": null,
 					"pins": [
 						{
@@ -884,7 +2126,7 @@
 							"type": "real:double",
 							"defaultValue": null,
 							"links": [
-								"38b6fcd1491215543087f497c8b39385:o:ReturnValue"
+								"ebf5f5d6471890bfe86a2f849a6add72:o:OutputPin"
 							]
 						},
 						{
@@ -916,11 +2158,257 @@
 					]
 				},
 				{
+					"guid": "d0f832214a2cf8685a8ab589218f67b9",
+					"class": "K2Node_VariableSet",
+					"title": "Set OxygenPercentDisplayed",
+					"x": 688,
+					"y": 144,
+					"comment": null,
+					"pins": [
+						{
+							"id": "d0f832214a2cf8685a8ab589218f67b9:i:execute",
+							"name": "execute",
+							"direction": "input",
+							"type": "exec",
+							"defaultValue": null,
+							"links": [
+								"f5e7d9434588fdf04feb5eaa9cdfe900:o:then"
+							]
+						},
+						{
+							"id": "d0f832214a2cf8685a8ab589218f67b9:o:then",
+							"name": "then",
+							"direction": "output",
+							"type": "exec",
+							"defaultValue": null,
+							"links": [
+								"0b23639046979083cfe4e5842247039e:i:execute"
+							]
+						},
+						{
+							"id": "d0f832214a2cf8685a8ab589218f67b9:i:OxygenPercentDisplayed",
+							"name": "OxygenPercentDisplayed",
+							"direction": "input",
+							"type": "real:double",
+							"defaultValue": null,
+							"links": [
+								"eb601768453b0076eeca04b7c5fdc889:o:ReturnValue"
+							]
+						},
+						{
+							"id": "d0f832214a2cf8685a8ab589218f67b9:o:Output_Get",
+							"name": "Output_Get",
+							"direction": "output",
+							"type": "real:double",
+							"defaultValue": "0.0",
+							"links": []
+						}
+					]
+				},
+				{
+					"guid": "d68fc2b740f01c8eb2c9888fe9ba9388",
+					"class": "K2Node_CallFunction",
+					"title": "GetDynamicMaterial",
+					"x": 1472,
+					"y": 96,
+					"comment": null,
+					"pins": [
+						{
+							"id": "d68fc2b740f01c8eb2c9888fe9ba9388:i:execute",
+							"name": "execute",
+							"direction": "input",
+							"type": "exec",
+							"defaultValue": null,
+							"links": [
+								"da6a21324074f3884e4af9baf1b68b07:o:then"
+							]
+						},
+						{
+							"id": "d68fc2b740f01c8eb2c9888fe9ba9388:o:then",
+							"name": "then",
+							"direction": "output",
+							"type": "exec",
+							"defaultValue": null,
+							"links": [
+								"b44637c34c5a9e4ef239deaf8099bafb:i:execute"
+							]
+						},
+						{
+							"id": "d68fc2b740f01c8eb2c9888fe9ba9388:i:self",
+							"name": "self",
+							"direction": "input",
+							"type": "object:/Script/UMG.Image",
+							"defaultValue": null,
+							"links": [
+								"d779e4e4470a73e4cda42cb129158357:o:CellsImage"
+							]
+						},
+						{
+							"id": "d68fc2b740f01c8eb2c9888fe9ba9388:o:ReturnValue",
+							"name": "ReturnValue",
+							"direction": "output",
+							"type": "object:/Script/Engine.MaterialInstanceDynamic",
+							"defaultValue": null,
+							"links": [
+								"b44637c34c5a9e4ef239deaf8099bafb:i:self"
+							]
+						}
+					]
+				},
+				{
+					"guid": "d779e4e4470a73e4cda42cb129158357",
+					"class": "K2Node_VariableGet",
+					"title": "Get CellsImage",
+					"x": 1280,
+					"y": 256,
+					"comment": null,
+					"pins": [
+						{
+							"id": "d779e4e4470a73e4cda42cb129158357:o:CellsImage",
+							"name": "CellsImage",
+							"direction": "output",
+							"type": "object:/Script/UMG.Image",
+							"defaultValue": null,
+							"links": [
+								"d68fc2b740f01c8eb2c9888fe9ba9388:i:self"
+							]
+						},
+						{
+							"id": "d779e4e4470a73e4cda42cb129158357:i:self",
+							"name": "self",
+							"direction": "input",
+							"type": "object:/Game/ProjectAtlantis/UI/WBP_OxygenIndicator.WBP_OxygenIndicator_C",
+							"defaultValue": null,
+							"links": []
+						}
+					]
+				},
+				{
+					"guid": "da6a21324074f3884e4af9baf1b68b07",
+					"class": "K2Node_CallFunction",
+					"title": "SetText (Text)",
+					"x": 1248,
+					"y": 96,
+					"comment": null,
+					"pins": [
+						{
+							"id": "da6a21324074f3884e4af9baf1b68b07:i:execute",
+							"name": "execute",
+							"direction": "input",
+							"type": "exec",
+							"defaultValue": null,
+							"links": [
+								"0b23639046979083cfe4e5842247039e:o:then"
+							]
+						},
+						{
+							"id": "da6a21324074f3884e4af9baf1b68b07:o:then",
+							"name": "then",
+							"direction": "output",
+							"type": "exec",
+							"defaultValue": null,
+							"links": [
+								"d68fc2b740f01c8eb2c9888fe9ba9388:i:execute"
+							]
+						},
+						{
+							"id": "da6a21324074f3884e4af9baf1b68b07:i:self",
+							"name": "self",
+							"direction": "input",
+							"type": "object:/Script/UMG.TextBlock",
+							"defaultValue": null,
+							"links": [
+								"0238a4b9478fd8c4433259883b17ca70:o:PercentText"
+							]
+						},
+						{
+							"id": "da6a21324074f3884e4af9baf1b68b07:i:InText",
+							"name": "InText",
+							"direction": "input",
+							"type": "text",
+							"defaultValue": null,
+							"links": [
+								"fba2f8b74910d95e5f2ecaad1f1aa80a:o:ReturnValue"
+							]
+						}
+					]
+				},
+				{
+					"guid": "eb601768453b0076eeca04b7c5fdc889",
+					"class": "K2Node_PromotableOperator",
+					"title": "float / float",
+					"x": 464,
+					"y": 208,
+					"comment": null,
+					"pins": [
+						{
+							"id": "eb601768453b0076eeca04b7c5fdc889:i:A",
+							"name": "A",
+							"direction": "input",
+							"type": "real:double",
+							"defaultValue": null,
+							"links": [
+								"b2fefdb84ac131458ff64bb50f18c7d2:o:ReturnValue"
+							]
+						},
+						{
+							"id": "eb601768453b0076eeca04b7c5fdc889:i:B",
+							"name": "B",
+							"direction": "input",
+							"type": "real:double",
+							"defaultValue": null,
+							"links": [
+								"05d043e34cc28e35ab080b8f6f5ccbef:o:ReturnValue"
+							]
+						},
+						{
+							"id": "eb601768453b0076eeca04b7c5fdc889:o:ReturnValue",
+							"name": "ReturnValue",
+							"direction": "output",
+							"type": "real:double",
+							"defaultValue": null,
+							"links": [
+								"d0f832214a2cf8685a8ab589218f67b9:i:OxygenPercentDisplayed"
+							]
+						}
+					]
+				},
+				{
+					"guid": "ebf5f5d6471890bfe86a2f849a6add72",
+					"class": "K2Node_Knot",
+					"title": "Reroute Node",
+					"x": 464,
+					"y": 320,
+					"comment": null,
+					"pins": [
+						{
+							"id": "ebf5f5d6471890bfe86a2f849a6add72:i:InputPin",
+							"name": "InputPin",
+							"direction": "input",
+							"type": "real:float",
+							"defaultValue": null,
+							"links": [
+								"38b6fcd1491215543087f497c8b39385:o:ReturnValue"
+							]
+						},
+						{
+							"id": "ebf5f5d6471890bfe86a2f849a6add72:o:OutputPin",
+							"name": "OutputPin",
+							"direction": "output",
+							"type": "real:float",
+							"defaultValue": null,
+							"links": [
+								"cfffe92a4bd93ce9669aa79a85ad7194:i:A"
+							]
+						}
+					]
+				},
+				{
 					"guid": "f5e7d9434588fdf04feb5eaa9cdfe900",
 					"class": "K2Node_FunctionEntry",
 					"title": "Refresh Oxygen Display",
-					"x": 333,
-					"y": -63,
+					"x": 432,
+					"y": 64,
 					"comment": null,
 					"pins": [
 						{
@@ -930,7 +2418,121 @@
 							"type": "exec",
 							"defaultValue": null,
 							"links": [
-								"0b23639046979083cfe4e5842247039e:i:execute"
+								"d0f832214a2cf8685a8ab589218f67b9:i:execute"
+							]
+						}
+					]
+				},
+				{
+					"guid": "f74ce6df496650e48eded5806e24a7ed",
+					"class": "K2Node_VariableGet",
+					"title": "Get OxygenPercentDisplayed",
+					"x": 1536,
+					"y": 240,
+					"comment": null,
+					"pins": [
+						{
+							"id": "f74ce6df496650e48eded5806e24a7ed:o:OxygenPercentDisplayed",
+							"name": "OxygenPercentDisplayed",
+							"direction": "output",
+							"type": "real:double",
+							"defaultValue": null,
+							"links": [
+								"b44637c34c5a9e4ef239deaf8099bafb:i:Value"
+							]
+						}
+					]
+				},
+				{
+					"guid": "fba2f8b74910d95e5f2ecaad1f1aa80a",
+					"class": "K2Node_CallFunction",
+					"title": "As Percent",
+					"x": 1008,
+					"y": 288,
+					"comment": null,
+					"pins": [
+						{
+							"id": "fba2f8b74910d95e5f2ecaad1f1aa80a:i:self",
+							"name": "self",
+							"direction": "input",
+							"type": "object:/Script/Engine.KismetTextLibrary",
+							"defaultValue": "/Script/Engine.Default__KismetTextLibrary",
+							"links": []
+						},
+						{
+							"id": "fba2f8b74910d95e5f2ecaad1f1aa80a:i:Value",
+							"name": "Value",
+							"direction": "input",
+							"type": "real:float",
+							"defaultValue": null,
+							"links": [
+								"cc50c4a2450287d63623d2bbef19d5cf:o:OxygenPercentDisplayed"
+							]
+						},
+						{
+							"id": "fba2f8b74910d95e5f2ecaad1f1aa80a:i:RoundingMode",
+							"name": "RoundingMode",
+							"direction": "input",
+							"type": "byte:/Script/Engine.ERoundingMode",
+							"defaultValue": "HalfToEven",
+							"links": []
+						},
+						{
+							"id": "fba2f8b74910d95e5f2ecaad1f1aa80a:i:bAlwaysSign",
+							"name": "bAlwaysSign",
+							"direction": "input",
+							"type": "bool",
+							"defaultValue": "false",
+							"links": []
+						},
+						{
+							"id": "fba2f8b74910d95e5f2ecaad1f1aa80a:i:bUseGrouping",
+							"name": "bUseGrouping",
+							"direction": "input",
+							"type": "bool",
+							"defaultValue": "true",
+							"links": []
+						},
+						{
+							"id": "fba2f8b74910d95e5f2ecaad1f1aa80a:i:MinimumIntegralDigits",
+							"name": "MinimumIntegralDigits",
+							"direction": "input",
+							"type": "int",
+							"defaultValue": "1",
+							"links": []
+						},
+						{
+							"id": "fba2f8b74910d95e5f2ecaad1f1aa80a:i:MaximumIntegralDigits",
+							"name": "MaximumIntegralDigits",
+							"direction": "input",
+							"type": "int",
+							"defaultValue": "324",
+							"links": []
+						},
+						{
+							"id": "fba2f8b74910d95e5f2ecaad1f1aa80a:i:MinimumFractionalDigits",
+							"name": "MinimumFractionalDigits",
+							"direction": "input",
+							"type": "int",
+							"defaultValue": "0",
+							"links": []
+						},
+						{
+							"id": "fba2f8b74910d95e5f2ecaad1f1aa80a:i:MaximumFractionalDigits",
+							"name": "MaximumFractionalDigits",
+							"direction": "input",
+							"type": "int",
+							"defaultValue": "0",
+							"links": []
+						},
+						{
+							"id": "fba2f8b74910d95e5f2ecaad1f1aa80a:o:ReturnValue",
+							"name": "ReturnValue",
+							"direction": "output",
+							"type": "text",
+							"defaultValue": null,
+							"links": [
+								"da6a21324074f3884e4af9baf1b68b07:i:InText"
 							]
 						}
 					]
@@ -943,33 +2545,32 @@
 			"type": "Ubergraph",
 			"nodes": [
 				{
-					"guid": "01e007c4483510764c9981961e7995f6",
-					"class": "K2Node_VariableGet",
-					"title": "Get Oxygen Component",
-					"x": 1648,
-					"y": 352,
+					"guid": "011ab36a431f4eed79fcad9a22950022",
+					"class": "K2Node_Knot",
+					"title": "Reroute Node",
+					"x": 16,
+					"y": 2025,
 					"comment": null,
 					"pins": [
 						{
-							"id": "01e007c4483510764c9981961e7995f6:o:Oxygen Component",
-							"name": "Oxygen Component",
-							"direction": "output",
-							"type": "object:/Script/ProjectAtlantis.AtlantisOxygenComponent",
+							"id": "011ab36a431f4eed79fcad9a22950022:i:InputPin",
+							"name": "InputPin",
+							"direction": "input",
+							"type": "object:/Script/UMG.TextBlock",
 							"defaultValue": null,
 							"links": [
-								"03ebddf9493b6e729fafd1800d564096:i:self",
-								"1b7aa3af4d80be125b17fe82ad08a2b7:i:self",
-								"6a5538354f1dc9ab8d3ef39f3ffa7070:i:self",
-								"a9f070344508401e7a651d9cedf961d1:i:self"
+								"25c5c0f54f7067eb1968ebbdabd78907:o:OutputPin"
 							]
 						},
 						{
-							"id": "01e007c4483510764c9981961e7995f6:i:self",
-							"name": "self",
-							"direction": "input",
-							"type": "object:/Game/ProjectAtlantis/UI/WBP_OxygenIndicator.WBP_OxygenIndicator_C",
+							"id": "011ab36a431f4eed79fcad9a22950022:o:OutputPin",
+							"name": "OutputPin",
+							"direction": "output",
+							"type": "object:/Script/UMG.TextBlock",
 							"defaultValue": null,
-							"links": []
+							"links": [
+								"a12dd8844471c4e8868856b14182341b:i:self"
+							]
 						}
 					]
 				},
@@ -977,7 +2578,7 @@
 					"guid": "03ebddf9493b6e729fafd1800d564096",
 					"class": "K2Node_AddDelegate",
 					"title": "Bind Event to On Critical Oxygen Changed",
-					"x": 1936,
+					"x": 1872,
 					"y": 496,
 					"comment": null,
 					"pins": [
@@ -998,7 +2599,7 @@
 							"type": "exec",
 							"defaultValue": null,
 							"links": [
-								"f9e90e374ee7efc94a337ebf2cd32a55:i:execute"
+								"6c8e86e2402df4f27db11ab43ee76846:i:execute"
 							]
 						},
 						{
@@ -1008,7 +2609,7 @@
 							"type": "object:/Script/ProjectAtlantis.AtlantisOxygenComponent",
 							"defaultValue": null,
 							"links": [
-								"01e007c4483510764c9981961e7995f6:o:Oxygen Component"
+								"9ebc5b164be7c397daec20af02230526:o:OutputPin"
 							]
 						},
 						{
@@ -1018,34 +2619,74 @@
 							"type": "delegate",
 							"defaultValue": null,
 							"links": [
-								"eabc2dcc4d83e32f0cdaba90e253f098:o:OutputDelegate"
+								"6d5a0e14431283cc8ec30d891bd4f7b9:o:OutputDelegate"
 							]
 						}
 					]
 				},
 				{
-					"guid": "10c8408f44efd00611261ba78f729be4",
-					"class": "K2Node_VariableGet",
-					"title": "Get OxygenDisplay",
-					"x": 2448,
-					"y": 656,
+					"guid": "0562ef68460a44a6c936b7bb799d14e5",
+					"class": "K2Node_Knot",
+					"title": "Reroute Node",
+					"x": 1776,
+					"y": 864,
 					"comment": null,
 					"pins": [
 						{
-							"id": "10c8408f44efd00611261ba78f729be4:o:OxygenDisplay",
-							"name": "OxygenDisplay",
-							"direction": "output",
-							"type": "object:/Script/UMG.ProgressBar",
+							"id": "0562ef68460a44a6c936b7bb799d14e5:i:InputPin",
+							"name": "InputPin",
+							"direction": "input",
+							"type": "object:/Script/ProjectAtlantis.AtlantisPlayerState",
 							"defaultValue": null,
 							"links": [
-								"f9e90e374ee7efc94a337ebf2cd32a55:i:self"
+								"d9c2747d4cf9390caf5b89b25ba3e991:o:OutputPin"
 							]
 						},
 						{
-							"id": "10c8408f44efd00611261ba78f729be4:i:self",
+							"id": "0562ef68460a44a6c936b7bb799d14e5:o:OutputPin",
+							"name": "OutputPin",
+							"direction": "output",
+							"type": "object:/Script/ProjectAtlantis.AtlantisPlayerState",
+							"defaultValue": null,
+							"links": [
+								"6c8e86e2402df4f27db11ab43ee76846:i:self"
+							]
+						}
+					]
+				},
+				{
+					"guid": "0aaa3a404ccd65800fae11b1a467dee7",
+					"class": "K2Node_CallFunction",
+					"title": "Refresh Ballast Icon",
+					"x": 3008,
+					"y": 480,
+					"comment": null,
+					"pins": [
+						{
+							"id": "0aaa3a404ccd65800fae11b1a467dee7:i:execute",
+							"name": "execute",
+							"direction": "input",
+							"type": "exec",
+							"defaultValue": null,
+							"links": [
+								"1ccdc1af4d1ca71d9ba2a4b9f3220972:o:then"
+							]
+						},
+						{
+							"id": "0aaa3a404ccd65800fae11b1a467dee7:o:then",
+							"name": "then",
+							"direction": "output",
+							"type": "exec",
+							"defaultValue": null,
+							"links": [
+								"94e3f9d84a041dd04b9a5bb20866b6f0:i:execute"
+							]
+						},
+						{
+							"id": "0aaa3a404ccd65800fae11b1a467dee7:i:self",
 							"name": "self",
 							"direction": "input",
-							"type": "object:/Game/ProjectAtlantis/UI/WBP_OxygenIndicator.WBP_OxygenIndicator_C",
+							"type": "object:self",
 							"defaultValue": null,
 							"links": []
 						}
@@ -1114,7 +2755,7 @@
 					"class": "K2Node_VariableGet",
 					"title": "Get PlayerState",
 					"x": -688,
-					"y": 672,
+					"y": 688,
 					"comment": null,
 					"pins": [
 						{
@@ -1140,31 +2781,97 @@
 					]
 				},
 				{
-					"guid": "1b7aa3af4d80be125b17fe82ad08a2b7",
+					"guid": "1ccdc1af4d1ca71d9ba2a4b9f3220972",
 					"class": "K2Node_CallFunction",
-					"title": "GetCurrentOxygen",
-					"x": 1952,
-					"y": 128,
+					"title": "Refresh Oxygen Display",
+					"x": 2720,
+					"y": 480,
 					"comment": null,
 					"pins": [
 						{
-							"id": "1b7aa3af4d80be125b17fe82ad08a2b7:i:self",
-							"name": "self",
+							"id": "1ccdc1af4d1ca71d9ba2a4b9f3220972:i:execute",
+							"name": "execute",
 							"direction": "input",
-							"type": "object:/Script/ProjectAtlantis.AtlantisOxygenComponent",
+							"type": "exec",
 							"defaultValue": null,
 							"links": [
-								"01e007c4483510764c9981961e7995f6:o:Oxygen Component"
+								"6c8e86e2402df4f27db11ab43ee76846:o:then"
 							]
 						},
 						{
-							"id": "1b7aa3af4d80be125b17fe82ad08a2b7:o:ReturnValue",
-							"name": "ReturnValue",
+							"id": "1ccdc1af4d1ca71d9ba2a4b9f3220972:o:then",
+							"name": "then",
 							"direction": "output",
-							"type": "real:float",
+							"type": "exec",
 							"defaultValue": null,
 							"links": [
-								"956254644fcab07eff61c5afb96266b2:i:A"
+								"0aaa3a404ccd65800fae11b1a467dee7:i:execute"
+							]
+						},
+						{
+							"id": "1ccdc1af4d1ca71d9ba2a4b9f3220972:i:self",
+							"name": "self",
+							"direction": "input",
+							"type": "object:self",
+							"defaultValue": null,
+							"links": []
+						}
+					]
+				},
+				{
+					"guid": "25c5c0f54f7067eb1968ebbdabd78907",
+					"class": "K2Node_Knot",
+					"title": "Reroute Node",
+					"x": -240,
+					"y": 2025,
+					"comment": null,
+					"pins": [
+						{
+							"id": "25c5c0f54f7067eb1968ebbdabd78907:i:InputPin",
+							"name": "InputPin",
+							"direction": "input",
+							"type": "object:/Script/UMG.TextBlock",
+							"defaultValue": null,
+							"links": [
+								"e8c8fe3146e9b21eb11ccdae7d25c698:o:PercentText"
+							]
+						},
+						{
+							"id": "25c5c0f54f7067eb1968ebbdabd78907:o:OutputPin",
+							"name": "OutputPin",
+							"direction": "output",
+							"type": "object:/Script/UMG.TextBlock",
+							"defaultValue": null,
+							"links": [
+								"011ab36a431f4eed79fcad9a22950022:i:InputPin"
+							]
+						}
+					]
+				},
+				{
+					"guid": "2db85c6e4c4c1ffdd47e0a99aefdef71",
+					"class": "K2Node_CreateDelegate",
+					"title": "Create Event",
+					"x": 2192,
+					"y": 656,
+					"comment": null,
+					"pins": [
+						{
+							"id": "2db85c6e4c4c1ffdd47e0a99aefdef71:i:self",
+							"name": "self",
+							"direction": "input",
+							"type": "object:/Script/CoreUObject.Object",
+							"defaultValue": null,
+							"links": []
+						},
+						{
+							"id": "2db85c6e4c4c1ffdd47e0a99aefdef71:o:OutputDelegate",
+							"name": "OutputDelegate",
+							"direction": "output",
+							"type": "delegate",
+							"defaultValue": null,
+							"links": [
+								"6c8e86e2402df4f27db11ab43ee76846:i:Delegate"
 							]
 						}
 					]
@@ -1173,8 +2880,8 @@
 					"guid": "303c0edf4ab4a74c4105edad52198826",
 					"class": "K2Node_CallFunction",
 					"title": "Refresh Oxygen Display",
-					"x": 448,
-					"y": 800,
+					"x": -592,
+					"y": 848,
 					"comment": null,
 					"pins": [
 						{
@@ -1193,7 +2900,9 @@
 							"direction": "output",
 							"type": "exec",
 							"defaultValue": null,
-							"links": []
+							"links": [
+								"6a423de04c5eac7e58f2e3950f5bd339:i:execute"
+							]
 						},
 						{
 							"id": "303c0edf4ab4a74c4105edad52198826:i:self",
@@ -1208,7 +2917,7 @@
 				{
 					"guid": "30bd3da84a6197845eb82886ebc1a527",
 					"class": "K2Node_Event",
-					"title": "Event On Initialized",
+					"title": "Event OnInitialized",
 					"x": -859,
 					"y": 494,
 					"comment": null,
@@ -1234,56 +2943,150 @@
 					]
 				},
 				{
-					"guid": "3f1082dd45274a583139288eaf0261a1",
-					"class": "K2Node_VariableSet",
-					"title": "Set FillColorAndOpacity",
-					"x": 2080,
-					"y": 1008,
+					"guid": "30f4d7ea47d5eee51819a496d0e0743a",
+					"class": "K2Node_CallMaterialParameterCollectionFunction",
+					"title": "GetVectorParameterValue",
+					"x": -256,
+					"y": 1824,
 					"comment": null,
 					"pins": [
 						{
-							"id": "3f1082dd45274a583139288eaf0261a1:i:execute",
+							"id": "30f4d7ea47d5eee51819a496d0e0743a:i:execute",
 							"name": "execute",
 							"direction": "input",
 							"type": "exec",
 							"defaultValue": null,
 							"links": [
-								"ef956cd04cd62c31e6976abe730ad581:o:else"
+								"d949462b49a3cd6843905bba9aa4bcda:o:else"
 							]
 						},
 						{
-							"id": "3f1082dd45274a583139288eaf0261a1:o:then",
+							"id": "30f4d7ea47d5eee51819a496d0e0743a:o:then",
 							"name": "then",
 							"direction": "output",
 							"type": "exec",
 							"defaultValue": null,
-							"links": []
+							"links": [
+								"a12dd8844471c4e8868856b14182341b:i:execute"
+							]
 						},
 						{
-							"id": "3f1082dd45274a583139288eaf0261a1:i:FillColorAndOpacity",
-							"name": "FillColorAndOpacity",
+							"id": "30f4d7ea47d5eee51819a496d0e0743a:i:self",
+							"name": "self",
 							"direction": "input",
-							"type": "struct:/Script/CoreUObject.LinearColor",
-							"defaultValue": "(R=0.000000,G=0.502887,B=1.000000,A=1.000000)",
+							"type": "object:/Script/Engine.KismetMaterialLibrary",
+							"defaultValue": "/Script/Engine.Default__KismetMaterialLibrary",
 							"links": []
 						},
 						{
-							"id": "3f1082dd45274a583139288eaf0261a1:o:Output_Get",
-							"name": "Output_Get",
+							"id": "30f4d7ea47d5eee51819a496d0e0743a:i:WorldContextObject",
+							"name": "WorldContextObject",
+							"direction": "input",
+							"type": "object:/Script/CoreUObject.Object",
+							"defaultValue": null,
+							"links": []
+						},
+						{
+							"id": "30f4d7ea47d5eee51819a496d0e0743a:i:Collection",
+							"name": "Collection",
+							"direction": "input",
+							"type": "object:/Script/Engine.MaterialParameterCollection",
+							"defaultValue": "/Game/ProjectAtlantis/UI/Style/MPC_UI_Palette.MPC_UI_Palette",
+							"links": []
+						},
+						{
+							"id": "30f4d7ea47d5eee51819a496d0e0743a:i:ParameterName",
+							"name": "ParameterName",
+							"direction": "input",
+							"type": "name",
+							"defaultValue": "White",
+							"links": []
+						},
+						{
+							"id": "30f4d7ea47d5eee51819a496d0e0743a:o:ReturnValue",
+							"name": "ReturnValue",
 							"direction": "output",
 							"type": "struct:/Script/CoreUObject.LinearColor",
 							"defaultValue": null,
+							"links": [
+								"a12dd8844471c4e8868856b14182341b:i:InColorAndOpacity_SpecifiedColor"
+							]
+						}
+					]
+				},
+				{
+					"guid": "33a1de6a444dd5f69e68c09e402d5c95",
+					"class": "K2Node_CreateDelegate",
+					"title": "Create Event",
+					"x": 896,
+					"y": 688,
+					"comment": null,
+					"pins": [
+						{
+							"id": "33a1de6a444dd5f69e68c09e402d5c95:i:self",
+							"name": "self",
+							"direction": "input",
+							"type": "object:/Script/CoreUObject.Object",
+							"defaultValue": null,
 							"links": []
 						},
 						{
-							"id": "3f1082dd45274a583139288eaf0261a1:i:self",
-							"name": "self",
-							"direction": "input",
-							"type": "object:/Script/UMG.ProgressBar",
+							"id": "33a1de6a444dd5f69e68c09e402d5c95:o:OutputDelegate",
+							"name": "OutputDelegate",
+							"direction": "output",
+							"type": "delegate",
 							"defaultValue": null,
 							"links": [
-								"9e2fa99f41001346d1078890443456bd:o:OxygenDisplay"
+								"8946ae4d44b2b19f86fdc89a48ae5ada:i:Delegate"
 							]
+						}
+					]
+				},
+				{
+					"guid": "54d092fe4723aaf24a5f3b8e741d8753",
+					"class": "K2Node_PromotableOperator",
+					"title": "Not Equal (Boolean)",
+					"x": -480,
+					"y": 1329,
+					"comment": null,
+					"pins": [
+						{
+							"id": "54d092fe4723aaf24a5f3b8e741d8753:i:A",
+							"name": "A",
+							"direction": "input",
+							"type": "bool",
+							"defaultValue": null,
+							"links": [
+								"98cefc06426e06f96de76a86732de8ea:o:ReturnValue"
+							]
+						},
+						{
+							"id": "54d092fe4723aaf24a5f3b8e741d8753:i:B",
+							"name": "B",
+							"direction": "input",
+							"type": "bool",
+							"defaultValue": null,
+							"links": [
+								"b3a6c3db44f9e88c722b07833a3771a5:o:WasConsumingOxygen"
+							]
+						},
+						{
+							"id": "54d092fe4723aaf24a5f3b8e741d8753:o:ReturnValue",
+							"name": "ReturnValue",
+							"direction": "output",
+							"type": "bool",
+							"defaultValue": null,
+							"links": [
+								"f55bb6244525ee07a82a35af11cb055e:i:Condition"
+							]
+						},
+						{
+							"id": "54d092fe4723aaf24a5f3b8e741d8753:i:ErrorTolerance",
+							"name": "ErrorTolerance",
+							"direction": "input",
+							"type": "None",
+							"defaultValue": null,
+							"links": []
 						}
 					]
 				},
@@ -1291,8 +3094,8 @@
 					"guid": "5c81bd73487eb90f1d15fb9df3f50572",
 					"class": "K2Node_CustomEvent",
 					"title": "OnCurrentOxygenChanged_Event",
-					"x": 784,
-					"y": 688,
+					"x": -896,
+					"y": 1056,
 					"comment": null,
 					"pins": [
 						{
@@ -1301,9 +3104,7 @@
 							"direction": "output",
 							"type": "delegate",
 							"defaultValue": null,
-							"links": [
-								"8946ae4d44b2b19f86fdc89a48ae5ada:i:Delegate"
-							]
+							"links": []
 						},
 						{
 							"id": "5c81bd73487eb90f1d15fb9df3f50572:o:then",
@@ -1334,11 +3135,41 @@
 					]
 				},
 				{
+					"guid": "60a535c64610ed0011bcb78f51b4e376",
+					"class": "K2Node_Knot",
+					"title": "Reroute Node",
+					"x": -240,
+					"y": 1712,
+					"comment": null,
+					"pins": [
+						{
+							"id": "60a535c64610ed0011bcb78f51b4e376:i:InputPin",
+							"name": "InputPin",
+							"direction": "input",
+							"type": "object:/Script/UMG.TextBlock",
+							"defaultValue": null,
+							"links": [
+								"e8c8fe3146e9b21eb11ccdae7d25c698:o:PercentText"
+							]
+						},
+						{
+							"id": "60a535c64610ed0011bcb78f51b4e376:o:OutputPin",
+							"name": "OutputPin",
+							"direction": "output",
+							"type": "object:/Script/UMG.TextBlock",
+							"defaultValue": null,
+							"links": [
+								"98167c104915e2301b70cab6143708ec:i:InputPin"
+							]
+						}
+					]
+				},
+				{
 					"guid": "63d89e08430e7985181957860aa24bb9",
 					"class": "K2Node_VariableGet",
 					"title": "Get OxygenComponent",
 					"x": 176,
-					"y": 576,
+					"y": 560,
 					"comment": null,
 					"pins": [
 						{
@@ -1359,68 +3190,230 @@
 							"type": "object:/Script/ProjectAtlantis.AtlantisPlayerState",
 							"defaultValue": null,
 							"links": [
-								"b7ea13f24aea147b3f9bb5a9c87b5aac:o:Output_Get"
+								"ce9f01254ef45a56a00531b36340523b:o:OutputPin"
 							]
 						}
 					]
 				},
 				{
-					"guid": "6a5538354f1dc9ab8d3ef39f3ffa7070",
+					"guid": "6a423de04c5eac7e58f2e3950f5bd339",
 					"class": "K2Node_CallFunction",
-					"title": "GetAllocatedOxygen",
-					"x": 1952,
-					"y": 256,
+					"title": "Refresh Held Oxygen",
+					"x": -304,
+					"y": 848,
 					"comment": null,
 					"pins": [
 						{
-							"id": "6a5538354f1dc9ab8d3ef39f3ffa7070:i:self",
+							"id": "6a423de04c5eac7e58f2e3950f5bd339:i:execute",
+							"name": "execute",
+							"direction": "input",
+							"type": "exec",
+							"defaultValue": null,
+							"links": [
+								"303c0edf4ab4a74c4105edad52198826:o:then"
+							]
+						},
+						{
+							"id": "6a423de04c5eac7e58f2e3950f5bd339:o:then",
+							"name": "then",
+							"direction": "output",
+							"type": "exec",
+							"defaultValue": null,
+							"links": []
+						},
+						{
+							"id": "6a423de04c5eac7e58f2e3950f5bd339:i:self",
 							"name": "self",
 							"direction": "input",
-							"type": "object:/Script/ProjectAtlantis.AtlantisOxygenComponent",
+							"type": "object:self",
+							"defaultValue": null,
+							"links": []
+						}
+					]
+				},
+				{
+					"guid": "6c8e86e2402df4f27db11ab43ee76846",
+					"class": "K2Node_AddDelegate",
+					"title": "Bind Event to On Ballast Changed",
+					"x": 2352,
+					"y": 496,
+					"comment": null,
+					"pins": [
+						{
+							"id": "6c8e86e2402df4f27db11ab43ee76846:i:execute",
+							"name": "execute",
+							"direction": "input",
+							"type": "exec",
 							"defaultValue": null,
 							"links": [
-								"01e007c4483510764c9981961e7995f6:o:Oxygen Component"
+								"03ebddf9493b6e729fafd1800d564096:o:then"
 							]
 						},
 						{
-							"id": "6a5538354f1dc9ab8d3ef39f3ffa7070:o:ReturnValue",
-							"name": "ReturnValue",
+							"id": "6c8e86e2402df4f27db11ab43ee76846:o:then",
+							"name": "then",
 							"direction": "output",
-							"type": "real:float",
+							"type": "exec",
 							"defaultValue": null,
 							"links": [
-								"956254644fcab07eff61c5afb96266b2:i:B"
+								"1ccdc1af4d1ca71d9ba2a4b9f3220972:i:execute"
+							]
+						},
+						{
+							"id": "6c8e86e2402df4f27db11ab43ee76846:i:self",
+							"name": "self",
+							"direction": "input",
+							"type": "object:/Script/ProjectAtlantis.AtlantisPlayerState",
+							"defaultValue": null,
+							"links": [
+								"0562ef68460a44a6c936b7bb799d14e5:o:OutputPin"
+							]
+						},
+						{
+							"id": "6c8e86e2402df4f27db11ab43ee76846:i:Delegate",
+							"name": "Delegate",
+							"direction": "input",
+							"type": "delegate",
+							"defaultValue": null,
+							"links": [
+								"2db85c6e4c4c1ffdd47e0a99aefdef71:o:OutputDelegate"
 							]
 						}
 					]
 				},
 				{
-					"guid": "7b35543d4208ce6c695a18a6c97535e1",
-					"class": "K2Node_Knot",
-					"title": "Reroute Node",
-					"x": 2704,
-					"y": 240,
+					"guid": "6d5a0e14431283cc8ec30d891bd4f7b9",
+					"class": "K2Node_CreateDelegate",
+					"title": "Create Event",
+					"x": 1488,
+					"y": 704,
 					"comment": null,
 					"pins": [
 						{
-							"id": "7b35543d4208ce6c695a18a6c97535e1:i:InputPin",
-							"name": "InputPin",
+							"id": "6d5a0e14431283cc8ec30d891bd4f7b9:i:self",
+							"name": "self",
 							"direction": "input",
-							"type": "real:double",
+							"type": "object:/Script/CoreUObject.Object",
+							"defaultValue": null,
+							"links": []
+						},
+						{
+							"id": "6d5a0e14431283cc8ec30d891bd4f7b9:o:OutputDelegate",
+							"name": "OutputDelegate",
+							"direction": "output",
+							"type": "delegate",
 							"defaultValue": null,
 							"links": [
-								"956254644fcab07eff61c5afb96266b2:o:ReturnValue"
+								"03ebddf9493b6e729fafd1800d564096:i:Delegate"
+							]
+						}
+					]
+				},
+				{
+					"guid": "70c728754da06a805b35baab412e5b16",
+					"class": "K2Node_CallFunction",
+					"title": "SetColorAndOpacity",
+					"x": 112,
+					"y": 1504,
+					"comment": null,
+					"pins": [
+						{
+							"id": "70c728754da06a805b35baab412e5b16:i:execute",
+							"name": "execute",
+							"direction": "input",
+							"type": "exec",
+							"defaultValue": null,
+							"links": [
+								"c9623747475171825d811f971a6bd18b:o:then"
 							]
 						},
 						{
-							"id": "7b35543d4208ce6c695a18a6c97535e1:o:OutputPin",
-							"name": "OutputPin",
+							"id": "70c728754da06a805b35baab412e5b16:o:then",
+							"name": "then",
 							"direction": "output",
-							"type": "real:double",
+							"type": "exec",
+							"defaultValue": null,
+							"links": []
+						},
+						{
+							"id": "70c728754da06a805b35baab412e5b16:i:self",
+							"name": "self",
+							"direction": "input",
+							"type": "object:/Script/UMG.TextBlock",
 							"defaultValue": null,
 							"links": [
-								"fbb08e6d4ad761f0232b90bf796b343f:i:Value"
+								"98167c104915e2301b70cab6143708ec:o:OutputPin"
 							]
+						},
+						{
+							"id": "70c728754da06a805b35baab412e5b16:i:InColorAndOpacity",
+							"name": "InColorAndOpacity",
+							"direction": "input",
+							"type": "struct:/Script/SlateCore.SlateColor",
+							"defaultValue": null,
+							"links": []
+						},
+						{
+							"id": "70c728754da06a805b35baab412e5b16:i:InColorAndOpacity_SpecifiedColor",
+							"name": "InColorAndOpacity_SpecifiedColor",
+							"direction": "input",
+							"type": "struct:/Script/CoreUObject.LinearColor",
+							"defaultValue": null,
+							"links": [
+								"c9623747475171825d811f971a6bd18b:o:ReturnValue"
+							]
+						},
+						{
+							"id": "70c728754da06a805b35baab412e5b16:i:InColorAndOpacity_ColorUseRule",
+							"name": "InColorAndOpacity_ColorUseRule",
+							"direction": "input",
+							"type": "byte:/Script/SlateCore.ESlateColorStylingMode",
+							"defaultValue": "UseColor_Specified",
+							"links": []
+						}
+					]
+				},
+				{
+					"guid": "771ccba94b4841dd4489898a9b10f5c5",
+					"class": "K2Node_CustomEvent",
+					"title": "OnBallastChanged_Event",
+					"x": -816,
+					"y": 2144,
+					"comment": null,
+					"pins": [
+						{
+							"id": "771ccba94b4841dd4489898a9b10f5c5:o:OutputDelegate",
+							"name": "OutputDelegate",
+							"direction": "output",
+							"type": "delegate",
+							"defaultValue": null,
+							"links": []
+						},
+						{
+							"id": "771ccba94b4841dd4489898a9b10f5c5:o:then",
+							"name": "then",
+							"direction": "output",
+							"type": "exec",
+							"defaultValue": null,
+							"links": [
+								"d1592dfe4899bf7f934e06aa2a091185:i:execute"
+							]
+						},
+						{
+							"id": "771ccba94b4841dd4489898a9b10f5c5:o:bIsAllocated",
+							"name": "bIsAllocated",
+							"direction": "output",
+							"type": "bool",
+							"defaultValue": null,
+							"links": []
+						},
+						{
+							"id": "771ccba94b4841dd4489898a9b10f5c5:o:BallastState",
+							"name": "BallastState",
+							"direction": "output",
+							"type": "byte:/Script/ProjectAtlantis.EAtlantisBallastState",
+							"defaultValue": "None",
+							"links": []
 						}
 					]
 				},
@@ -1428,8 +3421,8 @@
 					"guid": "87432c8c40f4ec6760b1f0ae5af2bad8",
 					"class": "K2Node_CustomEvent",
 					"title": "On Allocated Oxygen Changed",
-					"x": 160,
-					"y": 768,
+					"x": -896,
+					"y": 848,
 					"comment": null,
 					"pins": [
 						{
@@ -1438,9 +3431,7 @@
 							"direction": "output",
 							"type": "delegate",
 							"defaultValue": null,
-							"links": [
-								"a6165dd3495a8076b33e68a2b89551a1:i:Delegate"
-							]
+							"links": []
 						},
 						{
 							"id": "87432c8c40f4ec6760b1f0ae5af2bad8:o:then",
@@ -1474,8 +3465,8 @@
 					"guid": "8946ae4d44b2b19f86fdc89a48ae5ada",
 					"class": "K2Node_AddDelegate",
 					"title": "Bind Event to On Current Oxygen Changed",
-					"x": 1504,
-					"y": 480,
+					"x": 1296,
+					"y": 496,
 					"comment": null,
 					"pins": [
 						{
@@ -1515,49 +3506,44 @@
 							"type": "delegate",
 							"defaultValue": null,
 							"links": [
-								"5c81bd73487eb90f1d15fb9df3f50572:o:OutputDelegate"
+								"33a1de6a444dd5f69e68c09e402d5c95:o:OutputDelegate"
 							]
 						}
 					]
 				},
 				{
-					"guid": "956254644fcab07eff61c5afb96266b2",
-					"class": "K2Node_PromotableOperator",
-					"title": "float - float",
-					"x": 2272,
-					"y": 224,
+					"guid": "94e3f9d84a041dd04b9a5bb20866b6f0",
+					"class": "K2Node_CallFunction",
+					"title": "Refresh Held Oxygen",
+					"x": 3296,
+					"y": 480,
 					"comment": null,
 					"pins": [
 						{
-							"id": "956254644fcab07eff61c5afb96266b2:i:A",
-							"name": "A",
+							"id": "94e3f9d84a041dd04b9a5bb20866b6f0:i:execute",
+							"name": "execute",
 							"direction": "input",
-							"type": "real:double",
+							"type": "exec",
 							"defaultValue": null,
 							"links": [
-								"1b7aa3af4d80be125b17fe82ad08a2b7:o:ReturnValue"
+								"0aaa3a404ccd65800fae11b1a467dee7:o:then"
 							]
 						},
 						{
-							"id": "956254644fcab07eff61c5afb96266b2:i:B",
-							"name": "B",
-							"direction": "input",
-							"type": "real:double",
-							"defaultValue": null,
-							"links": [
-								"6a5538354f1dc9ab8d3ef39f3ffa7070:o:ReturnValue"
-							]
-						},
-						{
-							"id": "956254644fcab07eff61c5afb96266b2:o:ReturnValue",
-							"name": "ReturnValue",
+							"id": "94e3f9d84a041dd04b9a5bb20866b6f0:o:then",
+							"name": "then",
 							"direction": "output",
-							"type": "real:double",
+							"type": "exec",
 							"defaultValue": null,
-							"links": [
-								"7b35543d4208ce6c695a18a6c97535e1:i:InputPin",
-								"ed4e6d64421265831ee9b0a9b7c49d8d:i:A"
-							]
+							"links": []
+						},
+						{
+							"id": "94e3f9d84a041dd04b9a5bb20866b6f0:i:self",
+							"name": "self",
+							"direction": "input",
+							"type": "object:self",
+							"defaultValue": null,
+							"links": []
 						}
 					]
 				},
@@ -1565,8 +3551,8 @@
 					"guid": "973d59e640302e4dc919e5b551636f92",
 					"class": "K2Node_CallFunction",
 					"title": "Refresh Oxygen Display",
-					"x": 1104,
-					"y": 752,
+					"x": -592,
+					"y": 1104,
 					"comment": null,
 					"pins": [
 						{
@@ -1585,7 +3571,9 @@
 							"direction": "output",
 							"type": "exec",
 							"defaultValue": null,
-							"links": []
+							"links": [
+								"f55bb6244525ee07a82a35af11cb055e:i:execute"
+							]
 						},
 						{
 							"id": "973d59e640302e4dc919e5b551636f92:i:self",
@@ -1598,59 +3586,92 @@
 					]
 				},
 				{
-					"guid": "9800f1e84a56822b287f28a1134dec58",
-					"class": "K2Node_VariableGet",
-					"title": "Get PercentageText",
-					"x": 2976,
-					"y": 656,
+					"guid": "98167c104915e2301b70cab6143708ec",
+					"class": "K2Node_Knot",
+					"title": "Reroute Node",
+					"x": 32,
+					"y": 1712,
 					"comment": null,
 					"pins": [
 						{
-							"id": "9800f1e84a56822b287f28a1134dec58:o:PercentageText",
-							"name": "PercentageText",
+							"id": "98167c104915e2301b70cab6143708ec:i:InputPin",
+							"name": "InputPin",
+							"direction": "input",
+							"type": "object:/Script/UMG.TextBlock",
+							"defaultValue": null,
+							"links": [
+								"60a535c64610ed0011bcb78f51b4e376:o:OutputPin"
+							]
+						},
+						{
+							"id": "98167c104915e2301b70cab6143708ec:o:OutputPin",
+							"name": "OutputPin",
 							"direction": "output",
 							"type": "object:/Script/UMG.TextBlock",
 							"defaultValue": null,
 							"links": [
-								"fc8b8d974e5497e8335c4c89fe87160a:i:self"
+								"70c728754da06a805b35baab412e5b16:i:self"
 							]
-						},
-						{
-							"id": "9800f1e84a56822b287f28a1134dec58:i:self",
-							"name": "self",
-							"direction": "input",
-							"type": "object:/Game/ProjectAtlantis/UI/WBP_OxygenIndicator.WBP_OxygenIndicator_C",
-							"defaultValue": null,
-							"links": []
 						}
 					]
 				},
 				{
-					"guid": "9e2fa99f41001346d1078890443456bd",
-					"class": "K2Node_VariableGet",
-					"title": "Get OxygenDisplay",
-					"x": 1856,
-					"y": 1008,
+					"guid": "98cefc06426e06f96de76a86732de8ea",
+					"class": "K2Node_CallFunction",
+					"title": "IsConsumingOxygen",
+					"x": -816,
+					"y": 1288,
 					"comment": null,
 					"pins": [
 						{
-							"id": "9e2fa99f41001346d1078890443456bd:o:OxygenDisplay",
-							"name": "OxygenDisplay",
-							"direction": "output",
-							"type": "object:/Script/UMG.ProgressBar",
+							"id": "98cefc06426e06f96de76a86732de8ea:i:self",
+							"name": "self",
+							"direction": "input",
+							"type": "object:/Script/ProjectAtlantis.AtlantisOxygenComponent",
 							"defaultValue": null,
 							"links": [
-								"3f1082dd45274a583139288eaf0261a1:i:self",
-								"a8043abc4fa4b378cb23b292dc20daf1:i:self"
+								"fa7c0ee4441d74aaf67f49b5debaf8cb:o:Oxygen Component"
 							]
 						},
 						{
-							"id": "9e2fa99f41001346d1078890443456bd:i:self",
-							"name": "self",
-							"direction": "input",
-							"type": "object:/Game/ProjectAtlantis/UI/WBP_OxygenIndicator.WBP_OxygenIndicator_C",
+							"id": "98cefc06426e06f96de76a86732de8ea:o:ReturnValue",
+							"name": "ReturnValue",
+							"direction": "output",
+							"type": "bool",
 							"defaultValue": null,
-							"links": []
+							"links": [
+								"54d092fe4723aaf24a5f3b8e741d8753:i:A"
+							]
+						}
+					]
+				},
+				{
+					"guid": "9ebc5b164be7c397daec20af02230526",
+					"class": "K2Node_Knot",
+					"title": "Reroute Node",
+					"x": 1728,
+					"y": 640,
+					"comment": null,
+					"pins": [
+						{
+							"id": "9ebc5b164be7c397daec20af02230526:i:InputPin",
+							"name": "InputPin",
+							"direction": "input",
+							"type": "object:/Script/ProjectAtlantis.AtlantisOxygenComponent",
+							"defaultValue": null,
+							"links": [
+								"fa40c05d464f697b5db55c90fb820353:o:OutputPin"
+							]
+						},
+						{
+							"id": "9ebc5b164be7c397daec20af02230526:o:OutputPin",
+							"name": "OutputPin",
+							"direction": "output",
+							"type": "object:/Script/ProjectAtlantis.AtlantisOxygenComponent",
+							"defaultValue": null,
+							"links": [
+								"03ebddf9493b6e729fafd1800d564096:i:self"
+							]
 						}
 					]
 				},
@@ -1721,6 +3742,70 @@
 					]
 				},
 				{
+					"guid": "a12dd8844471c4e8868856b14182341b",
+					"class": "K2Node_CallFunction",
+					"title": "SetColorAndOpacity",
+					"x": 112,
+					"y": 1808,
+					"comment": null,
+					"pins": [
+						{
+							"id": "a12dd8844471c4e8868856b14182341b:i:execute",
+							"name": "execute",
+							"direction": "input",
+							"type": "exec",
+							"defaultValue": null,
+							"links": [
+								"30f4d7ea47d5eee51819a496d0e0743a:o:then"
+							]
+						},
+						{
+							"id": "a12dd8844471c4e8868856b14182341b:o:then",
+							"name": "then",
+							"direction": "output",
+							"type": "exec",
+							"defaultValue": null,
+							"links": []
+						},
+						{
+							"id": "a12dd8844471c4e8868856b14182341b:i:self",
+							"name": "self",
+							"direction": "input",
+							"type": "object:/Script/UMG.TextBlock",
+							"defaultValue": null,
+							"links": [
+								"011ab36a431f4eed79fcad9a22950022:o:OutputPin"
+							]
+						},
+						{
+							"id": "a12dd8844471c4e8868856b14182341b:i:InColorAndOpacity",
+							"name": "InColorAndOpacity",
+							"direction": "input",
+							"type": "struct:/Script/SlateCore.SlateColor",
+							"defaultValue": null,
+							"links": []
+						},
+						{
+							"id": "a12dd8844471c4e8868856b14182341b:i:InColorAndOpacity_SpecifiedColor",
+							"name": "InColorAndOpacity_SpecifiedColor",
+							"direction": "input",
+							"type": "struct:/Script/CoreUObject.LinearColor",
+							"defaultValue": null,
+							"links": [
+								"30f4d7ea47d5eee51819a496d0e0743a:o:ReturnValue"
+							]
+						},
+						{
+							"id": "a12dd8844471c4e8868856b14182341b:i:InColorAndOpacity_ColorUseRule",
+							"name": "InColorAndOpacity_ColorUseRule",
+							"direction": "input",
+							"type": "byte:/Script/SlateCore.ESlateColorStylingMode",
+							"defaultValue": "UseColor_Specified",
+							"links": []
+						}
+					]
+				},
+				{
 					"guid": "a6165dd3495a8076b33e68a2b89551a1",
 					"class": "K2Node_AddDelegate",
 					"title": "Bind Event to On Allocated Oxygen Changed",
@@ -1762,95 +3847,39 @@
 							"id": "a6165dd3495a8076b33e68a2b89551a1:i:Delegate",
 							"name": "Delegate",
 							"direction": "input",
-							"type": "delegate",
+							"type": "Delegate",
 							"defaultValue": null,
 							"links": [
-								"87432c8c40f4ec6760b1f0ae5af2bad8:o:OutputDelegate"
+								"e532d66c4deddfe6718e78b4fe8179af:o:OutputDelegate"
 							]
 						}
 					]
 				},
 				{
-					"guid": "a8043abc4fa4b378cb23b292dc20daf1",
-					"class": "K2Node_VariableSet",
-					"title": "Set FillColorAndOpacity",
-					"x": 2080,
-					"y": 880,
+					"guid": "b3a6c3db44f9e88c722b07833a3771a5",
+					"class": "K2Node_VariableGet",
+					"title": "Get WasConsumingOxygen",
+					"x": -720,
+					"y": 1392,
 					"comment": null,
 					"pins": [
 						{
-							"id": "a8043abc4fa4b378cb23b292dc20daf1:i:execute",
-							"name": "execute",
-							"direction": "input",
-							"type": "exec",
+							"id": "b3a6c3db44f9e88c722b07833a3771a5:o:WasConsumingOxygen",
+							"name": "WasConsumingOxygen",
+							"direction": "output",
+							"type": "bool",
 							"defaultValue": null,
 							"links": [
-								"ef956cd04cd62c31e6976abe730ad581:o:then"
+								"54d092fe4723aaf24a5f3b8e741d8753:i:B"
 							]
 						},
 						{
-							"id": "a8043abc4fa4b378cb23b292dc20daf1:o:then",
-							"name": "then",
-							"direction": "output",
-							"type": "exec",
-							"defaultValue": null,
-							"links": []
-						},
-						{
-							"id": "a8043abc4fa4b378cb23b292dc20daf1:i:FillColorAndOpacity",
-							"name": "FillColorAndOpacity",
-							"direction": "input",
-							"type": "struct:/Script/CoreUObject.LinearColor",
-							"defaultValue": "(R=1.000000,G=0.101731,B=0.000000,A=1.000000)",
-							"links": []
-						},
-						{
-							"id": "a8043abc4fa4b378cb23b292dc20daf1:o:Output_Get",
-							"name": "Output_Get",
-							"direction": "output",
-							"type": "struct:/Script/CoreUObject.LinearColor",
-							"defaultValue": null,
-							"links": []
-						},
-						{
-							"id": "a8043abc4fa4b378cb23b292dc20daf1:i:self",
+							"id": "b3a6c3db44f9e88c722b07833a3771a5:i:self",
 							"name": "self",
 							"direction": "input",
-							"type": "object:/Script/UMG.ProgressBar",
+							"type": "object:/Game/ProjectAtlantis/UI/WBP_OxygenIndicator.WBP_OxygenIndicator_C",
 							"defaultValue": null,
-							"links": [
-								"9e2fa99f41001346d1078890443456bd:o:OxygenDisplay"
-							]
-						}
-					]
-				},
-				{
-					"guid": "a9f070344508401e7a651d9cedf961d1",
-					"class": "K2Node_CallFunction",
-					"title": "GetOxygenCapacity",
-					"x": 1952,
-					"y": 368,
-					"comment": null,
-					"pins": [
-						{
-							"id": "a9f070344508401e7a651d9cedf961d1:i:self",
-							"name": "self",
-							"direction": "input",
-							"type": "object:/Script/ProjectAtlantis.AtlantisOxygenComponent",
-							"defaultValue": null,
-							"links": [
-								"01e007c4483510764c9981961e7995f6:o:Oxygen Component"
-							]
-						},
-						{
-							"id": "a9f070344508401e7a651d9cedf961d1:o:ReturnValue",
-							"name": "ReturnValue",
-							"direction": "output",
-							"type": "real:float",
-							"defaultValue": null,
-							"links": [
-								"ed4e6d64421265831ee9b0a9b7c49d8d:i:B"
-							]
+							"links": []
 						}
 					]
 				},
@@ -1899,7 +3928,7 @@
 							"type": "object:/Script/ProjectAtlantis.AtlantisPlayerState",
 							"defaultValue": null,
 							"links": [
-								"63d89e08430e7985181957860aa24bb9:i:self"
+								"ce9f01254ef45a56a00531b36340523b:i:InputPin"
 							]
 						},
 						{
@@ -1913,11 +3942,83 @@
 					]
 				},
 				{
+					"guid": "c9623747475171825d811f971a6bd18b",
+					"class": "K2Node_CallMaterialParameterCollectionFunction",
+					"title": "GetVectorParameterValue",
+					"x": -256,
+					"y": 1520,
+					"comment": null,
+					"pins": [
+						{
+							"id": "c9623747475171825d811f971a6bd18b:i:execute",
+							"name": "execute",
+							"direction": "input",
+							"type": "exec",
+							"defaultValue": null,
+							"links": [
+								"d949462b49a3cd6843905bba9aa4bcda:o:then"
+							]
+						},
+						{
+							"id": "c9623747475171825d811f971a6bd18b:o:then",
+							"name": "then",
+							"direction": "output",
+							"type": "exec",
+							"defaultValue": null,
+							"links": [
+								"70c728754da06a805b35baab412e5b16:i:execute"
+							]
+						},
+						{
+							"id": "c9623747475171825d811f971a6bd18b:i:self",
+							"name": "self",
+							"direction": "input",
+							"type": "object:/Script/Engine.KismetMaterialLibrary",
+							"defaultValue": "/Script/Engine.Default__KismetMaterialLibrary",
+							"links": []
+						},
+						{
+							"id": "c9623747475171825d811f971a6bd18b:i:WorldContextObject",
+							"name": "WorldContextObject",
+							"direction": "input",
+							"type": "object:/Script/CoreUObject.Object",
+							"defaultValue": null,
+							"links": []
+						},
+						{
+							"id": "c9623747475171825d811f971a6bd18b:i:Collection",
+							"name": "Collection",
+							"direction": "input",
+							"type": "object:/Script/Engine.MaterialParameterCollection",
+							"defaultValue": "/Game/ProjectAtlantis/UI/Style/MPC_UI_Palette.MPC_UI_Palette",
+							"links": []
+						},
+						{
+							"id": "c9623747475171825d811f971a6bd18b:i:ParameterName",
+							"name": "ParameterName",
+							"direction": "input",
+							"type": "name",
+							"defaultValue": "Status_Red",
+							"links": []
+						},
+						{
+							"id": "c9623747475171825d811f971a6bd18b:o:ReturnValue",
+							"name": "ReturnValue",
+							"direction": "output",
+							"type": "struct:/Script/CoreUObject.LinearColor",
+							"defaultValue": null,
+							"links": [
+								"70c728754da06a805b35baab412e5b16:i:InColorAndOpacity_SpecifiedColor"
+							]
+						}
+					]
+				},
+				{
 					"guid": "cc68e4224fb05502f1ec21afdd9393a4",
 					"class": "K2Node_CallFunction",
-					"title": "Get Owning Player",
-					"x": -992,
-					"y": 624,
+					"title": "GetOwningPlayer",
+					"x": -960,
+					"y": 640,
 					"comment": null,
 					"pins": [
 						{
@@ -1936,6 +4037,153 @@
 							"defaultValue": null,
 							"links": [
 								"15ed22794622427d6a92e695786f50c8:i:self"
+							]
+						}
+					]
+				},
+				{
+					"guid": "ce9f01254ef45a56a00531b36340523b",
+					"class": "K2Node_Knot",
+					"title": "Reroute Node",
+					"x": 112,
+					"y": 576,
+					"comment": null,
+					"pins": [
+						{
+							"id": "ce9f01254ef45a56a00531b36340523b:i:InputPin",
+							"name": "InputPin",
+							"direction": "input",
+							"type": "object:/Script/ProjectAtlantis.AtlantisPlayerState",
+							"defaultValue": null,
+							"links": [
+								"b7ea13f24aea147b3f9bb5a9c87b5aac:o:Output_Get"
+							]
+						},
+						{
+							"id": "ce9f01254ef45a56a00531b36340523b:o:OutputPin",
+							"name": "OutputPin",
+							"direction": "output",
+							"type": "object:/Script/ProjectAtlantis.AtlantisPlayerState",
+							"defaultValue": null,
+							"links": [
+								"63d89e08430e7985181957860aa24bb9:i:self",
+								"d9c2747d4cf9390caf5b89b25ba3e991:i:InputPin"
+							]
+						}
+					]
+				},
+				{
+					"guid": "d1592dfe4899bf7f934e06aa2a091185",
+					"class": "K2Node_CallFunction",
+					"title": "Refresh Ballast Icon",
+					"x": -544,
+					"y": 2144,
+					"comment": null,
+					"pins": [
+						{
+							"id": "d1592dfe4899bf7f934e06aa2a091185:i:execute",
+							"name": "execute",
+							"direction": "input",
+							"type": "exec",
+							"defaultValue": null,
+							"links": [
+								"771ccba94b4841dd4489898a9b10f5c5:o:then"
+							]
+						},
+						{
+							"id": "d1592dfe4899bf7f934e06aa2a091185:o:then",
+							"name": "then",
+							"direction": "output",
+							"type": "exec",
+							"defaultValue": null,
+							"links": []
+						},
+						{
+							"id": "d1592dfe4899bf7f934e06aa2a091185:i:self",
+							"name": "self",
+							"direction": "input",
+							"type": "object:self",
+							"defaultValue": null,
+							"links": []
+						}
+					]
+				},
+				{
+					"guid": "d949462b49a3cd6843905bba9aa4bcda",
+					"class": "K2Node_IfThenElse",
+					"title": "Branch",
+					"x": -544,
+					"y": 1600,
+					"comment": null,
+					"pins": [
+						{
+							"id": "d949462b49a3cd6843905bba9aa4bcda:i:execute",
+							"name": "execute",
+							"direction": "input",
+							"type": "exec",
+							"defaultValue": null,
+							"links": [
+								"eabc2dcc4d83e32f0cdaba90e253f098:o:then"
+							]
+						},
+						{
+							"id": "d949462b49a3cd6843905bba9aa4bcda:i:Condition",
+							"name": "Condition",
+							"direction": "input",
+							"type": "bool",
+							"defaultValue": null,
+							"links": [
+								"eabc2dcc4d83e32f0cdaba90e253f098:o:bCriticalOxygen"
+							]
+						},
+						{
+							"id": "d949462b49a3cd6843905bba9aa4bcda:o:then",
+							"name": "then",
+							"direction": "output",
+							"type": "exec",
+							"defaultValue": null,
+							"links": [
+								"c9623747475171825d811f971a6bd18b:i:execute"
+							]
+						},
+						{
+							"id": "d949462b49a3cd6843905bba9aa4bcda:o:else",
+							"name": "else",
+							"direction": "output",
+							"type": "exec",
+							"defaultValue": null,
+							"links": [
+								"30f4d7ea47d5eee51819a496d0e0743a:i:execute"
+							]
+						}
+					]
+				},
+				{
+					"guid": "d9c2747d4cf9390caf5b89b25ba3e991",
+					"class": "K2Node_Knot",
+					"title": "Reroute Node",
+					"x": 224,
+					"y": 864,
+					"comment": null,
+					"pins": [
+						{
+							"id": "d9c2747d4cf9390caf5b89b25ba3e991:i:InputPin",
+							"name": "InputPin",
+							"direction": "input",
+							"type": "object:/Script/ProjectAtlantis.AtlantisPlayerState",
+							"defaultValue": null,
+							"links": [
+								"ce9f01254ef45a56a00531b36340523b:o:OutputPin"
+							]
+						},
+						{
+							"id": "d9c2747d4cf9390caf5b89b25ba3e991:o:OutputPin",
+							"name": "OutputPin",
+							"direction": "output",
+							"type": "object:/Script/ProjectAtlantis.AtlantisPlayerState",
+							"defaultValue": null,
+							"links": [
+								"0562ef68460a44a6c936b7bb799d14e5:i:InputPin"
 							]
 						}
 					]
@@ -1971,11 +4219,104 @@
 					]
 				},
 				{
+					"guid": "e532d66c4deddfe6718e78b4fe8179af",
+					"class": "K2Node_CreateDelegate",
+					"title": "Create Event",
+					"x": 432,
+					"y": 688,
+					"comment": null,
+					"pins": [
+						{
+							"id": "e532d66c4deddfe6718e78b4fe8179af:i:self",
+							"name": "self",
+							"direction": "input",
+							"type": "object:/Script/CoreUObject.Object",
+							"defaultValue": null,
+							"links": []
+						},
+						{
+							"id": "e532d66c4deddfe6718e78b4fe8179af:o:OutputDelegate",
+							"name": "OutputDelegate",
+							"direction": "output",
+							"type": "delegate",
+							"defaultValue": null,
+							"links": [
+								"a6165dd3495a8076b33e68a2b89551a1:i:Delegate"
+							]
+						}
+					]
+				},
+				{
+					"guid": "e59058e640ab921354629b86fea6ca2f",
+					"class": "K2Node_CallFunction",
+					"title": "Refresh Ballast Icon",
+					"x": -96,
+					"y": 1248,
+					"comment": null,
+					"pins": [
+						{
+							"id": "e59058e640ab921354629b86fea6ca2f:i:execute",
+							"name": "execute",
+							"direction": "input",
+							"type": "exec",
+							"defaultValue": null,
+							"links": [
+								"f55bb6244525ee07a82a35af11cb055e:o:then"
+							]
+						},
+						{
+							"id": "e59058e640ab921354629b86fea6ca2f:o:then",
+							"name": "then",
+							"direction": "output",
+							"type": "exec",
+							"defaultValue": null,
+							"links": []
+						},
+						{
+							"id": "e59058e640ab921354629b86fea6ca2f:i:self",
+							"name": "self",
+							"direction": "input",
+							"type": "object:self",
+							"defaultValue": null,
+							"links": []
+						}
+					]
+				},
+				{
+					"guid": "e8c8fe3146e9b21eb11ccdae7d25c698",
+					"class": "K2Node_VariableGet",
+					"title": "Get PercentText",
+					"x": -512,
+					"y": 2016,
+					"comment": null,
+					"pins": [
+						{
+							"id": "e8c8fe3146e9b21eb11ccdae7d25c698:o:PercentText",
+							"name": "PercentText",
+							"direction": "output",
+							"type": "object:/Script/UMG.TextBlock",
+							"defaultValue": null,
+							"links": [
+								"25c5c0f54f7067eb1968ebbdabd78907:i:InputPin",
+								"60a535c64610ed0011bcb78f51b4e376:i:InputPin"
+							]
+						},
+						{
+							"id": "e8c8fe3146e9b21eb11ccdae7d25c698:i:self",
+							"name": "self",
+							"direction": "input",
+							"type": "object:/Game/ProjectAtlantis/UI/WBP_OxygenIndicator.WBP_OxygenIndicator_C",
+							"defaultValue": null,
+							"links": []
+						}
+					]
+				},
+				{
 					"guid": "eabc2dcc4d83e32f0cdaba90e253f098",
 					"class": "K2Node_CustomEvent",
 					"title": "OnCriticalOxygenChanged_Event",
-					"x": 1456,
-					"y": 848,
+					"x": -880,
+					"y": 1584,
 					"comment": null,
 					"pins": [
 						{
@@ -1984,9 +4325,7 @@
 							"direction": "output",
 							"type": "delegate",
 							"defaultValue": null,
-							"links": [
-								"03ebddf9493b6e729fafd1800d564096:i:Delegate"
-							]
+							"links": []
 						},
 						{
 							"id": "eabc2dcc4d83e32f0cdaba90e253f098:o:then",
@@ -1995,7 +4334,7 @@
 							"type": "exec",
 							"defaultValue": null,
 							"links": [
-								"ef956cd04cd62c31e6976abe730ad581:i:execute"
+								"d949462b49a3cd6843905bba9aa4bcda:i:execute"
 							]
 						},
 						{
@@ -2005,156 +4344,56 @@
 							"type": "bool",
 							"defaultValue": null,
 							"links": [
-								"ef956cd04cd62c31e6976abe730ad581:i:Condition"
+								"d949462b49a3cd6843905bba9aa4bcda:i:Condition"
 							]
 						}
 					]
 				},
 				{
-					"guid": "ed4e6d64421265831ee9b0a9b7c49d8d",
-					"class": "K2Node_PromotableOperator",
-					"title": "float / float",
-					"x": 2464,
-					"y": 352,
-					"comment": null,
-					"pins": [
-						{
-							"id": "ed4e6d64421265831ee9b0a9b7c49d8d:i:A",
-							"name": "A",
-							"direction": "input",
-							"type": "real:double",
-							"defaultValue": null,
-							"links": [
-								"956254644fcab07eff61c5afb96266b2:o:ReturnValue"
-							]
-						},
-						{
-							"id": "ed4e6d64421265831ee9b0a9b7c49d8d:i:B",
-							"name": "B",
-							"direction": "input",
-							"type": "real:double",
-							"defaultValue": null,
-							"links": [
-								"a9f070344508401e7a651d9cedf961d1:o:ReturnValue"
-							]
-						},
-						{
-							"id": "ed4e6d64421265831ee9b0a9b7c49d8d:o:ReturnValue",
-							"name": "ReturnValue",
-							"direction": "output",
-							"type": "real:double",
-							"defaultValue": null,
-							"links": [
-								"f9e90e374ee7efc94a337ebf2cd32a55:i:Percent"
-							]
-						}
-					]
-				},
-				{
-					"guid": "ef956cd04cd62c31e6976abe730ad581",
+					"guid": "f55bb6244525ee07a82a35af11cb055e",
 					"class": "K2Node_IfThenElse",
 					"title": "Branch",
-					"x": 1808,
-					"y": 864,
+					"x": -304,
+					"y": 1264,
 					"comment": null,
 					"pins": [
 						{
-							"id": "ef956cd04cd62c31e6976abe730ad581:i:execute",
+							"id": "f55bb6244525ee07a82a35af11cb055e:i:execute",
 							"name": "execute",
 							"direction": "input",
 							"type": "exec",
 							"defaultValue": null,
 							"links": [
-								"eabc2dcc4d83e32f0cdaba90e253f098:o:then"
+								"973d59e640302e4dc919e5b551636f92:o:then"
 							]
 						},
 						{
-							"id": "ef956cd04cd62c31e6976abe730ad581:i:Condition",
+							"id": "f55bb6244525ee07a82a35af11cb055e:i:Condition",
 							"name": "Condition",
 							"direction": "input",
 							"type": "bool",
 							"defaultValue": null,
 							"links": [
-								"eabc2dcc4d83e32f0cdaba90e253f098:o:bCriticalOxygen"
+								"54d092fe4723aaf24a5f3b8e741d8753:o:ReturnValue"
 							]
 						},
 						{
-							"id": "ef956cd04cd62c31e6976abe730ad581:o:then",
+							"id": "f55bb6244525ee07a82a35af11cb055e:o:then",
 							"name": "then",
 							"direction": "output",
 							"type": "exec",
 							"defaultValue": null,
 							"links": [
-								"a8043abc4fa4b378cb23b292dc20daf1:i:execute"
+								"e59058e640ab921354629b86fea6ca2f:i:execute"
 							]
 						},
 						{
-							"id": "ef956cd04cd62c31e6976abe730ad581:o:else",
+							"id": "f55bb6244525ee07a82a35af11cb055e:o:else",
 							"name": "else",
 							"direction": "output",
 							"type": "exec",
 							"defaultValue": null,
-							"links": [
-								"3f1082dd45274a583139288eaf0261a1:i:execute"
-							]
-						}
-					]
-				},
-				{
-					"guid": "f9e90e374ee7efc94a337ebf2cd32a55",
-					"class": "K2Node_VariableSet",
-					"title": "Set Percent",
-					"x": 2624,
-					"y": 512,
-					"comment": null,
-					"pins": [
-						{
-							"id": "f9e90e374ee7efc94a337ebf2cd32a55:i:execute",
-							"name": "execute",
-							"direction": "input",
-							"type": "exec",
-							"defaultValue": null,
-							"links": [
-								"03ebddf9493b6e729fafd1800d564096:o:then"
-							]
-						},
-						{
-							"id": "f9e90e374ee7efc94a337ebf2cd32a55:o:then",
-							"name": "then",
-							"direction": "output",
-							"type": "exec",
-							"defaultValue": null,
-							"links": [
-								"fc8b8d974e5497e8335c4c89fe87160a:i:execute"
-							]
-						},
-						{
-							"id": "f9e90e374ee7efc94a337ebf2cd32a55:i:Percent",
-							"name": "Percent",
-							"direction": "input",
-							"type": "real:float",
-							"defaultValue": null,
-							"links": [
-								"ed4e6d64421265831ee9b0a9b7c49d8d:o:ReturnValue"
-							]
-						},
-						{
-							"id": "f9e90e374ee7efc94a337ebf2cd32a55:o:Output_Get",
-							"name": "Output_Get",
-							"direction": "output",
-							"type": "real:float",
-							"defaultValue": "0.0",
 							"links": []
-						},
-						{
-							"id": "f9e90e374ee7efc94a337ebf2cd32a55:i:self",
-							"name": "self",
-							"direction": "input",
-							"type": "object:/Script/UMG.ProgressBar",
-							"defaultValue": null,
-							"links": [
-								"10c8408f44efd00611261ba78f729be4:o:OxygenDisplay"
-							]
 						}
 					]
 				},
@@ -2183,158 +4422,37 @@
 							"type": "object:/Script/ProjectAtlantis.AtlantisOxygenComponent",
 							"defaultValue": null,
 							"links": [
-								"8946ae4d44b2b19f86fdc89a48ae5ada:i:self"
+								"8946ae4d44b2b19f86fdc89a48ae5ada:i:self",
+								"9ebc5b164be7c397daec20af02230526:i:InputPin"
 							]
 						}
 					]
 				},
 				{
-					"guid": "fbb08e6d4ad761f0232b90bf796b343f",
-					"class": "K2Node_CallFunction",
-					"title": "To Text (Float)",
-					"x": 2928,
-					"y": 560,
+					"guid": "fa7c0ee4441d74aaf67f49b5debaf8cb",
+					"class": "K2Node_VariableGet",
+					"title": "Get Oxygen Component",
+					"x": -1024,
+					"y": 1328,
 					"comment": null,
 					"pins": [
 						{
-							"id": "fbb08e6d4ad761f0232b90bf796b343f:i:self",
+							"id": "fa7c0ee4441d74aaf67f49b5debaf8cb:o:Oxygen Component",
+							"name": "Oxygen Component",
+							"direction": "output",
+							"type": "object:/Script/ProjectAtlantis.AtlantisOxygenComponent",
+							"defaultValue": null,
+							"links": [
+								"98cefc06426e06f96de76a86732de8ea:i:self"
+							]
+						},
+						{
+							"id": "fa7c0ee4441d74aaf67f49b5debaf8cb:i:self",
 							"name": "self",
 							"direction": "input",
-							"type": "object:/Script/Engine.KismetTextLibrary",
-							"defaultValue": "/Script/Engine.Default__KismetTextLibrary",
-							"links": []
-						},
-						{
-							"id": "fbb08e6d4ad761f0232b90bf796b343f:i:Value",
-							"name": "Value",
-							"direction": "input",
-							"type": "real:double",
-							"defaultValue": null,
-							"links": [
-								"7b35543d4208ce6c695a18a6c97535e1:o:OutputPin"
-							]
-						},
-						{
-							"id": "fbb08e6d4ad761f0232b90bf796b343f:i:RoundingMode",
-							"name": "RoundingMode",
-							"direction": "input",
-							"type": "byte:/Script/Engine.ERoundingMode",
-							"defaultValue": "HalfToEven",
-							"links": []
-						},
-						{
-							"id": "fbb08e6d4ad761f0232b90bf796b343f:i:bAlwaysSign",
-							"name": "bAlwaysSign",
-							"direction": "input",
-							"type": "bool",
-							"defaultValue": "false",
-							"links": []
-						},
-						{
-							"id": "fbb08e6d4ad761f0232b90bf796b343f:i:bUseGrouping",
-							"name": "bUseGrouping",
-							"direction": "input",
-							"type": "bool",
-							"defaultValue": "true",
-							"links": []
-						},
-						{
-							"id": "fbb08e6d4ad761f0232b90bf796b343f:i:MinimumIntegralDigits",
-							"name": "MinimumIntegralDigits",
-							"direction": "input",
-							"type": "int",
-							"defaultValue": "1",
-							"links": []
-						},
-						{
-							"id": "fbb08e6d4ad761f0232b90bf796b343f:i:MaximumIntegralDigits",
-							"name": "MaximumIntegralDigits",
-							"direction": "input",
-							"type": "int",
-							"defaultValue": "324",
-							"links": []
-						},
-						{
-							"id": "fbb08e6d4ad761f0232b90bf796b343f:i:MinimumFractionalDigits",
-							"name": "MinimumFractionalDigits",
-							"direction": "input",
-							"type": "int",
-							"defaultValue": "0",
-							"links": []
-						},
-						{
-							"id": "fbb08e6d4ad761f0232b90bf796b343f:i:MaximumFractionalDigits",
-							"name": "MaximumFractionalDigits",
-							"direction": "input",
-							"type": "int",
-							"defaultValue": "3",
-							"links": []
-						},
-						{
-							"id": "fbb08e6d4ad761f0232b90bf796b343f:o:ReturnValue",
-							"name": "ReturnValue",
-							"direction": "output",
-							"type": "text",
-							"defaultValue": null,
-							"links": [
-								"fc8b8d974e5497e8335c4c89fe87160a:i:Text"
-							]
-						}
-					]
-				},
-				{
-					"guid": "fc8b8d974e5497e8335c4c89fe87160a",
-					"class": "K2Node_VariableSet",
-					"title": "Set Text",
-					"x": 3168,
-					"y": 512,
-					"comment": null,
-					"pins": [
-						{
-							"id": "fc8b8d974e5497e8335c4c89fe87160a:i:execute",
-							"name": "execute",
-							"direction": "input",
-							"type": "exec",
-							"defaultValue": null,
-							"links": [
-								"f9e90e374ee7efc94a337ebf2cd32a55:o:then"
-							]
-						},
-						{
-							"id": "fc8b8d974e5497e8335c4c89fe87160a:o:then",
-							"name": "then",
-							"direction": "output",
-							"type": "exec",
+							"type": "object:/Game/ProjectAtlantis/UI/WBP_OxygenIndicator.WBP_OxygenIndicator_C",
 							"defaultValue": null,
 							"links": []
-						},
-						{
-							"id": "fc8b8d974e5497e8335c4c89fe87160a:i:Text",
-							"name": "Text",
-							"direction": "input",
-							"type": "text",
-							"defaultValue": null,
-							"links": [
-								"fbb08e6d4ad761f0232b90bf796b343f:o:ReturnValue"
-							]
-						},
-						{
-							"id": "fc8b8d974e5497e8335c4c89fe87160a:o:Output_Get",
-							"name": "Output_Get",
-							"direction": "output",
-							"type": "text",
-							"defaultValue": null,
-							"links": []
-						},
-						{
-							"id": "fc8b8d974e5497e8335c4c89fe87160a:i:self",
-							"name": "self",
-							"direction": "input",
-							"type": "object:/Script/UMG.TextBlock",
-							"defaultValue": null,
-							"links": [
-								"9800f1e84a56822b287f28a1134dec58:o:PercentageText"
-							]
 						}
 					]
 				}
@@ -2368,6 +4486,27 @@
 				"category": "Default",
 				"defaultValue": "",
 				"instanceEditable": false
+			},
+			"BallastIcons":
+			{
+				"type": "byte:/Script/ProjectAtlantis.EAtlantisBallastState{k:v}",
+				"category": "Ballast Icons",
+				"defaultValue": "",
+				"instanceEditable": false
+			},
+			"WasConsumingOxygen":
+			{
+				"type": "bool",
+				"category": "Ballast Icons",
+				"defaultValue": "",
+				"instanceEditable": false
+			},
+			"OxygenPercentHeld":
+			{
+				"type": "real:double",
+				"category": "Default",
+				"defaultValue": "",
+				"instanceEditable": false
 			}
 		},
 		"components":
@@ -2375,10 +4514,25 @@
 		},
 		"defaults":
 		{
-			"PercentageText": null,
-			"OxygenDisplay": null,
+			"SmallGears": null,
+			"PercentText": null,
+			"LineShort": null,
+			"LineLong": null,
+			"HeldText": null,
+			"GearOutline": null,
+			"CellsImage": null,
+			"BallastIcon": null,
 			"Atlantis Player State": null,
 			"Oxygen Component": null,
+			"BallastIcons":
+			{
+				"Ascend": "/Game/ProjectAtlantis/UI/HUD/Textures/T_HUD_Ballast_Up.T_HUD_Ballast_Up",
+				"Descend": "/Game/ProjectAtlantis/UI/HUD/Textures/T_HUD_Ballast_Down.T_HUD_Ballast_Down",
+				"None": "/Game/ProjectAtlantis/UI/HUD/Textures/T_HUD_Ballast_Normal.T_HUD_Ballast_Normal",
+				"Wander": "/Game/ProjectAtlantis/UI/HUD/Textures/T_HUD_Ballast_Wander.T_HUD_Ballast_Wander"
+			},
+			"WasConsumingOxygen": false,
+			"OxygenPercentHeld": 0,
 			"ColorAndOpacity":
 			{
 				"R": 1,
