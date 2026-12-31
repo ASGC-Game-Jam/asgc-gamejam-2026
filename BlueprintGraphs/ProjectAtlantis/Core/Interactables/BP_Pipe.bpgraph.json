@@ -75,6 +75,320 @@
 			"type": "Ubergraph",
 			"nodes": [
 				{
+					"guid": "10547f2142c59c4cbb0151b9acac4ad3",
+					"class": "K2Node_VariableGet",
+					"title": "Get MoveTime",
+					"x": 240,
+					"y": 1072,
+					"comment": null,
+					"pins": [
+						{
+							"id": "10547f2142c59c4cbb0151b9acac4ad3:o:MoveTime",
+							"name": "MoveTime",
+							"direction": "output",
+							"type": "real:double",
+							"defaultValue": null,
+							"links": [
+								"714cfca74d18b9e5521532b815627440:i:OverTime"
+							]
+						},
+						{
+							"id": "10547f2142c59c4cbb0151b9acac4ad3:i:self",
+							"name": "self",
+							"direction": "input",
+							"type": "object:/Game/ProjectAtlantis/Core/Interactables/BP_Pipe.BP_Pipe_C",
+							"defaultValue": null,
+							"links": []
+						}
+					]
+				},
+				{
+					"guid": "16a3dfa346ca08a2180045ad88aaaecb",
+					"class": "K2Node_VariableGet",
+					"title": "Get StaticMesh",
+					"x": -160,
+					"y": 896,
+					"comment": null,
+					"pins": [
+						{
+							"id": "16a3dfa346ca08a2180045ad88aaaecb:o:StaticMesh",
+							"name": "StaticMesh",
+							"direction": "output",
+							"type": "object:/Script/Engine.StaticMeshComponent",
+							"defaultValue": null,
+							"links": [
+								"a0567b0e4824b69d35ac7882d03d3d97:i:InputPin"
+							]
+						},
+						{
+							"id": "16a3dfa346ca08a2180045ad88aaaecb:i:self",
+							"name": "self",
+							"direction": "input",
+							"type": "object:/Game/ProjectAtlantis/Core/Interactables/BP_AtlantisInteractable.BP_AtlantisInteractable_C",
+							"defaultValue": null,
+							"links": []
+						}
+					]
+				},
+				{
+					"guid": "611ccbef4b465aed028703a70eba97ac",
+					"class": "K2Node_Knot",
+					"title": "Reroute Node",
+					"x": 48,
+					"y": 800,
+					"comment": null,
+					"pins": [
+						{
+							"id": "611ccbef4b465aed028703a70eba97ac:i:InputPin",
+							"name": "InputPin",
+							"direction": "input",
+							"type": "object:/Script/Engine.StaticMeshComponent",
+							"defaultValue": null,
+							"links": [
+								"a0567b0e4824b69d35ac7882d03d3d97:o:OutputPin"
+							]
+						},
+						{
+							"id": "611ccbef4b465aed028703a70eba97ac:o:OutputPin",
+							"name": "OutputPin",
+							"direction": "output",
+							"type": "object:/Script/Engine.StaticMeshComponent",
+							"defaultValue": null,
+							"links": [
+								"714cfca74d18b9e5521532b815627440:i:Component"
+							]
+						}
+					]
+				},
+				{
+					"guid": "63ff03c24c298ed1260b0398b3baa5a3",
+					"class": "K2Node_ComponentBoundEvent",
+					"title": "On Puzzle Step Completed (AC_Interactable)",
+					"x": 0,
+					"y": 672,
+					"comment": null,
+					"pins": [
+						{
+							"id": "63ff03c24c298ed1260b0398b3baa5a3:o:OutputDelegate",
+							"name": "OutputDelegate",
+							"direction": "output",
+							"type": "delegate",
+							"defaultValue": null,
+							"links": []
+						},
+						{
+							"id": "63ff03c24c298ed1260b0398b3baa5a3:o:then",
+							"name": "then",
+							"direction": "output",
+							"type": "exec",
+							"defaultValue": null,
+							"links": [
+								"714cfca74d18b9e5521532b815627440:i:Move"
+							]
+						},
+						{
+							"id": "63ff03c24c298ed1260b0398b3baa5a3:o:Interactor",
+							"name": "Interactor",
+							"direction": "output",
+							"type": "object:/Script/Engine.Actor",
+							"defaultValue": null,
+							"links": []
+						}
+					]
+				},
+				{
+					"guid": "64a25fba403546df3d4008a11d8981e1",
+					"class": "K2Node_Composite",
+					"title": "Handle Movement",
+					"x": 112,
+					"y": 848,
+					"comment": null,
+					"pins": [
+						{
+							"id": "64a25fba403546df3d4008a11d8981e1:o:ReturnValue",
+							"name": "ReturnValue",
+							"direction": "output",
+							"type": "struct:/Script/CoreUObject.Vector",
+							"defaultValue": null,
+							"links": [
+								"714cfca74d18b9e5521532b815627440:i:TargetRelativeLocation"
+							]
+						},
+						{
+							"id": "64a25fba403546df3d4008a11d8981e1:i:self",
+							"name": "self",
+							"direction": "input",
+							"type": "object:/Script/Engine.SceneComponent",
+							"defaultValue": null,
+							"links": [
+								"a0567b0e4824b69d35ac7882d03d3d97:o:OutputPin"
+							]
+						}
+					]
+				},
+				{
+					"guid": "714cfca74d18b9e5521532b815627440",
+					"class": "K2Node_CallFunction",
+					"title": "MoveComponentTo",
+					"x": 416,
+					"y": 672,
+					"comment": null,
+					"pins": [
+						{
+							"id": "714cfca74d18b9e5521532b815627440:i:Move",
+							"name": "Move",
+							"direction": "input",
+							"type": "exec",
+							"defaultValue": null,
+							"links": [
+								"63ff03c24c298ed1260b0398b3baa5a3:o:then"
+							]
+						},
+						{
+							"id": "714cfca74d18b9e5521532b815627440:i:Stop",
+							"name": "Stop",
+							"direction": "input",
+							"type": "exec",
+							"defaultValue": null,
+							"links": []
+						},
+						{
+							"id": "714cfca74d18b9e5521532b815627440:i:Return",
+							"name": "Return",
+							"direction": "input",
+							"type": "exec",
+							"defaultValue": null,
+							"links": []
+						},
+						{
+							"id": "714cfca74d18b9e5521532b815627440:o:then",
+							"name": "then",
+							"direction": "output",
+							"type": "exec",
+							"defaultValue": null,
+							"links": []
+						},
+						{
+							"id": "714cfca74d18b9e5521532b815627440:i:self",
+							"name": "self",
+							"direction": "input",
+							"type": "object:/Script/Engine.KismetSystemLibrary",
+							"defaultValue": "/Script/Engine.Default__KismetSystemLibrary",
+							"links": []
+						},
+						{
+							"id": "714cfca74d18b9e5521532b815627440:i:Component",
+							"name": "Component",
+							"direction": "input",
+							"type": "object:/Script/Engine.SceneComponent",
+							"defaultValue": null,
+							"links": [
+								"611ccbef4b465aed028703a70eba97ac:o:OutputPin"
+							]
+						},
+						{
+							"id": "714cfca74d18b9e5521532b815627440:i:TargetRelativeLocation",
+							"name": "TargetRelativeLocation",
+							"direction": "input",
+							"type": "struct:/Script/CoreUObject.Vector",
+							"defaultValue": null,
+							"links": [
+								"64a25fba403546df3d4008a11d8981e1:o:ReturnValue"
+							]
+						},
+						{
+							"id": "714cfca74d18b9e5521532b815627440:i:TargetRelativeRotation",
+							"name": "TargetRelativeRotation",
+							"direction": "input",
+							"type": "struct:/Script/CoreUObject.Rotator",
+							"defaultValue": null,
+							"links": [
+								"7985cc80431e13d8eaf3eab56bb691a5:o:ReturnValue"
+							]
+						},
+						{
+							"id": "714cfca74d18b9e5521532b815627440:i:bEaseOut",
+							"name": "bEaseOut",
+							"direction": "input",
+							"type": "bool",
+							"defaultValue": "true",
+							"links": []
+						},
+						{
+							"id": "714cfca74d18b9e5521532b815627440:i:bEaseIn",
+							"name": "bEaseIn",
+							"direction": "input",
+							"type": "bool",
+							"defaultValue": "true",
+							"links": []
+						},
+						{
+							"id": "714cfca74d18b9e5521532b815627440:i:OverTime",
+							"name": "OverTime",
+							"direction": "input",
+							"type": "real:float",
+							"defaultValue": null,
+							"links": [
+								"10547f2142c59c4cbb0151b9acac4ad3:o:MoveTime"
+							]
+						},
+						{
+							"id": "714cfca74d18b9e5521532b815627440:i:bForceShortestRotationPath",
+							"name": "bForceShortestRotationPath",
+							"direction": "input",
+							"type": "bool",
+							"defaultValue": "false",
+							"links": []
+						},
+						{
+							"id": "714cfca74d18b9e5521532b815627440:i:MoveAction",
+							"name": "MoveAction",
+							"direction": "input",
+							"type": "byte:/Script/Engine.EMoveComponentAction",
+							"defaultValue": "Move",
+							"links": []
+						},
+						{
+							"id": "714cfca74d18b9e5521532b815627440:i:LatentInfo",
+							"name": "LatentInfo",
+							"direction": "input",
+							"type": "struct:/Script/Engine.LatentActionInfo",
+							"defaultValue": "(Linkage=-1,UUID=-1,ExecutionFunction=\"\",CallbackTarget=None)",
+							"links": []
+						}
+					]
+				},
+				{
+					"guid": "7985cc80431e13d8eaf3eab56bb691a5",
+					"class": "K2Node_Composite",
+					"title": "Handle Rotation",
+					"x": 112,
+					"y": 960,
+					"comment": null,
+					"pins": [
+						{
+							"id": "7985cc80431e13d8eaf3eab56bb691a5:o:ReturnValue",
+							"name": "ReturnValue",
+							"direction": "output",
+							"type": "struct:/Script/CoreUObject.Rotator",
+							"defaultValue": null,
+							"links": [
+								"714cfca74d18b9e5521532b815627440:i:TargetRelativeRotation"
+							]
+						},
+						{
+							"id": "7985cc80431e13d8eaf3eab56bb691a5:i:self",
+							"name": "self",
+							"direction": "input",
+							"type": "object:/Script/Engine.SceneComponent",
+							"defaultValue": null,
+							"links": [
+								"9f98d64f40ed4a7b026d9c8aa9973c84:o:OutputPin"
+							]
+						}
+					]
+				},
+				{
 					"guid": "896ffa644a75eb57e2c7b1ae84eff67a",
 					"class": "K2Node_Event",
 					"title": "Event Tick",
@@ -146,6 +460,68 @@
 							"defaultValue": null,
 							"links": [
 								"d8d323324f3606194fca4a90be7127cb:i:OtherActor"
+							]
+						}
+					]
+				},
+				{
+					"guid": "9f98d64f40ed4a7b026d9c8aa9973c84",
+					"class": "K2Node_Knot",
+					"title": "Reroute Node",
+					"x": 48,
+					"y": 1008,
+					"comment": null,
+					"pins": [
+						{
+							"id": "9f98d64f40ed4a7b026d9c8aa9973c84:i:InputPin",
+							"name": "InputPin",
+							"direction": "input",
+							"type": "object:/Script/Engine.StaticMeshComponent",
+							"defaultValue": null,
+							"links": [
+								"a0567b0e4824b69d35ac7882d03d3d97:o:OutputPin"
+							]
+						},
+						{
+							"id": "9f98d64f40ed4a7b026d9c8aa9973c84:o:OutputPin",
+							"name": "OutputPin",
+							"direction": "output",
+							"type": "object:/Script/Engine.StaticMeshComponent",
+							"defaultValue": null,
+							"links": [
+								"7985cc80431e13d8eaf3eab56bb691a5:i:self"
+							]
+						}
+					]
+				},
+				{
+					"guid": "a0567b0e4824b69d35ac7882d03d3d97",
+					"class": "K2Node_Knot",
+					"title": "Reroute Node",
+					"x": -16,
+					"y": 905,
+					"comment": null,
+					"pins": [
+						{
+							"id": "a0567b0e4824b69d35ac7882d03d3d97:i:InputPin",
+							"name": "InputPin",
+							"direction": "input",
+							"type": "object:/Script/Engine.StaticMeshComponent",
+							"defaultValue": null,
+							"links": [
+								"16a3dfa346ca08a2180045ad88aaaecb:o:StaticMesh"
+							]
+						},
+						{
+							"id": "a0567b0e4824b69d35ac7882d03d3d97:o:OutputPin",
+							"name": "OutputPin",
+							"direction": "output",
+							"type": "object:/Script/Engine.StaticMeshComponent",
+							"defaultValue": null,
+							"links": [
+								"611ccbef4b465aed028703a70eba97ac:i:InputPin",
+								"64a25fba403546df3d4008a11d8981e1:i:self",
+								"9f98d64f40ed4a7b026d9c8aa9973c84:i:InputPin"
 							]
 						}
 					]
@@ -314,12 +690,46 @@
 	{
 		"variables":
 		{
+			"MoveOffset":
+			{
+				"type": "struct:/Script/CoreUObject.Vector",
+				"category": "Movement",
+				"defaultValue": "",
+				"instanceEditable": false
+			},
+			"MoveRotation":
+			{
+				"type": "struct:/Script/CoreUObject.Rotator",
+				"category": "Movement",
+				"defaultValue": "",
+				"instanceEditable": false
+			},
+			"MoveTime":
+			{
+				"type": "real:double",
+				"category": "Movement",
+				"defaultValue": "",
+				"instanceEditable": false
+			}
 		},
 		"components":
 		{
 		},
 		"defaults":
 		{
+			"MoveOffset":
+			{
+				"X": 0,
+				"Y": 0,
+				"Z": 0
+			},
+			"MoveRotation":
+			{
+				"Pitch": 0,
+				"Yaw": 0,
+				"Roll": 0
+			},
+			"MoveTime": 0.5,
 			"AC_Interactable": null,
 			"StaticMesh": null,
 			"DefaultSceneRoot": null,
