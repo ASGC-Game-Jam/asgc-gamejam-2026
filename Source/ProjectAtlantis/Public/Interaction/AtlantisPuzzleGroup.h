@@ -21,15 +21,15 @@ enum class EAtlantisPuzzleOrder : uint8
 
 /** Fired each time a member counts towards the group */
 DECLARE_DYNAMIC_MULTICAST_DELEGATE_ThreeParams(FAtlantisOnPuzzleStepCompleted,
-	AAtlantisPuzzleGroup*, Group, AActor*, Member, int32, CompletedCount);
+                                               AAtlantisPuzzleGroup*, Group, AActor*, Member, int32, CompletedCount);
 
 /** Fired when every member has been used (again after Reset Puzzle and solving it again) */
 DECLARE_DYNAMIC_MULTICAST_DELEGATE_OneParam(FAtlantisOnPuzzleGroupCompleted, AAtlantisPuzzleGroup*, Group);
 
 /**
- * A set of interactables that must all be used to solve a puzzle.
- * Members can be any actor with an Atlantis Interactable component: no special parent class
- * and no wiring inside the member. The group listens to them itself.
+ * A set of interactables and other puzzle groups that must all be done to solve a puzzle.
+ * Members can be any actor with an Atlantis Interactable component, or another puzzle group: no special
+ * parent class and no wiring inside the member. The group listens to them itself.
  */
 UCLASS(Blueprintable, ClassGroup=(Atlantis), meta=(DisplayName="Atlantis Puzzle Group"))
 class PROJECTATLANTIS_API AAtlantisPuzzleGroup : public AActor
@@ -39,8 +39,8 @@ class PROJECTATLANTIS_API AAtlantisPuzzleGroup : public AActor
 public:
 	AAtlantisPuzzleGroup();
 
-	/** Actors that are part of this puzzle. Each needs an Atlantis Interactable component when the group's BeginPlay runs.
-	 * Empty slots, duplicates and members without one are skipped (with a warning) */
+	/** Actors that are part of this puzzle. Each must be another puzzle group, or have an Atlantis Interactable component
+	 * when the group's BeginPlay runs. Empty slots, duplicates and any other actor are skipped (with a warning) */
 	UPROPERTY(EditInstanceOnly, BlueprintReadOnly, Category = "Atlantis|Puzzle")
 	TArray<TObjectPtr<AActor>> Members;
 
@@ -68,13 +68,19 @@ public:
 	void ResetPuzzle();
 
 protected:
-	/** Starts listening to the members' interactables */
+	/** Starts listening to the members' interactables and to the members that are groups */
 	virtual void BeginPlay() override;
 
 	virtual void EndPlay(const EEndPlayReason::Type EndPlayReason) override;
 
 private:
 	void HandleMemberInteracted(UAtlantisInteractableComponent* Interactable, AActor* Interactor);
+
+	/// Called when a member that is itself a puzzle group is solved
+	///
+	/// @param Group Member group that was solved
+	UFUNCTION()
+	void HandleMemberGroupCompleted(AAtlantisPuzzleGroup* Group);
 
 	/** Whether Member is the one that may count next */
 	bool CanComplete(const AActor* Member) const;
@@ -93,7 +99,7 @@ private:
 	/** Gives a use back to a Single Use interactable whose use didn't count, so it can't lock the puzzle */
 	static void RefundUse(UAtlantisInteractableComponent* Interactable);
 
-	/** Members that can actually be used (no empty slots, duplicates or members without an interactable),
+	/** Members that can actually be done (no empty slots, duplicates or actors that are neither a group nor have an interactable),
 	 * in Members order. Filled on BeginPlay; this is what the group needs to complete */
 	UPROPERTY(Transient)
 	TArray<TObjectPtr<AActor>> ValidMembers;

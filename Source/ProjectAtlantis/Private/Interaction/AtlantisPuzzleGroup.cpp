@@ -49,7 +49,14 @@ void AAtlantisPuzzleGroup::BeginPlay()
 				*GetName(), *Member->GetName());
 			continue;
 		}
-
+		
+		if (AAtlantisPuzzleGroup* Group = Cast<AAtlantisPuzzleGroup>(Member))
+		{
+			ValidMembers.Add(Member);
+			Group->OnGroupCompleted.AddDynamic(this,&AAtlantisPuzzleGroup::HandleMemberGroupCompleted);
+			continue;
+		}
+		
 		TInlineComponentArray<UAtlantisInteractableComponent*> Interactables;
 		Member->GetComponents<UAtlantisInteractableComponent>(Interactables);
 		if (Interactables.IsEmpty())
@@ -84,6 +91,7 @@ void AAtlantisPuzzleGroup::EndPlay(const EEndPlayReason::Type EndPlayReason)
 			Interactable->OnInteractedNative.Remove(Binding.Value);
 			Interactable->SetPromptCanOpen(true);
 		}
+		if ()
 	}
 	Bindings.Reset();
 	Super::EndPlay(EndPlayReason);
@@ -134,6 +142,11 @@ void AAtlantisPuzzleGroup::HandleMemberInteracted(UAtlantisInteractableComponent
 		bIsComplete = true;
 		OnGroupCompleted.Broadcast(this);
 	}
+}
+
+void AAtlantisPuzzleGroup::HandleMemberGroupCompleted(AAtlantisPuzzleGroup* Group)
+{
+	UE_LOG(LogAtlantisPuzzleGroup,Log,TEXT("%s: member group %s is complete."), *GetName(), *Group->GetName());
 }
 
 bool AAtlantisPuzzleGroup::CanComplete(const AActor* Member) const

@@ -99,7 +99,7 @@
 							"type": "object:/Script/Niagara.NiagaraActor",
 							"defaultValue": null,
 							"links": [
-								"313bd3844b21a19a5408049cf8ed27dd:o:LeakEffect"
+								"313bd3844b21a19a5408049cf8ed27dd:o:AttachedEffect"
 							]
 						}
 					]
@@ -163,14 +163,14 @@
 				{
 					"guid": "313bd3844b21a19a5408049cf8ed27dd",
 					"class": "K2Node_VariableGet",
-					"title": "Get LeakEffect",
+					"title": "Get AttachedEffect",
 					"x": 736,
 					"y": 784,
 					"comment": null,
 					"pins": [
 						{
-							"id": "313bd3844b21a19a5408049cf8ed27dd:o:LeakEffect",
-							"name": "LeakEffect",
+							"id": "313bd3844b21a19a5408049cf8ed27dd:o:AttachedEffect",
+							"name": "AttachedEffect",
 							"direction": "output",
 							"type": "object:/Script/Niagara.NiagaraActor",
 							"defaultValue": null,
@@ -455,7 +455,7 @@
 					"title": "Event Tick",
 					"x": 0,
 					"y": 416,
-					"comment": "This node is disabled and will not be called.\nDrag off pins to build functionality.",
+					"comment": "This node is disabled and will not be called.\r\nDrag off pins to build functionality.",
 					"pins": [
 						{
 							"id": "896ffa644a75eb57e2c7b1ae84eff67a:o:OutputDelegate",
@@ -612,7 +612,7 @@
 							"type": "object:/Script/CoreUObject.Object",
 							"defaultValue": null,
 							"links": [
-								"313bd3844b21a19a5408049cf8ed27dd:o:LeakEffect"
+								"313bd3844b21a19a5408049cf8ed27dd:o:AttachedEffect"
 							]
 						},
 						{
@@ -677,7 +677,7 @@
 					"guid": "d0df185d404804964492358037f33470",
 					"class": "K2Node_CallParentFunction",
 					"title": "Parent: BeginPlay",
-					"x": 200,
+					"x": 384,
 					"y": 0,
 					"comment": "This node is disabled and will not be called.\nDrag off pins to build functionality.",
 					"pins": [
@@ -830,7 +830,16 @@
 					]
 				}
 			],
-			"comments": []
+			"comments": [
+				{
+					"guid": "b277d230483668395907b18f9a39ce01",
+					"text": "f09xcd5s928]\r\n",
+					"x": 816,
+					"y": 1200,
+					"width": 400,
+					"height": 100
+				}
+			]
 		}
 	],
 	"properties":
@@ -858,10 +867,17 @@
 				"defaultValue": "",
 				"instanceEditable": true
 			},
-			"LeakEffect":
+			"AttachedEffect":
 			{
 				"type": "object:/Script/Niagara.NiagaraActor",
-				"category": "Default",
+				"category": "VFX",
+				"defaultValue": "",
+				"instanceEditable": true
+			},
+			"EffectToStop":
+			{
+				"type": "object:/Script/Niagara.NiagaraActor",
+				"category": "VFX",
 				"defaultValue": "",
 				"instanceEditable": true
 			}
@@ -884,7 +900,8 @@
 				"Roll": 0
 			},
 			"MoveTime": 0.5,
-			"LeakEffect": null,
+			"AttachedEffect": null,
+			"EffectToStop": null,
 			"AC_Interactable": null,
 			"StaticMesh": null,
 			"DefaultSceneRoot": null,
