@@ -233,42 +233,6 @@
 					]
 				},
 				{
-					"guid": "6f252b9b4c1ba161ee8a8ab166b03ebd",
-					"class": "K2Node_ComponentBoundEvent",
-					"title": "On Interacted (AC_Interactable)",
-					"x": 512,
-					"y": 192,
-					"comment": null,
-					"pins": [
-						{
-							"id": "6f252b9b4c1ba161ee8a8ab166b03ebd:o:OutputDelegate",
-							"name": "OutputDelegate",
-							"direction": "output",
-							"type": "delegate",
-							"defaultValue": null,
-							"links": []
-						},
-						{
-							"id": "6f252b9b4c1ba161ee8a8ab166b03ebd:o:then",
-							"name": "then",
-							"direction": "output",
-							"type": "exec",
-							"defaultValue": null,
-							"links": [
-								"aa5b572042adbaf454d1fea68cbf6adc:i:exec"
-							]
-						},
-						{
-							"id": "6f252b9b4c1ba161ee8a8ab166b03ebd:o:Interactor",
-							"name": "Interactor",
-							"direction": "output",
-							"type": "object:/Script/Engine.Actor",
-							"defaultValue": null,
-							"links": []
-						}
-					]
-				},
-				{
 					"guid": "78c7500d49823bdea03e06bbea34e0bb",
 					"class": "K2Node_Event",
 					"title": "Event BeginPlay",
@@ -292,26 +256,6 @@
 							"defaultValue": null,
 							"links": [
 								"28fcdaca48a58fc457dd0ca5a53e5bf0:i:execute"
-							]
-						}
-					]
-				},
-				{
-					"guid": "9cee63f04a988ff0943b389fb557ce2c",
-					"class": "K2Node_Self",
-					"title": "Self-Reference",
-					"x": 1296,
-					"y": 336,
-					"comment": null,
-					"pins": [
-						{
-							"id": "9cee63f04a988ff0943b389fb557ce2c:o:self",
-							"name": "self",
-							"direction": "output",
-							"type": "object:self",
-							"defaultValue": null,
-							"links": [
-								"b61068f649ed3b52d25c17ac4ccf80ac:i:InteractedActor"
 							]
 						}
 					]
@@ -359,131 +303,6 @@
 							"links": [
 								"1c24fb5e43a685621dc7529f1ac1a965:o:DeltaSeconds"
 							]
-						}
-					]
-				},
-				{
-					"guid": "aa5b572042adbaf454d1fea68cbf6adc",
-					"class": "K2Node_MacroInstance",
-					"title": "Is Valid",
-					"x": 896,
-					"y": 192,
-					"comment": null,
-					"pins": [
-						{
-							"id": "aa5b572042adbaf454d1fea68cbf6adc:i:exec",
-							"name": "exec",
-							"direction": "input",
-							"type": "exec",
-							"defaultValue": null,
-							"links": [
-								"6f252b9b4c1ba161ee8a8ab166b03ebd:o:then"
-							]
-						},
-						{
-							"id": "aa5b572042adbaf454d1fea68cbf6adc:i:InputObject",
-							"name": "InputObject",
-							"direction": "input",
-							"type": "object:/Script/CoreUObject.Object",
-							"defaultValue": null,
-							"links": [
-								"c1bb5cdb481d12c2c5b6efb4f5620047:o:ParnetPuzzleGroup"
-							]
-						},
-						{
-							"id": "aa5b572042adbaf454d1fea68cbf6adc:o:Is Valid",
-							"name": "Is Valid",
-							"direction": "output",
-							"type": "exec",
-							"defaultValue": null,
-							"links": [
-								"b61068f649ed3b52d25c17ac4ccf80ac:i:execute"
-							]
-						},
-						{
-							"id": "aa5b572042adbaf454d1fea68cbf6adc:o:Is Not Valid",
-							"name": "Is Not Valid",
-							"direction": "output",
-							"type": "exec",
-							"defaultValue": null,
-							"links": []
-						}
-					]
-				},
-				{
-					"guid": "b61068f649ed3b52d25c17ac4ccf80ac",
-					"class": "K2Node_CallFunction",
-					"title": "EvaluateInteraction",
-					"x": 1312,
-					"y": 176,
-					"comment": null,
-					"pins": [
-						{
-							"id": "b61068f649ed3b52d25c17ac4ccf80ac:i:execute",
-							"name": "execute",
-							"direction": "input",
-							"type": "exec",
-							"defaultValue": null,
-							"links": [
-								"aa5b572042adbaf454d1fea68cbf6adc:o:Is Valid"
-							]
-						},
-						{
-							"id": "b61068f649ed3b52d25c17ac4ccf80ac:o:then",
-							"name": "then",
-							"direction": "output",
-							"type": "exec",
-							"defaultValue": null,
-							"links": []
-						},
-						{
-							"id": "b61068f649ed3b52d25c17ac4ccf80ac:i:self",
-							"name": "self",
-							"direction": "input",
-							"type": "object:/Game/ProjectAtlantis/Core/Interactables/BP_PuzzleGroup.BP_PuzzleGroup_C",
-							"defaultValue": null,
-							"links": [
-								"c1bb5cdb481d12c2c5b6efb4f5620047:o:ParnetPuzzleGroup"
-							]
-						},
-						{
-							"id": "b61068f649ed3b52d25c17ac4ccf80ac:i:InteractedActor",
-							"name": "InteractedActor",
-							"direction": "input",
-							"type": "object:/Script/Engine.Actor",
-							"defaultValue": null,
-							"links": [
-								"9cee63f04a988ff0943b389fb557ce2c:o:self"
-							]
-						}
-					]
-				},
-				{
-					"guid": "c1bb5cdb481d12c2c5b6efb4f5620047",
-					"class": "K2Node_VariableGet",
-					"title": "Get ParnetPuzzleGroup",
-					"x": 672,
-					"y": 400,
-					"comment": null,
-					"pins": [
-						{
-							"id": "c1bb5cdb481d12c2c5b6efb4f5620047:o:ParnetPuzzleGroup",
-							"name": "ParnetPuzzleGroup",
-							"direction": "output",
-							"type": "object:/Game/ProjectAtlantis/Core/Interactables/BP_PuzzleGroup.BP_PuzzleGroup_C",
-							"defaultValue": null,
-							"links": [
-								"aa5b572042adbaf454d1fea68cbf6adc:i:InputObject",
-								"b61068f649ed3b52d25c17ac4ccf80ac:i:self"
-							]
-						},
-						{
-							"id": "c1bb5cdb481d12c2c5b6efb4f5620047:i:self",
-							"name": "self",
-							"direction": "input",
-							"type": "object:/Game/ProjectAtlantis/Core/Interactables/BP_AtlantisInteractable.BP_AtlantisInteractable_C",
-							"defaultValue": null,
-							"links": []
 						}
 					]
 				}
